@@ -35,7 +35,7 @@ export const styles = css`
   }
 
   /* -- Linear layout -------------------------------------- */
-  [part='progress'] {
+  [part='base'] {
     display: flex;
     align-items: center;
     gap: var(--sys-spacing-inline-sm, 0.5rem);
@@ -142,6 +142,20 @@ export const styles = css`
 
     .circular.indeterminate svg {
       animation-duration: 6s;
+    }
+  }
+
+  /* -- RTL support ---------------------------------------- */
+  :host(:dir(rtl)) .indeterminate [part='fill'] {
+    animation-name: sys-progress-indeterminate-rtl;
+  }
+
+  @keyframes sys-progress-indeterminate-rtl {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(-300%);
     }
   }
 

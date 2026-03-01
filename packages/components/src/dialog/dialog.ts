@@ -37,7 +37,7 @@ export class SysDialog extends SysBaseElement {
   private accessor _hasFooter = false
 
   // ── Queries (@query) ────────────────────────────────
-  @query('[part="dialog"]')
+  @query('[part="base"]')
   private accessor _dialogEl!: HTMLDialogElement
 
   // ── Private fields ─────────────────────────────────
@@ -178,7 +178,7 @@ export class SysDialog extends SysBaseElement {
   override render() {
     return html`
       <dialog
-        part="dialog"
+        part="base"
         aria-label=${this.label || nothing}
         @cancel=${this.#handleCancel}
         @click=${this.#handleBackdropClick}

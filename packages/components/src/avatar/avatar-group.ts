@@ -32,7 +32,7 @@ export class SysAvatarGroup extends SysBaseElement {
 
   override render() {
     return html`
-      <div part="group" role="group" aria-label="Avatar group">
+      <div part="base" role="group" aria-label="Avatar group">
         ${this._overflowCount > 0
           ? html`<span part="overflow-indicator" aria-label="${this._overflowCount} more">+${this._overflowCount}</span>`
           : nothing}

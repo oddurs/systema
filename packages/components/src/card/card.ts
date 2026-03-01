@@ -26,7 +26,7 @@ export class SysCard extends SysBaseElement {
     const isLinked = !!this.href
 
     return html`
-      <div part="card">
+      <div part="base">
         <slot name="media" part="media"></slot>
         <div part="header">
           <slot name="header"></slot>

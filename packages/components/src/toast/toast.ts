@@ -131,7 +131,7 @@ export class SysToast extends SysBaseElement {
 
     return html`
       <div
-        part="toast"
+        part="base"
         role=${role}
         aria-live=${ariaLive}
       >

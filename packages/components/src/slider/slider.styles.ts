@@ -36,7 +36,7 @@ export const styles = css`
   }
 
   /* ── Slider container ─────────────────────────────── */
-  [part='slider'] {
+  [part='base'] {
     display: flex;
     align-items: center;
     position: relative;
@@ -47,7 +47,7 @@ export const styles = css`
     outline: none;
   }
 
-  [part='slider']:focus-visible {
+  [part='base']:focus-visible {
     outline: var(--sys-focus-ring-width, 2px) solid var(--sys-focus-ring-color, var(--sys-color-outline-default));
     outline-offset: var(--sys-focus-ring-offset, 2px);
     border-radius: var(--sys-radius-sm, 0.25rem);
@@ -70,7 +70,7 @@ export const styles = css`
     inset-inline-start: 0;
     background-color: var(--sys-slider-fill-bg, var(--sys-color-primary-default));
     border-radius: inherit;
-    transition: width var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
+    transition: inline-size var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
   }
 
   /* ── Thumb ────────────────────────────────────────── */
@@ -95,7 +95,7 @@ export const styles = css`
   }
 
   /* ── Active (dragging) ────────────────────────────── */
-  :host([dragging]) [part='slider'] {
+  :host([dragging]) [part='base'] {
     cursor: grabbing;
   }
 
@@ -153,7 +153,7 @@ export const styles = css`
       border-color: GrayText;
     }
 
-    [part='slider']:focus-visible {
+    [part='base']:focus-visible {
       outline-color: Highlight;
     }
   }

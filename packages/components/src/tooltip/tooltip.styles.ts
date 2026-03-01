@@ -6,7 +6,7 @@ export const styles = css`
   }
 
   /* ── Tooltip container ─────────────────────────────── */
-  [part='tooltip'] {
+  [part='base'] {
     position: fixed;
     inset: unset;
     margin: 0;
@@ -26,7 +26,7 @@ export const styles = css`
   }
 
   /* ── Native popover reset ──────────────────────────── */
-  [part='tooltip'][popover] {
+  [part='base'][popover] {
     inset: unset;
   }
 
@@ -77,7 +77,7 @@ export const styles = css`
   }
 
   /* ── Visibility ────────────────────────────────────── */
-  [part='tooltip'] {
+  [part='base'] {
     opacity: 0;
     transition:
       opacity var(--sys-duration-fast, 150ms) var(--sys-ease-default, ease),
@@ -85,43 +85,43 @@ export const styles = css`
       display var(--sys-duration-fast, 150ms) allow-discrete;
   }
 
-  [part='tooltip']:popover-open,
-  [part='tooltip'].open {
+  [part='base']:popover-open,
+  [part='base'].open {
     opacity: 1;
   }
 
   @starting-style {
-    [part='tooltip']:popover-open,
-    [part='tooltip'].open {
+    [part='base']:popover-open,
+    [part='base'].open {
       opacity: 0;
     }
   }
 
   /* ── Offset / gap ──────────────────────────────────── */
-  :host([placement='top']) [part='tooltip'],
-  :host(:not([placement])) [part='tooltip'] {
+  :host([placement='top']) [part='base'],
+  :host(:not([placement])) [part='base'] {
     margin-block-end: var(--sys-tooltip-offset, 6px);
   }
-  :host([placement='bottom']) [part='tooltip'] {
+  :host([placement='bottom']) [part='base'] {
     margin-block-start: var(--sys-tooltip-offset, 6px);
   }
-  :host([placement='left']) [part='tooltip'] {
+  :host([placement='left']) [part='base'] {
     margin-inline-end: var(--sys-tooltip-offset, 6px);
   }
-  :host([placement='right']) [part='tooltip'] {
+  :host([placement='right']) [part='base'] {
     margin-inline-start: var(--sys-tooltip-offset, 6px);
   }
 
   /* ── Reduced motion ────────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
-    [part='tooltip'] {
+    [part='base'] {
       transition: none;
     }
   }
 
   /* ── Forced colors (high contrast) ─────────────────── */
   @media (forced-colors: active) {
-    [part='tooltip'] {
+    [part='base'] {
       border-color: CanvasText;
       background: Canvas;
       color: CanvasText;

@@ -53,7 +53,7 @@ describe('sys-tooltip', () => {
     it('renders with default properties', async () => {
       el = createElement()
       await el.updateComplete
-      const tooltip = el.shadowRoot!.querySelector('[part="tooltip"]')
+      const tooltip = el.shadowRoot!.querySelector('[part="base"]')
       expect(tooltip).toBeTruthy()
     })
 
@@ -67,7 +67,7 @@ describe('sys-tooltip', () => {
     it('renders a content slot inside the tooltip', async () => {
       el = createElement()
       await el.updateComplete
-      const tooltip = el.shadowRoot!.querySelector('[part="tooltip"]')
+      const tooltip = el.shadowRoot!.querySelector('[part="base"]')
       const slot = tooltip!.querySelector('slot[name="content"]')
       expect(slot).toBeTruthy()
     })
@@ -284,7 +284,7 @@ describe('sys-tooltip', () => {
       it(`sets data-placement="${placement}" on tooltip`, async () => {
         el = createElement({ placement })
         await el.updateComplete
-        const tooltip = el.shadowRoot!.querySelector('[part="tooltip"]')
+        const tooltip = el.shadowRoot!.querySelector('[part="base"]')
         expect(tooltip!.getAttribute('data-placement')).toBe(placement)
       })
     }
@@ -306,7 +306,7 @@ describe('sys-tooltip', () => {
       await el.updateComplete
       el.show()
       await el.updateComplete
-      const tooltip = el.shadowRoot!.querySelector('[part="tooltip"]') as HTMLElement
+      const tooltip = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       // JS positioning should have set top and left
       expect(tooltip.style.top).toBeTruthy()
       expect(tooltip.style.left).toBeTruthy()
@@ -325,7 +325,7 @@ describe('sys-tooltip', () => {
     it('arrow is inside the tooltip container', async () => {
       el = createElement()
       await el.updateComplete
-      const tooltip = el.shadowRoot!.querySelector('[part="tooltip"]')
+      const tooltip = el.shadowRoot!.querySelector('[part="base"]')
       const arrow = tooltip!.querySelector('[part="arrow"]')
       expect(arrow).toBeTruthy()
     })
@@ -344,14 +344,14 @@ describe('sys-tooltip', () => {
     it('renders text via content property', async () => {
       el = createElement({ content: 'Tooltip text' })
       await el.updateComplete
-      const tooltip = el.shadowRoot!.querySelector('[part="tooltip"]')
+      const tooltip = el.shadowRoot!.querySelector('[part="base"]')
       expect(tooltip!.textContent).toContain('Tooltip text')
     })
 
     it('content property takes precedence over content slot', async () => {
       el = createElement({ content: 'Property text' }, '<button>Hover</button>', 'Slot text')
       await el.updateComplete
-      const tooltip = el.shadowRoot!.querySelector('[part="tooltip"]')
+      const tooltip = el.shadowRoot!.querySelector('[part="base"]')
       expect(tooltip!.textContent).toContain('Property text')
       // The content slot should not be rendered when content property is set
       const contentSlotInShadow = tooltip!.querySelector('slot[name="content"]')
@@ -364,7 +364,7 @@ describe('sys-tooltip', () => {
     it('tooltip has role=tooltip', async () => {
       el = createElement()
       await el.updateComplete
-      const tooltip = el.shadowRoot!.querySelector('[part="tooltip"]')
+      const tooltip = el.shadowRoot!.querySelector('[part="base"]')
       expect(tooltip!.getAttribute('role')).toBe('tooltip')
     })
 
@@ -378,7 +378,7 @@ describe('sys-tooltip', () => {
       vi.advanceTimersByTime(200)
       await el.updateComplete
 
-      const tooltipId = el.shadowRoot!.querySelector('[part="tooltip"]')!.id
+      const tooltipId = el.shadowRoot!.querySelector('[part="base"]')!.id
       expect(trigger.getAttribute('aria-describedby')).toBe(tooltipId)
     })
 
@@ -401,7 +401,7 @@ describe('sys-tooltip', () => {
     it('tooltip has a unique id', async () => {
       el = createElement()
       await el.updateComplete
-      const tooltip = el.shadowRoot!.querySelector('[part="tooltip"]')
+      const tooltip = el.shadowRoot!.querySelector('[part="base"]')
       expect(tooltip!.id).toBeTruthy()
       expect(tooltip!.id).toMatch(/^sys-tooltip-/)
     })
@@ -431,7 +431,7 @@ describe('sys-tooltip', () => {
     it('exposes tooltip part', async () => {
       el = createElement()
       await el.updateComplete
-      const tooltip = el.shadowRoot!.querySelector('[part="tooltip"]')
+      const tooltip = el.shadowRoot!.querySelector('[part="base"]')
       expect(tooltip).toBeTruthy()
     })
 
@@ -505,14 +505,14 @@ describe('sys-tooltip', () => {
     it('sets popover="manual" on tooltip element', async () => {
       el = createElement()
       await el.updateComplete
-      const tooltip = el.shadowRoot!.querySelector('[part="tooltip"]')
+      const tooltip = el.shadowRoot!.querySelector('[part="base"]')
       expect(tooltip!.getAttribute('popover')).toBe('manual')
     })
 
     it('uses showPopover/hidePopover for layering', async () => {
       el = createElement()
       await el.updateComplete
-      const tooltip = el.shadowRoot!.querySelector('[part="tooltip"]') as HTMLElement
+      const tooltip = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       const showSpy = vi.spyOn(tooltip, 'showPopover')
       const hideSpy = vi.spyOn(tooltip, 'hidePopover')
 

@@ -17,7 +17,7 @@ export class SysRadio extends SysBaseElement {
   accessor checked = false
 
   get radioElement(): HTMLElement | null {
-    return this.shadowRoot?.querySelector('[part="radio"]') ?? null
+    return this.shadowRoot?.querySelector('[part="control"]') ?? null
   }
 
   #select(): void {
@@ -35,9 +35,9 @@ export class SysRadio extends SysBaseElement {
 
   override render() {
     return html`
-      <label part="label">
+      <label part="base">
         <span
-          part="radio"
+          part="control"
           role="radio"
           aria-checked=${String(this.checked)}
           tabindex=${this.tabIndex}

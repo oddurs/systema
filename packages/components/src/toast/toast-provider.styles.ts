@@ -11,7 +11,7 @@ export const styles = css`
     box-sizing: border-box;
   }
 
-  [part='container'] {
+  [part='base'] {
     display: flex;
     flex-direction: column;
     gap: var(--sys-toast-provider-gap, 0.5rem);
@@ -21,22 +21,22 @@ export const styles = css`
   }
 
   /* -- Position: top-right (default) -- */
-  :host([position='top-right']) [part='container'],
-  :host(:not([position])) [part='container'] {
+  :host([position='top-right']) [part='base'],
+  :host(:not([position])) [part='base'] {
     inset-block-start: var(--sys-toast-provider-padding, 1rem);
     inset-inline-end: var(--sys-toast-provider-padding, 1rem);
     align-items: flex-end;
   }
 
   /* -- Position: top-left -- */
-  :host([position='top-left']) [part='container'] {
+  :host([position='top-left']) [part='base'] {
     inset-block-start: var(--sys-toast-provider-padding, 1rem);
     inset-inline-start: var(--sys-toast-provider-padding, 1rem);
     align-items: flex-start;
   }
 
   /* -- Position: top-center -- */
-  :host([position='top-center']) [part='container'] {
+  :host([position='top-center']) [part='base'] {
     inset-block-start: var(--sys-toast-provider-padding, 1rem);
     inset-inline-start: 50%;
     transform: translateX(-50%);
@@ -44,7 +44,7 @@ export const styles = css`
   }
 
   /* -- Position: bottom-right -- */
-  :host([position='bottom-right']) [part='container'] {
+  :host([position='bottom-right']) [part='base'] {
     inset-block-end: var(--sys-toast-provider-padding, 1rem);
     inset-inline-end: var(--sys-toast-provider-padding, 1rem);
     align-items: flex-end;
@@ -52,7 +52,7 @@ export const styles = css`
   }
 
   /* -- Position: bottom-left -- */
-  :host([position='bottom-left']) [part='container'] {
+  :host([position='bottom-left']) [part='base'] {
     inset-block-end: var(--sys-toast-provider-padding, 1rem);
     inset-inline-start: var(--sys-toast-provider-padding, 1rem);
     align-items: flex-start;
@@ -60,7 +60,7 @@ export const styles = css`
   }
 
   /* -- Position: bottom-center -- */
-  :host([position='bottom-center']) [part='container'] {
+  :host([position='bottom-center']) [part='base'] {
     inset-block-end: var(--sys-toast-provider-padding, 1rem);
     inset-inline-start: 50%;
     transform: translateX(-50%);

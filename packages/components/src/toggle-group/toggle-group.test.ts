@@ -66,7 +66,7 @@ describe('sys-toggle-group', () => {
     it('renders with role=group', async () => {
       el = createGroup()
       await waitForUpdates(el)
-      const groupDiv = el.shadowRoot!.querySelector('[part="group"]')
+      const groupDiv = el.shadowRoot!.querySelector('[part="base"]')
       expect(groupDiv!.getAttribute('role')).toBe('group')
     })
 
@@ -90,7 +90,7 @@ describe('sys-toggle-group', () => {
       el = createGroup()
       await waitForUpdates(el)
       const items = getItems(el)
-      const button = items[1].shadowRoot!.querySelector('[part="item"]') as HTMLElement
+      const button = items[1].shadowRoot!.querySelector('[part="base"]') as HTMLElement
       button.click()
       await waitForUpdates(el)
       expect(el.value).toBe('b')
@@ -102,7 +102,7 @@ describe('sys-toggle-group', () => {
       await waitForUpdates(el)
       const items = getItems(el)
 
-      const button = items[1].shadowRoot!.querySelector('[part="item"]') as HTMLElement
+      const button = items[1].shadowRoot!.querySelector('[part="base"]') as HTMLElement
       button.click()
       await waitForUpdates(el)
 
@@ -126,7 +126,7 @@ describe('sys-toggle-group', () => {
       el.addEventListener('sys-change', handler)
 
       const items = getItems(el)
-      const button = items[0].shadowRoot!.querySelector('[part="item"]') as HTMLElement
+      const button = items[0].shadowRoot!.querySelector('[part="base"]') as HTMLElement
       button.click()
       await waitForUpdates(el)
 
@@ -141,7 +141,7 @@ describe('sys-toggle-group', () => {
       el.addEventListener('sys-change', handler)
 
       const items = getItems(el)
-      const button = items[0].shadowRoot!.querySelector('[part="item"]') as HTMLElement
+      const button = items[0].shadowRoot!.querySelector('[part="base"]') as HTMLElement
       button.click()
       await waitForUpdates(el)
 
@@ -167,13 +167,13 @@ describe('sys-toggle-group', () => {
       const items = getItems(el)
 
       // Select first
-      const button0 = items[0].shadowRoot!.querySelector('[part="item"]') as HTMLElement
+      const button0 = items[0].shadowRoot!.querySelector('[part="base"]') as HTMLElement
       button0.click()
       await waitForUpdates(el)
       expect(items[0].selected).toBe(true)
 
       // Select second
-      const button1 = items[1].shadowRoot!.querySelector('[part="item"]') as HTMLElement
+      const button1 = items[1].shadowRoot!.querySelector('[part="base"]') as HTMLElement
       button1.click()
       await waitForUpdates(el)
       expect(items[0].selected).toBe(true)
@@ -185,7 +185,7 @@ describe('sys-toggle-group', () => {
       await waitForUpdates(el)
       const items = getItems(el)
 
-      const button0 = items[0].shadowRoot!.querySelector('[part="item"]') as HTMLElement
+      const button0 = items[0].shadowRoot!.querySelector('[part="base"]') as HTMLElement
       button0.click()
       await waitForUpdates(el)
 
@@ -200,7 +200,7 @@ describe('sys-toggle-group', () => {
       el.addEventListener('sys-change', handler)
 
       const items = getItems(el)
-      const button = items[0].shadowRoot!.querySelector('[part="item"]') as HTMLElement
+      const button = items[0].shadowRoot!.querySelector('[part="base"]') as HTMLElement
       button.click()
       await waitForUpdates(el)
 
@@ -319,7 +319,7 @@ describe('sys-toggle-group', () => {
       el = createGroup()
       await waitForUpdates(el)
       const items = getItems(el)
-      const button = items[0].shadowRoot!.querySelector('[part="item"]') as HTMLElement
+      const button = items[0].shadowRoot!.querySelector('[part="base"]') as HTMLElement
 
       button.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }),
@@ -332,7 +332,7 @@ describe('sys-toggle-group', () => {
       el = createGroup()
       await waitForUpdates(el)
       const items = getItems(el)
-      const button = items[1].shadowRoot!.querySelector('[part="item"]') as HTMLElement
+      const button = items[1].shadowRoot!.querySelector('[part="base"]') as HTMLElement
 
       button.dispatchEvent(
         new KeyboardEvent('keydown', { key: ' ', bubbles: true }),
@@ -347,14 +347,14 @@ describe('sys-toggle-group', () => {
     it('sets aria-orientation attribute', async () => {
       el = createGroup({ orientation: 'vertical' })
       await waitForUpdates(el)
-      const groupDiv = el.shadowRoot!.querySelector('[part="group"]')
+      const groupDiv = el.shadowRoot!.querySelector('[part="base"]')
       expect(groupDiv!.getAttribute('aria-orientation')).toBe('vertical')
     })
 
     it('horizontal orientation sets aria-orientation=horizontal', async () => {
       el = createGroup()
       await waitForUpdates(el)
-      const groupDiv = el.shadowRoot!.querySelector('[part="group"]')
+      const groupDiv = el.shadowRoot!.querySelector('[part="base"]')
       expect(groupDiv!.getAttribute('aria-orientation')).toBe('horizontal')
     })
 
@@ -383,7 +383,7 @@ describe('sys-toggle-group', () => {
       el = createGroup({ disabled: true })
       await waitForUpdates(el)
       const items = getItems(el)
-      const button = items[0].shadowRoot!.querySelector('[part="item"]') as HTMLElement
+      const button = items[0].shadowRoot!.querySelector('[part="base"]') as HTMLElement
       button.click()
       await waitForUpdates(el)
       expect(el.value).toBe('')
@@ -446,7 +446,7 @@ describe('sys-toggle-group', () => {
       const handler = vi.fn()
       el.addEventListener('sys-change', handler)
       const items = getItems(el)
-      const button = items[1].shadowRoot!.querySelector('[part="item"]') as HTMLElement
+      const button = items[1].shadowRoot!.querySelector('[part="base"]') as HTMLElement
       button.click()
       await waitForUpdates(el)
       expect(handler).not.toHaveBeenCalled()
@@ -458,7 +458,7 @@ describe('sys-toggle-group', () => {
     it('group has role=group', async () => {
       el = createGroup()
       await waitForUpdates(el)
-      const groupDiv = el.shadowRoot!.querySelector('[part="group"]')
+      const groupDiv = el.shadowRoot!.querySelector('[part="base"]')
       expect(groupDiv!.getAttribute('role')).toBe('group')
     })
 
@@ -466,8 +466,8 @@ describe('sys-toggle-group', () => {
       el = createGroup({ value: 'a' })
       await waitForUpdates(el)
       const items = getItems(el)
-      const button0 = items[0].shadowRoot!.querySelector('[part="item"]')
-      const button1 = items[1].shadowRoot!.querySelector('[part="item"]')
+      const button0 = items[0].shadowRoot!.querySelector('[part="base"]')
+      const button1 = items[1].shadowRoot!.querySelector('[part="base"]')
       expect(button0!.getAttribute('aria-checked')).toBe('true')
       expect(button1!.getAttribute('aria-checked')).toBe('false')
     })
@@ -477,7 +477,7 @@ describe('sys-toggle-group', () => {
       await waitForUpdates(el)
       const items = getItems(el)
       for (const item of items) {
-        const button = item.shadowRoot!.querySelector('[part="item"]')
+        const button = item.shadowRoot!.querySelector('[part="base"]')
         expect(button!.getAttribute('role')).toBe('radio')
       }
     })
@@ -486,8 +486,8 @@ describe('sys-toggle-group', () => {
       el = createGroup({ multiple: true, value: 'a' })
       await waitForUpdates(el)
       const items = getItems(el)
-      const button0 = items[0].shadowRoot!.querySelector('[part="item"]')
-      const button1 = items[1].shadowRoot!.querySelector('[part="item"]')
+      const button0 = items[0].shadowRoot!.querySelector('[part="base"]')
+      const button1 = items[1].shadowRoot!.querySelector('[part="base"]')
       expect(button0!.getAttribute('aria-pressed')).toBe('true')
       expect(button1!.getAttribute('aria-pressed')).toBe('false')
     })
@@ -497,7 +497,7 @@ describe('sys-toggle-group', () => {
       await waitForUpdates(el)
       const items = getItems(el)
       for (const item of items) {
-        const button = item.shadowRoot!.querySelector('[part="item"]')
+        const button = item.shadowRoot!.querySelector('[part="base"]')
         expect(button!.getAttribute('role')).not.toBe('radio')
       }
     })
@@ -508,8 +508,8 @@ describe('sys-toggle-group', () => {
       el.value = 'b'
       await waitForUpdates(el)
       const items = getItems(el)
-      const buttonA = items[0].shadowRoot!.querySelector('[part="item"]')
-      const buttonB = items[1].shadowRoot!.querySelector('[part="item"]')
+      const buttonA = items[0].shadowRoot!.querySelector('[part="base"]')
+      const buttonB = items[1].shadowRoot!.querySelector('[part="base"]')
       expect(buttonA!.getAttribute('aria-checked')).toBe('false')
       expect(buttonB!.getAttribute('aria-checked')).toBe('true')
     })
@@ -523,7 +523,7 @@ describe('sys-toggle-group', () => {
       const handler = vi.fn()
       document.addEventListener('sys-change', handler)
       const items = getItems(el)
-      const button = items[0].shadowRoot!.querySelector('[part="item"]') as HTMLElement
+      const button = items[0].shadowRoot!.querySelector('[part="base"]') as HTMLElement
       button.click()
       await waitForUpdates(el)
       expect(handler).toHaveBeenCalledTimes(1)
@@ -539,7 +539,7 @@ describe('sys-toggle-group', () => {
       const handler = vi.fn()
       el.addEventListener('sys-change', handler)
       const items = getItems(el)
-      const button = items[2].shadowRoot!.querySelector('[part="item"]') as HTMLElement
+      const button = items[2].shadowRoot!.querySelector('[part="base"]') as HTMLElement
       button.click()
       await waitForUpdates(el)
       expect(handler.mock.calls[0][0].detail.value).toBe('c')
@@ -551,7 +551,7 @@ describe('sys-toggle-group', () => {
       const handler = vi.fn()
       el.addEventListener('sys-change', handler)
       const items = getItems(el)
-      const button = items[1].shadowRoot!.querySelector('[part="item"]') as HTMLElement
+      const button = items[1].shadowRoot!.querySelector('[part="base"]') as HTMLElement
       button.click()
       await waitForUpdates(el)
       expect(handler.mock.calls[0][0].detail.values).toEqual(['a', 'b'])

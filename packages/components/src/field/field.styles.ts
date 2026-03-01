@@ -15,19 +15,19 @@ export const styles = css`
   }
 
   /* -- Layout: top (default) -------------------------------- */
-  [part='field'] {
+  [part='base'] {
     display: flex;
     flex-direction: column;
     gap: var(--sys-spacing-stack-xs, 0.25rem);
   }
 
   /* -- Layout: start (inline) ------------------------------- */
-  [part='field'].start {
+  [part='base'].start {
     flex-direction: row;
     align-items: flex-start;
   }
 
-  [part='field'].start [part='label'] {
+  [part='base'].start [part='label'] {
     inline-size: var(--sys-field-label-inline-size);
     flex-shrink: 0;
     padding-block-start: var(--sys-spacing-inset-xs, 0.25rem);

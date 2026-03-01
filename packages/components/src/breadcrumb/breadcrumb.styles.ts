@@ -5,7 +5,7 @@ export const breadcrumbStyles = css`
     display: block;
   }
 
-  [part='nav'] {
+  [part='base'] {
     display: block;
   }
 

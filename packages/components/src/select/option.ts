@@ -65,7 +65,7 @@ export class SysOption extends SysBaseElement {
 
     return html`
       <div
-        part="option"
+        part="base"
         class=${this.selected ? 'selected' : ''}
         aria-selected=${this.selected}
         aria-disabled=${this.disabled}

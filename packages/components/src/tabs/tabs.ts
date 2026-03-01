@@ -97,7 +97,7 @@ export class SysTabs extends SysBaseElement {
       // ARIA linkage
       if (panel) {
         tab.setAttribute('aria-controls', panel.id)
-        const panelDiv = panel.shadowRoot?.querySelector('[part="panel"]')
+        const panelDiv = panel.shadowRoot?.querySelector('[part="base"]')
         if (panelDiv) {
           panelDiv.setAttribute('aria-labelledby', tab.id)
         }
@@ -259,7 +259,7 @@ export class SysTabs extends SysBaseElement {
   override render() {
     return html`
       <div
-        part="tablist"
+        part="base"
         role="tablist"
         aria-orientation=${this.orientation}
       >

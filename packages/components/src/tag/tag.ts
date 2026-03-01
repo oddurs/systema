@@ -36,7 +36,7 @@ export class SysTag extends SizeMixin(SysBaseElement) {
   override render() {
     return html`
       <span
-        part="tag"
+        part="base"
         role=${this.selectable ? 'button' : nothing}
         aria-pressed=${this.selectable ? String(this.selected) : nothing}
         tabindex=${this.selectable ? '0' : nothing}

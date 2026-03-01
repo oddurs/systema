@@ -145,7 +145,7 @@ export class SysTextarea extends DisabledMixin(
         : `resize: ${this.resize};`
 
     return html`
-      <div part="wrapper">
+      <div part="base">
         <textarea
           part="textarea"
           .value=${this.value}

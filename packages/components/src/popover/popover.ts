@@ -50,7 +50,7 @@ export class SysPopover extends SysBaseElement {
   private accessor _supportsAnchor = false
 
   // ── Queries (@query) ────────────────────────────────
-  @query('[part="popover"]')
+  @query('[part="base"]')
   private accessor _popoverEl!: HTMLElement
 
   @query('[part="arrow"]')
@@ -366,7 +366,7 @@ export class SysPopover extends SysBaseElement {
     return html`
       <slot name="trigger" @slotchange=${this.#handleSlotChange}></slot>
       <div
-        part="popover"
+        part="base"
         id=${this._popoverId}
         data-placement=${this.placement}
         style="--sys-popover-offset: ${this.offset}px"

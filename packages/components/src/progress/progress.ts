@@ -58,7 +58,7 @@ export class SysProgress extends SizeMixin(SysBaseElement) {
 
     return html`
       <div
-        part="progress"
+        part="base"
         role="progressbar"
         aria-valuenow=${isDeterminate ? this.value! : nothing}
         aria-valuemin=${isDeterminate ? this.min : nothing}
@@ -90,7 +90,7 @@ export class SysProgress extends SizeMixin(SysBaseElement) {
 
     return html`
       <div
-        part="progress"
+        part="base"
         role="progressbar"
         aria-valuenow=${isDeterminate ? this.value! : nothing}
         aria-valuemin=${isDeterminate ? this.min : nothing}

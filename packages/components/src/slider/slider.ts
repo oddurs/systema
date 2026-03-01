@@ -132,10 +132,10 @@ export class SysSlider extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
   #onPointerDown = (e: PointerEvent): void => {
     if (this.disabled) return
 
-    const slider = this.shadowRoot?.querySelector('[part="slider"]') as HTMLElement | undefined
-    if (!slider) return
+    const base = this.shadowRoot?.querySelector('[part="base"]') as HTMLElement | undefined
+    if (!base) return
 
-    slider.setPointerCapture(e.pointerId)
+    base.setPointerCapture(e.pointerId)
     this._dragging = true
 
     this.#updateValueFromPointer(e)
@@ -145,15 +145,15 @@ export class SysSlider extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
     }
 
     const onPointerUp = (ev: PointerEvent): void => {
-      slider.releasePointerCapture(ev.pointerId)
+      base.releasePointerCapture(ev.pointerId)
       this._dragging = false
       this.emit('sys-change', { value: this.value })
-      slider.removeEventListener('pointermove', onPointerMove)
-      slider.removeEventListener('pointerup', onPointerUp)
+      base.removeEventListener('pointermove', onPointerMove)
+      base.removeEventListener('pointerup', onPointerUp)
     }
 
-    slider.addEventListener('pointermove', onPointerMove)
-    slider.addEventListener('pointerup', onPointerUp)
+    base.addEventListener('pointermove', onPointerMove)
+    base.addEventListener('pointerup', onPointerUp)
   }
 
   #updateValueFromPointer(e: PointerEvent): void {
@@ -173,7 +173,7 @@ export class SysSlider extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
 
     return html`
       <div
-        part="slider"
+        part="base"
         role="slider"
         tabindex="0"
         aria-valuemin=${this.min}

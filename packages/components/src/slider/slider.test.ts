@@ -143,7 +143,7 @@ describe('sys-slider', () => {
     it('snaps to step on keyboard', async () => {
       el = createElement({ value: '50', step: '10' })
       await el.updateComplete
-      const slider = el.shadowRoot!.querySelector('[part="slider"]') as HTMLElement
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       slider.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
       )
@@ -154,7 +154,7 @@ describe('sys-slider', () => {
     it('snaps to step on keyboard down', async () => {
       el = createElement({ value: '50', step: '10' })
       await el.updateComplete
-      const slider = el.shadowRoot!.querySelector('[part="slider"]') as HTMLElement
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       slider.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }),
       )
@@ -168,7 +168,7 @@ describe('sys-slider', () => {
     it('ArrowRight increases value by step', async () => {
       el = createElement({ value: '50', step: '1' })
       await el.updateComplete
-      const slider = el.shadowRoot!.querySelector('[part="slider"]') as HTMLElement
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       slider.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
       )
@@ -178,7 +178,7 @@ describe('sys-slider', () => {
     it('ArrowUp increases value by step', async () => {
       el = createElement({ value: '50', step: '1' })
       await el.updateComplete
-      const slider = el.shadowRoot!.querySelector('[part="slider"]') as HTMLElement
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       slider.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }),
       )
@@ -188,7 +188,7 @@ describe('sys-slider', () => {
     it('ArrowLeft decreases value by step', async () => {
       el = createElement({ value: '50', step: '1' })
       await el.updateComplete
-      const slider = el.shadowRoot!.querySelector('[part="slider"]') as HTMLElement
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       slider.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }),
       )
@@ -198,7 +198,7 @@ describe('sys-slider', () => {
     it('ArrowDown decreases value by step', async () => {
       el = createElement({ value: '50', step: '1' })
       await el.updateComplete
-      const slider = el.shadowRoot!.querySelector('[part="slider"]') as HTMLElement
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       slider.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }),
       )
@@ -208,7 +208,7 @@ describe('sys-slider', () => {
     it('PageUp increases value by step * 10', async () => {
       el = createElement({ value: '50', step: '1' })
       await el.updateComplete
-      const slider = el.shadowRoot!.querySelector('[part="slider"]') as HTMLElement
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       slider.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'PageUp', bubbles: true }),
       )
@@ -218,7 +218,7 @@ describe('sys-slider', () => {
     it('PageDown decreases value by step * 10', async () => {
       el = createElement({ value: '50', step: '1' })
       await el.updateComplete
-      const slider = el.shadowRoot!.querySelector('[part="slider"]') as HTMLElement
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       slider.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'PageDown', bubbles: true }),
       )
@@ -228,7 +228,7 @@ describe('sys-slider', () => {
     it('Home sets value to min', async () => {
       el = createElement({ value: '50', min: '10' })
       await el.updateComplete
-      const slider = el.shadowRoot!.querySelector('[part="slider"]') as HTMLElement
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       slider.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'Home', bubbles: true }),
       )
@@ -238,7 +238,7 @@ describe('sys-slider', () => {
     it('End sets value to max', async () => {
       el = createElement({ value: '50', max: '200' })
       await el.updateComplete
-      const slider = el.shadowRoot!.querySelector('[part="slider"]') as HTMLElement
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       slider.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'End', bubbles: true }),
       )
@@ -248,7 +248,7 @@ describe('sys-slider', () => {
     it('clamps at max on ArrowRight', async () => {
       el = createElement({ value: '100', max: '100' })
       await el.updateComplete
-      const slider = el.shadowRoot!.querySelector('[part="slider"]') as HTMLElement
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       slider.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
       )
@@ -258,7 +258,7 @@ describe('sys-slider', () => {
     it('clamps at min on ArrowLeft', async () => {
       el = createElement({ value: '0', min: '0' })
       await el.updateComplete
-      const slider = el.shadowRoot!.querySelector('[part="slider"]') as HTMLElement
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       slider.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }),
       )
@@ -270,7 +270,7 @@ describe('sys-slider', () => {
       await el.updateComplete
       const handler = vi.fn()
       el.addEventListener('sys-input', handler)
-      const slider = el.shadowRoot!.querySelector('[part="slider"]') as HTMLElement
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       slider.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
       )
@@ -283,7 +283,7 @@ describe('sys-slider', () => {
       await el.updateComplete
       const handler = vi.fn()
       el.addEventListener('sys-change', handler)
-      const slider = el.shadowRoot!.querySelector('[part="slider"]') as HTMLElement
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       slider.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
       )
@@ -298,7 +298,7 @@ describe('sys-slider', () => {
       const changeHandler = vi.fn()
       el.addEventListener('sys-input', inputHandler)
       el.addEventListener('sys-change', changeHandler)
-      const slider = el.shadowRoot!.querySelector('[part="slider"]') as HTMLElement
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       slider.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'a', bubbles: true }),
       )
@@ -312,7 +312,7 @@ describe('sys-slider', () => {
     it('sets dragging attribute on pointerdown', async () => {
       el = createElement({ value: '50' })
       await el.updateComplete
-      const slider = el.shadowRoot!.querySelector('[part="slider"]') as HTMLElement
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
 
       // Mock setPointerCapture/releasePointerCapture
       slider.setPointerCapture = vi.fn()
@@ -347,7 +347,7 @@ describe('sys-slider', () => {
     it('calls setPointerCapture on pointerdown', async () => {
       el = createElement({ value: '50' })
       await el.updateComplete
-      const slider = el.shadowRoot!.querySelector('[part="slider"]') as HTMLElement
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       const setCapture = vi.fn()
       slider.setPointerCapture = setCapture
       slider.releasePointerCapture = vi.fn()
@@ -371,7 +371,7 @@ describe('sys-slider', () => {
     it('fires sys-change on pointerup', async () => {
       el = createElement({ value: '50' })
       await el.updateComplete
-      const slider = el.shadowRoot!.querySelector('[part="slider"]') as HTMLElement
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       slider.setPointerCapture = vi.fn()
       slider.releasePointerCapture = vi.fn()
 
@@ -405,7 +405,7 @@ describe('sys-slider', () => {
     it('does not respond to pointer when disabled', async () => {
       el = createElement({ value: '50', disabled: true })
       await el.updateComplete
-      const slider = el.shadowRoot!.querySelector('[part="slider"]') as HTMLElement
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       slider.setPointerCapture = vi.fn()
 
       const inputHandler = vi.fn()
@@ -523,7 +523,7 @@ describe('sys-slider', () => {
     it('has role=slider', async () => {
       el = createElement()
       await el.updateComplete
-      const slider = el.shadowRoot!.querySelector('[part="slider"]')
+      const slider = el.shadowRoot!.querySelector('[part="base"]')
       expect(slider!.getAttribute('role')).toBe('slider')
     })
 
@@ -582,7 +582,7 @@ describe('sys-slider', () => {
     it('does not respond to keyboard when disabled', async () => {
       el = createElement({ value: '50', disabled: true })
       await el.updateComplete
-      const slider = el.shadowRoot!.querySelector('[part="slider"]') as HTMLElement
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       slider.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
       )
@@ -608,7 +608,7 @@ describe('sys-slider', () => {
     it('handles step larger than range', async () => {
       el = createElement({ min: '0', max: '5', step: '10', value: '0' })
       await el.updateComplete
-      const slider = el.shadowRoot!.querySelector('[part="slider"]') as HTMLElement
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       slider.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
       )
@@ -627,7 +627,7 @@ describe('sys-slider', () => {
     it('handles decimal step', async () => {
       el = createElement({ min: '0', max: '1', step: '0.1', value: '0.5' })
       await el.updateComplete
-      const slider = el.shadowRoot!.querySelector('[part="slider"]') as HTMLElement
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       slider.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
       )
@@ -647,7 +647,7 @@ describe('sys-slider', () => {
       await el.updateComplete
       const handler = vi.fn()
       document.addEventListener('sys-input', handler)
-      const slider = el.shadowRoot!.querySelector('[part="slider"]') as HTMLElement
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       slider.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
       )
@@ -663,7 +663,7 @@ describe('sys-slider', () => {
       await el.updateComplete
       const handler = vi.fn()
       document.addEventListener('sys-change', handler)
-      const slider = el.shadowRoot!.querySelector('[part="slider"]') as HTMLElement
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       slider.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
       )

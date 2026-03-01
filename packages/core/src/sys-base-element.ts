@@ -23,6 +23,14 @@ import { emit } from './utilities/events.js'
  */
 export class SysBaseElement extends LitElement {
   /**
+   * Returns `true` when the component's resolved direction is left-to-right.
+   * Useful for JS-level direction checks (e.g. reversing slider drag direction in RTL).
+   */
+  get isLTR(): boolean {
+    return this.matches(':dir(ltr)')
+  }
+
+  /**
    * Dispatches a custom event with `bubbles: true` and `composed: true`.
    *
    * @param name - The event name (e.g. `'sys-change'`).

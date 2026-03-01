@@ -56,7 +56,7 @@ describe('sys-toast', () => {
     it('renders with default properties', async () => {
       el = createToast()
       await el.updateComplete
-      const toast = el.shadowRoot!.querySelector('[part="toast"]')
+      const toast = el.shadowRoot!.querySelector('[part="base"]')
       expect(toast).toBeTruthy()
     })
 
@@ -120,56 +120,56 @@ describe('sys-toast', () => {
     it('has role="status" for info variant', async () => {
       el = createToast({ variant: 'info' })
       await el.updateComplete
-      const toast = el.shadowRoot!.querySelector('[part="toast"]')
+      const toast = el.shadowRoot!.querySelector('[part="base"]')
       expect(toast!.getAttribute('role')).toBe('status')
     })
 
     it('has role="status" for success variant', async () => {
       el = createToast({ variant: 'success' })
       await el.updateComplete
-      const toast = el.shadowRoot!.querySelector('[part="toast"]')
+      const toast = el.shadowRoot!.querySelector('[part="base"]')
       expect(toast!.getAttribute('role')).toBe('status')
     })
 
     it('has role="alert" for warning variant', async () => {
       el = createToast({ variant: 'warning' })
       await el.updateComplete
-      const toast = el.shadowRoot!.querySelector('[part="toast"]')
+      const toast = el.shadowRoot!.querySelector('[part="base"]')
       expect(toast!.getAttribute('role')).toBe('alert')
     })
 
     it('has role="alert" for error variant', async () => {
       el = createToast({ variant: 'error' })
       await el.updateComplete
-      const toast = el.shadowRoot!.querySelector('[part="toast"]')
+      const toast = el.shadowRoot!.querySelector('[part="base"]')
       expect(toast!.getAttribute('role')).toBe('alert')
     })
 
     it('has aria-live="polite" for info variant', async () => {
       el = createToast({ variant: 'info' })
       await el.updateComplete
-      const toast = el.shadowRoot!.querySelector('[part="toast"]')
+      const toast = el.shadowRoot!.querySelector('[part="base"]')
       expect(toast!.getAttribute('aria-live')).toBe('polite')
     })
 
     it('has aria-live="polite" for success variant', async () => {
       el = createToast({ variant: 'success' })
       await el.updateComplete
-      const toast = el.shadowRoot!.querySelector('[part="toast"]')
+      const toast = el.shadowRoot!.querySelector('[part="base"]')
       expect(toast!.getAttribute('aria-live')).toBe('polite')
     })
 
     it('has aria-live="assertive" for warning variant', async () => {
       el = createToast({ variant: 'warning' })
       await el.updateComplete
-      const toast = el.shadowRoot!.querySelector('[part="toast"]')
+      const toast = el.shadowRoot!.querySelector('[part="base"]')
       expect(toast!.getAttribute('aria-live')).toBe('assertive')
     })
 
     it('has aria-live="assertive" for error variant', async () => {
       el = createToast({ variant: 'error' })
       await el.updateComplete
-      const toast = el.shadowRoot!.querySelector('[part="toast"]')
+      const toast = el.shadowRoot!.querySelector('[part="base"]')
       expect(toast!.getAttribute('aria-live')).toBe('assertive')
     })
   })
@@ -394,7 +394,7 @@ describe('sys-toast', () => {
     it('has part="toast"', async () => {
       el = createToast()
       await el.updateComplete
-      expect(el.shadowRoot!.querySelector('[part="toast"]')).toBeTruthy()
+      expect(el.shadowRoot!.querySelector('[part="base"]')).toBeTruthy()
     })
 
     it('has part="message"', async () => {
@@ -447,7 +447,7 @@ describe('sys-toast-provider', () => {
     it('renders with a container', async () => {
       provider = createProvider()
       await provider.updateComplete
-      const container = provider.shadowRoot!.querySelector('[part="container"]')
+      const container = provider.shadowRoot!.querySelector('[part="base"]')
       expect(container).toBeTruthy()
       cleanup(provider)
     })
@@ -469,7 +469,7 @@ describe('sys-toast-provider', () => {
       SysToastProvider.show({ message: 'Hello World' })
       await provider.updateComplete
 
-      const container = provider.shadowRoot!.querySelector('[part="container"]')
+      const container = provider.shadowRoot!.querySelector('[part="base"]')
       const toasts = container!.querySelectorAll('sys-toast')
       expect(toasts.length).toBe(1)
       cleanup(provider)
@@ -499,7 +499,7 @@ describe('sys-toast-provider', () => {
       SysToastProvider.show({ message: 'Error!', variant: 'error' })
       await provider.updateComplete
 
-      const container = provider.shadowRoot!.querySelector('[part="container"]')
+      const container = provider.shadowRoot!.querySelector('[part="base"]')
       const toast = container!.querySelector('sys-toast') as SysToast
       expect(toast.variant).toBe('error')
       cleanup(provider)
@@ -512,7 +512,7 @@ describe('sys-toast-provider', () => {
       SysToastProvider.show({ message: 'Quick', duration: 2000 })
       await provider.updateComplete
 
-      const container = provider.shadowRoot!.querySelector('[part="container"]')
+      const container = provider.shadowRoot!.querySelector('[part="base"]')
       const toast = container!.querySelector('sys-toast') as SysToast
       expect(toast.duration).toBe(2000)
       cleanup(provider)
@@ -529,7 +529,7 @@ describe('sys-toast-provider', () => {
       })
       await provider.updateComplete
 
-      const container = provider.shadowRoot!.querySelector('[part="container"]')
+      const container = provider.shadowRoot!.querySelector('[part="base"]')
       const toast = container!.querySelector('sys-toast') as SysToast
       expect(toast.actionText).toBe('Undo')
       cleanup(provider)
@@ -549,7 +549,7 @@ describe('sys-toast-provider', () => {
       SysToastProvider.show({ message: 'Toast 3', duration: 0 })
       await provider.updateComplete
 
-      const container = provider.shadowRoot!.querySelector('[part="container"]')
+      const container = provider.shadowRoot!.querySelector('[part="base"]')
       const toasts = container!.querySelectorAll('sys-toast')
       expect(toasts.length).toBe(3)
       cleanup(provider)
@@ -564,7 +564,7 @@ describe('sys-toast-provider', () => {
       SysToastProvider.show({ message: 'Toast 2', duration: 0 })
       await provider.updateComplete
 
-      const container = provider.shadowRoot!.querySelector('[part="container"]')
+      const container = provider.shadowRoot!.querySelector('[part="base"]')
       expect(container!.querySelectorAll('sys-toast').length).toBe(2)
 
       SysToastProvider.show({ message: 'Toast 3', duration: 0 })
@@ -614,7 +614,7 @@ describe('sys-toast-provider', () => {
       SysToastProvider.show({ message: 'Singleton test' })
       await provider1.updateComplete
 
-      const container1 = provider1.shadowRoot!.querySelector('[part="container"]')
+      const container1 = provider1.shadowRoot!.querySelector('[part="base"]')
       const toasts1 = container1!.querySelectorAll('sys-toast')
       expect(toasts1.length).toBe(1)
 

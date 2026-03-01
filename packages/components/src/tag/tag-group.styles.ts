@@ -5,7 +5,7 @@ export const tagGroupStyles = css`
     display: flex;
   }
 
-  [part='tag-group'] {
+  [part='base'] {
     display: flex;
     flex-wrap: wrap;
     gap: var(--sys-tag-group-gap, var(--sys-spacing-inline-sm, 0.5rem));

@@ -60,7 +60,7 @@ describe('sys-breadcrumb', () => {
     it('renders nav element with aria-label', async () => {
       el = createBreadcrumb()
       await waitForUpdates(el)
-      const nav = el.shadowRoot!.querySelector('[part="nav"]')
+      const nav = el.shadowRoot!.querySelector('[part="base"]')
       expect(nav).not.toBeNull()
       expect(nav!.getAttribute('aria-label')).toBe('Breadcrumb')
     })
@@ -126,7 +126,7 @@ describe('sys-breadcrumb', () => {
       await waitForUpdates(el)
       const items = getItems(el)
       const lastItem = items[items.length - 1]
-      const span = lastItem.shadowRoot!.querySelector('[part="item"] span')
+      const span = lastItem.shadowRoot!.querySelector('[part="base"] span')
       expect(span).not.toBeNull()
       expect(span!.getAttribute('aria-current')).toBe('page')
     })
@@ -141,8 +141,8 @@ describe('sys-breadcrumb', () => {
       await waitForUpdates(el)
       const items = getItems(el)
       const lastItem = items[items.length - 1]
-      const link = lastItem.shadowRoot!.querySelector('[part="item"] a')
-      const span = lastItem.shadowRoot!.querySelector('[part="item"] span')
+      const link = lastItem.shadowRoot!.querySelector('[part="base"] a')
+      const span = lastItem.shadowRoot!.querySelector('[part="base"] span')
       expect(link).toBeNull()
       expect(span).not.toBeNull()
     })
@@ -174,7 +174,7 @@ describe('sys-breadcrumb', () => {
       el = createBreadcrumb()
       await waitForUpdates(el)
       const items = getItems(el)
-      const link = items[0].shadowRoot!.querySelector('[part="item"] a')
+      const link = items[0].shadowRoot!.querySelector('[part="base"] a')
       expect(link).not.toBeNull()
       expect(link!.getAttribute('href')).toBe('/')
     })
@@ -189,9 +189,9 @@ describe('sys-breadcrumb', () => {
       await waitForUpdates(el)
       const items = getItems(el)
       // First item has no href, renders as span
-      const link = items[0].shadowRoot!.querySelector('[part="item"] a')
+      const link = items[0].shadowRoot!.querySelector('[part="base"] a')
       expect(link).toBeNull()
-      const span = items[0].shadowRoot!.querySelector('[part="item"] span')
+      const span = items[0].shadowRoot!.querySelector('[part="base"] span')
       expect(span).not.toBeNull()
     })
   })
@@ -328,7 +328,7 @@ describe('sys-breadcrumb', () => {
     it('exposes nav part', async () => {
       el = createBreadcrumb()
       await waitForUpdates(el)
-      const part = el.shadowRoot!.querySelector('[part="nav"]')
+      const part = el.shadowRoot!.querySelector('[part="base"]')
       expect(part).not.toBeNull()
     })
 
@@ -343,7 +343,7 @@ describe('sys-breadcrumb', () => {
       el = createBreadcrumb()
       await waitForUpdates(el)
       const items = getItems(el)
-      const part = items[0].shadowRoot!.querySelector('[part="item"]')
+      const part = items[0].shadowRoot!.querySelector('[part="base"]')
       expect(part).not.toBeNull()
     })
 

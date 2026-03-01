@@ -31,7 +31,7 @@ export const styles = css`
   }
 
   /* ── Base tag ───────────────────────────────────── */
-  [part='tag'] {
+  [part='base'] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -49,63 +49,63 @@ export const styles = css`
   }
 
   /* ── Selectable cursor ─────────────────────────────── */
-  :host([selectable]) [part='tag'] {
+  :host([selectable]) [part='base'] {
     cursor: pointer;
     user-select: none;
   }
 
-  :host([selectable]) [part='tag']:hover {
+  :host([selectable]) [part='base']:hover {
     opacity: 0.85;
   }
 
-  :host([selectable]) [part='tag']:focus-visible {
+  :host([selectable]) [part='base']:focus-visible {
     outline: var(--sys-focus-ring-width, 2px) solid var(--sys-focus-ring-color, var(--sys-color-outline-default));
     outline-offset: var(--sys-focus-ring-offset, 1px);
   }
 
   /* ── Selected state ────────────────────────────────── */
-  :host([selected]) [part='tag'] {
+  :host([selected]) [part='base'] {
     box-shadow: inset 0 0 0 1px currentColor;
   }
 
   /* ── Variant: primary ─────────────────────────────── */
-  :host([variant='primary']) [part='tag'] {
+  :host([variant='primary']) [part='base'] {
     background-color: var(--sys-tag-primary-bg, var(--sys-color-primary-default));
     color: var(--sys-tag-primary-text, var(--sys-color-on-primary-default));
   }
 
   /* ── Variant: secondary ───────────────────────────── */
-  :host([variant='secondary']) [part='tag'] {
+  :host([variant='secondary']) [part='base'] {
     background-color: var(--sys-tag-secondary-bg, var(--sys-color-secondary-default));
     color: var(--sys-tag-secondary-text, var(--sys-color-on-secondary-default));
   }
 
   /* ── Variant: success ─────────────────────────────── */
-  :host([variant='success']) [part='tag'] {
+  :host([variant='success']) [part='base'] {
     background-color: var(--sys-tag-success-bg, var(--sys-color-success-default, oklch(0.72 0.19 142)));
     color: var(--sys-tag-success-text, var(--sys-color-on-success-default, #fff));
   }
 
   /* ── Variant: warning ─────────────────────────────── */
-  :host([variant='warning']) [part='tag'] {
+  :host([variant='warning']) [part='base'] {
     background-color: var(--sys-tag-warning-bg, var(--sys-color-warning-default, oklch(0.8 0.15 85)));
     color: var(--sys-tag-warning-text, var(--sys-color-on-warning-default, #000));
   }
 
   /* ── Variant: error ───────────────────────────────── */
-  :host([variant='error']) [part='tag'] {
+  :host([variant='error']) [part='base'] {
     background-color: var(--sys-tag-error-bg, var(--sys-color-error-default, oklch(0.63 0.26 29)));
     color: var(--sys-tag-error-text, var(--sys-color-on-error-default, #fff));
   }
 
   /* ── Variant: info ────────────────────────────────── */
-  :host([variant='info']) [part='tag'] {
+  :host([variant='info']) [part='base'] {
     background-color: var(--sys-tag-info-bg, var(--sys-color-info-default, oklch(0.62 0.17 255)));
     color: var(--sys-tag-info-text, var(--sys-color-on-info-default, #fff));
   }
 
   /* ── Variant: outline ─────────────────────────────── */
-  :host([variant='outline']) [part='tag'] {
+  :host([variant='outline']) [part='base'] {
     background-color: var(--sys-tag-outline-bg, transparent);
     color: var(--sys-tag-outline-text, var(--sys-color-on-surface-default));
     border-color: var(--sys-tag-outline-border, var(--sys-color-border-default));
@@ -159,14 +159,14 @@ export const styles = css`
 
   /* ── Reduced motion ───────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
-    [part='tag'] {
+    [part='base'] {
       transition: none;
     }
   }
 
   /* ── Forced colors (high contrast) ────────────────── */
   @media (forced-colors: active) {
-    [part='tag'] {
+    [part='base'] {
       border-color: ButtonBorder;
       color: ButtonText;
       background-color: ButtonFace;

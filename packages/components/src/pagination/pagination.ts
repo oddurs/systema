@@ -74,7 +74,7 @@ export class SysPagination extends SysBaseElement {
     const isLast = current === total
 
     return html`
-      <nav part="nav" aria-label="Pagination">
+      <nav part="base" aria-label="Pagination">
         ${this.showFirstLast
           ? html`<button
               part="first-button"

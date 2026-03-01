@@ -75,7 +75,7 @@ export class SysField extends SysBaseElement {
 
   override render() {
     return html`
-      <div part="field" class=${this.labelPosition}>
+      <div part="base" class=${this.labelPosition}>
         <label part="label" id=${this.#labelId}>
           <slot name="label">${nothing}</slot>
           ${this.required

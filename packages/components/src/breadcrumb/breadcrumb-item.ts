@@ -20,7 +20,7 @@ export class SysBreadcrumbItem extends SysBaseElement {
     const isLink = !!this.href && !this.current
 
     return html`
-      <span part="item">
+      <span part="base">
         ${isLink
           ? html`<a href=${this.href!}><slot></slot></a>`
           : html`<span

@@ -103,7 +103,7 @@ export class SysBreadcrumb extends SysBaseElement {
     const shouldCollapse = this.#shouldCollapse()
 
     return html`
-      <nav part="nav" aria-label="Breadcrumb">
+      <nav part="base" aria-label="Breadcrumb">
         <ol part="list">
           <slot @slotchange=${this.#onSlotChange}></slot>
           ${shouldCollapse

@@ -85,9 +85,9 @@ export class SysCheckbox extends DisabledMixin(SizeMixin(FormMixin(SysBaseElemen
       : String(this.checked)
 
     return html`
-      <label part="label">
+      <label part="base">
         <span
-          part="checkbox"
+          part="control"
           role="checkbox"
           tabindex=${this.disabled ? nothing : '0'}
           aria-checked=${ariaChecked}

@@ -38,17 +38,17 @@ export const styles = css`
   }
 
   /* -- Readonly state ------------------------------------- */
-  :host([readonly]) [part='wrapper'] {
+  :host([readonly]) [part='base'] {
     background-color: var(--sys-color-surface-overlay, var(--prim-color-gray-100));
   }
 
   /* -- Error state ---------------------------------------- */
-  :host([error]) [part='wrapper'] {
+  :host([error]) [part='base'] {
     border-color: var(--sys-color-danger-default);
   }
 
   /* -- Wrapper -------------------------------------------- */
-  [part='wrapper'] {
+  [part='base'] {
     display: flex;
     align-items: center;
     gap: var(--sys-spacing-inline-sm, 0.25rem);
@@ -67,7 +67,7 @@ export const styles = css`
   }
 
   /* -- Focus -------------------------------------------- */
-  [part='wrapper']:focus-within {
+  [part='base']:focus-within {
     outline: var(--sys-focus-ring-width, 2px) solid
       var(--sys-focus-ring-color, var(--sys-color-outline-default));
     outline-offset: var(--sys-focus-ring-offset, 2px);
@@ -132,25 +132,25 @@ export const styles = css`
 
   /* -- Reduced motion ------------------------------------- */
   @media (prefers-reduced-motion: reduce) {
-    [part='wrapper'] {
+    [part='base'] {
       transition: none;
     }
   }
 
   /* -- Forced colors (high contrast) ---------------------- */
   @media (forced-colors: active) {
-    [part='wrapper'] {
+    [part='base'] {
       border-color: ButtonBorder;
       color: ButtonText;
       background-color: ButtonFace;
     }
 
-    :host([disabled]) [part='wrapper'] {
+    :host([disabled]) [part='base'] {
       color: GrayText;
       border-color: GrayText;
     }
 
-    [part='wrapper']:focus-within {
+    [part='base']:focus-within {
       outline-color: Highlight;
     }
 

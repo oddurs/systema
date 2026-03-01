@@ -16,19 +16,19 @@ export const styles = css`
     padding-block: var(--sys-separator-spacing);
   }
 
-  :host([orientation='horizontal']) [part='separator'] {
+  :host([orientation='horizontal']) [part='base'] {
     display: flex;
     align-items: center;
     border-block-start: var(--sys-separator-width) solid var(--sys-separator-color);
   }
 
-  :host([orientation='horizontal']) [part='separator']:has([part='label']) {
+  :host([orientation='horizontal']) [part='base']:has([part='label']) {
     border-block-start: none;
     gap: var(--sys-separator-label-gap);
   }
 
-  :host([orientation='horizontal']) [part='separator']:has([part='label'])::before,
-  :host([orientation='horizontal']) [part='separator']:has([part='label'])::after {
+  :host([orientation='horizontal']) [part='base']:has([part='label'])::before,
+  :host([orientation='horizontal']) [part='base']:has([part='label'])::after {
     content: '';
     flex: 1;
     border-block-start: var(--sys-separator-width) solid var(--sys-separator-color);
@@ -41,7 +41,7 @@ export const styles = css`
     align-self: stretch;
   }
 
-  :host([orientation='vertical']) [part='separator'] {
+  :host([orientation='vertical']) [part='base'] {
     border-inline-start: var(--sys-separator-width) solid var(--sys-separator-color);
     block-size: 100%;
   }
@@ -56,16 +56,16 @@ export const styles = css`
 
   /* -- Forced colors (high contrast) -- */
   @media (forced-colors: active) {
-    :host([orientation='horizontal']) [part='separator'] {
+    :host([orientation='horizontal']) [part='base'] {
       border-color: CanvasText;
     }
 
-    :host([orientation='horizontal']) [part='separator']:has([part='label'])::before,
-    :host([orientation='horizontal']) [part='separator']:has([part='label'])::after {
+    :host([orientation='horizontal']) [part='base']:has([part='label'])::before,
+    :host([orientation='horizontal']) [part='base']:has([part='label'])::after {
       border-color: CanvasText;
     }
 
-    :host([orientation='vertical']) [part='separator'] {
+    :host([orientation='vertical']) [part='base'] {
       border-color: CanvasText;
     }
 

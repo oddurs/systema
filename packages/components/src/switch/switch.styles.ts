@@ -36,7 +36,7 @@ export const styles = css`
   }
 
   /* ── Label wrapper ────────────────────────────────── */
-  [part='label'] {
+  [part='base'] {
     display: inline-flex;
     align-items: center;
     gap: var(--sys-switch-label-gap);
@@ -44,12 +44,12 @@ export const styles = css`
     user-select: none;
   }
 
-  :host([disabled]) [part='label'] {
+  :host([disabled]) [part='base'] {
     cursor: default;
   }
 
   /* ── Switch (role=switch container) ───────────────── */
-  [part='switch'] {
+  [part='control'] {
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -61,7 +61,7 @@ export const styles = css`
     cursor: pointer;
   }
 
-  [part='switch']:focus-visible {
+  [part='control']:focus-visible {
     outline: var(--sys-focus-ring-width, 2px) solid var(--sys-focus-ring-color, var(--sys-color-outline-default));
     outline-offset: var(--sys-focus-ring-offset, 2px);
   }
@@ -100,6 +100,16 @@ export const styles = css`
     );
   }
 
+  /* ── RTL support ─────────────────────────────────── */
+  :host(:dir(rtl)[checked]) [part='thumb'] {
+    transform: translateX(
+      calc(
+        -1 * (var(--sys-switch-track-width) - var(--sys-switch-thumb-size) -
+          var(--sys-switch-thumb-offset) * 2)
+      )
+    );
+  }
+
   /* ── Reduced motion ───────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
     [part='track'],
@@ -130,7 +140,7 @@ export const styles = css`
       background-color: GrayText;
     }
 
-    [part='switch']:focus-visible {
+    [part='control']:focus-visible {
       outline-color: Highlight;
     }
   }

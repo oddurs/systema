@@ -103,7 +103,7 @@ export class SysMenuItem extends SysBaseElement {
 
     return html`
       <div
-        part="item"
+        part="base"
         role=${role}
         tabindex="-1"
         aria-disabled=${this.disabled ? 'true' : 'false'}

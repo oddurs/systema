@@ -32,7 +32,7 @@ describe('sys-card', () => {
     it('renders with default properties', async () => {
       el = createElement()
       await el.updateComplete
-      const card = el.shadowRoot!.querySelector('[part="card"]')
+      const card = el.shadowRoot!.querySelector('[part="base"]')
       expect(card).toBeTruthy()
     })
 
@@ -138,7 +138,7 @@ describe('sys-card', () => {
     it('has part="card"', async () => {
       el = createElement()
       await el.updateComplete
-      const card = el.shadowRoot!.querySelector('[part="card"]')
+      const card = el.shadowRoot!.querySelector('[part="base"]')
       expect(card).toBeTruthy()
     })
 
@@ -322,7 +322,7 @@ describe('sys-card', () => {
     it('renders without any slotted content', async () => {
       el = createElement()
       await el.updateComplete
-      const card = el.shadowRoot!.querySelector('[part="card"]')
+      const card = el.shadowRoot!.querySelector('[part="base"]')
       expect(card).toBeTruthy()
     })
 

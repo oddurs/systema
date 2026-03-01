@@ -71,7 +71,7 @@ describe('sys-popover', () => {
     it('renders with default properties', async () => {
       el = createElement()
       await el.updateComplete
-      const popover = el.shadowRoot!.querySelector('[part="popover"]')
+      const popover = el.shadowRoot!.querySelector('[part="base"]')
       expect(popover).toBeTruthy()
     })
 
@@ -85,7 +85,7 @@ describe('sys-popover', () => {
     it('renders a default slot for popover content', async () => {
       el = createElement()
       await el.updateComplete
-      const popover = el.shadowRoot!.querySelector('[part="popover"]')
+      const popover = el.shadowRoot!.querySelector('[part="base"]')
       const slot = popover!.querySelector('slot:not([name])')
       expect(slot).toBeTruthy()
     })
@@ -211,7 +211,7 @@ describe('sys-popover', () => {
       it(`sets data-placement="${placement}" on popover`, async () => {
         el = createElement({ placement })
         await el.updateComplete
-        const popover = el.shadowRoot!.querySelector('[part="popover"]')
+        const popover = el.shadowRoot!.querySelector('[part="base"]')
         expect(popover!.getAttribute('data-placement')).toBe(placement)
       })
     }
@@ -234,21 +234,21 @@ describe('sys-popover', () => {
     it('sets popover="auto" for click trigger', async () => {
       el = createElement()
       await el.updateComplete
-      const popover = el.shadowRoot!.querySelector('[part="popover"]')
+      const popover = el.shadowRoot!.querySelector('[part="base"]')
       expect(popover!.getAttribute('popover')).toBe('auto')
     })
 
     it('sets popover="auto" for hover trigger', async () => {
       el = createElement({ trigger: 'hover' })
       await el.updateComplete
-      const popover = el.shadowRoot!.querySelector('[part="popover"]')
+      const popover = el.shadowRoot!.querySelector('[part="base"]')
       expect(popover!.getAttribute('popover')).toBe('auto')
     })
 
     it('sets popover="manual" for manual trigger', async () => {
       el = createElement({ trigger: 'manual' })
       await el.updateComplete
-      const popover = el.shadowRoot!.querySelector('[part="popover"]')
+      const popover = el.shadowRoot!.querySelector('[part="base"]')
       expect(popover!.getAttribute('popover')).toBe('manual')
     })
   })
@@ -289,7 +289,7 @@ describe('sys-popover', () => {
     it('passes offset as CSS custom property', async () => {
       el = createElement({ offset: '12' })
       await el.updateComplete
-      const popover = el.shadowRoot!.querySelector('[part="popover"]') as HTMLElement
+      const popover = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       expect(popover.style.cssText).toContain('--sys-popover-offset: 12px')
     })
   })
@@ -396,7 +396,7 @@ describe('sys-popover', () => {
     it('popover has an id', async () => {
       el = createElement()
       await el.updateComplete
-      const popover = el.shadowRoot!.querySelector('[part="popover"]')
+      const popover = el.shadowRoot!.querySelector('[part="base"]')
       expect(popover!.id).toBeTruthy()
       expect(popover!.id).toMatch(/^sys-popover-/)
     })
@@ -404,10 +404,10 @@ describe('sys-popover', () => {
 
   // ── CSS parts ─────────────────────────────────────
   describe('parts', () => {
-    it('exposes popover part', async () => {
+    it('exposes base part', async () => {
       el = createElement()
       await el.updateComplete
-      const popover = el.shadowRoot!.querySelector('[part="popover"]')
+      const popover = el.shadowRoot!.querySelector('[part="base"]')
       expect(popover).toBeTruthy()
     })
 

@@ -89,7 +89,7 @@ describe('sys-tabs', () => {
     it('renders tablist with role=tablist', async () => {
       el = createTabs()
       await waitForUpdates(el)
-      const tablist = el.shadowRoot!.querySelector('[part="tablist"]')
+      const tablist = el.shadowRoot!.querySelector('[part="base"]')
       expect(tablist!.getAttribute('role')).toBe('tablist')
     })
 
@@ -98,7 +98,7 @@ describe('sys-tabs', () => {
       await waitForUpdates(el)
       const tabs = getTabs(el)
       for (const tab of tabs) {
-        const inner = tab.shadowRoot!.querySelector('[part="tab"]')
+        const inner = tab.shadowRoot!.querySelector('[part="base"]')
         expect(inner!.getAttribute('role')).toBe('tab')
       }
     })
@@ -108,7 +108,7 @@ describe('sys-tabs', () => {
       await waitForUpdates(el)
       const panels = getPanels(el)
       for (const panel of panels) {
-        const inner = panel.shadowRoot!.querySelector('[part="panel"]')
+        const inner = panel.shadowRoot!.querySelector('[part="base"]')
         expect(inner!.getAttribute('role')).toBe('tabpanel')
       }
     })
@@ -117,7 +117,7 @@ describe('sys-tabs', () => {
       el = createTabs()
       await waitForUpdates(el)
       expect(el.orientation).toBe('horizontal')
-      const tablist = el.shadowRoot!.querySelector('[part="tablist"]')
+      const tablist = el.shadowRoot!.querySelector('[part="base"]')
       expect(tablist!.getAttribute('aria-orientation')).toBe('horizontal')
     })
   })
@@ -339,7 +339,7 @@ describe('sys-tabs', () => {
     it('sets aria-orientation=vertical', async () => {
       el = createTabs({ orientation: 'vertical' })
       await waitForUpdates(el)
-      const tablist = el.shadowRoot!.querySelector('[part="tablist"]')
+      const tablist = el.shadowRoot!.querySelector('[part="base"]')
       expect(tablist!.getAttribute('aria-orientation')).toBe('vertical')
     })
 
@@ -435,7 +435,7 @@ describe('sys-tabs', () => {
       })
       await waitForUpdates(el)
       const tabs = getTabs(el)
-      const inner = tabs[1].shadowRoot!.querySelector('[part="tab"]')
+      const inner = tabs[1].shadowRoot!.querySelector('[part="base"]')
       expect(inner!.getAttribute('aria-disabled')).toBe('true')
     })
   })
@@ -566,7 +566,7 @@ describe('sys-tabs', () => {
       await waitForUpdates(el)
       const tabs = getTabs(el)
       const getAriaSelected = (tab: SysTab) =>
-        tab.shadowRoot!.querySelector('[part="tab"]')!.getAttribute('aria-selected')
+        tab.shadowRoot!.querySelector('[part="base"]')!.getAttribute('aria-selected')
 
       expect(getAriaSelected(tabs[0])).toBe('true')
       expect(getAriaSelected(tabs[1])).toBe('false')
@@ -592,7 +592,7 @@ describe('sys-tabs', () => {
       const panels = getPanels(el)
 
       for (let i = 0; i < panels.length; i++) {
-        const panelDiv = panels[i].shadowRoot!.querySelector('[part="panel"]')
+        const panelDiv = panels[i].shadowRoot!.querySelector('[part="base"]')
         expect(panelDiv!.getAttribute('aria-labelledby')).toBe(tabs[i].id)
       }
     })
@@ -606,7 +606,7 @@ describe('sys-tabs', () => {
 
       const tabs = getTabs(el)
       const getAriaSelected = (tab: SysTab) =>
-        tab.shadowRoot!.querySelector('[part="tab"]')!.getAttribute('aria-selected')
+        tab.shadowRoot!.querySelector('[part="base"]')!.getAttribute('aria-selected')
 
       expect(getAriaSelected(tabs[0])).toBe('false')
       expect(getAriaSelected(tabs[2])).toBe('true')
@@ -669,7 +669,7 @@ describe('sys-tabs', () => {
     it('exposes tablist part', async () => {
       el = createTabs()
       await waitForUpdates(el)
-      const part = el.shadowRoot!.querySelector('[part="tablist"]')
+      const part = el.shadowRoot!.querySelector('[part="base"]')
       expect(part).not.toBeNull()
     })
 
@@ -677,7 +677,7 @@ describe('sys-tabs', () => {
       el = createTabs()
       await waitForUpdates(el)
       const tabs = getTabs(el)
-      const part = tabs[0].shadowRoot!.querySelector('[part="tab"]')
+      const part = tabs[0].shadowRoot!.querySelector('[part="base"]')
       expect(part).not.toBeNull()
     })
 
@@ -685,7 +685,7 @@ describe('sys-tabs', () => {
       el = createTabs()
       await waitForUpdates(el)
       const panels = getPanels(el)
-      const part = panels[0].shadowRoot!.querySelector('[part="panel"]')
+      const part = panels[0].shadowRoot!.querySelector('[part="base"]')
       expect(part).not.toBeNull()
     })
 

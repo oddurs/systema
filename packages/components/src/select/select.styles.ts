@@ -111,9 +111,8 @@ export const selectStyles = css`
   /* ── Listbox (dropdown) ──────────────────────────── */
   [part='listbox'] {
     position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
+    inset-block-start: 100%;
+    inset-inline: 0;
     z-index: var(--sys-z-index-dropdown, 100);
     margin-block-start: var(--sys-spacing-inset-xs, 0.25rem);
     padding-block: var(--sys-spacing-inset-xs, 0.25rem);

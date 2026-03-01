@@ -45,7 +45,7 @@ export const styles = css`
   }
 
   /* ── Base button / link ──────────────────────────── */
-  [part='button'] {
+  [part='base'] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -71,83 +71,83 @@ export const styles = css`
       box-shadow var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
   }
 
-  [part='button']:focus-visible {
+  [part='base']:focus-visible {
     outline: var(--sys-focus-ring-width, 2px) solid var(--sys-focus-ring-color, var(--sys-color-outline-default));
     outline-offset: var(--sys-focus-ring-offset, 2px);
   }
 
   /* ── Variant: primary ────────────────────────────── */
-  :host([variant='primary']) [part='button'] {
+  :host([variant='primary']) [part='base'] {
     background-color: var(--sys-button-primary-bg, var(--sys-color-primary-default));
     color: var(--sys-button-primary-text, var(--sys-color-on-primary-default));
     border-color: var(--sys-button-primary-border, transparent);
   }
 
-  :host([variant='primary']) [part='button']:hover {
+  :host([variant='primary']) [part='base']:hover {
     background-color: var(--sys-button-primary-bg-hover, var(--sys-color-primary-hover));
   }
 
-  :host([variant='primary']) [part='button']:active {
+  :host([variant='primary']) [part='base']:active {
     background-color: var(--sys-button-primary-bg-active, var(--sys-color-primary-active));
   }
 
   /* ── Variant: secondary ──────────────────────────── */
-  :host([variant='secondary']) [part='button'] {
+  :host([variant='secondary']) [part='base'] {
     background-color: var(--sys-button-secondary-bg, var(--sys-color-secondary-default));
     color: var(--sys-button-secondary-text, var(--sys-color-on-secondary-default));
     border-color: var(--sys-button-secondary-border, transparent);
   }
 
-  :host([variant='secondary']) [part='button']:hover {
+  :host([variant='secondary']) [part='base']:hover {
     background-color: var(--sys-button-secondary-bg-hover, var(--sys-color-secondary-hover));
   }
 
-  :host([variant='secondary']) [part='button']:active {
+  :host([variant='secondary']) [part='base']:active {
     background-color: var(--sys-button-secondary-bg-active, var(--sys-color-secondary-active));
   }
 
   /* ── Variant: danger ─────────────────────────────── */
-  :host([variant='danger']) [part='button'] {
+  :host([variant='danger']) [part='base'] {
     background-color: var(--sys-button-danger-bg, var(--sys-color-danger-default));
     color: var(--sys-button-danger-text, var(--sys-color-on-danger-default));
     border-color: var(--sys-button-danger-border, transparent);
   }
 
-  :host([variant='danger']) [part='button']:hover {
+  :host([variant='danger']) [part='base']:hover {
     background-color: var(--sys-button-danger-bg-hover, var(--sys-color-danger-hover));
   }
 
-  :host([variant='danger']) [part='button']:active {
+  :host([variant='danger']) [part='base']:active {
     background-color: var(--sys-button-danger-bg-active, var(--sys-color-danger-active));
   }
 
   /* ── Variant: outline ────────────────────────────── */
-  :host([variant='outline']) [part='button'] {
+  :host([variant='outline']) [part='base'] {
     background-color: var(--sys-button-outline-bg, transparent);
     color: var(--sys-button-outline-text, var(--sys-color-on-surface-default));
     border-color: var(--sys-button-outline-border, var(--sys-color-border-default));
   }
 
-  :host([variant='outline']) [part='button']:hover {
+  :host([variant='outline']) [part='base']:hover {
     background-color: var(--sys-button-outline-bg-hover, var(--sys-color-surface-overlay));
   }
 
-  :host([variant='outline']) [part='button']:active {
+  :host([variant='outline']) [part='base']:active {
     background-color: var(--sys-button-outline-bg-active, var(--sys-color-surface-overlay));
   }
 
   /* ── Variant: ghost ──────────────────────────────── */
-  :host([variant='ghost']) [part='button'] {
+  :host([variant='ghost']) [part='base'] {
     background-color: var(--sys-button-ghost-bg, transparent);
     color: var(--sys-button-ghost-text, var(--sys-color-on-surface-default));
     border-color: transparent;
   }
 
-  :host([variant='ghost']) [part='button']:hover {
+  :host([variant='ghost']) [part='base']:hover {
     background-color: var(--sys-button-ghost-bg-hover, var(--sys-color-surface-overlay));
   }
 
-  :host([variant='ghost']) [part='button']:active {
+  :host([variant='ghost']) [part='base']:active {
     background-color: var(--sys-button-ghost-bg-active, var(--sys-color-surface-overlay));
   }
 
@@ -158,8 +158,8 @@ export const styles = css`
   }
 
   /* ── Icon slots ──────────────────────────────────── */
-  [part='icon-start'],
-  [part='icon-end'] {
+  [part='prefix'],
+  [part='suffix'] {
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
@@ -200,13 +200,13 @@ export const styles = css`
   }
 
   /* ── Toggle (pressed) state ──────────────────────── */
-  :host([pressed]) [part='button'] {
+  :host([pressed]) [part='base'] {
     box-shadow: inset 0 1px 3px oklch(0 0 0 / 0.15);
   }
 
   /* ── Reduced motion ──────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
-    [part='button'] {
+    [part='base'] {
       transition: none;
     }
 
@@ -217,23 +217,23 @@ export const styles = css`
 
   /* ── Forced colors (high contrast) ───────────────── */
   @media (forced-colors: active) {
-    [part='button'] {
+    [part='base'] {
       border-color: ButtonBorder;
       color: ButtonText;
       background-color: ButtonFace;
     }
 
-    [part='button']:hover {
+    [part='base']:hover {
       background-color: Highlight;
       color: HighlightText;
     }
 
-    :host([disabled]) [part='button'] {
+    :host([disabled]) [part='base'] {
       color: GrayText;
       border-color: GrayText;
     }
 
-    [part='button']:focus-visible {
+    [part='base']:focus-visible {
       outline-color: Highlight;
     }
 

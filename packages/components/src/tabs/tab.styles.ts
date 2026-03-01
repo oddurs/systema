@@ -11,7 +11,7 @@ export const tabStyles = css`
     pointer-events: none;
   }
 
-  [part='tab'] {
+  [part='base'] {
     display: inline-flex;
     align-items: center;
     gap: var(--sys-spacing-inline-sm, 0.25rem);
@@ -33,21 +33,21 @@ export const tabStyles = css`
       border-color var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
   }
 
-  :host([orientation='vertical']) [part='tab'] {
+  :host([orientation='vertical']) [part='base'] {
     border-block-end: none;
     border-inline-end: 2px solid transparent;
   }
 
-  [part='tab']:hover {
+  [part='base']:hover {
     color: var(--sys-color-on-surface-default);
   }
 
-  :host([selected]) [part='tab'] {
+  :host([selected]) [part='base'] {
     color: var(--sys-color-primary-default, var(--prim-color-blue-600));
     border-color: var(--sys-color-primary-default, var(--prim-color-blue-600));
   }
 
-  [part='tab']:focus-visible {
+  [part='base']:focus-visible {
     outline: var(--sys-focus-ring-width, 2px) solid
       var(--sys-focus-ring-color, var(--sys-color-outline-default));
     outline-offset: var(--sys-focus-ring-offset, -2px);
@@ -82,27 +82,27 @@ export const tabStyles = css`
 
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
-    [part='tab'] {
+    [part='base'] {
       transition: none;
     }
   }
 
   /* Forced colors (high contrast) */
   @media (forced-colors: active) {
-    [part='tab'] {
+    [part='base'] {
       color: ButtonText;
     }
 
-    :host([selected]) [part='tab'] {
+    :host([selected]) [part='base'] {
       color: Highlight;
       border-color: Highlight;
     }
 
-    :host([disabled]) [part='tab'] {
+    :host([disabled]) [part='base'] {
       color: GrayText;
     }
 
-    [part='tab']:focus-visible {
+    [part='base']:focus-visible {
       outline-color: Highlight;
     }
   }

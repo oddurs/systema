@@ -15,7 +15,7 @@ export const styles = css`
     --sys-pagination-disabled-opacity: 0.4;
   }
 
-  [part='nav'] {
+  [part='base'] {
     display: flex;
     align-items: center;
     gap: var(--sys-pagination-gap);

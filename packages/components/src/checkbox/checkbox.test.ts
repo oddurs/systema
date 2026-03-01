@@ -46,7 +46,7 @@ describe('sys-checkbox', () => {
     it('renders a label part', async () => {
       el = createElement()
       await el.updateComplete
-      const label = el.shadowRoot!.querySelector('[part="label"]')
+      const label = el.shadowRoot!.querySelector('[part="base"]')
       expect(label).toBeTruthy()
       expect(label!.tagName).toBe('LABEL')
     })
@@ -54,7 +54,7 @@ describe('sys-checkbox', () => {
     it('renders a checkbox part', async () => {
       el = createElement()
       await el.updateComplete
-      const checkbox = el.shadowRoot!.querySelector('[part="checkbox"]')
+      const checkbox = el.shadowRoot!.querySelector('[part="control"]')
       expect(checkbox).toBeTruthy()
     })
 
@@ -95,7 +95,7 @@ describe('sys-checkbox', () => {
     it('click toggles checked from false to true', async () => {
       el = createElement()
       await el.updateComplete
-      const checkbox = el.shadowRoot!.querySelector('[part="checkbox"]') as HTMLElement
+      const checkbox = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       checkbox.click()
       await el.updateComplete
       expect(el.checked).toBe(true)
@@ -104,7 +104,7 @@ describe('sys-checkbox', () => {
     it('click toggles checked from true to false', async () => {
       el = createElement({ checked: true })
       await el.updateComplete
-      const checkbox = el.shadowRoot!.querySelector('[part="checkbox"]') as HTMLElement
+      const checkbox = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       checkbox.click()
       await el.updateComplete
       expect(el.checked).toBe(false)
@@ -113,7 +113,7 @@ describe('sys-checkbox', () => {
     it('Space key toggles checked', async () => {
       el = createElement()
       await el.updateComplete
-      const checkbox = el.shadowRoot!.querySelector('[part="checkbox"]') as HTMLElement
+      const checkbox = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       checkbox.dispatchEvent(
         new KeyboardEvent('keydown', { key: ' ', bubbles: true }),
       )
@@ -124,7 +124,7 @@ describe('sys-checkbox', () => {
     it('Enter key does NOT toggle checked', async () => {
       el = createElement()
       await el.updateComplete
-      const checkbox = el.shadowRoot!.querySelector('[part="checkbox"]') as HTMLElement
+      const checkbox = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       checkbox.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }),
       )
@@ -137,7 +137,7 @@ describe('sys-checkbox', () => {
       await el.updateComplete
       const handler = vi.fn()
       el.addEventListener('sys-change', handler)
-      const checkbox = el.shadowRoot!.querySelector('[part="checkbox"]') as HTMLElement
+      const checkbox = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       checkbox.click()
       expect(handler).toHaveBeenCalledTimes(1)
       const detail = handler.mock.calls[0][0].detail
@@ -150,7 +150,7 @@ describe('sys-checkbox', () => {
       await el.updateComplete
       const handler = vi.fn()
       document.addEventListener('sys-change', handler)
-      const checkbox = el.shadowRoot!.querySelector('[part="checkbox"]') as HTMLElement
+      const checkbox = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       checkbox.click()
       expect(handler).toHaveBeenCalledTimes(1)
       const event = handler.mock.calls[0][0] as CustomEvent
@@ -182,7 +182,7 @@ describe('sys-checkbox', () => {
       el = createElement()
       el.indeterminate = true
       await el.updateComplete
-      const checkbox = el.shadowRoot!.querySelector('[part="checkbox"]') as HTMLElement
+      const checkbox = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       checkbox.click()
       await el.updateComplete
       expect(el.indeterminate).toBe(false)
@@ -193,7 +193,7 @@ describe('sys-checkbox', () => {
       el = createElement()
       el.indeterminate = true
       await el.updateComplete
-      const checkbox = el.shadowRoot!.querySelector('[part="checkbox"]') as HTMLElement
+      const checkbox = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       checkbox.dispatchEvent(
         new KeyboardEvent('keydown', { key: ' ', bubbles: true }),
       )
@@ -295,7 +295,7 @@ describe('sys-checkbox', () => {
       form.appendChild(el)
       await el.updateComplete
       // Toggle on
-      const checkbox = el.shadowRoot!.querySelector('[part="checkbox"]') as HTMLElement
+      const checkbox = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       checkbox.click()
       await el.updateComplete
       expect(el.checked).toBe(true)
@@ -312,7 +312,7 @@ describe('sys-checkbox', () => {
       form.appendChild(el)
       await el.updateComplete
       // Toggle off
-      const checkbox = el.shadowRoot!.querySelector('[part="checkbox"]') as HTMLElement
+      const checkbox = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       checkbox.click()
       await el.updateComplete
       expect(el.checked).toBe(false)
@@ -345,7 +345,7 @@ describe('sys-checkbox', () => {
     it('does not toggle when disabled', async () => {
       el = createElement({ disabled: true })
       await el.updateComplete
-      const checkbox = el.shadowRoot!.querySelector('[part="checkbox"]') as HTMLElement
+      const checkbox = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       checkbox.click()
       await el.updateComplete
       expect(el.checked).toBe(false)
@@ -354,7 +354,7 @@ describe('sys-checkbox', () => {
     it('does not toggle via Space when disabled', async () => {
       el = createElement({ disabled: true })
       await el.updateComplete
-      const checkbox = el.shadowRoot!.querySelector('[part="checkbox"]') as HTMLElement
+      const checkbox = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       checkbox.dispatchEvent(
         new KeyboardEvent('keydown', { key: ' ', bubbles: true }),
       )
@@ -373,7 +373,7 @@ describe('sys-checkbox', () => {
       await el.updateComplete
       const handler = vi.fn()
       el.addEventListener('sys-change', handler)
-      const checkbox = el.shadowRoot!.querySelector('[part="checkbox"]') as HTMLElement
+      const checkbox = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       checkbox.click()
       expect(handler).not.toHaveBeenCalled()
     })
@@ -445,7 +445,7 @@ describe('sys-checkbox', () => {
     it('tabindex is 0 when not disabled', async () => {
       el = createElement()
       await el.updateComplete
-      const checkbox = el.shadowRoot!.querySelector('[part="checkbox"]')
+      const checkbox = el.shadowRoot!.querySelector('[part="control"]')
       expect(checkbox!.getAttribute('tabindex')).toBe('0')
     })
 

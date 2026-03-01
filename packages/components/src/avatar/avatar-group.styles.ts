@@ -6,7 +6,7 @@ export const styles = css`
     align-items: center;
   }
 
-  [part='group'] {
+  [part='base'] {
     display: inline-flex;
     align-items: center;
     flex-direction: row-reverse;

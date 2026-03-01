@@ -12,7 +12,7 @@ export class SysTagGroup extends SysBaseElement {
 
   override render() {
     return html`
-      <div part="tag-group" role="group" aria-label=${this.label || 'Tags'}>
+      <div part="base" role="group" aria-label=${this.label || 'Tags'}>
         <slot></slot>
       </div>
     `

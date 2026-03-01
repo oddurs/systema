@@ -6,7 +6,7 @@ export const styles = css`
   }
 
   /* ── Native dialog reset ──────────────────────────── */
-  [part='dialog'] {
+  [part='base'] {
     box-sizing: border-box;
     max-inline-size: min(90vw, var(--sys-dialog-max-width, 32rem));
     max-block-size: min(85vh, var(--sys-dialog-max-height, fit-content));
@@ -30,7 +30,7 @@ export const styles = css`
   }
 
   /* ── Open/close animation ─────────────────────────── */
-  [part='dialog'] {
+  [part='base'] {
     opacity: 0;
     transform: translateY(1rem);
     transition:
@@ -40,20 +40,20 @@ export const styles = css`
       display var(--sys-duration-normal, 200ms) var(--sys-ease-default, ease) allow-discrete;
   }
 
-  [part='dialog'][open] {
+  [part='base'][open] {
     opacity: 1;
     transform: translateY(0);
   }
 
   @starting-style {
-    [part='dialog'][open] {
+    [part='base'][open] {
       opacity: 0;
       transform: translateY(1rem);
     }
   }
 
   /* ── Backdrop ─────────────────────────────────────── */
-  [part='dialog']::backdrop {
+  [part='base']::backdrop {
     background-color: var(--sys-dialog-backdrop-bg, oklch(0 0 0 / 0.4));
     opacity: 0;
     transition:
@@ -62,12 +62,12 @@ export const styles = css`
       display var(--sys-duration-normal, 200ms) var(--sys-ease-default, ease) allow-discrete;
   }
 
-  [part='dialog'][open]::backdrop {
+  [part='base'][open]::backdrop {
     opacity: 1;
   }
 
   @starting-style {
-    [part='dialog'][open]::backdrop {
+    [part='base'][open]::backdrop {
       opacity: 0;
     }
   }
@@ -141,26 +141,26 @@ export const styles = css`
 
   /* ── Reduced motion ──────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
-    [part='dialog'],
-    [part='dialog']::backdrop {
+    [part='base'],
+    [part='base']::backdrop {
       transition: none;
     }
 
-    [part='dialog'] {
+    [part='base'] {
       transform: none;
     }
   }
 
   /* ── Forced colors (high contrast) ───────────────── */
   @media (forced-colors: active) {
-    [part='dialog'] {
+    [part='base'] {
       border-color: CanvasText;
       background-color: Canvas;
       color: CanvasText;
       box-shadow: none;
     }
 
-    [part='dialog']::backdrop {
+    [part='base']::backdrop {
       background-color: Canvas;
       opacity: 0.8;
     }

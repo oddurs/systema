@@ -27,10 +27,10 @@ describe('sys-visually-hidden', () => {
     expect(slot).toBeTruthy()
   })
 
-  it('has a container part wrapping the slot', async () => {
+  it('has a base part wrapping the slot', async () => {
     createElement()
     await el.updateComplete
-    const container = el.shadowRoot!.querySelector('[part="container"]')
+    const container = el.shadowRoot!.querySelector('[part="base"]')
     expect(container).toBeTruthy()
     expect(container!.tagName.toLowerCase()).toBe('span')
   })
@@ -58,7 +58,7 @@ describe('sys-visually-hidden', () => {
     const hostStyles = getComputedStyle(el)
     expect(hostStyles.display).not.toBe('none')
     const container = el.shadowRoot!.querySelector(
-      '[part="container"]',
+      '[part="base"]',
     ) as HTMLElement
     const containerStyles = getComputedStyle(container)
     expect(containerStyles.display).not.toBe('none')
@@ -89,19 +89,19 @@ describe('sys-visually-hidden', () => {
     expect(el.hasAttribute('focusable')).toBe(true)
   })
 
-  it('does not set aria-hidden on host or container', async () => {
+  it('does not set aria-hidden on host or base', async () => {
     createElement()
     await el.updateComplete
     expect(el.getAttribute('aria-hidden')).toBeNull()
-    const container = el.shadowRoot!.querySelector('[part="container"]')
+    const container = el.shadowRoot!.querySelector('[part="base"]')
     expect(container!.getAttribute('aria-hidden')).toBeNull()
   })
 
-  it('does not set role="presentation" on host or container', async () => {
+  it('does not set role="presentation" on host or base', async () => {
     createElement()
     await el.updateComplete
     expect(el.getAttribute('role')).toBeNull()
-    const container = el.shadowRoot!.querySelector('[part="container"]')
+    const container = el.shadowRoot!.querySelector('[part="base"]')
     expect(container!.getAttribute('role')).toBeNull()
   })
 

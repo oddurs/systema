@@ -44,7 +44,7 @@ describe('sys-input', () => {
     it('renders a wrapper part', async () => {
       el = createElement()
       await el.updateComplete
-      const wrapper = el.shadowRoot!.querySelector('[part="wrapper"]')
+      const wrapper = el.shadowRoot!.querySelector('[part="base"]')
       expect(wrapper).toBeTruthy()
     })
 
@@ -633,7 +633,7 @@ describe('sys-input', () => {
     it('has part="wrapper"', async () => {
       el = createElement()
       await el.updateComplete
-      expect(el.shadowRoot!.querySelector('[part="wrapper"]')).toBeTruthy()
+      expect(el.shadowRoot!.querySelector('[part="base"]')).toBeTruthy()
     })
 
     it('has part="input"', async () => {

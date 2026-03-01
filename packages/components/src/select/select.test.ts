@@ -787,7 +787,7 @@ describe('sys-select', () => {
       el = createSelect({}, defaultOptions)
       await el.updateComplete
       const option = el.querySelector('sys-option')!
-      const inner = option.shadowRoot!.querySelector('[part="option"]')
+      const inner = option.shadowRoot!.querySelector('[part="base"]')
       expect(inner).toBeTruthy()
     })
 

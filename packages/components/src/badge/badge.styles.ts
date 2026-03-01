@@ -35,7 +35,7 @@ export const styles = css`
   }
 
   /* ── Base badge ───────────────────────────────────── */
-  [part='badge'] {
+  [part='base'] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -53,12 +53,12 @@ export const styles = css`
   }
 
   /* ── Pill shape ───────────────────────────────────── */
-  :host([pill]) [part='badge'] {
+  :host([pill]) [part='base'] {
     border-radius: var(--sys-radius-full, 9999px);
   }
 
   /* ── Dot mode ─────────────────────────────────────── */
-  :host([dot]) [part='badge'] {
+  :host([dot]) [part='base'] {
     padding: 0;
     inline-size: var(--sys-badge-dot-size);
     block-size: var(--sys-badge-dot-size);
@@ -66,43 +66,43 @@ export const styles = css`
   }
 
   /* ── Variant: primary ─────────────────────────────── */
-  :host([variant='primary']) [part='badge'] {
+  :host([variant='primary']) [part='base'] {
     background-color: var(--sys-badge-primary-bg, var(--sys-color-primary-default));
     color: var(--sys-badge-primary-text, var(--sys-color-on-primary-default));
   }
 
   /* ── Variant: secondary ───────────────────────────── */
-  :host([variant='secondary']) [part='badge'] {
+  :host([variant='secondary']) [part='base'] {
     background-color: var(--sys-badge-secondary-bg, var(--sys-color-secondary-default));
     color: var(--sys-badge-secondary-text, var(--sys-color-on-secondary-default));
   }
 
   /* ── Variant: success ─────────────────────────────── */
-  :host([variant='success']) [part='badge'] {
+  :host([variant='success']) [part='base'] {
     background-color: var(--sys-badge-success-bg, var(--sys-color-success-default, oklch(0.72 0.19 142)));
     color: var(--sys-badge-success-text, var(--sys-color-on-success-default, #fff));
   }
 
   /* ── Variant: warning ─────────────────────────────── */
-  :host([variant='warning']) [part='badge'] {
+  :host([variant='warning']) [part='base'] {
     background-color: var(--sys-badge-warning-bg, var(--sys-color-warning-default, oklch(0.8 0.15 85)));
     color: var(--sys-badge-warning-text, var(--sys-color-on-warning-default, #000));
   }
 
   /* ── Variant: error ───────────────────────────────── */
-  :host([variant='error']) [part='badge'] {
+  :host([variant='error']) [part='base'] {
     background-color: var(--sys-badge-error-bg, var(--sys-color-error-default, oklch(0.63 0.26 29)));
     color: var(--sys-badge-error-text, var(--sys-color-on-error-default, #fff));
   }
 
   /* ── Variant: info ────────────────────────────────── */
-  :host([variant='info']) [part='badge'] {
+  :host([variant='info']) [part='base'] {
     background-color: var(--sys-badge-info-bg, var(--sys-color-info-default, oklch(0.62 0.17 255)));
     color: var(--sys-badge-info-text, var(--sys-color-on-info-default, #fff));
   }
 
   /* ── Variant: outline ─────────────────────────────── */
-  :host([variant='outline']) [part='badge'] {
+  :host([variant='outline']) [part='base'] {
     background-color: var(--sys-badge-outline-bg, transparent);
     color: var(--sys-badge-outline-text, var(--sys-color-on-surface-default));
     border-color: var(--sys-badge-outline-border, var(--sys-color-border-default));
@@ -144,14 +144,14 @@ export const styles = css`
 
   /* ── Reduced motion ───────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
-    [part='badge'] {
+    [part='base'] {
       transition: none;
     }
   }
 
   /* ── Forced colors (high contrast) ────────────────── */
   @media (forced-colors: active) {
-    [part='badge'] {
+    [part='base'] {
       border-color: ButtonBorder;
       color: ButtonText;
       background-color: ButtonFace;

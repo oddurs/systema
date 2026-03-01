@@ -115,7 +115,7 @@ function getItems(menu: SysMenu): SysMenuItem[] {
 }
 
 function getItemElement(item: SysMenuItem): HTMLElement | null {
-  return item.shadowRoot?.querySelector('[part="item"]') ?? null
+  return item.shadowRoot?.querySelector('[part="base"]') ?? null
 }
 
 async function waitForUpdates(menu: SysMenu): Promise<void> {
@@ -149,7 +149,7 @@ describe('sys-menu', () => {
     it('renders with role=menu', async () => {
       el = createMenu()
       await waitForUpdates(el)
-      const menuDiv = el.shadowRoot!.querySelector('[part="menu"]')
+      const menuDiv = el.shadowRoot!.querySelector('[part="base"]')
       expect(menuDiv!.getAttribute('role')).toBe('menu')
     })
 
@@ -533,7 +533,7 @@ describe('sys-menu', () => {
       const groups = el.querySelectorAll('sys-menu-group') as NodeListOf<SysMenuGroup>
       for (const group of groups) {
         await group.updateComplete
-        const groupDiv = group.shadowRoot!.querySelector('[part="group"]')
+        const groupDiv = group.shadowRoot!.querySelector('[part="base"]')
         expect(groupDiv!.getAttribute('role')).toBe('group')
       }
     })
@@ -552,7 +552,7 @@ describe('sys-menu', () => {
       await waitForUpdates(el)
       const groups = el.querySelectorAll('sys-menu-group') as NodeListOf<SysMenuGroup>
       await groups[0].updateComplete
-      const groupDiv = groups[0].shadowRoot!.querySelector('[part="group"]')
+      const groupDiv = groups[0].shadowRoot!.querySelector('[part="base"]')
       const labelId = groupDiv!.getAttribute('aria-labelledby')
       expect(labelId).toBeTruthy()
       const label = groups[0].shadowRoot!.getElementById(labelId!)
@@ -582,7 +582,7 @@ describe('sys-menu', () => {
       await waitForUpdates(el)
       const sep = el.querySelector('sys-menu-separator') as SysMenuSeparator
       await sep.updateComplete
-      const hr = sep.shadowRoot!.querySelector('[part="separator"]')
+      const hr = sep.shadowRoot!.querySelector('[part="base"]')
       expect(hr!.getAttribute('role')).toBe('separator')
     })
 
@@ -715,7 +715,7 @@ describe('sys-menu', () => {
     it('menu container has role=menu', async () => {
       el = createMenu()
       await waitForUpdates(el)
-      const menuDiv = el.shadowRoot!.querySelector('[part="menu"]')
+      const menuDiv = el.shadowRoot!.querySelector('[part="base"]')
       expect(menuDiv!.getAttribute('role')).toBe('menu')
     })
 
@@ -754,7 +754,7 @@ describe('sys-menu', () => {
       await waitForUpdates(el)
       const sep = el.querySelector('sys-menu-separator') as SysMenuSeparator
       await sep.updateComplete
-      const hr = sep.shadowRoot!.querySelector('[part="separator"]')
+      const hr = sep.shadowRoot!.querySelector('[part="base"]')
       expect(hr!.getAttribute('role')).toBe('separator')
     })
 
@@ -763,7 +763,7 @@ describe('sys-menu', () => {
       await waitForUpdates(el)
       const group = el.querySelector('sys-menu-group') as SysMenuGroup
       await group.updateComplete
-      const groupDiv = group.shadowRoot!.querySelector('[part="group"]')
+      const groupDiv = group.shadowRoot!.querySelector('[part="base"]')
       expect(groupDiv!.getAttribute('role')).toBe('group')
     })
   })
@@ -773,7 +773,7 @@ describe('sys-menu', () => {
     it('menu exposes "menu" part', async () => {
       el = createMenu()
       await waitForUpdates(el)
-      const part = el.shadowRoot!.querySelector('[part="menu"]')
+      const part = el.shadowRoot!.querySelector('[part="base"]')
       expect(part).toBeTruthy()
     })
 
@@ -781,7 +781,7 @@ describe('sys-menu', () => {
       el = createMenu()
       await waitForUpdates(el)
       const items = getItems(el)
-      const part = items[0].shadowRoot!.querySelector('[part="item"]')
+      const part = items[0].shadowRoot!.querySelector('[part="base"]')
       expect(part).toBeTruthy()
     })
 
@@ -790,7 +790,7 @@ describe('sys-menu', () => {
       await waitForUpdates(el)
       const sep = el.querySelector('sys-menu-separator') as SysMenuSeparator
       await sep.updateComplete
-      const part = sep.shadowRoot!.querySelector('[part="separator"]')
+      const part = sep.shadowRoot!.querySelector('[part="base"]')
       expect(part).toBeTruthy()
     })
 
@@ -799,7 +799,7 @@ describe('sys-menu', () => {
       await waitForUpdates(el)
       const group = el.querySelector('sys-menu-group') as SysMenuGroup
       await group.updateComplete
-      const part = group.shadowRoot!.querySelector('[part="group"]')
+      const part = group.shadowRoot!.querySelector('[part="base"]')
       expect(part).toBeTruthy()
     })
 

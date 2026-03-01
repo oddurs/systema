@@ -10,12 +10,12 @@ export const toggleGroupStyles = css`
     pointer-events: none;
   }
 
-  [part='group'] {
+  [part='base'] {
     display: inline-flex;
     flex-direction: row;
   }
 
-  :host([orientation='vertical']) [part='group'] {
+  :host([orientation='vertical']) [part='base'] {
     flex-direction: column;
   }
 `

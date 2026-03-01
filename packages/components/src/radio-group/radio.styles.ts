@@ -10,7 +10,7 @@ export const radioStyles = css`
     pointer-events: none;
   }
 
-  [part='label'] {
+  [part='base'] {
     display: inline-flex;
     align-items: center;
     gap: var(--sys-spacing-inline-sm, 0.25rem);
@@ -21,11 +21,11 @@ export const radioStyles = css`
     color: var(--sys-color-on-surface-default);
   }
 
-  :host([disabled]) [part='label'] {
+  :host([disabled]) [part='base'] {
     cursor: default;
   }
 
-  [part='radio'] {
+  [part='control'] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -41,12 +41,12 @@ export const radioStyles = css`
       background-color var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
   }
 
-  [part='radio']:focus-visible {
+  [part='control']:focus-visible {
     outline: var(--sys-focus-ring-width, 2px) solid var(--sys-focus-ring-color, var(--sys-color-outline-default));
     outline-offset: var(--sys-focus-ring-offset, 2px);
   }
 
-  :host([checked]) [part='radio'] {
+  :host([checked]) [part='control'] {
     border-color: var(--sys-color-primary-default);
   }
 
@@ -68,18 +68,18 @@ export const radioStyles = css`
 
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
-    [part='radio'] {
+    [part='control'] {
       transition: none;
     }
   }
 
   /* Forced colors (high contrast) */
   @media (forced-colors: active) {
-    [part='radio'] {
+    [part='control'] {
       border-color: ButtonBorder;
     }
 
-    :host([checked]) [part='radio'] {
+    :host([checked]) [part='control'] {
       border-color: Highlight;
     }
 
@@ -87,7 +87,7 @@ export const radioStyles = css`
       background-color: Highlight;
     }
 
-    :host([disabled]) [part='radio'] {
+    :host([disabled]) [part='control'] {
       border-color: GrayText;
     }
 
@@ -95,7 +95,7 @@ export const radioStyles = css`
       background-color: GrayText;
     }
 
-    [part='radio']:focus-visible {
+    [part='control']:focus-visible {
       outline-color: Highlight;
     }
   }

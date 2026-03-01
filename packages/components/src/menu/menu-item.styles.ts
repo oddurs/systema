@@ -6,7 +6,7 @@ export const menuItemStyles = css`
     position: relative;
   }
 
-  [part='item'] {
+  [part='base'] {
     display: flex;
     align-items: center;
     gap: var(--sys-menu-item-gap, var(--sys-spacing-inline-sm, 0.5rem));
@@ -30,21 +30,21 @@ export const menuItemStyles = css`
       color var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
   }
 
-  [part='item']:focus-visible {
+  [part='base']:focus-visible {
     background: var(--sys-menu-item-hover-bg, var(--sys-color-surface-hover, oklch(0.95 0 0)));
     outline: none;
   }
 
-  [part='item']:hover {
+  [part='base']:hover {
     background: var(--sys-menu-item-hover-bg, var(--sys-color-surface-hover, oklch(0.95 0 0)));
   }
 
-  :host([aria-disabled='true']) [part='item'] {
+  :host([aria-disabled='true']) [part='base'] {
     color: var(--sys-menu-item-disabled-color, var(--sys-color-on-surface-disabled, oklch(0.6 0 0)));
     cursor: default;
   }
 
-  :host([aria-disabled='true']) [part='item']:hover {
+  :host([aria-disabled='true']) [part='base']:hover {
     background: transparent;
   }
 
@@ -105,19 +105,19 @@ export const menuItemStyles = css`
 
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
-    [part='item'] {
+    [part='base'] {
       transition: none;
     }
   }
 
   /* Forced colors (high contrast) */
   @media (forced-colors: active) {
-    [part='item']:focus-visible {
+    [part='base']:focus-visible {
       outline: 2px solid Highlight;
       outline-offset: -2px;
     }
 
-    :host([aria-disabled='true']) [part='item'] {
+    :host([aria-disabled='true']) [part='base'] {
       color: GrayText;
     }
 

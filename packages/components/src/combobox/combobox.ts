@@ -520,7 +520,7 @@ export class SysCombobox extends DisabledMixin(SizeMixin(FormMixin(SysBaseElemen
 
     return html`
       <div
-        part="input"
+        part="base"
         @click=${this.#onInputAreaClick}
       >
         ${this.multiple && Array.isArray(this.value)

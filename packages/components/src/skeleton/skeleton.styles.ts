@@ -10,7 +10,7 @@ export const styles = css`
   }
 
   /* ── Base skeleton ─────────────────────────────────── */
-  [part='skeleton'] {
+  [part='base'] {
     display: block;
     background-color: var(--sys-skeleton-color);
     border-radius: var(--sys-skeleton-radius);
@@ -57,8 +57,8 @@ export const styles = css`
   }
 
   /* ── Animation: pulse (default) ────────────────────── */
-  :host([animation='pulse']) [part='skeleton'],
-  :host(:not([animation])) [part='skeleton'],
+  :host([animation='pulse']) [part='base'],
+  :host(:not([animation])) [part='base'],
   :host([animation='pulse']) .skeleton-line,
   :host(:not([animation])) .skeleton-line {
     animation: sys-skeleton-pulse 1.5s ease-in-out infinite;
@@ -77,13 +77,13 @@ export const styles = css`
   }
 
   /* ── Animation: wave ───────────────────────────────── */
-  :host([animation='wave']) [part='skeleton'],
+  :host([animation='wave']) [part='base'],
   :host([animation='wave']) .skeleton-line {
     position: relative;
     overflow: hidden;
   }
 
-  :host([animation='wave']) [part='skeleton']::after,
+  :host([animation='wave']) [part='base']::after,
   :host([animation='wave']) .skeleton-line::after {
     content: '';
     position: absolute;
@@ -105,19 +105,19 @@ export const styles = css`
   }
 
   /* ── Animation: none ───────────────────────────────── */
-  :host([animation='none']) [part='skeleton'],
+  :host([animation='none']) [part='base'],
   :host([animation='none']) .skeleton-line {
     animation: none;
   }
 
   /* ── Reduced motion ────────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
-    [part='skeleton'],
+    [part='base'],
     .skeleton-line {
       animation: none !important;
     }
 
-    :host([animation='wave']) [part='skeleton']::after,
+    :host([animation='wave']) [part='base']::after,
     :host([animation='wave']) .skeleton-line::after {
       animation: none !important;
     }
@@ -125,7 +125,7 @@ export const styles = css`
 
   /* ── Forced colors (high contrast) ─────────────────── */
   @media (forced-colors: active) {
-    [part='skeleton'],
+    [part='base'],
     .skeleton-line {
       background-color: GrayText;
     }

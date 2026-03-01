@@ -37,7 +37,7 @@ describe('sys-tag', () => {
     it('renders with default properties', async () => {
       el = createElement()
       await el.updateComplete
-      const tag = el.shadowRoot!.querySelector('[part="tag"]')
+      const tag = el.shadowRoot!.querySelector('[part="base"]')
       expect(tag).toBeTruthy()
     })
 
@@ -211,7 +211,7 @@ describe('sys-tag', () => {
       el = createElement({ selectable: true }, 'Tag')
       await el.updateComplete
       expect(el.selected).toBe(false)
-      const tag = el.shadowRoot!.querySelector('[part="tag"]') as HTMLElement
+      const tag = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       tag.click()
       await el.updateComplete
       expect(el.selected).toBe(true)
@@ -222,7 +222,7 @@ describe('sys-tag', () => {
       await el.updateComplete
       const handler = vi.fn()
       el.addEventListener('sys-change', handler)
-      const tag = el.shadowRoot!.querySelector('[part="tag"]') as HTMLElement
+      const tag = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       tag.click()
       expect(handler).toHaveBeenCalledTimes(1)
       const event = handler.mock.calls[0][0] as CustomEvent
@@ -232,7 +232,7 @@ describe('sys-tag', () => {
     it('toggles back to unselected on second click', async () => {
       el = createElement({ selectable: true }, 'Tag')
       await el.updateComplete
-      const tag = el.shadowRoot!.querySelector('[part="tag"]') as HTMLElement
+      const tag = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       tag.click()
       await el.updateComplete
       expect(el.selected).toBe(true)
@@ -244,7 +244,7 @@ describe('sys-tag', () => {
     it('has aria-pressed when selectable', async () => {
       el = createElement({ selectable: true }, 'Tag')
       await el.updateComplete
-      const tag = el.shadowRoot!.querySelector('[part="tag"]')
+      const tag = el.shadowRoot!.querySelector('[part="base"]')
       expect(tag!.getAttribute('aria-pressed')).toBe('false')
       const tagEl = tag as HTMLElement
       tagEl.click()
@@ -255,7 +255,7 @@ describe('sys-tag', () => {
     it('does not toggle when not selectable', async () => {
       el = createElement({}, 'Tag')
       await el.updateComplete
-      const tag = el.shadowRoot!.querySelector('[part="tag"]') as HTMLElement
+      const tag = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       tag.click()
       await el.updateComplete
       expect(el.selected).toBe(false)
@@ -264,14 +264,14 @@ describe('sys-tag', () => {
     it('has role=button when selectable', async () => {
       el = createElement({ selectable: true }, 'Tag')
       await el.updateComplete
-      const tag = el.shadowRoot!.querySelector('[part="tag"]')
+      const tag = el.shadowRoot!.querySelector('[part="base"]')
       expect(tag!.getAttribute('role')).toBe('button')
     })
 
     it('does not have role when not selectable', async () => {
       el = createElement({}, 'Tag')
       await el.updateComplete
-      const tag = el.shadowRoot!.querySelector('[part="tag"]')
+      const tag = el.shadowRoot!.querySelector('[part="base"]')
       expect(tag!.getAttribute('role')).toBeNull()
     })
   })
@@ -281,7 +281,7 @@ describe('sys-tag', () => {
     it('has part="tag"', async () => {
       el = createElement()
       await el.updateComplete
-      const tag = el.shadowRoot!.querySelector('[part="tag"]')
+      const tag = el.shadowRoot!.querySelector('[part="base"]')
       expect(tag).toBeTruthy()
     })
 
@@ -330,7 +330,7 @@ describe('sys-tag-group', () => {
     groupEl = document.createElement('sys-tag-group') as SysTagGroup
     document.body.appendChild(groupEl)
     await groupEl.updateComplete
-    const group = groupEl.shadowRoot!.querySelector('[part="tag-group"]')
+    const group = groupEl.shadowRoot!.querySelector('[part="base"]')
     expect(group).toBeTruthy()
   })
 
@@ -338,7 +338,7 @@ describe('sys-tag-group', () => {
     groupEl = document.createElement('sys-tag-group') as SysTagGroup
     document.body.appendChild(groupEl)
     await groupEl.updateComplete
-    const group = groupEl.shadowRoot!.querySelector('[part="tag-group"]')
+    const group = groupEl.shadowRoot!.querySelector('[part="base"]')
     expect(group!.getAttribute('role')).toBe('group')
   })
 
@@ -347,7 +347,7 @@ describe('sys-tag-group', () => {
     groupEl.label = 'Filter tags'
     document.body.appendChild(groupEl)
     await groupEl.updateComplete
-    const group = groupEl.shadowRoot!.querySelector('[part="tag-group"]')
+    const group = groupEl.shadowRoot!.querySelector('[part="base"]')
     expect(group!.getAttribute('aria-label')).toBe('Filter tags')
   })
 
@@ -355,7 +355,7 @@ describe('sys-tag-group', () => {
     groupEl = document.createElement('sys-tag-group') as SysTagGroup
     document.body.appendChild(groupEl)
     await groupEl.updateComplete
-    const group = groupEl.shadowRoot!.querySelector('[part="tag-group"]')
+    const group = groupEl.shadowRoot!.querySelector('[part="base"]')
     expect(group!.getAttribute('aria-label')).toBe('Tags')
   })
 

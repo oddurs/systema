@@ -24,7 +24,7 @@ export class SysSeparator extends SysBaseElement {
 
     return html`
       <div
-        part="separator"
+        part="base"
         role=${role}
         aria-orientation=${this.decorative ? nothing : this.orientation}
       >

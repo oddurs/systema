@@ -23,7 +23,7 @@ export class SysTab extends SysBaseElement {
   accessor orientation: 'horizontal' | 'vertical' = 'horizontal'
 
   get tabElement(): HTMLElement | null {
-    return this.shadowRoot?.querySelector('[part="tab"]') ?? null
+    return this.shadowRoot?.querySelector('[part="base"]') ?? null
   }
 
   #handleClose(e: Event): void {
@@ -35,7 +35,7 @@ export class SysTab extends SysBaseElement {
   override render() {
     return html`
       <div
-        part="tab"
+        part="base"
         role="tab"
         aria-selected=${String(this.selected)}
         aria-disabled=${this.disabled ? 'true' : nothing}

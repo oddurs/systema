@@ -15,27 +15,27 @@ export const styles = css`
   /* ── Variant: elevated (default) ────────────────── */
   :host([variant='elevated']),
   :host(:not([variant])) {
-    [part='card'] {
+    [part='base'] {
       box-shadow: var(--sys-card-shadow);
       border: var(--sys-border-width-default, 1px) solid transparent;
     }
   }
 
   /* ── Variant: outlined ──────────────────────────── */
-  :host([variant='outlined']) [part='card'] {
+  :host([variant='outlined']) [part='base'] {
     border: var(--sys-border-width-default, 1px) solid var(--sys-card-border-color);
     box-shadow: none;
   }
 
   /* ── Variant: filled ────────────────────────────── */
-  :host([variant='filled']) [part='card'] {
+  :host([variant='filled']) [part='base'] {
     background-color: var(--sys-color-surface-container, #f5f5f5);
     border: var(--sys-border-width-default, 1px) solid transparent;
     box-shadow: none;
   }
 
   /* ── Card container ─────────────────────────────── */
-  [part='card'] {
+  [part='base'] {
     display: grid;
     grid-template-rows: auto auto 1fr auto;
     background-color: var(--sys-card-bg);
@@ -57,23 +57,23 @@ export const styles = css`
       grid-template-rows: subgrid;
     }
 
-    [part='card'] {
+    [part='base'] {
       grid-row: span 4;
       grid-template-rows: subgrid;
     }
   }
 
   /* ── Linked card hover ──────────────────────────── */
-  :host([href]) [part='card'] {
+  :host([href]) [part='base'] {
     cursor: pointer;
   }
 
-  :host([href]) [part='card']:hover {
+  :host([href]) [part='base']:hover {
     box-shadow: var(--sys-shadow-lg, 0 4px 6px oklch(0 0 0 / 0.1), 0 2px 4px oklch(0 0 0 / 0.06));
     transform: translateY(-1px);
   }
 
-  :host([href][variant='outlined']) [part='card']:hover {
+  :host([href][variant='outlined']) [part='base']:hover {
     border-color: var(--sys-color-primary-default, #0066cc);
     box-shadow: none;
   }
@@ -168,14 +168,14 @@ export const styles = css`
 
   /* ── Reduced motion ─────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
-    [part='card'] {
+    [part='base'] {
       transition: none;
     }
   }
 
   /* ── Forced colors (high contrast) ──────────────── */
   @media (forced-colors: active) {
-    [part='card'] {
+    [part='base'] {
       border: 1px solid ButtonBorder;
       box-shadow: none;
     }

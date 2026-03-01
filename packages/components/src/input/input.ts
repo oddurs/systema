@@ -168,7 +168,7 @@ export class SysInput extends DisabledMixin(
     const describedBy = undefined
 
     return html`
-      <div part="wrapper">
+      <div part="base">
         <slot name="prefix"><span part="prefix"></span></slot>
         <input
           part="input"

@@ -39,7 +39,7 @@ describe('sys-avatar', () => {
     it('renders with default properties', async () => {
       el = createElement<SysAvatar>('sys-avatar')
       await el.updateComplete
-      const avatar = el.shadowRoot!.querySelector('[part="avatar"]')
+      const avatar = el.shadowRoot!.querySelector('[part="base"]')
       expect(avatar).toBeTruthy()
     })
 
@@ -210,19 +210,19 @@ describe('sys-avatar', () => {
     it('applies deterministic background color from name', async () => {
       el = createElement<SysAvatar>('sys-avatar', { name: 'John Doe' })
       await el.updateComplete
-      const avatar = el.shadowRoot!.querySelector('[part="avatar"]') as HTMLElement
+      const avatar = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       expect(avatar.getAttribute('style')).toContain('oklch')
     })
 
     it('produces same color for same name', async () => {
       el = createElement<SysAvatar>('sys-avatar', { name: 'Test User' })
       await el.updateComplete
-      const style1 = (el.shadowRoot!.querySelector('[part="avatar"]') as HTMLElement).getAttribute('style')
+      const style1 = (el.shadowRoot!.querySelector('[part="base"]') as HTMLElement).getAttribute('style')
 
       cleanup(el)
       el = createElement<SysAvatar>('sys-avatar', { name: 'Test User' })
       await el.updateComplete
-      const style2 = (el.shadowRoot!.querySelector('[part="avatar"]') as HTMLElement).getAttribute('style')
+      const style2 = (el.shadowRoot!.querySelector('[part="base"]') as HTMLElement).getAttribute('style')
 
       expect(style1).toBe(style2)
     })
@@ -230,12 +230,12 @@ describe('sys-avatar', () => {
     it('produces different color for different names', async () => {
       el = createElement<SysAvatar>('sys-avatar', { name: 'Alice' })
       await el.updateComplete
-      const style1 = (el.shadowRoot!.querySelector('[part="avatar"]') as HTMLElement).getAttribute('style')
+      const style1 = (el.shadowRoot!.querySelector('[part="base"]') as HTMLElement).getAttribute('style')
 
       cleanup(el)
       el = createElement<SysAvatar>('sys-avatar', { name: 'Bob' })
       await el.updateComplete
-      const style2 = (el.shadowRoot!.querySelector('[part="avatar"]') as HTMLElement).getAttribute('style')
+      const style2 = (el.shadowRoot!.querySelector('[part="base"]') as HTMLElement).getAttribute('style')
 
       expect(style1).not.toBe(style2)
     })
@@ -243,7 +243,7 @@ describe('sys-avatar', () => {
     it('does not apply name-based color without a name', async () => {
       el = createElement<SysAvatar>('sys-avatar')
       await el.updateComplete
-      const avatar = el.shadowRoot!.querySelector('[part="avatar"]') as HTMLElement
+      const avatar = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       expect(avatar.hasAttribute('style')).toBe(false)
     })
   })
@@ -300,21 +300,21 @@ describe('sys-avatar', () => {
     it('has role=img', async () => {
       el = createElement<SysAvatar>('sys-avatar')
       await el.updateComplete
-      const avatar = el.shadowRoot!.querySelector('[part="avatar"]')
+      const avatar = el.shadowRoot!.querySelector('[part="base"]')
       expect(avatar!.getAttribute('role')).toBe('img')
     })
 
     it('has aria-label with name when name is set', async () => {
       el = createElement<SysAvatar>('sys-avatar', { name: 'John Doe' })
       await el.updateComplete
-      const avatar = el.shadowRoot!.querySelector('[part="avatar"]')
+      const avatar = el.shadowRoot!.querySelector('[part="base"]')
       expect(avatar!.getAttribute('aria-label')).toBe('John Doe')
     })
 
     it('has default aria-label when name is not set', async () => {
       el = createElement<SysAvatar>('sys-avatar')
       await el.updateComplete
-      const avatar = el.shadowRoot!.querySelector('[part="avatar"]')
+      const avatar = el.shadowRoot!.querySelector('[part="base"]')
       expect(avatar!.getAttribute('aria-label')).toBe('Avatar')
     })
   })
@@ -324,7 +324,7 @@ describe('sys-avatar', () => {
     it('has avatar part', async () => {
       el = createElement<SysAvatar>('sys-avatar')
       await el.updateComplete
-      expect(el.shadowRoot!.querySelector('[part="avatar"]')).toBeTruthy()
+      expect(el.shadowRoot!.querySelector('[part="base"]')).toBeTruthy()
     })
 
     it('has image part when src is set', async () => {
@@ -364,21 +364,21 @@ describe('sys-avatar-group', () => {
   it('renders with default properties', async () => {
     el = createElement<SysAvatarGroup>('sys-avatar-group')
     await el.updateComplete
-    const group = el.shadowRoot!.querySelector('[part="group"]')
+    const group = el.shadowRoot!.querySelector('[part="base"]')
     expect(group).toBeTruthy()
   })
 
   it('has role=group on the container', async () => {
     el = createElement<SysAvatarGroup>('sys-avatar-group')
     await el.updateComplete
-    const group = el.shadowRoot!.querySelector('[part="group"]')
+    const group = el.shadowRoot!.querySelector('[part="base"]')
     expect(group!.getAttribute('role')).toBe('group')
   })
 
   it('has aria-label on the group', async () => {
     el = createElement<SysAvatarGroup>('sys-avatar-group')
     await el.updateComplete
-    const group = el.shadowRoot!.querySelector('[part="group"]')
+    const group = el.shadowRoot!.querySelector('[part="base"]')
     expect(group!.getAttribute('aria-label')).toBe('Avatar group')
   })
 

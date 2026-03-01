@@ -81,7 +81,7 @@ export class SysToastProvider extends SysBaseElement {
 
     // Create the toast element after render
     this.updateComplete.then(() => {
-      const container = this.shadowRoot?.querySelector('[part="container"]')
+      const container = this.shadowRoot?.querySelector('[part="base"]')
       if (!container) return
 
       const toast = document.createElement('sys-toast') as SysToast
@@ -110,7 +110,7 @@ export class SysToastProvider extends SysBaseElement {
   }
 
   override render() {
-    return html`<div part="container"></div>`
+    return html`<div part="base"></div>`
   }
 }
 

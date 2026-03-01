@@ -36,7 +36,7 @@ export class SysTooltip extends SysBaseElement {
   private accessor _tooltipId = `sys-tooltip-${Math.random().toString(36).slice(2, 9)}`
 
   // ── Queries (@query) ────────────────────────────────
-  @query('[part="tooltip"]')
+  @query('[part="base"]')
   private accessor _tooltipEl!: HTMLElement
 
   // ── Private Fields ──────────────────────────────────
@@ -302,7 +302,7 @@ export class SysTooltip extends SysBaseElement {
     return html`
       <slot @slotchange=${this.#handleSlotChange}></slot>
       <div
-        part="tooltip"
+        part="base"
         id=${this._tooltipId}
         role="tooltip"
         data-placement=${this.placement}

@@ -15,7 +15,7 @@ export const optionStyles = css`
     display: none;
   }
 
-  [part='option'] {
+  [part='base'] {
     display: flex;
     align-items: center;
     gap: var(--sys-spacing-inline-sm, 0.25rem);
@@ -31,17 +31,17 @@ export const optionStyles = css`
     transition: background-color var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
   }
 
-  [part='option']:hover {
+  [part='base']:hover {
     background-color: var(--sys-color-surface-overlay);
   }
 
-  [part='option'][aria-selected='true'] {
+  [part='base'][aria-selected='true'] {
     background-color: var(--sys-color-primary-subtle);
     color: var(--sys-color-primary-default);
     font-weight: var(--prim-font-weight-medium, 500);
   }
 
-  [part='option'].active {
+  [part='base'].active {
     outline: var(--sys-focus-ring-width, 2px) solid var(--sys-focus-ring-color, var(--sys-color-outline-default));
     outline-offset: -2px;
   }
@@ -61,12 +61,12 @@ export const optionStyles = css`
 
   /* ── Forced colors (high contrast) ───────────────── */
   @media (forced-colors: active) {
-    [part='option'][aria-selected='true'] {
+    [part='base'][aria-selected='true'] {
       background-color: Highlight;
       color: HighlightText;
     }
 
-    [part='option']:hover {
+    [part='base']:hover {
       background-color: Highlight;
       color: HighlightText;
     }

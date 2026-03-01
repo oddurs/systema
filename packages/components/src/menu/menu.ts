@@ -61,7 +61,7 @@ export class SysMenu extends SysBaseElement {
 
   // ── Private Methods ─────────────────────────────
   #getItemElement(item: SysMenuItem): HTMLElement | null {
-    return item.shadowRoot?.querySelector('[part="item"]') ?? null
+    return item.shadowRoot?.querySelector('[part="base"]') ?? null
   }
 
   #syncTabindex(): void {
@@ -282,7 +282,7 @@ export class SysMenu extends SysBaseElement {
   // ── Render ──────────────────────────────────────
   override render() {
     return html`
-      <div part="menu" role="menu">
+      <div part="base" role="menu">
         <slot @slotchange=${this.#handleSlotChange}></slot>
       </div>
     `

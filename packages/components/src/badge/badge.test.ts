@@ -36,7 +36,7 @@ describe('sys-badge', () => {
     it('renders with default properties', async () => {
       el = createElement()
       await el.updateComplete
-      const badge = el.shadowRoot!.querySelector('[part="badge"]')
+      const badge = el.shadowRoot!.querySelector('[part="base"]')
       expect(badge).toBeTruthy()
     })
 
@@ -292,21 +292,21 @@ describe('sys-badge', () => {
     it('dot mode badge has role=status', async () => {
       el = createElement({ dot: true })
       await el.updateComplete
-      const badge = el.shadowRoot!.querySelector('[part="badge"]')
+      const badge = el.shadowRoot!.querySelector('[part="base"]')
       expect(badge!.getAttribute('role')).toBe('status')
     })
 
     it('counter mode badge has role=status', async () => {
       el = createElement({}, '42')
       await el.updateComplete
-      const badge = el.shadowRoot!.querySelector('[part="badge"]')
+      const badge = el.shadowRoot!.querySelector('[part="base"]')
       expect(badge!.getAttribute('role')).toBe('status')
     })
 
     it('respects aria-label attribute', async () => {
       el = createElement({ dot: true, 'aria-label': '3 notifications' })
       await el.updateComplete
-      const badge = el.shadowRoot!.querySelector('[part="badge"]')
+      const badge = el.shadowRoot!.querySelector('[part="base"]')
       expect(badge!.getAttribute('aria-label')).toBe('3 notifications')
     })
   })
@@ -316,7 +316,7 @@ describe('sys-badge', () => {
     it('has part="badge"', async () => {
       el = createElement()
       await el.updateComplete
-      const badge = el.shadowRoot!.querySelector('[part="badge"]')
+      const badge = el.shadowRoot!.querySelector('[part="base"]')
       expect(badge).toBeTruthy()
     })
 

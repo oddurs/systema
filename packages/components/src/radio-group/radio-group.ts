@@ -167,7 +167,7 @@ export class SysRadioGroup extends DisabledMixin(FormMixin(SysBaseElement)) {
   override render() {
     return html`
       <div
-        part="group"
+        part="base"
         role="radiogroup"
         aria-orientation=${this.orientation}
       >

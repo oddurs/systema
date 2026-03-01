@@ -11,7 +11,7 @@ export class SysMenuSeparator extends SysBaseElement {
       display: block;
     }
 
-    [part='separator'] {
+    [part='base'] {
       block-size: 0;
       margin-block: var(--sys-spacing-xs, 0.25rem);
       margin-inline: 0;
@@ -22,7 +22,7 @@ export class SysMenuSeparator extends SysBaseElement {
 
     /* Forced colors (high contrast) */
     @media (forced-colors: active) {
-      [part='separator'] {
+      [part='base'] {
         border-color: CanvasText;
       }
     }
@@ -30,7 +30,7 @@ export class SysMenuSeparator extends SysBaseElement {
 
   // ── Render ──────────────────────────────────────
   override render() {
-    return html`<hr part="separator" role="separator" />`
+    return html`<hr part="base" role="separator" />`
   }
 }
 

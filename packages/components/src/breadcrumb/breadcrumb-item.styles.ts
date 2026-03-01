@@ -14,29 +14,29 @@ export const breadcrumbItemStyles = css`
     display: none;
   }
 
-  [part='item'] {
+  [part='base'] {
     display: inline-flex;
     align-items: center;
   }
 
-  [part='item'] a {
+  [part='base'] a {
     color: var(--sys-breadcrumb-link-text, var(--sys-color-primary-default));
     text-decoration: none;
     border-radius: var(--sys-radius-sm, 0.25rem);
   }
 
-  [part='item'] a:hover {
+  [part='base'] a:hover {
     text-decoration: underline;
     color: var(--sys-breadcrumb-link-text-hover, var(--sys-color-primary-hover));
   }
 
-  [part='item'] a:focus-visible {
+  [part='base'] a:focus-visible {
     outline: var(--sys-focus-ring-width, 2px) solid
       var(--sys-focus-ring-color, var(--sys-color-outline-default));
     outline-offset: var(--sys-focus-ring-offset, 2px);
   }
 
-  [part='item'] span {
+  [part='base'] span {
     color: var(--sys-breadcrumb-current-text, var(--sys-color-on-surface-default));
     font-weight: var(--sys-breadcrumb-current-font-weight, var(--prim-font-weight-medium, 500));
   }
@@ -53,26 +53,26 @@ export const breadcrumbItemStyles = css`
 
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
-    [part='item'] a {
+    [part='base'] a {
       transition: none;
     }
   }
 
   /* Forced colors (high contrast) */
   @media (forced-colors: active) {
-    [part='item'] a {
+    [part='base'] a {
       color: LinkText;
     }
 
-    [part='item'] a:hover {
+    [part='base'] a:hover {
       color: LinkText;
     }
 
-    [part='item'] a:focus-visible {
+    [part='base'] a:focus-visible {
       outline-color: Highlight;
     }
 
-    [part='item'] span {
+    [part='base'] span {
       color: CanvasText;
     }
 

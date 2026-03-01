@@ -68,7 +68,7 @@ describe('sys-radio-group', () => {
     it('renders with role=radiogroup', async () => {
       el = createGroup()
       await waitForUpdates(el)
-      const groupDiv = el.shadowRoot!.querySelector('[part="group"]')
+      const groupDiv = el.shadowRoot!.querySelector('[part="base"]')
       expect(groupDiv!.getAttribute('role')).toBe('radiogroup')
     })
 
@@ -77,7 +77,7 @@ describe('sys-radio-group', () => {
       await waitForUpdates(el)
       const radios = getRadios(el)
       for (const radio of radios) {
-        const span = radio.shadowRoot!.querySelector('[part="radio"]')
+        const span = radio.shadowRoot!.querySelector('[part="control"]')
         expect(span!.getAttribute('role')).toBe('radio')
       }
     })
@@ -102,7 +102,7 @@ describe('sys-radio-group', () => {
       el = createGroup()
       await waitForUpdates(el)
       const radios = getRadios(el)
-      const radioSpan = radios[1].shadowRoot!.querySelector('[part="radio"]') as HTMLElement
+      const radioSpan = radios[1].shadowRoot!.querySelector('[part="control"]') as HTMLElement
       radioSpan.click()
       await waitForUpdates(el)
       expect(el.value).toBe('b')
@@ -115,7 +115,7 @@ describe('sys-radio-group', () => {
       const radios = getRadios(el)
 
       // Click second radio
-      const radioSpan = radios[1].shadowRoot!.querySelector('[part="radio"]') as HTMLElement
+      const radioSpan = radios[1].shadowRoot!.querySelector('[part="control"]') as HTMLElement
       radioSpan.click()
       await waitForUpdates(el)
 
@@ -139,7 +139,7 @@ describe('sys-radio-group', () => {
       el.addEventListener('sys-change', handler)
 
       const radios = getRadios(el)
-      const radioSpan = radios[0].shadowRoot!.querySelector('[part="radio"]') as HTMLElement
+      const radioSpan = radios[0].shadowRoot!.querySelector('[part="control"]') as HTMLElement
       radioSpan.click()
       await waitForUpdates(el)
 
@@ -154,7 +154,7 @@ describe('sys-radio-group', () => {
       el.addEventListener('sys-change', handler)
 
       const radios = getRadios(el)
-      const radioSpan = radios[0].shadowRoot!.querySelector('[part="radio"]') as HTMLElement
+      const radioSpan = radios[0].shadowRoot!.querySelector('[part="control"]') as HTMLElement
       radioSpan.click()
       await waitForUpdates(el)
 
@@ -302,7 +302,7 @@ describe('sys-radio-group', () => {
       el = createGroup()
       await waitForUpdates(el)
       const radios = getRadios(el)
-      const radioSpan = radios[0].shadowRoot!.querySelector('[part="radio"]') as HTMLElement
+      const radioSpan = radios[0].shadowRoot!.querySelector('[part="control"]') as HTMLElement
 
       radioSpan.dispatchEvent(
         new KeyboardEvent('keydown', { key: ' ', bubbles: true }),
@@ -334,14 +334,14 @@ describe('sys-radio-group', () => {
     it('sets aria-orientation attribute', async () => {
       el = createGroup({ orientation: 'vertical' })
       await waitForUpdates(el)
-      const groupDiv = el.shadowRoot!.querySelector('[part="group"]')
+      const groupDiv = el.shadowRoot!.querySelector('[part="base"]')
       expect(groupDiv!.getAttribute('aria-orientation')).toBe('vertical')
     })
 
     it('horizontal orientation sets aria-orientation=horizontal', async () => {
       el = createGroup()
       await waitForUpdates(el)
-      const groupDiv = el.shadowRoot!.querySelector('[part="group"]')
+      const groupDiv = el.shadowRoot!.querySelector('[part="base"]')
       expect(groupDiv!.getAttribute('aria-orientation')).toBe('horizontal')
     })
 
@@ -372,7 +372,7 @@ describe('sys-radio-group', () => {
       el = createGroup({ disabled: true })
       await waitForUpdates(el)
       const radios = getRadios(el)
-      const radioSpan = radios[0].shadowRoot!.querySelector('[part="radio"]') as HTMLElement
+      const radioSpan = radios[0].shadowRoot!.querySelector('[part="control"]') as HTMLElement
       radioSpan.click()
       await waitForUpdates(el)
       expect(el.value).toBe('')
@@ -433,7 +433,7 @@ describe('sys-radio-group', () => {
     it('group has role=radiogroup', async () => {
       el = createGroup()
       await waitForUpdates(el)
-      const groupDiv = el.shadowRoot!.querySelector('[part="group"]')
+      const groupDiv = el.shadowRoot!.querySelector('[part="base"]')
       expect(groupDiv!.getAttribute('role')).toBe('radiogroup')
     })
 
@@ -442,7 +442,7 @@ describe('sys-radio-group', () => {
       await waitForUpdates(el)
       const radios = getRadios(el)
       for (const radio of radios) {
-        const span = radio.shadowRoot!.querySelector('[part="radio"]')
+        const span = radio.shadowRoot!.querySelector('[part="control"]')
         expect(span!.getAttribute('role')).toBe('radio')
       }
     })
@@ -451,7 +451,7 @@ describe('sys-radio-group', () => {
       el = createGroup()
       await waitForUpdates(el)
       const radios = getRadios(el)
-      const span = radios[0].shadowRoot!.querySelector('[part="radio"]')
+      const span = radios[0].shadowRoot!.querySelector('[part="control"]')
       expect(span!.getAttribute('aria-checked')).toBe('false')
     })
 
@@ -459,7 +459,7 @@ describe('sys-radio-group', () => {
       el = createGroup({ value: 'a' })
       await waitForUpdates(el)
       const radios = getRadios(el)
-      const span = radios[0].shadowRoot!.querySelector('[part="radio"]')
+      const span = radios[0].shadowRoot!.querySelector('[part="control"]')
       expect(span!.getAttribute('aria-checked')).toBe('true')
     })
 
@@ -469,8 +469,8 @@ describe('sys-radio-group', () => {
       el.value = 'b'
       await waitForUpdates(el)
       const radios = getRadios(el)
-      const spanA = radios[0].shadowRoot!.querySelector('[part="radio"]')
-      const spanB = radios[1].shadowRoot!.querySelector('[part="radio"]')
+      const spanA = radios[0].shadowRoot!.querySelector('[part="control"]')
+      const spanB = radios[1].shadowRoot!.querySelector('[part="control"]')
       expect(spanA!.getAttribute('aria-checked')).toBe('false')
       expect(spanB!.getAttribute('aria-checked')).toBe('true')
     })
@@ -539,7 +539,7 @@ describe('sys-radio-group', () => {
       const handler = vi.fn()
       document.addEventListener('sys-change', handler)
       const radios = getRadios(el)
-      const radioSpan = radios[0].shadowRoot!.querySelector('[part="radio"]') as HTMLElement
+      const radioSpan = radios[0].shadowRoot!.querySelector('[part="control"]') as HTMLElement
       radioSpan.click()
       await waitForUpdates(el)
       expect(handler).toHaveBeenCalledTimes(1)
@@ -555,7 +555,7 @@ describe('sys-radio-group', () => {
       const handler = vi.fn()
       el.addEventListener('sys-change', handler)
       const radios = getRadios(el)
-      const radioSpan = radios[2].shadowRoot!.querySelector('[part="radio"]') as HTMLElement
+      const radioSpan = radios[2].shadowRoot!.querySelector('[part="control"]') as HTMLElement
       radioSpan.click()
       await waitForUpdates(el)
       expect(handler.mock.calls[0][0].detail.value).toBe('c')

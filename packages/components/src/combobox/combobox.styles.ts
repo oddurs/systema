@@ -40,7 +40,7 @@ export const comboboxStyles = css`
   }
 
   /* -- Input wrapper -------------------------------------- */
-  [part='input'] {
+  [part='base'] {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -63,11 +63,11 @@ export const comboboxStyles = css`
       box-shadow var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
   }
 
-  [part='input']:hover {
+  [part='base']:hover {
     border-color: var(--sys-color-border-strong);
   }
 
-  [part='input']:focus-within {
+  [part='base']:focus-within {
     outline: var(--sys-focus-ring-width, 2px) solid var(--sys-focus-ring-color, var(--sys-color-outline-default));
     outline-offset: var(--sys-focus-ring-offset, 2px);
     border-color: var(--sys-color-primary-default);
@@ -148,9 +148,8 @@ export const comboboxStyles = css`
   /* -- Listbox (dropdown) --------------------------------- */
   [part='listbox'] {
     position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
+    inset-block-start: 100%;
+    inset-inline: 0;
     z-index: var(--sys-z-index-dropdown, 100);
     margin-block-start: var(--sys-spacing-inset-xs, 0.25rem);
     padding-block: var(--sys-spacing-inset-xs, 0.25rem);
@@ -247,7 +246,7 @@ export const comboboxStyles = css`
     inline-size: 1em;
     block-size: 1em;
     border: 2px solid currentColor;
-    border-right-color: transparent;
+    border-inline-end-color: transparent;
     border-radius: 50%;
     animation: sys-spin 0.6s linear infinite;
   }
@@ -266,7 +265,7 @@ export const comboboxStyles = css`
 
   /* -- Reduced motion ------------------------------------- */
   @media (prefers-reduced-motion: reduce) {
-    [part='input'],
+    [part='base'],
     .chevron,
     .spinner {
       transition: none;
@@ -276,18 +275,18 @@ export const comboboxStyles = css`
 
   /* -- Forced colors (high contrast) ---------------------- */
   @media (forced-colors: active) {
-    [part='input'] {
+    [part='base'] {
       border-color: ButtonBorder;
       color: ButtonText;
       background-color: ButtonFace;
     }
 
-    :host([disabled]) [part='input'] {
+    :host([disabled]) [part='base'] {
       color: GrayText;
       border-color: GrayText;
     }
 
-    [part='input']:focus-within {
+    [part='base']:focus-within {
       outline-color: Highlight;
     }
 

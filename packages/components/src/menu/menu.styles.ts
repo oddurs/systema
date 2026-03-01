@@ -5,7 +5,7 @@ export const menuStyles = css`
     display: block;
   }
 
-  [part='menu'] {
+  [part='base'] {
     display: flex;
     flex-direction: column;
     margin: 0;
@@ -24,14 +24,14 @@ export const menuStyles = css`
 
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
-    [part='menu'] {
+    [part='base'] {
       transition: none;
     }
   }
 
   /* Forced colors (high contrast) */
   @media (forced-colors: active) {
-    [part='menu'] {
+    [part='base'] {
       border-color: CanvasText;
       background: Canvas;
       color: CanvasText;

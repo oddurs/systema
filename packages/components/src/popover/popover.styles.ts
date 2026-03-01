@@ -6,7 +6,7 @@ export const styles = css`
   }
 
   /* ── Popover container ────────────────────────────── */
-  [part='popover'] {
+  [part='base'] {
     position: fixed;
     inset: unset;
     margin: 0;
@@ -26,7 +26,7 @@ export const styles = css`
   }
 
   /* ── Native popover reset ─────────────────────────── */
-  [part='popover'][popover] {
+  [part='base'][popover] {
     /* Reset default popover styles from UA sheet */
     inset: unset;
   }
@@ -37,7 +37,7 @@ export const styles = css`
       --_anchor-name: var(--sys-popover-anchor-name, --sys-popover-anchor);
     }
 
-    [part='popover'] {
+    [part='base'] {
       position-anchor: var(--_anchor-name);
       position: fixed;
       inset: unset;
@@ -47,45 +47,45 @@ export const styles = css`
     }
 
     /* ── Placement position-area values ────────────── */
-    [part='popover'][data-placement='top'] {
+    [part='base'][data-placement='top'] {
       position-area: top center;
     }
-    [part='popover'][data-placement='top-start'] {
+    [part='base'][data-placement='top-start'] {
       position-area: top left;
     }
-    [part='popover'][data-placement='top-end'] {
+    [part='base'][data-placement='top-end'] {
       position-area: top right;
     }
-    [part='popover'][data-placement='bottom'] {
+    [part='base'][data-placement='bottom'] {
       position-area: bottom center;
     }
-    [part='popover'][data-placement='bottom-start'] {
+    [part='base'][data-placement='bottom-start'] {
       position-area: bottom left;
     }
-    [part='popover'][data-placement='bottom-end'] {
+    [part='base'][data-placement='bottom-end'] {
       position-area: bottom right;
     }
-    [part='popover'][data-placement='left'] {
+    [part='base'][data-placement='left'] {
       position-area: left center;
     }
-    [part='popover'][data-placement='left-start'] {
+    [part='base'][data-placement='left-start'] {
       position-area: left top;
     }
-    [part='popover'][data-placement='left-end'] {
+    [part='base'][data-placement='left-end'] {
       position-area: left bottom;
     }
-    [part='popover'][data-placement='right'] {
+    [part='base'][data-placement='right'] {
       position-area: right center;
     }
-    [part='popover'][data-placement='right-start'] {
+    [part='base'][data-placement='right-start'] {
       position-area: right top;
     }
-    [part='popover'][data-placement='right-end'] {
+    [part='base'][data-placement='right-end'] {
       position-area: right bottom;
     }
 
     /* ── Auto-flip fallback ────────────────────────── */
-    [part='popover'] {
+    [part='base'] {
       position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
     }
   }
@@ -104,7 +104,7 @@ export const styles = css`
 
   /* ── Arrow placement ──────────────────────────────── */
   :host([placement^='top']) [part='arrow'],
-  [part='popover'][data-placement^='top'] ~ [part='arrow'],
+  [part='base'][data-placement^='top'] ~ [part='arrow'],
   :host(:not([placement])) [part='arrow'] {
     /* Default: popover is above, arrow at bottom */
     bottom: calc(-1 * var(--sys-popover-arrow-size, 8px) / 2);
@@ -115,7 +115,7 @@ export const styles = css`
   }
 
   :host([placement^='bottom']) [part='arrow'],
-  [part='popover'][data-placement^='bottom'] ~ [part='arrow'] {
+  [part='base'][data-placement^='bottom'] ~ [part='arrow'] {
     top: calc(-1 * var(--sys-popover-arrow-size, 8px) / 2);
     left: 50%;
     translate: -50% 0;
@@ -124,7 +124,7 @@ export const styles = css`
   }
 
   :host([placement^='left']) [part='arrow'],
-  [part='popover'][data-placement^='left'] ~ [part='arrow'] {
+  [part='base'][data-placement^='left'] ~ [part='arrow'] {
     right: calc(-1 * var(--sys-popover-arrow-size, 8px) / 2);
     top: 50%;
     translate: 0 -50%;
@@ -133,7 +133,7 @@ export const styles = css`
   }
 
   :host([placement^='right']) [part='arrow'],
-  [part='popover'][data-placement^='right'] ~ [part='arrow'] {
+  [part='base'][data-placement^='right'] ~ [part='arrow'] {
     left: calc(-1 * var(--sys-popover-arrow-size, 8px) / 2);
     top: 50%;
     translate: 0 -50%;
@@ -142,7 +142,7 @@ export const styles = css`
   }
 
   /* ── Entry/exit animations ────────────────────────── */
-  [part='popover'] {
+  [part='base'] {
     opacity: 0;
     transform: translateY(4px);
     transition:
@@ -152,48 +152,48 @@ export const styles = css`
       display var(--sys-duration-fast, 150ms) allow-discrete;
   }
 
-  [part='popover']:popover-open,
-  [part='popover'].open {
+  [part='base']:popover-open,
+  [part='base'].open {
     opacity: 1;
     transform: translateY(0);
   }
 
   @starting-style {
-    [part='popover']:popover-open,
-    [part='popover'].open {
+    [part='base']:popover-open,
+    [part='base'].open {
       opacity: 0;
       transform: translateY(4px);
     }
   }
 
   /* ── Offset / gap ─────────────────────────────────── */
-  :host([placement^='top']) [part='popover'] {
+  :host([placement^='top']) [part='base'] {
     margin-block-end: var(--sys-popover-offset, 8px);
   }
-  :host([placement^='bottom']) [part='popover'] {
+  :host([placement^='bottom']) [part='base'] {
     margin-block-start: var(--sys-popover-offset, 8px);
   }
-  :host([placement^='left']) [part='popover'] {
+  :host([placement^='left']) [part='base'] {
     margin-inline-end: var(--sys-popover-offset, 8px);
   }
-  :host([placement^='right']) [part='popover'] {
+  :host([placement^='right']) [part='base'] {
     margin-inline-start: var(--sys-popover-offset, 8px);
   }
   /* Default (no placement attr yet) */
-  :host(:not([placement])) [part='popover'] {
+  :host(:not([placement])) [part='base'] {
     margin-block-end: var(--sys-popover-offset, 8px);
   }
 
   /* ── Reduced motion ───────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
-    [part='popover'] {
+    [part='base'] {
       transition: none;
     }
   }
 
   /* ── Forced colors (high contrast) ────────────────── */
   @media (forced-colors: active) {
-    [part='popover'] {
+    [part='base'] {
       border-color: CanvasText;
       background: Canvas;
       color: CanvasText;

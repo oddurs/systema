@@ -83,7 +83,7 @@ export class SysButton extends LoadingMixin(
   }
 
   focus(options?: FocusOptions): void {
-    const inner = this.shadowRoot?.querySelector('[part="button"]') as
+    const inner = this.shadowRoot?.querySelector('[part="base"]') as
       | HTMLElement
       | undefined
     inner?.focus(options)
@@ -126,7 +126,7 @@ export class SysButton extends LoadingMixin(
       if (e.key === ' ') {
         e.preventDefault()
         const inner = this.shadowRoot?.querySelector(
-          '[part="button"]',
+          '[part="base"]',
         ) as HTMLAnchorElement | undefined
         inner?.click()
       }
@@ -142,13 +142,13 @@ export class SysButton extends LoadingMixin(
         ${showSpinner
           ? html`<span part="spinner" aria-hidden="true"></span>`
           : nothing}
-        <span part="icon-start">
+        <span part="prefix">
           <slot name="icon-start"></slot>
         </span>
         <span part="label" aria-hidden=${showSpinner || nothing}>
           <slot></slot>
         </span>
-        <span part="icon-end">
+        <span part="suffix">
           <slot name="icon-end"></slot>
         </span>
       </span>
@@ -157,7 +157,7 @@ export class SysButton extends LoadingMixin(
     if (isLink) {
       return html`
         <a
-          part="button"
+          part="base"
           href=${ifDefined(this.href)}
           target=${ifDefined(this.target)}
           rel=${ifDefined(this.rel)}
@@ -180,7 +180,7 @@ export class SysButton extends LoadingMixin(
 
     return html`
       <button
-        part="button"
+        part="base"
         type=${this.type}
         ?disabled=${this.disabled}
         aria-disabled=${this.disabled || nothing}

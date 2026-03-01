@@ -32,7 +32,7 @@ describe('sys-skeleton', () => {
     it('renders with default properties', async () => {
       el = createElement()
       await el.updateComplete
-      const inner = el.shadowRoot!.querySelector('[part="skeleton"]')
+      const inner = el.shadowRoot!.querySelector('[part="base"]')
       expect(inner).toBeTruthy()
     })
 
@@ -57,7 +57,7 @@ describe('sys-skeleton', () => {
       el = createElement({ shape: 'text' })
       await el.updateComplete
       expect(el.shape).toBe('text')
-      const inner = el.shadowRoot!.querySelector('[part="skeleton"]')
+      const inner = el.shadowRoot!.querySelector('[part="base"]')
       expect(inner).toBeTruthy()
     })
 
@@ -165,7 +165,7 @@ describe('sys-skeleton', () => {
       await el.updateComplete
       const lines = el.shadowRoot!.querySelectorAll('.skeleton-line')
       expect(lines.length).toBe(0) // single mode, no .skeleton-line elements
-      const skeleton = el.shadowRoot!.querySelector('[part="skeleton"]')
+      const skeleton = el.shadowRoot!.querySelector('[part="base"]')
       expect(skeleton).toBeTruthy()
       expect(skeleton!.classList.contains('skeleton-lines')).toBe(false)
     })
@@ -182,7 +182,7 @@ describe('sys-skeleton', () => {
       await el.updateComplete
       const container = el.shadowRoot!.querySelector('.skeleton-lines')
       expect(container).toBeTruthy()
-      expect(container!.getAttribute('part')).toBe('skeleton')
+      expect(container!.getAttribute('part')).toBe('base')
     })
 
     it('CSS makes last line shorter (80%)', () => {
@@ -234,14 +234,14 @@ describe('sys-skeleton', () => {
     it('has part="skeleton"', async () => {
       el = createElement()
       await el.updateComplete
-      const part = el.shadowRoot!.querySelector('[part="skeleton"]')
+      const part = el.shadowRoot!.querySelector('[part="base"]')
       expect(part).toBeTruthy()
     })
 
     it('has part="skeleton" in multi-line mode', async () => {
       el = createElement({ lines: '3' })
       await el.updateComplete
-      const part = el.shadowRoot!.querySelector('[part="skeleton"]')
+      const part = el.shadowRoot!.querySelector('[part="base"]')
       expect(part).toBeTruthy()
     })
   })

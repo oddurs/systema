@@ -35,7 +35,7 @@ export const styles = css`
   }
 
   /* ── Label ───────────────────────────────────────── */
-  [part='label'] {
+  [part='base'] {
     display: inline-flex;
     align-items: center;
     gap: var(--sys-checkbox-gap);
@@ -46,12 +46,12 @@ export const styles = css`
     user-select: none;
   }
 
-  :host([disabled]) [part='label'] {
+  :host([disabled]) [part='base'] {
     cursor: default;
   }
 
   /* ── Checkbox box ────────────────────────────────── */
-  [part='checkbox'] {
+  [part='control'] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -68,33 +68,33 @@ export const styles = css`
       border-color var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
   }
 
-  [part='checkbox']:hover {
+  [part='control']:hover {
     border-color: var(--sys-color-primary-default);
   }
 
-  [part='checkbox']:focus-visible {
+  [part='control']:focus-visible {
     outline: var(--sys-focus-ring-width, 2px) solid var(--sys-focus-ring-color, var(--sys-color-outline-default));
     outline-offset: var(--sys-focus-ring-offset, 2px);
   }
 
   /* ── Checked state ───────────────────────────────── */
-  :host([checked]) [part='checkbox'] {
+  :host([checked]) [part='control'] {
     background-color: var(--sys-color-primary-default);
     border-color: var(--sys-color-primary-default);
   }
 
-  :host([checked]) [part='checkbox']:hover {
+  :host([checked]) [part='control']:hover {
     background-color: var(--sys-color-primary-hover);
     border-color: var(--sys-color-primary-hover);
   }
 
   /* ── Indeterminate state ─────────────────────────── */
-  :host([indeterminate]) [part='checkbox'] {
+  :host([indeterminate]) [part='control'] {
     background-color: var(--sys-color-primary-default);
     border-color: var(--sys-color-primary-default);
   }
 
-  :host([indeterminate]) [part='checkbox']:hover {
+  :host([indeterminate]) [part='control']:hover {
     background-color: var(--sys-color-primary-hover);
     border-color: var(--sys-color-primary-hover);
   }
@@ -112,31 +112,31 @@ export const styles = css`
 
   /* ── Reduced motion ──────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
-    [part='checkbox'] {
+    [part='control'] {
       transition: none;
     }
   }
 
   /* ── Forced colors (high contrast) ───────────────── */
   @media (forced-colors: active) {
-    [part='checkbox'] {
+    [part='control'] {
       border-color: ButtonBorder;
       background-color: ButtonFace;
       color: ButtonText;
     }
 
-    :host([checked]) [part='checkbox'],
-    :host([indeterminate]) [part='checkbox'] {
+    :host([checked]) [part='control'],
+    :host([indeterminate]) [part='control'] {
       background-color: Highlight;
       border-color: Highlight;
       color: HighlightText;
     }
 
-    :host([disabled]) [part='checkbox'] {
+    :host([disabled]) [part='control'] {
       border-color: GrayText;
     }
 
-    [part='checkbox']:focus-visible {
+    [part='control']:focus-visible {
       outline-color: Highlight;
     }
   }

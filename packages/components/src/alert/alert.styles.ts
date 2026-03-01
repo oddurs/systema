@@ -12,7 +12,7 @@ export const styles = css`
   }
 
   /* ── Base alert ──────────────────────────────────── */
-  [part='alert'] {
+  [part='base'] {
     display: flex;
     align-items: flex-start;
     gap: var(--sys-alert-gap);
@@ -27,28 +27,28 @@ export const styles = css`
   }
 
   /* ── Variant: info ──────────────────────────────── */
-  :host([variant='info']) [part='alert'] {
+  :host([variant='info']) [part='base'] {
     background-color: var(--sys-alert-info-bg, var(--sys-color-info-subtle, oklch(0.95 0.03 255)));
     color: var(--sys-alert-info-text, var(--sys-color-on-info-subtle, oklch(0.35 0.12 255)));
     border-color: var(--sys-alert-info-border, var(--sys-color-info-default, oklch(0.62 0.17 255)));
   }
 
   /* ── Variant: success ───────────────────────────── */
-  :host([variant='success']) [part='alert'] {
+  :host([variant='success']) [part='base'] {
     background-color: var(--sys-alert-success-bg, var(--sys-color-success-subtle, oklch(0.95 0.05 142)));
     color: var(--sys-alert-success-text, var(--sys-color-on-success-subtle, oklch(0.35 0.12 142)));
     border-color: var(--sys-alert-success-border, var(--sys-color-success-default, oklch(0.72 0.19 142)));
   }
 
   /* ── Variant: warning ───────────────────────────── */
-  :host([variant='warning']) [part='alert'] {
+  :host([variant='warning']) [part='base'] {
     background-color: var(--sys-alert-warning-bg, var(--sys-color-warning-subtle, oklch(0.95 0.04 85)));
     color: var(--sys-alert-warning-text, var(--sys-color-on-warning-subtle, oklch(0.35 0.1 85)));
     border-color: var(--sys-alert-warning-border, var(--sys-color-warning-default, oklch(0.8 0.15 85)));
   }
 
   /* ── Variant: error ─────────────────────────────── */
-  :host([variant='error']) [part='alert'] {
+  :host([variant='error']) [part='base'] {
     background-color: var(--sys-alert-error-bg, var(--sys-color-error-subtle, oklch(0.95 0.04 29)));
     color: var(--sys-alert-error-text, var(--sys-color-on-error-subtle, oklch(0.35 0.15 29)));
     border-color: var(--sys-alert-error-border, var(--sys-color-error-default, oklch(0.63 0.26 29)));
@@ -132,14 +132,14 @@ export const styles = css`
 
   /* ── Reduced motion ─────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
-    [part='alert'] {
+    [part='base'] {
       transition: none;
     }
   }
 
   /* ── Forced colors (high contrast) ──────────────── */
   @media (forced-colors: active) {
-    [part='alert'] {
+    [part='base'] {
       border-color: ButtonBorder;
       color: ButtonText;
       background-color: ButtonFace;

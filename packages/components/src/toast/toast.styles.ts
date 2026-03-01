@@ -20,7 +20,7 @@ export const styles = css`
     animation: sys-toast-fade-out var(--sys-duration-normal, 200ms) var(--sys-ease-default, ease) forwards;
   }
 
-  [part='toast'] {
+  [part='base'] {
     display: flex;
     align-items: flex-start;
     gap: var(--sys-toast-gap);
@@ -40,28 +40,28 @@ export const styles = css`
   }
 
   /* -- Variant: info -- */
-  :host([variant='info']) [part='toast'] {
+  :host([variant='info']) [part='base'] {
     background-color: var(--sys-toast-info-bg, var(--sys-color-info-surface, #eff6ff));
     color: var(--sys-toast-info-text, var(--sys-color-info-on-surface, #1e40af));
     border-color: var(--sys-toast-info-border, var(--sys-color-info-border, #bfdbfe));
   }
 
   /* -- Variant: success -- */
-  :host([variant='success']) [part='toast'] {
+  :host([variant='success']) [part='base'] {
     background-color: var(--sys-toast-success-bg, var(--sys-color-success-surface, #f0fdf4));
     color: var(--sys-toast-success-text, var(--sys-color-success-on-surface, #166534));
     border-color: var(--sys-toast-success-border, var(--sys-color-success-border, #bbf7d0));
   }
 
   /* -- Variant: warning -- */
-  :host([variant='warning']) [part='toast'] {
+  :host([variant='warning']) [part='base'] {
     background-color: var(--sys-toast-warning-bg, var(--sys-color-warning-surface, #fffbeb));
     color: var(--sys-toast-warning-text, var(--sys-color-warning-on-surface, #92400e));
     border-color: var(--sys-toast-warning-border, var(--sys-color-warning-border, #fde68a));
   }
 
   /* -- Variant: error -- */
-  :host([variant='error']) [part='toast'] {
+  :host([variant='error']) [part='base'] {
     background-color: var(--sys-toast-error-bg, var(--sys-color-danger-surface, #fef2f2));
     color: var(--sys-toast-error-text, var(--sys-color-danger-on-surface, #991b1b));
     border-color: var(--sys-toast-error-border, var(--sys-color-danger-border, #fecaca));
@@ -160,6 +160,37 @@ export const styles = css`
     }
   }
 
+  /* -- RTL support -- */
+  :host(:dir(rtl)) {
+    animation-name: sys-toast-slide-in-rtl;
+  }
+
+  :host(:dir(rtl)[removing]) {
+    animation-name: sys-toast-fade-out-rtl;
+  }
+
+  @keyframes sys-toast-slide-in-rtl {
+    from {
+      opacity: 0;
+      transform: translateX(-1rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes sys-toast-fade-out-rtl {
+    from {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateX(-1rem);
+    }
+  }
+
   /* -- Reduced motion -- */
   @media (prefers-reduced-motion: reduce) {
     :host {
@@ -183,7 +214,7 @@ export const styles = css`
 
   /* -- Forced colors (high contrast) -- */
   @media (forced-colors: active) {
-    [part='toast'] {
+    [part='base'] {
       border-color: ButtonBorder;
       color: ButtonText;
       background-color: Canvas;

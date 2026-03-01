@@ -10,13 +10,13 @@ export const radioGroupStyles = css`
     pointer-events: none;
   }
 
-  [part='group'] {
+  [part='base'] {
     display: flex;
     flex-direction: row;
     gap: var(--sys-spacing-inline-lg, 1rem);
   }
 
-  :host([orientation='vertical']) [part='group'] {
+  :host([orientation='vertical']) [part='base'] {
     flex-direction: column;
     gap: var(--sys-spacing-stack-sm, 0.5rem);
   }

@@ -32,7 +32,7 @@ describe('sys-progress', () => {
     it('renders with default properties', async () => {
       el = createElement()
       await el.updateComplete
-      const progress = el.shadowRoot!.querySelector('[part="progress"]')
+      const progress = el.shadowRoot!.querySelector('[part="base"]')
       expect(progress).toBeTruthy()
     })
 
@@ -113,21 +113,21 @@ describe('sys-progress', () => {
     it('is indeterminate when no value is set', async () => {
       el = createElement()
       await el.updateComplete
-      const progress = el.shadowRoot!.querySelector('[part="progress"]')
+      const progress = el.shadowRoot!.querySelector('[part="base"]')
       expect(progress!.classList.contains('indeterminate')).toBe(true)
     })
 
     it('is determinate when value is set', async () => {
       el = createElement({ value: '50' })
       await el.updateComplete
-      const progress = el.shadowRoot!.querySelector('[part="progress"]')
+      const progress = el.shadowRoot!.querySelector('[part="base"]')
       expect(progress!.classList.contains('indeterminate')).toBe(false)
     })
 
     it('circular indeterminate has spin animation class', async () => {
       el = createElement({ variant: 'circular' })
       await el.updateComplete
-      const progress = el.shadowRoot!.querySelector('[part="progress"]')
+      const progress = el.shadowRoot!.querySelector('[part="base"]')
       expect(progress!.classList.contains('indeterminate')).toBe(true)
       expect(progress!.classList.contains('circular')).toBe(true)
     })
@@ -253,7 +253,7 @@ describe('sys-progress', () => {
     it('has part="progress"', async () => {
       el = createElement({ value: '50' })
       await el.updateComplete
-      expect(el.shadowRoot!.querySelector('[part="progress"]')).toBeTruthy()
+      expect(el.shadowRoot!.querySelector('[part="base"]')).toBeTruthy()
     })
 
     it('has part="track"', async () => {

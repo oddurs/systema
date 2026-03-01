@@ -96,7 +96,7 @@ export class SysAvatar extends SysBaseElement {
 
     return html`
       <span
-        part="avatar"
+        part="base"
         role="img"
         aria-label=${this.name ?? 'Avatar'}
         style=${bgStyle ?? nothing}

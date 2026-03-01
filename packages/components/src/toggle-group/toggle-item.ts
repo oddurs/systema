@@ -24,7 +24,7 @@ export class SysToggleItem extends SysBaseElement {
   accessor multiple = false
 
   get buttonElement(): HTMLElement | null {
-    return this.shadowRoot?.querySelector('[part="item"]') ?? null
+    return this.shadowRoot?.querySelector('[part="base"]') ?? null
   }
 
   #onClick(): void {
@@ -47,7 +47,7 @@ export class SysToggleItem extends SysBaseElement {
 
     return html`
       <button
-        part="item"
+        part="base"
         role=${ariaAttr.role ?? nothing}
         aria-pressed=${ariaAttr['aria-pressed'] ?? nothing}
         aria-checked=${ariaAttr['aria-checked'] ?? nothing}

@@ -55,7 +55,7 @@ describe('sys-switch', () => {
     it('renders a label part wrapping a slot', async () => {
       el = createElement()
       await el.updateComplete
-      const label = el.shadowRoot!.querySelector('[part="label"]')
+      const label = el.shadowRoot!.querySelector('[part="base"]')
       expect(label).toBeTruthy()
       expect(label!.tagName).toBe('LABEL')
       const slot = label!.querySelector('slot')
@@ -74,7 +74,7 @@ describe('sys-switch', () => {
     it('click toggles checked state', async () => {
       el = createElement()
       await el.updateComplete
-      const switchEl = el.shadowRoot!.querySelector('[part="switch"]') as HTMLElement
+      const switchEl = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       switchEl.click()
       await el.updateComplete
       expect(el.checked).toBe(true)
@@ -83,7 +83,7 @@ describe('sys-switch', () => {
     it('Space key toggles checked state', async () => {
       el = createElement()
       await el.updateComplete
-      const switchEl = el.shadowRoot!.querySelector('[part="switch"]') as HTMLElement
+      const switchEl = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       const event = new KeyboardEvent('keydown', {
         key: ' ',
         bubbles: true,
@@ -97,7 +97,7 @@ describe('sys-switch', () => {
     it('Enter key does NOT toggle checked state', async () => {
       el = createElement()
       await el.updateComplete
-      const switchEl = el.shadowRoot!.querySelector('[part="switch"]') as HTMLElement
+      const switchEl = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       const event = new KeyboardEvent('keydown', {
         key: 'Enter',
         bubbles: true,
@@ -113,7 +113,7 @@ describe('sys-switch', () => {
       await el.updateComplete
       const handler = vi.fn()
       el.addEventListener('sys-change', handler)
-      const switchEl = el.shadowRoot!.querySelector('[part="switch"]') as HTMLElement
+      const switchEl = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       switchEl.click()
       expect(handler).toHaveBeenCalledTimes(1)
       expect(handler.mock.calls[0][0].detail.checked).toBe(true)
@@ -124,7 +124,7 @@ describe('sys-switch', () => {
       await el.updateComplete
       const handler = vi.fn()
       document.addEventListener('sys-change', handler)
-      const switchEl = el.shadowRoot!.querySelector('[part="switch"]') as HTMLElement
+      const switchEl = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       switchEl.click()
       expect(handler).toHaveBeenCalledTimes(1)
       const event = handler.mock.calls[0][0] as CustomEvent
@@ -136,7 +136,7 @@ describe('sys-switch', () => {
     it('toggles back to unchecked on second click', async () => {
       el = createElement()
       await el.updateComplete
-      const switchEl = el.shadowRoot!.querySelector('[part="switch"]') as HTMLElement
+      const switchEl = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       switchEl.click()
       await el.updateComplete
       expect(el.checked).toBe(true)
@@ -176,7 +176,7 @@ describe('sys-switch', () => {
     it('does not toggle when disabled', async () => {
       el = createElement({ disabled: true })
       await el.updateComplete
-      const switchEl = el.shadowRoot!.querySelector('[part="switch"]') as HTMLElement
+      const switchEl = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       switchEl.click()
       await el.updateComplete
       expect(el.checked).toBe(false)
@@ -185,7 +185,7 @@ describe('sys-switch', () => {
     it('does not toggle via Space when disabled', async () => {
       el = createElement({ disabled: true })
       await el.updateComplete
-      const switchEl = el.shadowRoot!.querySelector('[part="switch"]') as HTMLElement
+      const switchEl = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       switchEl.dispatchEvent(
         new KeyboardEvent('keydown', { key: ' ', bubbles: true, composed: true }),
       )
@@ -198,7 +198,7 @@ describe('sys-switch', () => {
       await el.updateComplete
       const handler = vi.fn()
       el.addEventListener('sys-change', handler)
-      const switchEl = el.shadowRoot!.querySelector('[part="switch"]') as HTMLElement
+      const switchEl = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       switchEl.click()
       expect(handler).not.toHaveBeenCalled()
     })
@@ -213,7 +213,7 @@ describe('sys-switch', () => {
     it('sets tabindex=-1 on switch when disabled', async () => {
       el = createElement({ disabled: true })
       await el.updateComplete
-      const switchEl = el.shadowRoot!.querySelector('[part="switch"]')
+      const switchEl = el.shadowRoot!.querySelector('[part="control"]')
       expect(switchEl!.getAttribute('tabindex')).toBe('-1')
     })
   })
@@ -237,7 +237,7 @@ describe('sys-switch', () => {
     it('updates when toggled', async () => {
       el = createElement()
       await el.updateComplete
-      const switchEl = el.shadowRoot!.querySelector('[part="switch"]') as HTMLElement
+      const switchEl = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       switchEl.click()
       await el.updateComplete
       expect(
@@ -306,7 +306,7 @@ describe('sys-switch', () => {
       form.appendChild(el)
       await el.updateComplete
       // Toggle on
-      const switchEl = el.shadowRoot!.querySelector('[part="switch"]') as HTMLElement
+      const switchEl = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       switchEl.click()
       await el.updateComplete
       expect(el.checked).toBe(true)
@@ -383,10 +383,10 @@ describe('sys-switch', () => {
 
   // ── Shadow DOM parts ──────────────────────────────
   describe('parts', () => {
-    it('has part="switch"', async () => {
+    it('has part="control"', async () => {
       el = createElement()
       await el.updateComplete
-      expect(el.shadowRoot!.querySelector('[part="switch"]')).toBeTruthy()
+      expect(el.shadowRoot!.querySelector('[part="control"]')).toBeTruthy()
     })
 
     it('has part="track"', async () => {
@@ -401,10 +401,10 @@ describe('sys-switch', () => {
       expect(el.shadowRoot!.querySelector('[part="thumb"]')).toBeTruthy()
     })
 
-    it('has part="label"', async () => {
+    it('has part="base"', async () => {
       el = createElement()
       await el.updateComplete
-      expect(el.shadowRoot!.querySelector('[part="label"]')).toBeTruthy()
+      expect(el.shadowRoot!.querySelector('[part="base"]')).toBeTruthy()
     })
   })
 
@@ -413,7 +413,7 @@ describe('sys-switch', () => {
     it('switch span has tabindex=0 when enabled', async () => {
       el = createElement()
       await el.updateComplete
-      const switchEl = el.shadowRoot!.querySelector('[part="switch"]')
+      const switchEl = el.shadowRoot!.querySelector('[part="control"]')
       expect(switchEl!.getAttribute('tabindex')).toBe('0')
     })
 
@@ -430,7 +430,7 @@ describe('sys-switch', () => {
     it('Space key preventDefault is called', async () => {
       el = createElement()
       await el.updateComplete
-      const switchEl = el.shadowRoot!.querySelector('[part="switch"]') as HTMLElement
+      const switchEl = el.shadowRoot!.querySelector('[part="control"]') as HTMLElement
       const event = new KeyboardEvent('keydown', {
         key: ' ',
         bubbles: true,

@@ -60,7 +60,7 @@ describe('sys-pagination', () => {
     it('renders with default properties', async () => {
       el = createElement()
       await el.updateComplete
-      const nav = el.shadowRoot!.querySelector('[part="nav"]')
+      const nav = el.shadowRoot!.querySelector('[part="base"]')
       expect(nav).toBeTruthy()
     })
 
@@ -407,7 +407,7 @@ describe('sys-pagination', () => {
     it('has part="nav"', async () => {
       el = createElement({ 'total-pages': '5' })
       await el.updateComplete
-      expect(el.shadowRoot!.querySelector('[part="nav"]')).toBeTruthy()
+      expect(el.shadowRoot!.querySelector('[part="base"]')).toBeTruthy()
     })
 
     it('has part="page-button"', async () => {

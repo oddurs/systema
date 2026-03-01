@@ -49,7 +49,7 @@ export const styles = css`
   }
 
   /* ── Avatar container ─────────────────────────────── */
-  [part='avatar'] {
+  [part='base'] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -126,7 +126,7 @@ export const styles = css`
 
   /* ── Forced colors (high contrast) ───────────────── */
   @media (forced-colors: active) {
-    [part='avatar'] {
+    [part='base'] {
       border: 1px solid CanvasText;
     }
 

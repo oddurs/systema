@@ -10,7 +10,7 @@ export const toggleItemStyles = css`
     pointer-events: none;
   }
 
-  [part='item'] {
+  [part='base'] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -33,71 +33,71 @@ export const toggleItemStyles = css`
       color var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
   }
 
-  [part='item']:focus-visible {
+  [part='base']:focus-visible {
     outline: var(--sys-focus-ring-width, 2px) solid
       var(--sys-focus-ring-color, var(--sys-color-outline-default));
     outline-offset: var(--sys-focus-ring-offset, 2px);
     z-index: 1;
   }
 
-  :host([selected]) [part='item'] {
+  :host([selected]) [part='base'] {
     background: var(--sys-color-primary-default);
     border-color: var(--sys-color-primary-default);
     color: var(--sys-color-on-primary-default, #fff);
   }
 
-  [part='item']:hover:not(:disabled) {
+  [part='base']:hover:not(:disabled) {
     background: var(--sys-color-surface-hover, var(--prim-color-gray-100));
   }
 
-  :host([selected]) [part='item']:hover:not(:disabled) {
+  :host([selected]) [part='base']:hover:not(:disabled) {
     background: var(--sys-color-primary-hover);
   }
 
-  [part='item']:disabled {
+  [part='base']:disabled {
     cursor: default;
   }
 
   /* Collapse borders between adjacent items — handled via group styles */
-  :host(:not(:first-child)) [part='item'] {
+  :host(:not(:first-child)) [part='base'] {
     margin-inline-start: calc(-1 * var(--sys-border-width-default, 1px));
   }
 
-  :host(:first-child) [part='item'] {
+  :host(:first-child) [part='base'] {
     border-start-start-radius: var(--sys-radius-md, 0.375rem);
     border-end-start-radius: var(--sys-radius-md, 0.375rem);
   }
 
-  :host(:last-child) [part='item'] {
+  :host(:last-child) [part='base'] {
     border-start-end-radius: var(--sys-radius-md, 0.375rem);
     border-end-end-radius: var(--sys-radius-md, 0.375rem);
   }
 
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
-    [part='item'] {
+    [part='base'] {
       transition: none;
     }
   }
 
   /* Forced colors (high contrast) */
   @media (forced-colors: active) {
-    [part='item'] {
+    [part='base'] {
       border-color: ButtonBorder;
     }
 
-    :host([selected]) [part='item'] {
+    :host([selected]) [part='base'] {
       background: Highlight;
       border-color: Highlight;
       color: HighlightText;
     }
 
-    :host([disabled]) [part='item'] {
+    :host([disabled]) [part='base'] {
       border-color: GrayText;
       color: GrayText;
     }
 
-    [part='item']:focus-visible {
+    [part='base']:focus-visible {
       outline-color: Highlight;
     }
   }

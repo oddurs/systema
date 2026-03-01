@@ -11,7 +11,7 @@ export class SysMenuGroup extends SysBaseElement {
       display: block;
     }
 
-    [part='group'] {
+    [part='base'] {
       display: flex;
       flex-direction: column;
     }
@@ -42,7 +42,7 @@ export class SysMenuGroup extends SysBaseElement {
     const labelId = `group-label-${Math.random().toString(36).slice(2, 9)}`
 
     return html`
-      <div part="group" role="group" aria-labelledby=${this.label ? labelId : ''}>
+      <div part="base" role="group" aria-labelledby=${this.label ? labelId : ''}>
         ${this.label
           ? html`<span part="group-label" id=${labelId}>${this.label}</span>`
           : ''}

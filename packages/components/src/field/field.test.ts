@@ -40,7 +40,7 @@ describe('sys-field', () => {
     it('renders with default properties', async () => {
       el = createElement()
       await el.updateComplete
-      const field = el.shadowRoot!.querySelector('[part="field"]')
+      const field = el.shadowRoot!.querySelector('[part="base"]')
       expect(field).toBeTruthy()
     })
 
@@ -180,7 +180,7 @@ describe('sys-field', () => {
       el = createElement()
       await el.updateComplete
       expect(el.labelPosition).toBe('top')
-      const field = el.shadowRoot!.querySelector('[part="field"]')
+      const field = el.shadowRoot!.querySelector('[part="base"]')
       expect(field!.classList.contains('top')).toBe(true)
     })
 
@@ -188,7 +188,7 @@ describe('sys-field', () => {
       el = createElement({ 'label-position': 'start' })
       await el.updateComplete
       expect(el.labelPosition).toBe('start')
-      const field = el.shadowRoot!.querySelector('[part="field"]')
+      const field = el.shadowRoot!.querySelector('[part="base"]')
       expect(field!.classList.contains('start')).toBe(true)
     })
 
@@ -395,10 +395,10 @@ describe('sys-field', () => {
 
   // ── Parts ─────────────────────────────────────────
   describe('parts', () => {
-    it('has part="field" on outer container', async () => {
+    it('has part="base" on outer container', async () => {
       el = createElement()
       await el.updateComplete
-      expect(el.shadowRoot!.querySelector('[part="field"]')).toBeTruthy()
+      expect(el.shadowRoot!.querySelector('[part="base"]')).toBeTruthy()
     })
 
     it('has part="label" on label element', async () => {

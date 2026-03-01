@@ -32,7 +32,7 @@ describe('sys-separator', () => {
     it('renders with default properties', async () => {
       el = createElement()
       await el.updateComplete
-      const inner = el.shadowRoot!.querySelector('[part="separator"]')
+      const inner = el.shadowRoot!.querySelector('[part="base"]')
       expect(inner).toBeTruthy()
     })
 
@@ -71,35 +71,35 @@ describe('sys-separator', () => {
     it('has role=separator by default', async () => {
       el = createElement()
       await el.updateComplete
-      const inner = el.shadowRoot!.querySelector('[part="separator"]')
+      const inner = el.shadowRoot!.querySelector('[part="base"]')
       expect(inner!.getAttribute('role')).toBe('separator')
     })
 
     it('has aria-orientation=horizontal by default', async () => {
       el = createElement()
       await el.updateComplete
-      const inner = el.shadowRoot!.querySelector('[part="separator"]')
+      const inner = el.shadowRoot!.querySelector('[part="base"]')
       expect(inner!.getAttribute('aria-orientation')).toBe('horizontal')
     })
 
     it('has aria-orientation=vertical when vertical', async () => {
       el = createElement({ orientation: 'vertical' })
       await el.updateComplete
-      const inner = el.shadowRoot!.querySelector('[part="separator"]')
+      const inner = el.shadowRoot!.querySelector('[part="base"]')
       expect(inner!.getAttribute('aria-orientation')).toBe('vertical')
     })
 
     it('has role=none when decorative', async () => {
       el = createElement({ decorative: true })
       await el.updateComplete
-      const inner = el.shadowRoot!.querySelector('[part="separator"]')
+      const inner = el.shadowRoot!.querySelector('[part="base"]')
       expect(inner!.getAttribute('role')).toBe('none')
     })
 
     it('does not have aria-orientation when decorative', async () => {
       el = createElement({ decorative: true })
       await el.updateComplete
-      const inner = el.shadowRoot!.querySelector('[part="separator"]')
+      const inner = el.shadowRoot!.querySelector('[part="base"]')
       expect(inner!.hasAttribute('aria-orientation')).toBe(false)
     })
   })
@@ -136,7 +136,7 @@ describe('sys-separator', () => {
     it('has part="separator"', async () => {
       el = createElement()
       await el.updateComplete
-      const inner = el.shadowRoot!.querySelector('[part="separator"]')
+      const inner = el.shadowRoot!.querySelector('[part="base"]')
       expect(inner).toBeTruthy()
     })
 

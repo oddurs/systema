@@ -32,7 +32,7 @@ describe('sys-alert', () => {
     it('renders with default properties', async () => {
       el = createElement()
       await el.updateComplete
-      const alert = el.shadowRoot!.querySelector('[part="alert"]')
+      const alert = el.shadowRoot!.querySelector('[part="base"]')
       expect(alert).toBeTruthy()
     })
 
@@ -108,40 +108,40 @@ describe('sys-alert', () => {
     it('info variant has role=status', async () => {
       el = createElement({ variant: 'info' })
       await el.updateComplete
-      const alert = el.shadowRoot!.querySelector('[part="alert"]')
+      const alert = el.shadowRoot!.querySelector('[part="base"]')
       expect(alert!.getAttribute('role')).toBe('status')
     })
 
     it('success variant has role=status', async () => {
       el = createElement({ variant: 'success' })
       await el.updateComplete
-      const alert = el.shadowRoot!.querySelector('[part="alert"]')
+      const alert = el.shadowRoot!.querySelector('[part="base"]')
       expect(alert!.getAttribute('role')).toBe('status')
     })
 
     it('warning variant has role=alert', async () => {
       el = createElement({ variant: 'warning' })
       await el.updateComplete
-      const alert = el.shadowRoot!.querySelector('[part="alert"]')
+      const alert = el.shadowRoot!.querySelector('[part="base"]')
       expect(alert!.getAttribute('role')).toBe('alert')
     })
 
     it('error variant has role=alert', async () => {
       el = createElement({ variant: 'error' })
       await el.updateComplete
-      const alert = el.shadowRoot!.querySelector('[part="alert"]')
+      const alert = el.shadowRoot!.querySelector('[part="base"]')
       expect(alert!.getAttribute('role')).toBe('alert')
     })
 
     it('role updates when variant changes', async () => {
       el = createElement({ variant: 'info' })
       await el.updateComplete
-      let alert = el.shadowRoot!.querySelector('[part="alert"]')
+      let alert = el.shadowRoot!.querySelector('[part="base"]')
       expect(alert!.getAttribute('role')).toBe('status')
 
       el.variant = 'error'
       await el.updateComplete
-      alert = el.shadowRoot!.querySelector('[part="alert"]')
+      alert = el.shadowRoot!.querySelector('[part="base"]')
       expect(alert!.getAttribute('role')).toBe('alert')
     })
   })
@@ -248,7 +248,7 @@ describe('sys-alert', () => {
     it('has part="alert"', async () => {
       el = createElement()
       await el.updateComplete
-      const alert = el.shadowRoot!.querySelector('[part="alert"]')
+      const alert = el.shadowRoot!.querySelector('[part="base"]')
       expect(alert).toBeTruthy()
     })
 

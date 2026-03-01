@@ -5,7 +5,7 @@ export const visuallyHiddenStyles = css`
     display: inline;
   }
 
-  [part='container'] {
+  [part='base'] {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -17,7 +17,7 @@ export const visuallyHiddenStyles = css`
     border-width: 0;
   }
 
-  :host([focusable]) [part='container']:focus-within {
+  :host([focusable]) [part='base']:focus-within {
     position: static;
     width: auto;
     height: auto;

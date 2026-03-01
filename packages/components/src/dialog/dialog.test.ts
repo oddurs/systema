@@ -61,7 +61,7 @@ describe('sys-dialog', () => {
     it('renders with default properties', async () => {
       el = createElement()
       await el.updateComplete
-      const dialog = el.shadowRoot!.querySelector('[part="dialog"]')
+      const dialog = el.shadowRoot!.querySelector('[part="base"]')
       expect(dialog).toBeTruthy()
       expect(dialog!.tagName).toBe('DIALOG')
     })
@@ -643,7 +643,7 @@ describe('sys-dialog', () => {
     it('exposes dialog part', async () => {
       el = createElement()
       await el.updateComplete
-      expect(el.shadowRoot!.querySelector('[part="dialog"]')).toBeTruthy()
+      expect(el.shadowRoot!.querySelector('[part="base"]')).toBeTruthy()
     })
 
     it('exposes header part', async () => {

@@ -5,7 +5,7 @@ export const tabsStyles = css`
     display: block;
   }
 
-  [part='tablist'] {
+  [part='base'] {
     display: flex;
     position: relative;
     overflow-x: auto;
@@ -14,7 +14,7 @@ export const tabsStyles = css`
       var(--sys-color-border-default, var(--prim-color-gray-200));
   }
 
-  :host([orientation='vertical']) [part='tablist'] {
+  :host([orientation='vertical']) [part='base'] {
     flex-direction: column;
     overflow-x: visible;
     overflow-y: auto;
@@ -24,25 +24,25 @@ export const tabsStyles = css`
   }
 
   /* Hide scrollbar but keep scroll functionality */
-  [part='tablist']::-webkit-scrollbar {
+  [part='base']::-webkit-scrollbar {
     block-size: 4px;
   }
 
-  [part='tablist']::-webkit-scrollbar-thumb {
+  [part='base']::-webkit-scrollbar-thumb {
     background: var(--sys-color-border-default, var(--prim-color-gray-300));
     border-radius: var(--sys-radius-full, 9999px);
   }
 
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
-    [part='tablist'] {
+    [part='base'] {
       scroll-behavior: auto;
     }
   }
 
   /* Forced colors (high contrast) */
   @media (forced-colors: active) {
-    [part='tablist'] {
+    [part='base'] {
       border-color: CanvasText;
     }
   }

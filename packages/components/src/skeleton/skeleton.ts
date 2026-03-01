@@ -67,10 +67,10 @@ export class SysSkeleton extends SysBaseElement {
       for (let i = 0; i < this.lines; i++) {
         items.push(html`<span class="skeleton-line"></span>`)
       }
-      return html`<div part="skeleton" class="skeleton-lines">${items}</div>`
+      return html`<div part="base" class="skeleton-lines">${items}</div>`
     }
 
-    return html`<div part="skeleton"></div>`
+    return html`<div part="base"></div>`
   }
 }
 

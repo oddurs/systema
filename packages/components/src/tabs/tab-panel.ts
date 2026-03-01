@@ -12,7 +12,7 @@ export class SysTabPanel extends SysBaseElement {
 
   override render() {
     return html`
-      <div part="panel" role="tabpanel">
+      <div part="base" role="tabpanel">
         <slot></slot>
       </div>
     `

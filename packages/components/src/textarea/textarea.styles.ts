@@ -38,7 +38,7 @@ export const styles = css`
   }
 
   /* ── Wrapper ─────────────────────────────────────── */
-  [part='wrapper'] {
+  [part='base'] {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -50,30 +50,30 @@ export const styles = css`
       box-shadow var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
   }
 
-  [part='wrapper']:focus-within {
+  [part='base']:focus-within {
     border-color: var(--sys-color-focus-default, var(--sys-color-outline-default));
     outline: var(--sys-focus-ring-width, 2px) solid var(--sys-focus-ring-color, var(--sys-color-outline-default));
     outline-offset: var(--sys-focus-ring-offset, 2px);
   }
 
   /* ── Error state ─────────────────────────────────── */
-  :host([data-invalid]) [part='wrapper'] {
+  :host([data-invalid]) [part='base'] {
     border-color: var(--sys-color-danger-default);
   }
 
-  :host([data-invalid]) [part='wrapper']:focus-within {
+  :host([data-invalid]) [part='base']:focus-within {
     outline-color: var(--sys-color-danger-default);
   }
 
   /* ── Readonly state ──────────────────────────────── */
-  :host([readonly]) [part='wrapper'] {
+  :host([readonly]) [part='base'] {
     background-color: var(--sys-color-surface-default);
   }
 
   /* ── Textarea ────────────────────────────────────── */
   [part='textarea'] {
     display: block;
-    width: 100%;
+    inline-size: 100%;
     padding-inline: var(--sys-textarea-padding-x);
     padding-block: var(--sys-textarea-padding-y);
     border: none;
@@ -96,8 +96,8 @@ export const styles = css`
   /* ── Counter ─────────────────────────────────────── */
   [part='counter'] {
     position: absolute;
-    bottom: var(--sys-spacing-inset-xs, 0.25rem);
-    right: var(--sys-spacing-inline-sm, 0.25rem);
+    inset-block-end: var(--sys-spacing-inset-xs, 0.25rem);
+    inset-inline-end: var(--sys-spacing-inline-sm, 0.25rem);
     font-size: var(--prim-font-size-xs, 0.64rem);
     color: var(--sys-color-on-surface-muted);
     pointer-events: none;
@@ -106,18 +106,18 @@ export const styles = css`
 
   /* ── Reduced motion ──────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
-    [part='wrapper'] {
+    [part='base'] {
       transition: none;
     }
   }
 
   /* ── Forced colors (high contrast) ───────────────── */
   @media (forced-colors: active) {
-    [part='wrapper'] {
+    [part='base'] {
       border-color: ButtonBorder;
     }
 
-    [part='wrapper']:focus-within {
+    [part='base']:focus-within {
       outline-color: Highlight;
     }
 

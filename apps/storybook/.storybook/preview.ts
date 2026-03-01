@@ -18,14 +18,29 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
+    direction: {
+      description: 'Text direction',
+      toolbar: {
+        title: 'Direction',
+        icon: 'transfer',
+        items: [
+          { value: 'ltr', title: 'LTR' },
+          { value: 'rtl', title: 'RTL' },
+        ],
+        dynamicTitle: true,
+      },
+    },
   },
   initialGlobals: {
     theme: 'light',
+    direction: 'ltr',
   },
   decorators: [
     (story, context) => {
       const theme = context.globals.theme || 'light'
+      const dir = context.globals.direction || 'ltr'
       document.documentElement.setAttribute('data-theme', theme)
+      document.documentElement.setAttribute('dir', dir)
       return story()
     },
   ],

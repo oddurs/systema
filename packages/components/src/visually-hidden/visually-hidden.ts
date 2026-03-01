@@ -27,7 +27,7 @@ export class SysVisuallyHidden extends SysBaseElement {
   accessor focusable = false
 
   override render() {
-    return html`<span part="container"><slot></slot></span>`
+    return html`<span part="base"><slot></slot></span>`
   }
 }
 

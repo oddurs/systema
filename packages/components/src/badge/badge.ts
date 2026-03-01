@@ -57,7 +57,7 @@ export class SysBadge extends SizeMixin(SysBaseElement) {
 
     return html`
       <span
-        part="badge"
+        part="base"
         role=${this.#needsAriaLabel ? 'status' : nothing}
         aria-label=${this.getAttribute('aria-label') || nothing}
       >

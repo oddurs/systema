@@ -32,7 +32,7 @@ describe('sys-textarea', () => {
     it('renders with default properties', async () => {
       el = createElement()
       await el.updateComplete
-      const wrapper = el.shadowRoot!.querySelector('[part="wrapper"]')
+      const wrapper = el.shadowRoot!.querySelector('[part="base"]')
       const textarea = el.shadowRoot!.querySelector('[part="textarea"]')
       expect(wrapper).toBeTruthy()
       expect(textarea).toBeTruthy()
@@ -413,7 +413,7 @@ describe('sys-textarea', () => {
     it('has part attributes for styling hooks', async () => {
       el = createElement()
       await el.updateComplete
-      expect(el.shadowRoot!.querySelector('[part="wrapper"]')).toBeTruthy()
+      expect(el.shadowRoot!.querySelector('[part="base"]')).toBeTruthy()
       expect(el.shadowRoot!.querySelector('[part="textarea"]')).toBeTruthy()
     })
 

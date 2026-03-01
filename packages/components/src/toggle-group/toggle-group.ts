@@ -181,7 +181,7 @@ export class SysToggleGroup extends DisabledMixin(SysBaseElement) {
   override render() {
     return html`
       <div
-        part="group"
+        part="base"
         role="group"
         aria-orientation=${this.orientation}
       >

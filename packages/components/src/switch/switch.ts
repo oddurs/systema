@@ -73,9 +73,9 @@ export class SysSwitch extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
 
   override render() {
     return html`
-      <label part="label">
+      <label part="base">
         <span
-          part="switch"
+          part="control"
           role="switch"
           tabindex=${this.disabled ? -1 : 0}
           aria-checked=${String(this.checked)}

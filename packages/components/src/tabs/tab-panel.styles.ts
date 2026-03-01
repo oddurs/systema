@@ -9,7 +9,7 @@ export const tabPanelStyles = css`
     display: none;
   }
 
-  [part='panel'] {
+  [part='base'] {
     padding-block: var(--sys-tabs-panel-padding-y, 0.75rem);
     padding-inline: var(--sys-tabs-panel-padding-x, 0);
   }

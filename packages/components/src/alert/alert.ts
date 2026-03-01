@@ -38,7 +38,7 @@ export class SysAlert extends SysBaseElement {
     const defaultIcon = icons[this.variant]
 
     return html`
-      <div part="alert" role=${this.#ariaRole}>
+      <div part="base" role=${this.#ariaRole}>
         <span part="icon">
           <slot name="icon">${defaultIcon}</slot>
         </span>

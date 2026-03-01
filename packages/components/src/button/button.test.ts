@@ -32,7 +32,7 @@ describe('sys-button', () => {
     it('renders with default properties', async () => {
       el = createElement()
       await el.updateComplete
-      const inner = el.shadowRoot!.querySelector('[part="button"]')
+      const inner = el.shadowRoot!.querySelector('[part="base"]')
       expect(inner).toBeTruthy()
       expect(inner!.tagName).toBe('BUTTON')
     })
@@ -274,8 +274,8 @@ describe('sys-button', () => {
     it('renders icon-start and icon-end parts', async () => {
       el = createElement()
       await el.updateComplete
-      const iconStartPart = el.shadowRoot!.querySelector('[part="icon-start"]')
-      const iconEndPart = el.shadowRoot!.querySelector('[part="icon-end"]')
+      const iconStartPart = el.shadowRoot!.querySelector('[part="prefix"]')
+      const iconEndPart = el.shadowRoot!.querySelector('[part="suffix"]')
       expect(iconStartPart).toBeTruthy()
       expect(iconEndPart).toBeTruthy()
     })
@@ -404,7 +404,7 @@ describe('sys-button', () => {
     it('renders <a> when href is set', async () => {
       el = createElement({ href: 'https://example.com' })
       await el.updateComplete
-      const inner = el.shadowRoot!.querySelector('[part="button"]')
+      const inner = el.shadowRoot!.querySelector('[part="base"]')
       expect(inner!.tagName).toBe('A')
     })
 
@@ -435,7 +435,7 @@ describe('sys-button', () => {
     it('renders <button> when href is not set', async () => {
       el = createElement()
       await el.updateComplete
-      const inner = el.shadowRoot!.querySelector('[part="button"]')
+      const inner = el.shadowRoot!.querySelector('[part="base"]')
       expect(inner!.tagName).toBe('BUTTON')
     })
 
@@ -542,7 +542,7 @@ describe('sys-button', () => {
       el = createElement()
       el.pressed = false
       await el.updateComplete
-      const inner = el.shadowRoot!.querySelector('[part="button"]')
+      const inner = el.shadowRoot!.querySelector('[part="base"]')
       expect(inner!.getAttribute('aria-pressed')).toBe('false')
     })
 
@@ -552,14 +552,14 @@ describe('sys-button', () => {
       await el.updateComplete
       el.click()
       await el.updateComplete
-      const inner = el.shadowRoot!.querySelector('[part="button"]')
+      const inner = el.shadowRoot!.querySelector('[part="base"]')
       expect(inner!.getAttribute('aria-pressed')).toBe('true')
     })
 
     it('does not have aria-pressed when pressed is undefined', async () => {
       el = createElement()
       await el.updateComplete
-      const inner = el.shadowRoot!.querySelector('[part="button"]')
+      const inner = el.shadowRoot!.querySelector('[part="base"]')
       expect(inner!.hasAttribute('aria-pressed')).toBe(false)
     })
 
@@ -567,14 +567,14 @@ describe('sys-button', () => {
       el = createElement()
       el.expanded = true
       await el.updateComplete
-      const inner = el.shadowRoot!.querySelector('[part="button"]')
+      const inner = el.shadowRoot!.querySelector('[part="base"]')
       expect(inner!.getAttribute('aria-expanded')).toBe('true')
     })
 
     it('does not have aria-expanded when expanded is undefined', async () => {
       el = createElement()
       await el.updateComplete
-      const inner = el.shadowRoot!.querySelector('[part="button"]')
+      const inner = el.shadowRoot!.querySelector('[part="base"]')
       expect(inner!.hasAttribute('aria-expanded')).toBe(false)
     })
 
@@ -582,7 +582,7 @@ describe('sys-button', () => {
       el = createElement()
       el.controls = 'panel-1'
       await el.updateComplete
-      const inner = el.shadowRoot!.querySelector('[part="button"]')
+      const inner = el.shadowRoot!.querySelector('[part="base"]')
       expect(inner!.getAttribute('aria-controls')).toBe('panel-1')
     })
 
@@ -609,10 +609,10 @@ describe('sys-button', () => {
 
   // ── Shadow DOM parts ──────────────────────────────
   describe('parts', () => {
-    it('inner element has part="button"', async () => {
+    it('inner element has part="base"', async () => {
       el = createElement()
       await el.updateComplete
-      const inner = el.shadowRoot!.querySelector('[part="button"]')
+      const inner = el.shadowRoot!.querySelector('[part="base"]')
       expect(inner).toBeTruthy()
     })
 
@@ -630,17 +630,17 @@ describe('sys-button', () => {
       expect(spinner).toBeTruthy()
     })
 
-    it('icon-start has part="icon-start"', async () => {
+    it('icon-start has part="prefix"', async () => {
       el = createElement()
       await el.updateComplete
-      const iconStart = el.shadowRoot!.querySelector('[part="icon-start"]')
+      const iconStart = el.shadowRoot!.querySelector('[part="prefix"]')
       expect(iconStart).toBeTruthy()
     })
 
-    it('icon-end has part="icon-end"', async () => {
+    it('icon-end has part="suffix"', async () => {
       el = createElement()
       await el.updateComplete
-      const iconEnd = el.shadowRoot!.querySelector('[part="icon-end"]')
+      const iconEnd = el.shadowRoot!.querySelector('[part="suffix"]')
       expect(iconEnd).toBeTruthy()
     })
   })
