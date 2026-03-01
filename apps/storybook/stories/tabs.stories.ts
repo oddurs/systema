@@ -221,6 +221,43 @@ export const WithIcons: Story = {
   `,
 }
 
+export const ScrollOverflow: Story = {
+  render: () => html`
+    <div style="max-width: 500px;">
+      <p style="margin: 0 0 1rem; font-size: 0.875rem; color: gray;">
+        This container is narrower than the total tab width. Scroll arrows appear to navigate.
+      </p>
+      <sys-tabs>
+        <sys-tab slot="tab">Dashboard</sys-tab>
+        <sys-tab slot="tab">Users</sys-tab>
+        <sys-tab slot="tab">Products</sys-tab>
+        <sys-tab slot="tab">Orders</sys-tab>
+        <sys-tab slot="tab">Inventory</sys-tab>
+        <sys-tab slot="tab">Analytics</sys-tab>
+        <sys-tab slot="tab">Reports</sys-tab>
+        <sys-tab slot="tab">Settings</sys-tab>
+        <sys-tab slot="tab">Audit Log</sys-tab>
+        <sys-tab slot="tab">Integrations</sys-tab>
+        <sys-tab slot="tab">Billing</sys-tab>
+        <sys-tab slot="tab">Support</sys-tab>
+
+        <sys-tab-panel><p>Dashboard content</p></sys-tab-panel>
+        <sys-tab-panel><p>Users content</p></sys-tab-panel>
+        <sys-tab-panel><p>Products content</p></sys-tab-panel>
+        <sys-tab-panel><p>Orders content</p></sys-tab-panel>
+        <sys-tab-panel><p>Inventory content</p></sys-tab-panel>
+        <sys-tab-panel><p>Analytics content</p></sys-tab-panel>
+        <sys-tab-panel><p>Reports content</p></sys-tab-panel>
+        <sys-tab-panel><p>Settings content</p></sys-tab-panel>
+        <sys-tab-panel><p>Audit Log content</p></sys-tab-panel>
+        <sys-tab-panel><p>Integrations content</p></sys-tab-panel>
+        <sys-tab-panel><p>Billing content</p></sys-tab-panel>
+        <sys-tab-panel><p>Support content</p></sys-tab-panel>
+      </sys-tabs>
+    </div>
+  `,
+}
+
 export const WithContent: Story = {
   render: () => html`
     <sys-tabs>

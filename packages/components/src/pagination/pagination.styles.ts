@@ -41,7 +41,7 @@ export const styles = css`
   }
 
   button:hover:not(:disabled) {
-    background: var(--sys-pagination-hover-bg);
+    background: var(--sys-pagination-hover-bg, color-mix(in oklch, var(--sys-color-on-surface-default, CanvasText), transparent 90%));
   }
 
   button:focus-visible {

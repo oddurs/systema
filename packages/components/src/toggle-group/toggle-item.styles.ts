@@ -50,11 +50,11 @@ export const toggleItemStyles = css`
   }
 
   [part='base']:hover:not(:disabled) {
-    background: var(--sys-color-surface-hover, var(--prim-color-gray-100));
+    background: color-mix(in oklch, var(--sys-color-on-surface-default), transparent 94%);
   }
 
   :host([selected]) [part='base']:hover:not(:disabled) {
-    background: var(--sys-color-primary-hover);
+    background: color-mix(in oklch, var(--sys-color-primary-default), black 10%);
   }
 
   /* Pressed scale feedback */

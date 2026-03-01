@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysBadge } from './badge.js'
 
 function createElement(
@@ -451,6 +452,16 @@ describe('sys-badge', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('prefers-reduced-motion')
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks', async () => {
+      el = createElement({ variant: 'primary' })
+      el.textContent = '5'
+      await el.updateComplete
+      await checkAccessibility(el)
     })
   })
 })

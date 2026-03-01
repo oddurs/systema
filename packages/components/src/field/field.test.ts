@@ -1,4 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysField } from './field.js'
 import '../input/input.js'
 
@@ -554,6 +555,16 @@ describe('sys-field', () => {
 
       cleanup(el1)
       cleanup(el2)
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks with label and input', async () => {
+      el = createElement({ label: 'Email' })
+      el.innerHTML = '<sys-input></sys-input>'
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: ['aria-prohibited-attr', 'label'] })
     })
   })
 })

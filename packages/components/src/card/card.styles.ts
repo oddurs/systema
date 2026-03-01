@@ -98,7 +98,7 @@ export const styles = css`
   }
 
   :host([variant='outlined']) .card--interactive:hover {
-    border-color: var(--sys-color-primary-default, #0066cc);
+    border-color: color-mix(in oklch, var(--sys-color-primary-default, oklch(0.55 0.15 250)), transparent 30%);
     box-shadow: none;
     transform: translateY(var(--sys-card-hover-translate));
   }

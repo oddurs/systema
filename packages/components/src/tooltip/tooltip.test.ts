@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysTooltip, _resetWarmupState } from './tooltip.js'
 
 // ── Mock Popover API for jsdom ──────────────────────
@@ -977,6 +978,15 @@ describe('sys-tooltip', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('--sys-tooltip-max-width')
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks with content', async () => {
+      el = createElement({ content: 'Helpful tip' })
+      await el.updateComplete
+      await checkAccessibility(el)
     })
   })
 })

@@ -154,3 +154,22 @@ export const WithField: Story = {
     </sys-field>
   `,
 }
+
+export const CharacterCountThresholds: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1.5rem; max-width: 400px;">
+      <div>
+        <p style="margin: 0 0 0.25rem; font-size: 0.8rem; color: gray;">Approaching limit (warning)</p>
+        <sys-textarea show-count maxlength=${100} value="This text is getting close to the character limit and should show a warning indicator as it approaches"></sys-textarea>
+      </div>
+      <div>
+        <p style="margin: 0 0 0.25rem; font-size: 0.8rem; color: gray;">At limit (error)</p>
+        <sys-textarea show-count maxlength=${50} value="This text is exactly at the fifty character limit"></sys-textarea>
+      </div>
+      <div>
+        <p style="margin: 0 0 0.25rem; font-size: 0.8rem; color: gray;">No limit (count only)</p>
+        <sys-textarea show-count value="Character count without a maximum limit"></sys-textarea>
+      </div>
+    </div>
+  `,
+}

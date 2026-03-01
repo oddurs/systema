@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysButton } from './button.js'
 
 function createElement(
@@ -905,6 +906,30 @@ describe('sys-button', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('transform: none')
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks with default variant', async () => {
+      el = createElement()
+      el.textContent = 'Click me'
+      await el.updateComplete
+      await checkAccessibility(el)
+    })
+
+    it('passes axe-core checks when disabled', async () => {
+      el = createElement({ disabled: true })
+      el.textContent = 'Disabled'
+      await el.updateComplete
+      await checkAccessibility(el)
+    })
+
+    it('passes axe-core checks as link', async () => {
+      el = createElement({ href: 'https://example.com' })
+      el.textContent = 'Link'
+      await el.updateComplete
+      await checkAccessibility(el)
     })
   })
 })

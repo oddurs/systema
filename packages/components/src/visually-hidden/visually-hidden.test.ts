@@ -1,5 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest'
 import { html, render } from 'lit'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import './visually-hidden.js'
 import type { SysVisuallyHidden } from './visually-hidden.js'
 
@@ -147,5 +148,17 @@ describe('sys-visually-hidden', () => {
   it('is defined as a custom element', () => {
     const ctor = customElements.get('sys-visually-hidden')
     expect(ctor).toBeTruthy()
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks', async () => {
+      const el = document.createElement('sys-visually-hidden')
+      el.textContent = 'Hidden text for screen readers'
+      document.body.appendChild(el)
+      await (el as any).updateComplete
+      await checkAccessibility(el)
+      el.remove()
+    })
   })
 })

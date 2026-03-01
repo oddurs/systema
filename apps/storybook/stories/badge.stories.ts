@@ -32,6 +32,15 @@ const meta: Meta = {
       control: 'number',
       description: 'Max value for counter mode (e.g., 99 shows "99+")',
     },
+    pulse: {
+      control: 'boolean',
+      description: 'Whether the badge has a pulsing animation',
+    },
+    position: {
+      control: 'select',
+      options: [undefined, 'top-right', 'top-left', 'bottom-right', 'bottom-left'],
+      description: 'Position when overlaying a parent element',
+    },
   },
   args: {
     variant: 'primary',
@@ -39,6 +48,7 @@ const meta: Meta = {
     pill: false,
     dot: false,
     removable: false,
+    pulse: false,
   },
 }
 
@@ -128,6 +138,53 @@ export const Removable: Story = {
       <sys-badge removable variant="secondary">Tag 2</sys-badge>
       <sys-badge removable variant="success">Tag 3</sys-badge>
       <sys-badge removable pill variant="info">Removable Pill</sys-badge>
+    </div>
+  `,
+}
+
+export const Pulse: Story = {
+  render: () => html`
+    <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center;">
+      <sys-badge pulse variant="error" dot aria-label="New notifications"></sys-badge>
+      <sys-badge pulse variant="success">Live</sys-badge>
+      <sys-badge pulse variant="error" pill>3</sys-badge>
+      <sys-badge pulse variant="warning">Recording</sys-badge>
+    </div>
+  `,
+}
+
+export const Positioned: Story = {
+  render: () => html`
+    <div style="display: flex; gap: 3rem; flex-wrap: wrap; align-items: center;">
+      <div style="position: relative; display: inline-flex;">
+        <sys-button variant="ghost" aria-label="Notifications">
+          <sys-icon slot="icon-start" name="bell"></sys-icon>
+        </sys-button>
+        <sys-badge variant="error" position="top-right" pill>5</sys-badge>
+      </div>
+      <div style="position: relative; display: inline-flex;">
+        <sys-button variant="ghost" aria-label="Messages">
+          <sys-icon slot="icon-start" name="mail"></sys-icon>
+        </sys-button>
+        <sys-badge variant="error" position="top-right" dot pulse aria-label="Unread messages"></sys-badge>
+      </div>
+      <div style="position: relative; display: inline-flex;">
+        <sys-avatar name="Jane Doe"></sys-avatar>
+        <sys-badge variant="success" position="bottom-right" dot aria-label="Online"></sys-badge>
+      </div>
+    </div>
+  `,
+}
+
+export const MaxCount: Story = {
+  render: () => html`
+    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+      <sys-badge variant="error" .max=${99} pill>5</sys-badge>
+      <sys-badge variant="error" .max=${99} pill>42</sys-badge>
+      <sys-badge variant="error" .max=${99} pill>99</sys-badge>
+      <sys-badge variant="error" .max=${99} pill>150</sys-badge>
+      <sys-badge variant="error" .max=${9} pill>10</sys-badge>
+      <sys-badge variant="error" .max=${999} pill>1500</sys-badge>
     </div>
   `,
 }

@@ -160,3 +160,53 @@ export const WithField: Story = {
     </sys-field>
   `,
 }
+
+export const OptionGroups: Story = {
+  render: () => html`
+    <sys-select placeholder="Select a technology..." style="max-width: 320px;">
+      <sys-option-group label="Frontend">
+        <sys-option value="react">React</sys-option>
+        <sys-option value="vue">Vue</sys-option>
+        <sys-option value="angular">Angular</sys-option>
+        <sys-option value="svelte">Svelte</sys-option>
+      </sys-option-group>
+      <sys-option-group label="Backend">
+        <sys-option value="node">Node.js</sys-option>
+        <sys-option value="deno">Deno</sys-option>
+        <sys-option value="bun">Bun</sys-option>
+      </sys-option-group>
+      <sys-option-group label="Database">
+        <sys-option value="postgres">PostgreSQL</sys-option>
+        <sys-option value="sqlite">SQLite</sys-option>
+      </sys-option-group>
+    </sys-select>
+  `,
+}
+
+export const MultiSelectClearAll: Story = {
+  render: () => html`
+    <sys-select multiple placeholder="Select skills..." style="max-width: 320px;">
+      <sys-option value="html">HTML</sys-option>
+      <sys-option value="css">CSS</sys-option>
+      <sys-option value="js">JavaScript</sys-option>
+      <sys-option value="ts">TypeScript</sys-option>
+      <sys-option value="react">React</sys-option>
+      <sys-option value="node">Node.js</sys-option>
+    </sys-select>
+  `,
+}
+
+export const SearchableIndicator: Story = {
+  render: () => html`
+    <sys-select searchable placeholder="Type to search..." style="max-width: 320px;">
+      <sys-option value="apple">Apple</sys-option>
+      <sys-option value="banana">Banana</sys-option>
+      <sys-option value="cherry">Cherry</sys-option>
+      <sys-option value="date">Date</sys-option>
+      <sys-option value="elderberry">Elderberry</sys-option>
+      <sys-option value="fig">Fig</sys-option>
+      <sys-option value="grape">Grape</sys-option>
+      <sys-option value="honeydew">Honeydew</sys-option>
+    </sys-select>
+  `,
+}

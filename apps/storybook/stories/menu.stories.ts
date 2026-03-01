@@ -141,6 +141,57 @@ export const Submenu: Story = {
   `,
 }
 
+export const DangerVariant: Story = {
+  render: () => html`
+    <sys-menu>
+      <sys-menu-item value="edit">
+        <sys-icon slot="icon" name="edit"></sys-icon>
+        Edit
+      </sys-menu-item>
+      <sys-menu-item value="duplicate">
+        <sys-icon slot="icon" name="copy"></sys-icon>
+        Duplicate
+      </sys-menu-item>
+      <sys-menu-separator></sys-menu-separator>
+      <sys-menu-item value="archive">Archive</sys-menu-item>
+      <sys-menu-item value="delete" variant="danger">
+        <sys-icon slot="icon" name="trash"></sys-icon>
+        Delete permanently
+      </sys-menu-item>
+    </sys-menu>
+  `,
+}
+
+export const SubmenuDelay: Story = {
+  render: () => html`
+    <p style="margin: 0 0 1rem; font-size: 0.875rem; color: gray;">
+      Hover over "Open Recent" to see the submenu appear with a brief delay, preventing accidental openings.
+    </p>
+    <sys-menu>
+      <sys-menu-item value="new">New File</sys-menu-item>
+      <sys-menu-item value="open">Open File</sys-menu-item>
+      <sys-menu-item value="open-recent">
+        Open Recent
+        <sys-menu slot="submenu">
+          <sys-menu-item value="file1">project-alpha.ts</sys-menu-item>
+          <sys-menu-item value="file2">config.json</sys-menu-item>
+          <sys-menu-item value="file3">README.md</sys-menu-item>
+        </sys-menu>
+      </sys-menu-item>
+      <sys-menu-item value="export">
+        Export As
+        <sys-menu slot="submenu">
+          <sys-menu-item value="pdf">PDF</sys-menu-item>
+          <sys-menu-item value="csv">CSV</sys-menu-item>
+          <sys-menu-item value="json">JSON</sys-menu-item>
+        </sys-menu>
+      </sys-menu-item>
+      <sys-menu-separator></sys-menu-separator>
+      <sys-menu-item value="close" variant="danger">Close Project</sys-menu-item>
+    </sys-menu>
+  `,
+}
+
 export const ContextMenu: Story = {
   render: () => html`
     <div

@@ -36,6 +36,11 @@ const meta: Meta = {
       control: 'text',
       description: 'Custom label text',
     },
+    labelPosition: {
+      control: 'select',
+      options: ['bottom', 'side'],
+      description: 'Position of the label relative to the progress bar',
+    },
   },
   args: {
     variant: 'linear',
@@ -44,6 +49,7 @@ const meta: Meta = {
     min: 0,
     max: 100,
     showLabel: false,
+    labelPosition: 'bottom',
   },
 }
 
@@ -138,6 +144,27 @@ export const CustomLabel: Story = {
       <sys-progress value="30" show-label label="Uploading..."></sys-progress>
       <sys-progress value="75" show-label label="3 of 4 steps"></sys-progress>
       <sys-progress value="100" show-label label="Complete!"></sys-progress>
+    </div>
+  `,
+}
+
+export const SideLabel: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1.5rem; max-width: 400px;">
+      <sys-progress value="33" show-label label-position="side"></sys-progress>
+      <sys-progress value="66" show-label label-position="side"></sys-progress>
+      <sys-progress value="100" show-label label-position="side" label="Done"></sys-progress>
+    </div>
+  `,
+}
+
+export const CircularWithLabel: Story = {
+  render: () => html`
+    <div style="display: flex; gap: 2rem; align-items: center;">
+      <sys-progress variant="circular" size="sm" value="25" show-label></sys-progress>
+      <sys-progress variant="circular" size="md" value="50" show-label></sys-progress>
+      <sys-progress variant="circular" size="lg" value="75" show-label></sys-progress>
+      <sys-progress variant="circular" size="lg" value="100" show-label label="Done"></sys-progress>
     </div>
   `,
 }

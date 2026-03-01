@@ -202,3 +202,42 @@ export const ToggleButton: Story = {
     </sys-button>
   `,
 }
+
+export const Pending: Story = {
+  render: () => html`
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+      <sys-button variant="primary" loading>Saving...</sys-button>
+      <sys-button variant="secondary" loading>Processing...</sys-button>
+      <sys-button variant="danger" loading>Deleting...</sys-button>
+    </div>
+  `,
+}
+
+export const IconOnlyMode: Story = {
+  render: () => html`
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+      <sys-button variant="primary" size="sm" aria-label="Edit">
+        <sys-icon slot="icon-start" name="edit"></sys-icon>
+      </sys-button>
+      <sys-button variant="secondary" size="md" aria-label="Search">
+        <sys-icon slot="icon-start" name="search"></sys-icon>
+      </sys-button>
+      <sys-button variant="ghost" size="lg" aria-label="Settings">
+        <sys-icon slot="icon-start" name="settings"></sys-icon>
+      </sys-button>
+      <sys-button variant="danger" size="md" aria-label="Delete">
+        <sys-icon slot="icon-start" name="trash"></sys-icon>
+      </sys-button>
+    </div>
+  `,
+}
+
+export const PressScale: Story = {
+  render: () => html`
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+      <sys-button variant="primary">Click and hold to see press scale</sys-button>
+      <sys-button variant="secondary">Press me</sys-button>
+      <sys-button variant="ghost">Ghost press</sys-button>
+    </div>
+  `,
+}

@@ -172,3 +172,40 @@ export const WithIcons: Story = {
     </div>
   `,
 }
+
+export const CharacterCount: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1rem; max-width: 320px;">
+      <sys-input show-count value="Hello world" placeholder="Type to see count"></sys-input>
+      <sys-input show-count maxlength=${50} value="Limited input" placeholder="Max 50 chars"></sys-input>
+    </div>
+  `,
+}
+
+export const SearchType: Story = {
+  render: () => html`
+    <sys-input type="search" placeholder="Search documentation..." style="max-width: 320px;">
+      <sys-icon slot="prefix" name="search"></sys-icon>
+    </sys-input>
+  `,
+}
+
+export const NumberType: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1rem; max-width: 320px;">
+      <sys-input type="number" placeholder="Enter quantity" min=${0} max=${100} step=${1}></sys-input>
+      <sys-input type="number" placeholder="Price" min=${0} step=${0.01}></sys-input>
+    </div>
+  `,
+}
+
+export const ErrorShake: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1rem; max-width: 320px;">
+      <sys-field error="This field is required.">
+        <span slot="label">Toggle error to see shake animation</span>
+        <sys-input error placeholder="Error state with shake"></sys-input>
+      </sys-field>
+    </div>
+  `,
+}

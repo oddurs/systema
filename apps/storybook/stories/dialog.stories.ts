@@ -22,11 +22,21 @@ const meta: Meta = {
       control: 'text',
       description: 'Accessible label for the dialog',
     },
+    denyClose: {
+      control: 'boolean',
+      description: 'Prevent closing and play deny animation instead',
+    },
+    size: {
+      control: 'select',
+      options: [undefined, 'sm', 'md', 'lg', 'xl', 'full'],
+      description: 'Dialog size preset',
+    },
   },
   args: {
     modal: true,
     closeOnEscape: true,
     closeOnBackdrop: true,
+    denyClose: false,
   },
 }
 
@@ -310,5 +320,78 @@ export const Nested: Story = {
         </div>
       </sys-dialog>
     </sys-dialog>
+  `,
+}
+
+export const DenyClose: Story = {
+  render: () => html`
+    <sys-button
+      @click=${(e: Event) => {
+        const dialog = (e.currentTarget as HTMLElement).nextElementSibling as any
+        dialog.showModal()
+      }}
+    >
+      Open Deny-Close Dialog
+    </sys-button>
+    <sys-dialog deny-close label="Deny close dialog">
+      <h3 slot="header">Unsaved Changes</h3>
+      <p>You have unsaved changes. Trying to close will play a deny animation. Use the explicit buttons to dismiss.</p>
+      <div slot="footer" style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+        <sys-button
+          variant="secondary"
+          @click=${(e: Event) => {
+            const dialog = (e.currentTarget as HTMLElement).closest('sys-dialog') as any
+            dialog.close('discard')
+          }}
+        >
+          Discard
+        </sys-button>
+        <sys-button
+          variant="primary"
+          @click=${(e: Event) => {
+            const dialog = (e.currentTarget as HTMLElement).closest('sys-dialog') as any
+            dialog.close('save')
+          }}
+        >
+          Save
+        </sys-button>
+      </div>
+    </sys-dialog>
+  `,
+}
+
+export const SizePresets: Story = {
+  render: () => html`
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+      ${(['sm', 'md', 'lg', 'xl', 'full'] as const).map(
+        (size) => html`
+          <sys-button
+            variant="secondary"
+            size="sm"
+            @click=${(e: Event) => {
+              const dialog = (e.currentTarget as HTMLElement).nextElementSibling as any
+              dialog.showModal()
+            }}
+          >
+            ${size}
+          </sys-button>
+          <sys-dialog size=${size} label="${size} dialog">
+            <h3 slot="header">${size.toUpperCase()} Dialog</h3>
+            <p>This dialog uses the "${size}" size preset.</p>
+            <div slot="footer" style="display: flex; justify-content: flex-end;">
+              <sys-button
+                variant="primary"
+                @click=${(e: Event) => {
+                  const dialog = (e.currentTarget as HTMLElement).closest('sys-dialog') as any
+                  dialog.close()
+                }}
+              >
+                Close
+              </sys-button>
+            </div>
+          </sys-dialog>
+        `,
+      )}
+    </div>
   `,
 }

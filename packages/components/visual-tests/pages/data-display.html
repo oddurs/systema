@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Display — Visual Test</title>
+  <link rel="stylesheet" href="../../../css/dist/tokens.css" />
+  <link rel="stylesheet" href="../../../css/dist/reset.css" />
+  <style>
+    body {
+      padding: 2rem;
+      font-family: system-ui, sans-serif;
+    }
+    .section {
+      margin-block-end: 2rem;
+      padding: 1.5rem;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+    }
+    .section h2 {
+      margin-block-end: 1rem;
+      font-size: 1.25rem;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-block-end: 1rem;
+    }
+    .row-label {
+      width: 100%;
+      font-size: 0.875rem;
+      color: #666;
+      margin-block-end: 0.25rem;
+    }
+  </style>
+  <script type="module">
+    import '../../dist/index.js'
+  </script>
+</head>
+<body data-testid="data-display">
+
+  <!-- Badge -->
+  <div class="section" data-component="badge">
+    <h2>sys-badge</h2>
+
+    <div class="row-label">Variants</div>
+    <div class="row" data-state="variants">
+      <sys-badge variant="primary">Primary</sys-badge>
+      <sys-badge variant="secondary">Secondary</sys-badge>
+      <sys-badge variant="success">Success</sys-badge>
+      <sys-badge variant="warning">Warning</sys-badge>
+      <sys-badge variant="error">Error</sys-badge>
+      <sys-badge variant="info">Info</sys-badge>
+      <sys-badge variant="outline">Outline</sys-badge>
+    </div>
+
+    <div class="row-label">Shapes and features</div>
+    <div class="row" data-state="features">
+      <sys-badge pill>Pill</sys-badge>
+      <sys-badge dot></sys-badge>
+      <sys-badge pulse dot></sys-badge>
+      <sys-badge removable>Removable</sys-badge>
+      <sys-badge max="99">150</sys-badge>
+    </div>
+
+    <div class="row-label">Sizes</div>
+    <div class="row" data-state="sizes">
+      <sys-badge size="sm">SM</sys-badge>
+      <sys-badge size="md">MD</sys-badge>
+      <sys-badge size="lg">LG</sys-badge>
+    </div>
+  </div>
+
+  <!-- Tag -->
+  <div class="section" data-component="tag">
+    <h2>sys-tag</h2>
+
+    <div class="row-label">Variants</div>
+    <div class="row" data-state="variants">
+      <sys-tag variant="primary">Primary</sys-tag>
+      <sys-tag variant="secondary">Secondary</sys-tag>
+      <sys-tag variant="success">Success</sys-tag>
+      <sys-tag variant="warning">Warning</sys-tag>
+      <sys-tag variant="error">Error</sys-tag>
+      <sys-tag variant="info">Info</sys-tag>
+    </div>
+
+    <div class="row-label">States</div>
+    <div class="row" data-state="states">
+      <sys-tag removable>Removable</sys-tag>
+      <sys-tag disabled>Disabled</sys-tag>
+    </div>
+
+    <div class="row-label">Tag Group</div>
+    <div class="row" data-state="group">
+      <sys-tag-group label="Categories">
+        <sys-tag removable>Design</sys-tag>
+        <sys-tag removable>Development</sys-tag>
+        <sys-tag removable>Testing</sys-tag>
+      </sys-tag-group>
+    </div>
+  </div>
+
+  <!-- Avatar -->
+  <div class="section" data-component="avatar">
+    <h2>sys-avatar</h2>
+
+    <div class="row-label">Sizes</div>
+    <div class="row" data-state="sizes">
+      <sys-avatar size="xs" initials="XS"></sys-avatar>
+      <sys-avatar size="sm" initials="SM"></sys-avatar>
+      <sys-avatar size="md" initials="MD"></sys-avatar>
+      <sys-avatar size="lg" initials="LG"></sys-avatar>
+      <sys-avatar size="xl" initials="XL"></sys-avatar>
+    </div>
+
+    <div class="row-label">Shapes</div>
+    <div class="row" data-state="shapes">
+      <sys-avatar shape="circle" initials="CI"></sys-avatar>
+      <sys-avatar shape="square" initials="SQ"></sys-avatar>
+    </div>
+
+    <div class="row-label">Status indicators</div>
+    <div class="row" data-state="status">
+      <sys-avatar initials="ON" status="online"></sys-avatar>
+      <sys-avatar initials="OF" status="offline"></sys-avatar>
+      <sys-avatar initials="BU" status="busy"></sys-avatar>
+      <sys-avatar initials="AW" status="away"></sys-avatar>
+    </div>
+
+    <div class="row-label">Avatar Group</div>
+    <div class="row" data-state="group">
+      <sys-avatar-group>
+        <sys-avatar initials="AB"></sys-avatar>
+        <sys-avatar initials="CD"></sys-avatar>
+        <sys-avatar initials="EF"></sys-avatar>
+        <sys-avatar initials="GH"></sys-avatar>
+      </sys-avatar-group>
+    </div>
+  </div>
+
+  <!-- Card -->
+  <div class="section" data-component="card">
+    <h2>sys-card</h2>
+
+    <div class="row-label">Variants</div>
+    <div class="row" data-state="variants" style="align-items: stretch;">
+      <sys-card variant="elevated" style="width: 200px;">
+        <span slot="header">Elevated</span>
+        <p>Card content with elevated variant.</p>
+      </sys-card>
+      <sys-card variant="outlined" style="width: 200px;">
+        <span slot="header">Outlined</span>
+        <p>Card content with outlined variant.</p>
+      </sys-card>
+      <sys-card variant="filled" style="width: 200px;">
+        <span slot="header">Filled</span>
+        <p>Card content with filled variant.</p>
+      </sys-card>
+    </div>
+  </div>
+
+  <!-- Progress -->
+  <div class="section" data-component="progress">
+    <h2>sys-progress</h2>
+
+    <div class="row-label">Values</div>
+    <div data-state="values" style="display: flex; flex-direction: column; gap: 1rem; margin-block-end: 1rem;">
+      <sys-progress value="0" max="100" label="0%"></sys-progress>
+      <sys-progress value="25" max="100" label="25%"></sys-progress>
+      <sys-progress value="50" max="100" label="50%"></sys-progress>
+      <sys-progress value="75" max="100" label="75%"></sys-progress>
+      <sys-progress value="100" max="100" label="100%"></sys-progress>
+    </div>
+
+    <div class="row-label">Indeterminate</div>
+    <div data-state="indeterminate" style="margin-block-end: 1rem;">
+      <sys-progress label="Loading..."></sys-progress>
+    </div>
+
+    <div class="row-label">Variants</div>
+    <div data-state="variants" style="display: flex; flex-direction: column; gap: 1rem;">
+      <sys-progress value="60" max="100" variant="success" label="Success"></sys-progress>
+      <sys-progress value="60" max="100" variant="warning" label="Warning"></sys-progress>
+      <sys-progress value="60" max="100" variant="error" label="Error"></sys-progress>
+    </div>
+  </div>
+
+  <!-- Skeleton -->
+  <div class="section" data-component="skeleton">
+    <h2>sys-skeleton</h2>
+
+    <div class="row-label">Shapes</div>
+    <div class="row" data-state="shapes">
+      <sys-skeleton shape="rect" style="width: 200px; height: 20px;"></sys-skeleton>
+      <sys-skeleton shape="circle" style="width: 48px; height: 48px;"></sys-skeleton>
+      <sys-skeleton shape="text" style="width: 150px;"></sys-skeleton>
+    </div>
+
+    <div class="row-label">Animations</div>
+    <div class="row" data-state="animations">
+      <sys-skeleton animation="pulse" style="width: 200px; height: 20px;"></sys-skeleton>
+      <sys-skeleton animation="wave" style="width: 200px; height: 20px;"></sys-skeleton>
+      <sys-skeleton animation="none" style="width: 200px; height: 20px;"></sys-skeleton>
+    </div>
+  </div>
+
+  <!-- Separator -->
+  <div class="section" data-component="separator">
+    <h2>sys-separator</h2>
+
+    <div class="row-label">Horizontal</div>
+    <div data-state="horizontal" style="margin-block-end: 1rem;">
+      <p>Content above</p>
+      <sys-separator></sys-separator>
+      <p>Content below</p>
+    </div>
+
+    <div class="row-label">Vertical</div>
+    <div data-state="vertical" style="display: flex; align-items: center; gap: 1rem; height: 40px; margin-block-end: 1rem;">
+      <span>Left</span>
+      <sys-separator orientation="vertical"></sys-separator>
+      <span>Right</span>
+    </div>
+
+    <div class="row-label">With label</div>
+    <div data-state="labeled" style="margin-block-end: 1rem;">
+      <sys-separator>OR</sys-separator>
+    </div>
+  </div>
+
+  <!-- Toggle Group -->
+  <div class="section" data-component="toggle-group">
+    <h2>sys-toggle-group</h2>
+
+    <div class="row-label">Single select</div>
+    <div class="row" data-state="single">
+      <sys-toggle-group value="left" label="Text alignment">
+        <sys-toggle-item value="left">Left</sys-toggle-item>
+        <sys-toggle-item value="center">Center</sys-toggle-item>
+        <sys-toggle-item value="right">Right</sys-toggle-item>
+      </sys-toggle-group>
+    </div>
+
+    <div class="row-label">States</div>
+    <div class="row" data-state="states">
+      <sys-toggle-group label="With disabled" value="a">
+        <sys-toggle-item value="a">Active</sys-toggle-item>
+        <sys-toggle-item value="b" disabled>Disabled</sys-toggle-item>
+        <sys-toggle-item value="c">Normal</sys-toggle-item>
+      </sys-toggle-group>
+    </div>
+  </div>
+
+  <!-- Alert -->
+  <div class="section" data-component="alert">
+    <h2>sys-alert</h2>
+
+    <div class="row-label">Variants</div>
+    <div data-state="variants" style="display: flex; flex-direction: column; gap: 1rem;">
+      <sys-alert variant="info">This is an info alert with useful information.</sys-alert>
+      <sys-alert variant="success">Operation completed successfully!</sys-alert>
+      <sys-alert variant="warning">Please review before continuing.</sys-alert>
+      <sys-alert variant="error">An error occurred. Please try again.</sys-alert>
+    </div>
+  </div>
+
+  <!-- RTL variant -->
+  <div class="section" dir="rtl" data-state="rtl">
+    <h2>RTL — Data Display</h2>
+    <div class="row">
+      <sys-badge variant="primary">شارة</sys-badge>
+      <sys-tag variant="success">وسم</sys-tag>
+      <sys-avatar initials="عب"></sys-avatar>
+    </div>
+    <div style="margin-block-start: 1rem;">
+      <sys-alert variant="info">هذا تنبيه معلوماتي باللغة العربية.</sys-alert>
+    </div>
+  </div>
+
+</body>
+</html>

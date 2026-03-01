@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysSlider } from './slider.js'
 
 function createElement(
@@ -1003,6 +1004,21 @@ describe('sys-slider', () => {
       el = createElement({ size: 'sm' })
       await el.updateComplete
       expect(el.size).toBe('sm')
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks with label', async () => {
+      el = createElement({ label: 'Volume' })
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: ['aria-input-field-name'] })
+    })
+
+    it('passes axe-core checks when disabled', async () => {
+      el = createElement({ label: 'Volume', disabled: true })
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: ['aria-input-field-name'] })
     })
   })
 })

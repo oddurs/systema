@@ -15,10 +15,15 @@ const meta: Meta = {
       control: 'boolean',
       description: 'Whether the alert can be dismissed',
     },
+    autoDismiss: {
+      control: 'number',
+      description: 'Auto-dismiss duration in milliseconds (0 = no auto-dismiss)',
+    },
   },
   args: {
     variant: 'info',
     dismissible: false,
+    autoDismiss: 0,
   },
 }
 
@@ -104,6 +109,57 @@ export const WithAction: Story = {
   args: {
     variant: 'info',
   },
+}
+
+export const Countdown: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+      <p style="margin: 0; font-size: 0.875rem; color: gray;">
+        These alerts auto-dismiss after the specified duration, showing a countdown bar.
+      </p>
+      <sys-alert variant="info" dismissible auto-dismiss=${8000}>
+        <span slot="title">Auto-dismiss in 8 seconds</span>
+        This alert will disappear with a countdown indicator.
+      </sys-alert>
+      <sys-alert variant="success" dismissible auto-dismiss=${5000}>
+        <span slot="title">Quick success</span>
+        This alert auto-dismisses in 5 seconds.
+      </sys-alert>
+    </div>
+  `,
+}
+
+export const AutoDismiss: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+      <sys-alert variant="success" auto-dismiss=${3000}>
+        <span slot="title">Saved!</span>
+        Your changes have been saved. This alert will disappear in 3 seconds.
+      </sys-alert>
+      <sys-alert variant="warning" dismissible auto-dismiss=${10000}>
+        <span slot="title">Session expiring</span>
+        Your session will expire in 10 minutes. This alert dismisses in 10 seconds.
+      </sys-alert>
+    </div>
+  `,
+}
+
+export const DismissAnimation: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+      <p style="margin: 0; font-size: 0.875rem; color: gray;">
+        Click the close button to see the smooth dismiss animation.
+      </p>
+      <sys-alert variant="info" dismissible>
+        <span slot="title">Dismissible with animation</span>
+        Click the close button to see the exit animation.
+      </sys-alert>
+      <sys-alert variant="warning" dismissible>
+        <span slot="title">Another dismissible</span>
+        Watch how the alert collapses smoothly when dismissed.
+      </sys-alert>
+    </div>
+  `,
 }
 
 export const CustomIcon: Story = {

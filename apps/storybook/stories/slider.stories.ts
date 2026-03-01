@@ -35,6 +35,14 @@ const meta: Meta = {
       control: 'boolean',
       description: 'Show the current value display',
     },
+    showTicks: {
+      control: 'boolean',
+      description: 'Show tick marks along the track',
+    },
+    defaultValue: {
+      control: 'number',
+      description: 'Default value for reset on Escape or double-click',
+    },
   },
   args: {
     value: 50,
@@ -44,6 +52,7 @@ const meta: Meta = {
     disabled: false,
     size: 'md',
     showValue: false,
+    showTicks: false,
   },
 }
 
@@ -154,6 +163,86 @@ export const CustomFormat: Story = {
           value=${65}
           show-value
           .formatValue=${(v: number) => `${v}%`}
+        ></sys-slider>
+      </div>
+    </div>
+  `,
+}
+
+export const TickMarks: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1.5rem; max-width: 400px;">
+      <div>
+        <div style="font-weight: 600; margin-bottom: 0.5rem;">Step 25 with ticks</div>
+        <sys-slider min=${0} max=${100} step=${25} value=${50} show-value show-ticks></sys-slider>
+      </div>
+      <div>
+        <div style="font-weight: 600; margin-bottom: 0.5rem;">Step 10 with ticks</div>
+        <sys-slider min=${0} max=${100} step=${10} value=${30} show-value show-ticks></sys-slider>
+      </div>
+      <div>
+        <div style="font-weight: 600; margin-bottom: 0.5rem;">Step 20 with ticks</div>
+        <sys-slider min=${0} max=${100} step=${20} value=${60} show-value show-ticks></sys-slider>
+      </div>
+    </div>
+  `,
+}
+
+export const DefaultValueReset: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1.5rem; max-width: 400px;">
+      <p style="margin: 0; font-size: 0.875rem; color: gray;">
+        Drag the slider, then press Escape or double-click the track to reset to the default value.
+      </p>
+      <div>
+        <div style="font-weight: 600; margin-bottom: 0.5rem;">Default: 25</div>
+        <sys-slider value=${75} default-value=${25} show-value></sys-slider>
+      </div>
+      <div>
+        <div style="font-weight: 600; margin-bottom: 0.5rem;">Default: 50</div>
+        <sys-slider value=${80} default-value=${50} show-value></sys-slider>
+      </div>
+    </div>
+  `,
+}
+
+export const LocaleFormatting: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1.5rem; max-width: 400px;">
+      <div>
+        <div style="font-weight: 600; margin-bottom: 0.5rem;">Currency (en-US)</div>
+        <sys-slider
+          min=${0}
+          max=${10000}
+          step=${100}
+          value=${5000}
+          show-value
+          locale="en-US"
+          .numberFormatOptions=${{ style: 'currency', currency: 'USD' }}
+        ></sys-slider>
+      </div>
+      <div>
+        <div style="font-weight: 600; margin-bottom: 0.5rem;">Currency (de-DE)</div>
+        <sys-slider
+          min=${0}
+          max=${10000}
+          step=${100}
+          value=${5000}
+          show-value
+          locale="de-DE"
+          .numberFormatOptions=${{ style: 'currency', currency: 'EUR' }}
+        ></sys-slider>
+      </div>
+      <div>
+        <div style="font-weight: 600; margin-bottom: 0.5rem;">Percent (ja-JP)</div>
+        <sys-slider
+          min=${0}
+          max=${100}
+          value=${65}
+          show-value
+          locale="ja-JP"
+          .numberFormatOptions=${{ style: 'percent', maximumFractionDigits: 0 }}
+          .formatValue=${(v: number) => new Intl.NumberFormat('ja-JP', { style: 'percent', maximumFractionDigits: 0 }).format(v / 100)}
         ></sys-slider>
       </div>
     </div>

@@ -152,6 +152,60 @@ export const Stacking: Story = {
   `,
 }
 
+export const ProgressBar: Story = {
+  render: () => html`
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+      <sys-button
+        variant="secondary"
+        @click=${() => {
+          SysToastProvider.show({ message: 'Uploading file...', variant: 'info', duration: 8000 })
+        }}
+      >
+        Toast with Progress
+      </sys-button>
+      <sys-button
+        variant="secondary"
+        @click=${() => {
+          SysToastProvider.show({ message: 'Task completed!', variant: 'success', duration: 5000 })
+        }}
+      >
+        Success with Progress
+      </sys-button>
+    </div>
+  `,
+}
+
+export const ReadingTime: Story = {
+  render: () => html`
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+      <sys-button
+        variant="secondary"
+        @click=${() => {
+          SysToastProvider.show({
+            message: 'Short message.',
+            variant: 'info',
+            duration: 6000,
+          })
+        }}
+      >
+        Short Message
+      </sys-button>
+      <sys-button
+        variant="secondary"
+        @click=${() => {
+          SysToastProvider.show({
+            message: 'This is a longer message that contains multiple words and should have a longer duration to allow the user enough time to read the entire content before it disappears from the screen.',
+            variant: 'info',
+            duration: 12000,
+          })
+        }}
+      >
+        Long Message (auto longer)
+      </sys-button>
+    </div>
+  `,
+}
+
 export const Positions: Story = {
   render: () => html`
     <div style="display: grid; grid-template-columns: repeat(3, auto); gap: 1rem; justify-content: center;">

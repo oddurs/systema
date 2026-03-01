@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysPopover } from './popover.js'
 
 // ── Mock Popover API for jsdom ──────────────────────
@@ -756,6 +757,16 @@ describe('sys-popover', () => {
 
       const popover = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       expect(popover.style.transformOrigin).toBeTruthy()
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks', async () => {
+      el = createElement()
+      el.innerHTML = '<p>Popover content</p>'
+      await el.updateComplete
+      await checkAccessibility(el)
     })
   })
 })

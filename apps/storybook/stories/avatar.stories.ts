@@ -16,7 +16,7 @@ const meta: Meta = {
     },
     size: {
       control: 'select',
-      options: ['xs', 'sm', 'md', 'lg', 'xl'],
+      options: ['xs', 'sm', 'md', 'lg', 'xl', '2xl'],
       description: 'Avatar size',
     },
     shape: {
@@ -94,6 +94,7 @@ export const Sizes: Story = {
       <sys-avatar name="MD User" size="md"></sys-avatar>
       <sys-avatar name="LG User" size="lg"></sys-avatar>
       <sys-avatar name="XL User" size="xl"></sys-avatar>
+      <sys-avatar name="2XL User" size="2xl"></sys-avatar>
     </div>
   `,
 }
@@ -132,13 +133,65 @@ export const AvatarGroup: Story = {
 
 export const OverflowGroup: Story = {
   render: () => html`
-    <sys-avatar-group max="3">
-      <sys-avatar name="Alice Brown"></sys-avatar>
-      <sys-avatar name="Bob Clark"></sys-avatar>
-      <sys-avatar name="Carol Davis"></sys-avatar>
-      <sys-avatar name="Dan Evans"></sys-avatar>
-      <sys-avatar name="Eve Foster"></sys-avatar>
-      <sys-avatar name="Frank Green"></sys-avatar>
-    </sys-avatar-group>
+    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+      <div>
+        <p style="margin: 0 0 0.5rem; font-size: 0.8rem; color: gray;">max=3 (shows +3 overflow)</p>
+        <sys-avatar-group max="3">
+          <sys-avatar name="Alice Brown"></sys-avatar>
+          <sys-avatar name="Bob Clark"></sys-avatar>
+          <sys-avatar name="Carol Davis"></sys-avatar>
+          <sys-avatar name="Dan Evans"></sys-avatar>
+          <sys-avatar name="Eve Foster"></sys-avatar>
+          <sys-avatar name="Frank Green"></sys-avatar>
+        </sys-avatar-group>
+      </div>
+      <div>
+        <p style="margin: 0 0 0.5rem; font-size: 0.8rem; color: gray;">max=5 (shows +3 overflow)</p>
+        <sys-avatar-group max="5">
+          <sys-avatar name="Alice Brown"></sys-avatar>
+          <sys-avatar name="Bob Clark"></sys-avatar>
+          <sys-avatar name="Carol Davis"></sys-avatar>
+          <sys-avatar name="Dan Evans"></sys-avatar>
+          <sys-avatar name="Eve Foster"></sys-avatar>
+          <sys-avatar name="Frank Green"></sys-avatar>
+          <sys-avatar name="Grace Hill"></sys-avatar>
+          <sys-avatar name="Henry Irwin"></sys-avatar>
+        </sys-avatar-group>
+      </div>
+    </div>
+  `,
+}
+
+export const ImageLoading: Story = {
+  render: () => html`
+    <div style="display: flex; gap: 1rem; align-items: center;">
+      <sys-avatar src="https://i.pravatar.cc/150?u=valid1" name="Valid Image"></sys-avatar>
+      <sys-avatar src="https://broken.example/404.jpg" name="Broken Fallback"></sys-avatar>
+      <sys-avatar name="No Image"></sys-avatar>
+      <sys-avatar></sys-avatar>
+    </div>
+  `,
+}
+
+export const GroupSizes: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+      <div>
+        <p style="margin: 0 0 0.5rem; font-size: 0.8rem; color: gray;">Small avatars</p>
+        <sys-avatar-group>
+          <sys-avatar name="Alice" size="sm"></sys-avatar>
+          <sys-avatar name="Bob" size="sm"></sys-avatar>
+          <sys-avatar name="Carol" size="sm"></sys-avatar>
+        </sys-avatar-group>
+      </div>
+      <div>
+        <p style="margin: 0 0 0.5rem; font-size: 0.8rem; color: gray;">Large avatars</p>
+        <sys-avatar-group>
+          <sys-avatar name="Alice" size="lg"></sys-avatar>
+          <sys-avatar name="Bob" size="lg"></sys-avatar>
+          <sys-avatar name="Carol" size="lg"></sys-avatar>
+        </sys-avatar-group>
+      </div>
+    </div>
   `,
 }

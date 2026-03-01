@@ -1,4 +1,5 @@
 import { describe, it, expect, afterEach, vi } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysPagination } from './pagination.js'
 
 function createElement(
@@ -559,6 +560,15 @@ describe('sys-pagination', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('transition')
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks', async () => {
+      el = createElement({ total: '100', 'page-size': '10' })
+      await el.updateComplete
+      await checkAccessibility(el)
     })
   })
 })

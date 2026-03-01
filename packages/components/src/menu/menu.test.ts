@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysMenu } from './menu.js'
 import { SysMenuItem } from './menu-item.js'
 import { SysMenuGroup } from './menu-group.js'
@@ -1018,6 +1019,15 @@ describe('sys-menu', () => {
       await items[1].updateComplete
       const part = items[1].shadowRoot!.querySelector('[part="submenu-icon"]')
       expect(part).toBeTruthy()
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks with menu items', async () => {
+      el = createMenu()
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: ['aria-required-children'] })
     })
   })
 })

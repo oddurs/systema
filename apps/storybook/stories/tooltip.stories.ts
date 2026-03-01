@@ -24,12 +24,27 @@ const meta: Meta = {
       control: 'number',
       description: 'Delay before hiding the tooltip (ms)',
     },
+    interactive: {
+      control: 'boolean',
+      description: 'Whether the tooltip is interactive (hoverable)',
+    },
+    warmup: {
+      control: 'number',
+      description: 'Warmup period for instant show on sequential hovers (ms)',
+    },
+    cooldown: {
+      control: 'number',
+      description: 'Cooldown period after warmup expires (ms)',
+    },
   },
   args: {
     placement: 'top',
     content: 'Tooltip text',
     showDelay: 200,
     hideDelay: 0,
+    interactive: false,
+    warmup: 1000,
+    cooldown: 1000,
   },
 }
 
@@ -144,6 +159,40 @@ export const OnIcon: Story = {
         <sys-button variant="ghost" aria-label="Search">
           <sys-icon slot="icon-start" name="search"></sys-icon>
         </sys-button>
+      </sys-tooltip>
+    </div>
+  `,
+}
+
+export const InteractiveMode: Story = {
+  render: () => html`
+    <div style="display: flex; justify-content: center; padding: 4rem 2rem;">
+      <sys-tooltip placement="bottom" interactive>
+        <sys-button>Hover for interactive tooltip</sys-button>
+        <div slot="content" style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <strong>Interactive Tooltip</strong>
+          <p style="margin: 0;">You can hover over this tooltip and interact with its content.</p>
+          <a href="#" style="color: inherit;">Learn more</a>
+        </div>
+      </sys-tooltip>
+    </div>
+  `,
+}
+
+export const WarmupCooldown: Story = {
+  render: () => html`
+    <div style="display: flex; gap: 1.5rem; justify-content: center; padding: 4rem 2rem; flex-wrap: wrap;">
+      <p style="width: 100%; text-align: center; margin: 0; font-size: 0.875rem; color: gray;">
+        Hover the first button, then quickly move to the next. The second tooltip appears instantly (warmup). After a pause, the delay resets (cooldown).
+      </p>
+      <sys-tooltip content="First tooltip" warmup=${1000} cooldown=${1000}>
+        <sys-button variant="secondary">First</sys-button>
+      </sys-tooltip>
+      <sys-tooltip content="Second tooltip" warmup=${1000} cooldown=${1000}>
+        <sys-button variant="secondary">Second</sys-button>
+      </sys-tooltip>
+      <sys-tooltip content="Third tooltip" warmup=${1000} cooldown=${1000}>
+        <sys-button variant="secondary">Third</sys-button>
       </sys-tooltip>
     </div>
   `,

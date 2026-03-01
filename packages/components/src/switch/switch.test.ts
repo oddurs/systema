@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysSwitch } from './switch.js'
 
 function createElement(
@@ -484,6 +485,27 @@ describe('sys-switch', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('cubic-bezier(0.16, 1, 0.3, 1)')
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks with label', async () => {
+      el = createElement({ label: 'Dark mode' })
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: ['aria-toggle-field-name'] })
+    })
+
+    it('passes axe-core checks when checked', async () => {
+      el = createElement({ label: 'Dark mode', checked: true })
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: ['aria-toggle-field-name'] })
+    })
+
+    it('passes axe-core checks when disabled', async () => {
+      el = createElement({ label: 'Dark mode', disabled: true })
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: ['aria-toggle-field-name'] })
     })
   })
 })

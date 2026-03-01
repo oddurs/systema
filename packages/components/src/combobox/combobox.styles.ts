@@ -64,7 +64,7 @@ export const comboboxStyles = css`
   }
 
   [part='base']:hover {
-    border-color: var(--sys-color-border-strong);
+    border-color: color-mix(in oklch, var(--sys-color-border-default), var(--sys-color-on-surface-default, CanvasText) 20%);
   }
 
   [part='base']:focus-within {

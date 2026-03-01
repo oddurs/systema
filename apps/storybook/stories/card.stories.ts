@@ -8,8 +8,20 @@ const meta: Meta = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['elevated', 'outlined', 'filled'],
+      options: ['elevated', 'outlined', 'filled', 'quiet'],
       description: 'Visual style variant',
+    },
+    horizontal: {
+      control: 'boolean',
+      description: 'Horizontal card layout',
+    },
+    selectable: {
+      control: 'boolean',
+      description: 'Whether the card can be selected',
+    },
+    selected: {
+      control: 'boolean',
+      description: 'Whether the card is currently selected',
     },
     href: {
       control: 'text',
@@ -153,6 +165,71 @@ export const ResponsiveCard: Story = {
         <div slot="footer">
           <sys-button variant="primary" size="sm">Primary Action</sys-button>
         </div>
+      </sys-card>
+    </div>
+  `,
+}
+
+export const Selectable: Story = {
+  render: () => html`
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem;">
+      <sys-card variant="outlined" selectable>
+        <h3 slot="header">Plan A</h3>
+        <p>Basic plan with essential features.</p>
+      </sys-card>
+      <sys-card variant="outlined" selectable selected>
+        <h3 slot="header">Plan B</h3>
+        <p>Professional plan with advanced tools.</p>
+      </sys-card>
+      <sys-card variant="outlined" selectable>
+        <h3 slot="header">Plan C</h3>
+        <p>Enterprise plan with full access.</p>
+      </sys-card>
+    </div>
+  `,
+}
+
+export const Horizontal: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1rem; max-inline-size: 600px;">
+      <sys-card variant="elevated" horizontal>
+        <img
+          slot="media"
+          src="https://picsum.photos/seed/horiz1/200/200"
+          alt="Thumbnail"
+          style="aspect-ratio: 1; object-fit: cover; max-width: 160px;"
+        >
+        <h3 slot="header">Horizontal Card</h3>
+        <p>Media and content sit side-by-side in horizontal mode.</p>
+      </sys-card>
+      <sys-card variant="outlined" horizontal>
+        <img
+          slot="media"
+          src="https://picsum.photos/seed/horiz2/200/200"
+          alt="Thumbnail"
+          style="aspect-ratio: 1; object-fit: cover; max-width: 160px;"
+        >
+        <h3 slot="header">Another Horizontal</h3>
+        <p>Works well for list-style layouts like search results or feeds.</p>
+      </sys-card>
+    </div>
+  `,
+}
+
+export const Quiet: Story = {
+  render: () => html`
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem;">
+      <sys-card variant="quiet">
+        <h3 slot="header">Quiet Card</h3>
+        <p>No border or shadow -- content blends with the page surface.</p>
+      </sys-card>
+      <sys-card variant="quiet">
+        <h3 slot="header">Minimal Style</h3>
+        <p>Useful for content sections that need structure without visual weight.</p>
+      </sys-card>
+      <sys-card variant="quiet">
+        <h3 slot="header">Clean Layout</h3>
+        <p>Hover or select to see the quiet card's subtle interaction states.</p>
       </sys-card>
     </div>
   `,

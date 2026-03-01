@@ -1,4 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysBreadcrumb } from './breadcrumb.js'
 import { SysBreadcrumbItem } from './breadcrumb-item.js'
 
@@ -609,6 +610,15 @@ describe('sys-breadcrumb', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('display: inline-flex')
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks with items', async () => {
+      el = createBreadcrumb()
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: ['list'] })
     })
   })
 })

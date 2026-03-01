@@ -70,7 +70,7 @@ export const styles = css`
   }
 
   :host([selectable]) [part='base']:hover {
-    opacity: 0.85;
+    filter: brightness(0.9);
   }
 
   :host([selectable]) [part='base']:focus-visible {

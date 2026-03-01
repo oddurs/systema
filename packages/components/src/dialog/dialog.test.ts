@@ -28,6 +28,7 @@ beforeAll(() => {
   }
 })
 
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysDialog } from './dialog.js'
 
 function createElement(
@@ -1119,6 +1120,16 @@ describe('sys-dialog', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('100vw')
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks with heading', async () => {
+      el = createElement({ heading: 'Confirm action' })
+      el.innerHTML = '<p>Are you sure?</p>'
+      await el.updateComplete
+      await checkAccessibility(el)
     })
   })
 })

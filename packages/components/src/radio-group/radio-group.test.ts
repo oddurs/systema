@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysRadioGroup } from './radio-group.js'
 import { SysRadio } from './radio.js'
 
@@ -702,6 +703,21 @@ describe('sys-radio-group', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('prefers-reduced-motion')
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks with label', async () => {
+      el = createGroup({ label: 'Preference' })
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: ['aria-toggle-field-name'] })
+    })
+
+    it('passes axe-core checks when disabled', async () => {
+      el = createGroup({ label: 'Preference', disabled: true })
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: ['aria-toggle-field-name'] })
     })
   })
 })

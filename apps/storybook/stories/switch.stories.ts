@@ -94,3 +94,16 @@ export const WithLabel: Story = {
     </div>
   `,
 }
+
+export const SpringAnimation: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+      <p style="margin: 0; font-size: 0.875rem; color: gray;">
+        Toggle the switches to see the spring thumb animation and squish on press.
+      </p>
+      <sys-switch>Spring animation</sys-switch>
+      <sys-switch checked>Toggle off to see reverse</sys-switch>
+      <sys-switch size="lg">Large switch with spring</sys-switch>
+    </div>
+  `,
+}

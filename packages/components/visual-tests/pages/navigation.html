@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navigation — Visual Test</title>
+  <link rel="stylesheet" href="../../../css/dist/tokens.css" />
+  <link rel="stylesheet" href="../../../css/dist/reset.css" />
+  <style>
+    body {
+      padding: 2rem;
+      font-family: system-ui, sans-serif;
+    }
+    .section {
+      margin-block-end: 2rem;
+      padding: 1.5rem;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+    }
+    .section h2 {
+      margin-block-end: 1rem;
+      font-size: 1.25rem;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: start;
+      margin-block-end: 1rem;
+    }
+    .row-label {
+      width: 100%;
+      font-size: 0.875rem;
+      color: #666;
+      margin-block-end: 0.25rem;
+    }
+  </style>
+  <script type="module">
+    import '../../dist/index.js'
+  </script>
+</head>
+<body data-testid="navigation">
+
+  <!-- Tabs -->
+  <div class="section" data-component="tabs">
+    <h2>sys-tabs</h2>
+
+    <div class="row-label">Default</div>
+    <div data-state="default" style="margin-block-end: 1rem;">
+      <sys-tabs>
+        <sys-tab slot="tab" panel="panel-1" selected>Tab One</sys-tab>
+        <sys-tab slot="tab" panel="panel-2">Tab Two</sys-tab>
+        <sys-tab slot="tab" panel="panel-3">Tab Three</sys-tab>
+        <sys-tab slot="tab" panel="panel-4" disabled>Disabled</sys-tab>
+        <sys-tab-panel id="panel-1">Content for panel one.</sys-tab-panel>
+        <sys-tab-panel id="panel-2">Content for panel two.</sys-tab-panel>
+        <sys-tab-panel id="panel-3">Content for panel three.</sys-tab-panel>
+        <sys-tab-panel id="panel-4">Content for panel four.</sys-tab-panel>
+      </sys-tabs>
+    </div>
+  </div>
+
+  <!-- Menu -->
+  <div class="section" data-component="menu">
+    <h2>sys-menu</h2>
+
+    <div class="row-label">Static menu display</div>
+    <div data-state="default" style="max-width: 250px; margin-block-end: 1rem;">
+      <sys-menu>
+        <sys-menu-item>Cut</sys-menu-item>
+        <sys-menu-item>Copy</sys-menu-item>
+        <sys-menu-item>Paste</sys-menu-item>
+        <sys-menu-separator></sys-menu-separator>
+        <sys-menu-item disabled>Disabled item</sys-menu-item>
+        <sys-menu-separator></sys-menu-separator>
+        <sys-menu-group label="Alignment">
+          <sys-menu-item type="radio" checked>Left</sys-menu-item>
+          <sys-menu-item type="radio">Center</sys-menu-item>
+          <sys-menu-item type="radio">Right</sys-menu-item>
+        </sys-menu-group>
+      </sys-menu>
+    </div>
+  </div>
+
+  <!-- Accordion -->
+  <div class="section" data-component="accordion">
+    <h2>sys-accordion</h2>
+
+    <div class="row-label">Default (single expand)</div>
+    <div data-state="default" style="margin-block-end: 1rem;">
+      <sys-accordion>
+        <sys-accordion-item open>
+          <span slot="header">Section One (open)</span>
+          <p>This is the content of section one. It is visible by default.</p>
+        </sys-accordion-item>
+        <sys-accordion-item>
+          <span slot="header">Section Two</span>
+          <p>This is the content of section two.</p>
+        </sys-accordion-item>
+        <sys-accordion-item disabled>
+          <span slot="header">Section Three (disabled)</span>
+          <p>This section is disabled.</p>
+        </sys-accordion-item>
+      </sys-accordion>
+    </div>
+  </div>
+
+  <!-- Breadcrumb -->
+  <div class="section" data-component="breadcrumb">
+    <h2>sys-breadcrumb</h2>
+
+    <div class="row-label">Default</div>
+    <div data-state="default" style="margin-block-end: 1rem;">
+      <sys-breadcrumb>
+        <sys-breadcrumb-item href="/">Home</sys-breadcrumb-item>
+        <sys-breadcrumb-item href="/products">Products</sys-breadcrumb-item>
+        <sys-breadcrumb-item href="/products/widgets">Widgets</sys-breadcrumb-item>
+        <sys-breadcrumb-item>Current Page</sys-breadcrumb-item>
+      </sys-breadcrumb>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="section" data-component="pagination">
+    <h2>sys-pagination</h2>
+
+    <div class="row-label">Default</div>
+    <div data-state="default" style="margin-block-end: 1rem;">
+      <sys-pagination total="100" page="3" page-size="10"></sys-pagination>
+    </div>
+
+    <div class="row-label">First page</div>
+    <div data-state="first-page" style="margin-block-end: 1rem;">
+      <sys-pagination total="50" page="1" page-size="10"></sys-pagination>
+    </div>
+
+    <div class="row-label">Last page</div>
+    <div data-state="last-page" style="margin-block-end: 1rem;">
+      <sys-pagination total="50" page="5" page-size="10"></sys-pagination>
+    </div>
+  </div>
+
+  <!-- RTL variant -->
+  <div class="section" dir="rtl" data-state="rtl">
+    <h2>RTL — Navigation</h2>
+    <sys-breadcrumb>
+      <sys-breadcrumb-item href="/">الرئيسية</sys-breadcrumb-item>
+      <sys-breadcrumb-item href="/products">المنتجات</sys-breadcrumb-item>
+      <sys-breadcrumb-item>الصفحة الحالية</sys-breadcrumb-item>
+    </sys-breadcrumb>
+    <div style="margin-block-start: 1rem;">
+      <sys-pagination total="100" page="3" page-size="10"></sys-pagination>
+    </div>
+  </div>
+
+</body>
+</html>

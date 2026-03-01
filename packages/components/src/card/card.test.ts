@@ -1,4 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysCard } from './card.js'
 
 function createElement(
@@ -601,6 +602,16 @@ describe('sys-card', () => {
       const base = el.shadowRoot!.querySelector('[part="base"]')!
       expect(base.classList.contains('card--horizontal')).toBe(true)
       expect(base.classList.contains('card--interactive')).toBe(true)
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks', async () => {
+      el = createElement()
+      el.innerHTML = '<span slot="header">Title</span><p>Body</p>'
+      await el.updateComplete
+      await checkAccessibility(el)
     })
   })
 })

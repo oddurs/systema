@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysAvatar } from './avatar.js'
 import { SysAvatarGroup } from './avatar-group.js'
 
@@ -455,5 +456,18 @@ describe('sys-avatar-group', () => {
     const overflow = el.shadowRoot!.querySelector('[part="overflow-indicator"]')
     expect(overflow!.getAttribute('aria-label')).toBe('2 more')
     container.remove()
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks with initials', async () => {
+      const el = document.createElement('sys-avatar') as SysAvatar
+      el.setAttribute('initials', 'JD')
+      el.setAttribute('label', 'John Doe')
+      document.body.appendChild(el)
+      await el.updateComplete
+      await checkAccessibility(el)
+      el.remove()
+    })
   })
 })

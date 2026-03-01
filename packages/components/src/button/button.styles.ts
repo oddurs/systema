@@ -95,11 +95,11 @@ export const styles = css`
   }
 
   :host([variant='primary']) [part='base']:hover {
-    background-color: var(--sys-button-primary-bg-hover, var(--sys-color-primary-hover));
+    background-color: var(--sys-button-primary-bg-hover, color-mix(in oklch, var(--sys-color-primary-default), black 10%));
   }
 
   :host([variant='primary']) [part='base']:active {
-    background-color: var(--sys-button-primary-bg-active, var(--sys-color-primary-active));
+    background-color: var(--sys-button-primary-bg-active, color-mix(in oklch, var(--sys-color-primary-default), black 20%));
   }
 
   /* ── Variant: secondary ──────────────────────────── */
@@ -111,11 +111,11 @@ export const styles = css`
   }
 
   :host([variant='secondary']) [part='base']:hover {
-    background-color: var(--sys-button-secondary-bg-hover, var(--sys-color-secondary-hover));
+    background-color: var(--sys-button-secondary-bg-hover, color-mix(in oklch, var(--sys-color-secondary-default), black 10%));
   }
 
   :host([variant='secondary']) [part='base']:active {
-    background-color: var(--sys-button-secondary-bg-active, var(--sys-color-secondary-active));
+    background-color: var(--sys-button-secondary-bg-active, color-mix(in oklch, var(--sys-color-secondary-default), black 20%));
   }
 
   /* ── Variant: danger ─────────────────────────────── */
@@ -127,11 +127,11 @@ export const styles = css`
   }
 
   :host([variant='danger']) [part='base']:hover {
-    background-color: var(--sys-button-danger-bg-hover, var(--sys-color-danger-hover));
+    background-color: var(--sys-button-danger-bg-hover, color-mix(in oklch, var(--sys-color-danger-default), black 10%));
   }
 
   :host([variant='danger']) [part='base']:active {
-    background-color: var(--sys-button-danger-bg-active, var(--sys-color-danger-active));
+    background-color: var(--sys-button-danger-bg-active, color-mix(in oklch, var(--sys-color-danger-default), black 20%));
   }
 
   /* ── Variant: outline ────────────────────────────── */
@@ -142,11 +142,11 @@ export const styles = css`
   }
 
   :host([variant='outline']) [part='base']:hover {
-    background-color: var(--sys-button-outline-bg-hover, var(--sys-color-surface-overlay));
+    background-color: var(--sys-button-outline-bg-hover, color-mix(in oklch, var(--sys-color-on-surface-default), transparent 94%));
   }
 
   :host([variant='outline']) [part='base']:active {
-    background-color: var(--sys-button-outline-bg-active, var(--sys-color-surface-overlay));
+    background-color: var(--sys-button-outline-bg-active, color-mix(in oklch, var(--sys-color-on-surface-default), transparent 88%));
   }
 
   /* ── Variant: ghost ──────────────────────────────── */
@@ -157,11 +157,11 @@ export const styles = css`
   }
 
   :host([variant='ghost']) [part='base']:hover {
-    background-color: var(--sys-button-ghost-bg-hover, var(--sys-color-surface-overlay));
+    background-color: var(--sys-button-ghost-bg-hover, color-mix(in oklch, var(--sys-color-on-surface-default), transparent 94%));
   }
 
   :host([variant='ghost']) [part='base']:active {
-    background-color: var(--sys-button-ghost-bg-active, var(--sys-color-surface-overlay));
+    background-color: var(--sys-button-ghost-bg-active, color-mix(in oklch, var(--sys-color-on-surface-default), transparent 88%));
   }
 
   /* ── Label ───────────────────────────────────────── */

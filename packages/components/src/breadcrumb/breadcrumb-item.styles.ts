@@ -28,7 +28,7 @@ export const breadcrumbItemStyles = css`
 
   [part='base'] a:hover {
     text-decoration: underline;
-    color: var(--sys-breadcrumb-link-text-hover, var(--sys-color-primary-hover));
+    color: var(--sys-breadcrumb-link-text-hover, color-mix(in oklch, var(--sys-color-primary-default), black 15%));
   }
 
   [part='base'] a:focus-visible {

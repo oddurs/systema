@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysAccordion } from './accordion.js'
 import { SysAccordionItem } from './accordion-item.js'
 
@@ -965,6 +966,15 @@ describe('sys-accordion', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('--sys-accordion-content-padding')
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks with items', async () => {
+      el = createAccordion()
+      await el.updateComplete
+      await checkAccessibility(el)
     })
   })
 })

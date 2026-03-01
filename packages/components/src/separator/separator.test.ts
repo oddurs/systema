@@ -1,4 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysSeparator } from './separator.js'
 
 function createElement(
@@ -199,6 +200,15 @@ describe('sys-separator', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('--sys-separator-color')
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks', async () => {
+      el = createElement({ orientation: 'horizontal' })
+      await el.updateComplete
+      await checkAccessibility(el)
     })
   })
 })

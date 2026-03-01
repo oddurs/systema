@@ -249,7 +249,7 @@ export class SysToggleGroup extends DisabledMixin(SysBaseElement) {
     return html`
       <div
         part="base"
-        role="group"
+        role="toolbar"
         aria-orientation=${this.orientation}
       >
         <slot @slotchange=${this.#onSlotChange}></slot>

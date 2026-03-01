@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysToast, calculateReadingTime } from './toast.js'
 import { SysToastProvider, _resetSingleton } from './toast-provider.js'
 import type { ToastVariant } from './toast.js'
@@ -795,6 +796,18 @@ describe('sys-toast-provider', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('--sys-toast-gap')
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks with message', async () => {
+      vi.useRealTimers()
+      const toast = createToast({ message: 'File saved successfully' })
+      await toast.updateComplete
+      await checkAccessibility(toast)
+      toast.remove()
+      vi.useFakeTimers()
     })
   })
 })

@@ -133,3 +133,25 @@ export const WithTextarea: Story = {
     </sys-field>
   `,
 }
+
+export const ErrorMessageAnimation: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1.5rem; max-width: 400px;">
+      <p style="margin: 0; font-size: 0.875rem; color: gray;">
+        Error messages animate in when they appear. Toggle the error state to see the transition.
+      </p>
+      <sys-field error="This field is required." required>
+        <span slot="label">Name</span>
+        <sys-input error placeholder="Required field"></sys-input>
+      </sys-field>
+      <sys-field error="Please enter a valid email address." required>
+        <span slot="label">Email</span>
+        <sys-input type="email" error value="invalid" placeholder="you@example.com"></sys-input>
+      </sys-field>
+      <sys-field description="No error here.">
+        <span slot="label">Valid field</span>
+        <sys-input value="Correct value"></sys-input>
+      </sys-field>
+    </div>
+  `,
+}

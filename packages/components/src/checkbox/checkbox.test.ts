@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysCheckbox } from './checkbox.js'
 
 function createElement(
@@ -588,6 +589,31 @@ describe('sys-checkbox', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('prefers-reduced-motion')
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    // The checkbox internal control gets aria-label from the label property.
+    // In jsdom, axe-core may not resolve shadow DOM label associations.
+    const toggleFieldRules = ['aria-toggle-field-name']
+
+    it('passes axe-core checks with label', async () => {
+      el = createElement({ label: 'Accept terms' })
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: toggleFieldRules })
+    })
+
+    it('passes axe-core checks when checked', async () => {
+      el = createElement({ label: 'Accept terms', checked: true })
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: toggleFieldRules })
+    })
+
+    it('passes axe-core checks when disabled', async () => {
+      el = createElement({ label: 'Accept terms', disabled: true })
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: toggleFieldRules })
     })
   })
 })

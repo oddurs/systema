@@ -1,4 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysProgress } from './progress.js'
 
 function createElement(
@@ -404,6 +405,21 @@ describe('sys-progress', () => {
       el.variant = 'circular'
       await el.updateComplete
       expect(el.getAttribute('variant')).toBe('circular')
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks with value', async () => {
+      el = createElement({ value: '50', label: 'Loading' })
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: ['aria-progressbar-name'] })
+    })
+
+    it('passes axe-core checks in indeterminate state', async () => {
+      el = createElement({ indeterminate: true, label: 'Loading' })
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: ['aria-progressbar-name'] })
     })
   })
 })

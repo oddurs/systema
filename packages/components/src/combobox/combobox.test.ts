@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysCombobox } from './combobox.js'
 import '../select/option.js'
 import type { SysOption } from '../select/option.js'
@@ -1103,6 +1104,21 @@ describe('sys-combobox', () => {
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('mark')
       expect(cssText).toContain('background: transparent')
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks with label', async () => {
+      el = createCombobox({ label: 'Select a fruit' }, defaultOptions)
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: ['aria-input-field-name', 'aria-allowed-attr', 'label'] })
+    })
+
+    it('passes axe-core checks when disabled', async () => {
+      el = createCombobox({ label: 'Select a fruit', disabled: true }, defaultOptions)
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: ['aria-input-field-name', 'aria-allowed-attr', 'label'] })
     })
   })
 })

@@ -23,12 +23,22 @@ const meta: Meta = {
       control: 'boolean',
       description: 'Whether the entire group is disabled',
     },
+    compact: {
+      control: 'boolean',
+      description: 'Reduce gap between items',
+    },
+    justified: {
+      control: 'boolean',
+      description: 'Stretch items to fill available width',
+    },
   },
   args: {
     orientation: 'horizontal',
     value: '',
     multiple: false,
     disabled: false,
+    compact: false,
+    justified: false,
   },
 }
 
@@ -130,6 +140,58 @@ export const WithIcons: Story = {
         </svg>
       </sys-toggle-item>
     </sys-toggle-group>
+  `,
+}
+
+export const Compact: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+      <div>
+        <div style="font-weight: 600; margin-bottom: 0.5rem;">Default spacing</div>
+        <sys-toggle-group value="center">
+          <sys-toggle-item value="left">Left</sys-toggle-item>
+          <sys-toggle-item value="center">Center</sys-toggle-item>
+          <sys-toggle-item value="right">Right</sys-toggle-item>
+        </sys-toggle-group>
+      </div>
+      <div>
+        <div style="font-weight: 600; margin-bottom: 0.5rem;">Compact spacing</div>
+        <sys-toggle-group compact value="center">
+          <sys-toggle-item value="left">Left</sys-toggle-item>
+          <sys-toggle-item value="center">Center</sys-toggle-item>
+          <sys-toggle-item value="right">Right</sys-toggle-item>
+        </sys-toggle-group>
+      </div>
+    </div>
+  `,
+}
+
+export const Justified: Story = {
+  render: () => html`
+    <div style="max-width: 400px;">
+      <div style="font-weight: 600; margin-bottom: 0.5rem;">Items stretch to fill the container</div>
+      <sys-toggle-group justified value="grid">
+        <sys-toggle-item value="list">List</sys-toggle-item>
+        <sys-toggle-item value="grid">Grid</sys-toggle-item>
+        <sys-toggle-item value="columns">Columns</sys-toggle-item>
+      </sys-toggle-group>
+    </div>
+  `,
+}
+
+export const SlidingIndicator: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+      <p style="margin: 0; font-size: 0.875rem; color: gray;">
+        Click different items to see the sliding indicator animate between selections.
+      </p>
+      <sys-toggle-group value="center">
+        <sys-toggle-item value="left">Left</sys-toggle-item>
+        <sys-toggle-item value="center">Center</sys-toggle-item>
+        <sys-toggle-item value="right">Right</sys-toggle-item>
+        <sys-toggle-item value="justify">Justify</sys-toggle-item>
+      </sys-toggle-group>
+    </div>
   `,
 }
 

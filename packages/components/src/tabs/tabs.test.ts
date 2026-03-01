@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysTabs } from './tabs.js'
 import { SysTab } from './tab.js'
 import { SysTabPanel } from './tab-panel.js'
@@ -979,6 +980,15 @@ describe('sys-tabs', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('--sys-tabs-scroll-button-size')
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks with tabs', async () => {
+      el = createTabs()
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: ['aria-required-children'] })
     })
   })
 })

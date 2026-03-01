@@ -134,3 +134,39 @@ export const TagGroup: Story = {
     </sys-tag-group>
   `,
 }
+
+export const RemovalAnimation: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+      <p style="margin: 0; font-size: 0.875rem; color: gray;">
+        Click the remove button to see the scale-down dismiss animation.
+      </p>
+      <sys-tag-group label="Skills">
+        <sys-tag removable variant="primary">JavaScript</sys-tag>
+        <sys-tag removable variant="secondary">TypeScript</sys-tag>
+        <sys-tag removable variant="success">React</sys-tag>
+        <sys-tag removable variant="info">Node.js</sys-tag>
+        <sys-tag removable variant="warning">GraphQL</sys-tag>
+        <sys-tag removable variant="error">Deprecated</sys-tag>
+        <sys-tag removable variant="outline">Legacy</sys-tag>
+      </sys-tag-group>
+    </div>
+  `,
+}
+
+export const TagGroupKeyboard: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+      <p style="margin: 0; font-size: 0.875rem; color: gray;">
+        Use Tab to focus the group, then arrow keys to navigate between tags. Enter/Space toggles selection.
+      </p>
+      <sys-tag-group label="Languages">
+        <sys-tag selectable variant="primary">English</sys-tag>
+        <sys-tag selectable variant="secondary">Spanish</sys-tag>
+        <sys-tag selectable selected variant="info">French</sys-tag>
+        <sys-tag selectable variant="outline">German</sys-tag>
+        <sys-tag selectable variant="success">Japanese</sys-tag>
+      </sys-tag-group>
+    </div>
+  `,
+}

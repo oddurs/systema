@@ -94,6 +94,34 @@ export const ManyItems: Story = {
   `,
 }
 
+export const MaxVisibleOverflow: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+      <div>
+        <p style="margin: 0 0 0.5rem; font-size: 0.8rem; color: gray;">max-items=2 (collapses middle items)</p>
+        <sys-breadcrumb max-items="2">
+          <sys-breadcrumb-item href="/">Home</sys-breadcrumb-item>
+          <sys-breadcrumb-item href="/products">Products</sys-breadcrumb-item>
+          <sys-breadcrumb-item href="/products/electronics">Electronics</sys-breadcrumb-item>
+          <sys-breadcrumb-item href="/products/electronics/phones">Phones</sys-breadcrumb-item>
+          <sys-breadcrumb-item>iPhone 15 Pro</sys-breadcrumb-item>
+        </sys-breadcrumb>
+      </div>
+      <div>
+        <p style="margin: 0 0 0.5rem; font-size: 0.8rem; color: gray;">max-items=3 (shows first, last two, plus ellipsis)</p>
+        <sys-breadcrumb max-items="3">
+          <sys-breadcrumb-item href="/">Home</sys-breadcrumb-item>
+          <sys-breadcrumb-item href="/region">North America</sys-breadcrumb-item>
+          <sys-breadcrumb-item href="/region/us">United States</sys-breadcrumb-item>
+          <sys-breadcrumb-item href="/region/us/ca">California</sys-breadcrumb-item>
+          <sys-breadcrumb-item href="/region/us/ca/sf">San Francisco</sys-breadcrumb-item>
+          <sys-breadcrumb-item>Mission District</sys-breadcrumb-item>
+        </sys-breadcrumb>
+      </div>
+    </div>
+  `,
+}
+
 export const CurrentPage: Story = {
   render: () => html`
     <div style="display: flex; flex-direction: column; gap: 1.5rem;">

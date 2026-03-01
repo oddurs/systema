@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form Controls — Visual Test</title>
+  <link rel="stylesheet" href="../../../css/dist/tokens.css" />
+  <link rel="stylesheet" href="../../../css/dist/reset.css" />
+  <style>
+    body {
+      padding: 2rem;
+      font-family: system-ui, sans-serif;
+    }
+    .section {
+      margin-block-end: 2rem;
+      padding: 1.5rem;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+    }
+    .section h2 {
+      margin-block-end: 1rem;
+      font-size: 1.25rem;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-block-end: 1rem;
+    }
+    .row-label {
+      width: 100%;
+      font-size: 0.875rem;
+      color: #666;
+      margin-block-end: 0.25rem;
+    }
+    [dir="rtl"] {
+      direction: rtl;
+    }
+  </style>
+  <script type="module">
+    import '../../dist/index.js'
+  </script>
+</head>
+<body data-testid="form-controls">
+
+  <!-- Button -->
+  <div class="section" data-component="button">
+    <h2>sys-button</h2>
+
+    <div class="row-label">Variants</div>
+    <div class="row" data-state="variants">
+      <sys-button variant="primary">Primary</sys-button>
+      <sys-button variant="secondary">Secondary</sys-button>
+      <sys-button variant="outline">Outline</sys-button>
+      <sys-button variant="ghost">Ghost</sys-button>
+      <sys-button variant="danger">Danger</sys-button>
+      <sys-button variant="link">Link</sys-button>
+    </div>
+
+    <div class="row-label">Sizes</div>
+    <div class="row" data-state="sizes">
+      <sys-button size="sm">Small</sys-button>
+      <sys-button size="md">Medium</sys-button>
+      <sys-button size="lg">Large</sys-button>
+    </div>
+
+    <div class="row-label">States</div>
+    <div class="row" data-state="states">
+      <sys-button>Default</sys-button>
+      <sys-button disabled>Disabled</sys-button>
+      <sys-button pending>Pending</sys-button>
+      <sys-button pressed>Pressed</sys-button>
+    </div>
+  </div>
+
+  <!-- Input -->
+  <div class="section" data-component="input">
+    <h2>sys-input</h2>
+
+    <div class="row-label">Default</div>
+    <div class="row" data-state="default">
+      <sys-input placeholder="Placeholder text"></sys-input>
+      <sys-input value="Filled value"></sys-input>
+    </div>
+
+    <div class="row-label">Sizes</div>
+    <div class="row" data-state="sizes">
+      <sys-input size="sm" placeholder="Small"></sys-input>
+      <sys-input size="md" placeholder="Medium"></sys-input>
+      <sys-input size="lg" placeholder="Large"></sys-input>
+    </div>
+
+    <div class="row-label">States</div>
+    <div class="row" data-state="states">
+      <sys-input placeholder="Default"></sys-input>
+      <sys-input disabled value="Disabled"></sys-input>
+      <sys-input readonly value="Readonly"></sys-input>
+    </div>
+  </div>
+
+  <!-- Select -->
+  <div class="section" data-component="select">
+    <h2>sys-select</h2>
+
+    <div class="row-label">Default</div>
+    <div class="row" data-state="default">
+      <sys-select placeholder="Choose one">
+        <sys-option value="a">Option A</sys-option>
+        <sys-option value="b">Option B</sys-option>
+        <sys-option value="c">Option C</sys-option>
+      </sys-select>
+    </div>
+
+    <div class="row-label">States</div>
+    <div class="row" data-state="states">
+      <sys-select placeholder="Default">
+        <sys-option value="a">Option A</sys-option>
+      </sys-select>
+      <sys-select disabled placeholder="Disabled">
+        <sys-option value="a">Option A</sys-option>
+      </sys-select>
+    </div>
+  </div>
+
+  <!-- Checkbox -->
+  <div class="section" data-component="checkbox">
+    <h2>sys-checkbox</h2>
+
+    <div class="row-label">States</div>
+    <div class="row" data-state="states">
+      <sys-checkbox>Unchecked</sys-checkbox>
+      <sys-checkbox checked>Checked</sys-checkbox>
+      <sys-checkbox indeterminate>Indeterminate</sys-checkbox>
+      <sys-checkbox disabled>Disabled</sys-checkbox>
+      <sys-checkbox checked disabled>Checked Disabled</sys-checkbox>
+    </div>
+
+    <div class="row-label">Sizes</div>
+    <div class="row" data-state="sizes">
+      <sys-checkbox size="sm" checked>Small</sys-checkbox>
+      <sys-checkbox size="md" checked>Medium</sys-checkbox>
+      <sys-checkbox size="lg" checked>Large</sys-checkbox>
+    </div>
+  </div>
+
+  <!-- Switch -->
+  <div class="section" data-component="switch">
+    <h2>sys-switch</h2>
+
+    <div class="row-label">States</div>
+    <div class="row" data-state="states">
+      <sys-switch>Off</sys-switch>
+      <sys-switch checked>On</sys-switch>
+      <sys-switch disabled>Disabled Off</sys-switch>
+      <sys-switch checked disabled>Disabled On</sys-switch>
+    </div>
+
+    <div class="row-label">Sizes</div>
+    <div class="row" data-state="sizes">
+      <sys-switch size="sm" checked>Small</sys-switch>
+      <sys-switch size="md" checked>Medium</sys-switch>
+      <sys-switch size="lg" checked>Large</sys-switch>
+    </div>
+  </div>
+
+  <!-- Slider -->
+  <div class="section" data-component="slider">
+    <h2>sys-slider</h2>
+
+    <div class="row-label">Default</div>
+    <div class="row" data-state="default">
+      <sys-slider value="50" min="0" max="100" style="width: 300px;"></sys-slider>
+    </div>
+
+    <div class="row-label">States</div>
+    <div class="row" data-state="states">
+      <sys-slider value="25" min="0" max="100" style="width: 200px;"></sys-slider>
+      <sys-slider value="75" min="0" max="100" disabled style="width: 200px;"></sys-slider>
+    </div>
+  </div>
+
+  <!-- Textarea -->
+  <div class="section" data-component="textarea">
+    <h2>sys-textarea</h2>
+
+    <div class="row-label">Default</div>
+    <div class="row" data-state="default">
+      <sys-textarea placeholder="Enter text here..."></sys-textarea>
+      <sys-textarea value="Some filled content that spans the textarea area."></sys-textarea>
+    </div>
+
+    <div class="row-label">States</div>
+    <div class="row" data-state="states">
+      <sys-textarea placeholder="Default"></sys-textarea>
+      <sys-textarea disabled value="Disabled"></sys-textarea>
+      <sys-textarea readonly value="Readonly"></sys-textarea>
+    </div>
+  </div>
+
+  <!-- Radio Group -->
+  <div class="section" data-component="radio-group">
+    <h2>sys-radio-group</h2>
+
+    <div class="row-label">Default</div>
+    <div class="row" data-state="default">
+      <sys-radio-group label="Choose option" value="b">
+        <sys-radio value="a">Option A</sys-radio>
+        <sys-radio value="b">Option B</sys-radio>
+        <sys-radio value="c">Option C</sys-radio>
+      </sys-radio-group>
+    </div>
+
+    <div class="row-label">States</div>
+    <div class="row" data-state="states">
+      <sys-radio-group label="Disabled" disabled value="a">
+        <sys-radio value="a">Option A</sys-radio>
+        <sys-radio value="b">Option B</sys-radio>
+      </sys-radio-group>
+    </div>
+  </div>
+
+  <!-- Combobox -->
+  <div class="section" data-component="combobox">
+    <h2>sys-combobox</h2>
+
+    <div class="row-label">Default</div>
+    <div class="row" data-state="default">
+      <sys-combobox placeholder="Search..."></sys-combobox>
+    </div>
+
+    <div class="row-label">States</div>
+    <div class="row" data-state="states">
+      <sys-combobox placeholder="Default"></sys-combobox>
+      <sys-combobox disabled placeholder="Disabled"></sys-combobox>
+    </div>
+  </div>
+
+  <!-- Field -->
+  <div class="section" data-component="field">
+    <h2>sys-field</h2>
+
+    <div class="row-label">Default</div>
+    <div class="row" data-state="default">
+      <sys-field label="Name">
+        <sys-input placeholder="Enter your name"></sys-input>
+      </sys-field>
+    </div>
+
+    <div class="row-label">With description and error</div>
+    <div class="row" data-state="error">
+      <sys-field label="Email" description="We'll never share your email" error="Invalid email format">
+        <sys-input type="email" value="not-an-email"></sys-input>
+      </sys-field>
+    </div>
+  </div>
+
+  <!-- RTL variant -->
+  <div class="section" dir="rtl" data-state="rtl">
+    <h2>RTL — Form Controls</h2>
+    <div class="row">
+      <sys-button variant="primary">زر أساسي</sys-button>
+      <sys-input placeholder="أدخل النص" value="محتوى"></sys-input>
+      <sys-checkbox checked>مربع اختيار</sys-checkbox>
+    </div>
+  </div>
+
+</body>
+</html>

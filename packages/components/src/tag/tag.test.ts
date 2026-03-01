@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysTag } from './tag.js'
 import { SysTagGroup } from './tag-group.js'
 
@@ -540,6 +541,19 @@ describe('sys-tag-group', () => {
 
       expect(handler).not.toHaveBeenCalled()
       container.remove()
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks', async () => {
+      const tag = document.createElement('sys-tag') as SysTag
+      tag.setAttribute('variant', 'primary')
+      tag.textContent = 'Label'
+      document.body.appendChild(tag)
+      await tag.updateComplete
+      await checkAccessibility(tag)
+      tag.remove()
     })
   })
 })

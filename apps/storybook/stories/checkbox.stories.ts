@@ -99,3 +99,27 @@ export const Group: Story = {
     </fieldset>
   `,
 }
+
+export const IndeterminateParent: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+      <sys-checkbox indeterminate>Select all items</sys-checkbox>
+      <div style="margin-inline-start: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
+        <sys-checkbox checked>Item 1</sys-checkbox>
+        <sys-checkbox>Item 2</sys-checkbox>
+        <sys-checkbox checked>Item 3</sys-checkbox>
+      </div>
+    </div>
+  `,
+}
+
+export const CheckAnimation: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+      <p style="margin: 0; font-size: 0.875rem; color: gray;">Click the checkboxes to see the draw-in animation.</p>
+      <sys-checkbox>Animate me</sys-checkbox>
+      <sys-checkbox>Click to check</sys-checkbox>
+      <sys-checkbox>Toggle on/off</sys-checkbox>
+    </div>
+  `,
+}

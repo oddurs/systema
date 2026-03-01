@@ -85,8 +85,8 @@ export const styles = css`
   }
 
   :host([checked]) [part='control']:hover {
-    background-color: var(--sys-color-primary-hover);
-    border-color: var(--sys-color-primary-hover);
+    background-color: color-mix(in oklch, var(--sys-color-primary-default), black 10%);
+    border-color: color-mix(in oklch, var(--sys-color-primary-default), black 10%);
   }
 
   /* ── Indeterminate state ─────────────────────────── */
@@ -96,8 +96,8 @@ export const styles = css`
   }
 
   :host([indeterminate]) [part='control']:hover {
-    background-color: var(--sys-color-primary-hover);
-    border-color: var(--sys-color-primary-hover);
+    background-color: color-mix(in oklch, var(--sys-color-primary-default), black 10%);
+    border-color: color-mix(in oklch, var(--sys-color-primary-default), black 10%);
   }
 
   /* ── Indicator SVG ───────────────────────────────── */

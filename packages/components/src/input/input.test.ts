@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysInput } from './input.js'
 
 function createElement(
@@ -923,6 +924,31 @@ describe('sys-input', () => {
       await el.updateComplete
       const btn = el.shadowRoot!.querySelector('[part="clear-button"]')
       expect(btn).toBeTruthy()
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    // Note: sys-input is designed to be used inside sys-field which provides
+    // the label association. When tested standalone, we disable the label rule.
+    const formLabelRules = ['label']
+
+    it('passes axe-core checks', async () => {
+      el = createElement()
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: formLabelRules })
+    })
+
+    it('passes axe-core checks when disabled', async () => {
+      el = createElement({ disabled: true })
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: formLabelRules })
+    })
+
+    it('passes axe-core checks in error state', async () => {
+      el = createElement({ error: true })
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: formLabelRules })
     })
   })
 })

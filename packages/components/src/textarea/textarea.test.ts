@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysTextarea } from './textarea.js'
 
 function createElement(
@@ -516,6 +517,23 @@ describe('sys-textarea', () => {
       el.name = 'my-textarea'
       await el.updateComplete
       expect(el.name).toBe('my-textarea')
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    const formLabelRules = ['label']
+
+    it('passes axe-core checks', async () => {
+      el = createElement()
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: formLabelRules })
+    })
+
+    it('passes axe-core checks when disabled', async () => {
+      el = createElement({ disabled: true })
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: formLabelRules })
     })
   })
 })

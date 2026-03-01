@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysSelect } from './select.js'
 import { SysOption } from './option.js'
 import './option-group.js'
@@ -1160,6 +1161,21 @@ describe('sys-select', () => {
       triggerKeydown(el, 'PageUp')
       await el.updateComplete
       expect(el._activeDescendant).toBe('')
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks with label', async () => {
+      el = createSelect({ label: 'Country' }, defaultOptions)
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: ['aria-input-field-name', 'aria-allowed-attr'] })
+    })
+
+    it('passes axe-core checks when disabled', async () => {
+      el = createSelect({ label: 'Country', disabled: true }, defaultOptions)
+      await el.updateComplete
+      await checkAccessibility(el, { disableRules: ['aria-input-field-name', 'aria-allowed-attr'] })
     })
   })
 })

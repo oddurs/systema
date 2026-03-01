@@ -31,16 +31,16 @@ export const menuItemStyles = css`
   }
 
   [part='base']:focus-visible {
-    background: var(--sys-menu-item-hover-bg, var(--sys-color-surface-hover, oklch(0.95 0 0)));
+    background: var(--sys-menu-item-hover-bg, color-mix(in oklch, var(--sys-color-surface-default, Canvas), var(--sys-color-on-surface-default, CanvasText) 6%));
     outline: none;
   }
 
   [part='base']:hover {
-    background: var(--sys-menu-item-hover-bg, var(--sys-color-surface-hover, oklch(0.95 0 0)));
+    background: var(--sys-menu-item-hover-bg, color-mix(in oklch, var(--sys-color-surface-default, Canvas), var(--sys-color-on-surface-default, CanvasText) 6%));
   }
 
   [part='base']:active {
-    background: var(--sys-menu-item-active-bg, var(--sys-color-surface-active, oklch(0.92 0 0)));
+    background: var(--sys-menu-item-active-bg, color-mix(in oklch, var(--sys-color-surface-default, Canvas), var(--sys-color-on-surface-default, CanvasText) 12%));
     transition-duration: 50ms;
   }
 
@@ -52,7 +52,7 @@ export const menuItemStyles = css`
   :host([variant='danger']) [part='base']:hover {
     background: var(
       --sys-menu-item-danger-hover-bg,
-      var(--sys-color-danger-subtle, oklch(0.97 0.02 25))
+      color-mix(in oklch, var(--sys-color-danger-default, oklch(0.55 0.22 25)), transparent 90%)
     );
     color: var(--sys-color-danger-default, var(--prim-color-red-600, oklch(0.55 0.22 25)));
   }
@@ -60,7 +60,7 @@ export const menuItemStyles = css`
   :host([variant='danger']) [part='base']:active {
     background: var(
       --sys-menu-item-danger-active-bg,
-      var(--sys-color-danger-subtle-active, oklch(0.94 0.04 25))
+      color-mix(in oklch, var(--sys-color-danger-default, oklch(0.55 0.22 25)), transparent 80%)
     );
   }
 

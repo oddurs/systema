@@ -170,6 +170,44 @@ export const Offset: Story = {
   `,
 }
 
+export const HoverBridge: Story = {
+  render: () => html`
+    <div style="display: flex; justify-content: center; padding: 6rem 2rem;">
+      <sys-popover placement="bottom" trigger="hover" offset=${16}>
+        <sys-button slot="trigger" variant="secondary">Hover with Bridge</sys-button>
+        <div style="padding: 1rem; min-width: 200px;">
+          <p style="margin: 0 0 0.5rem; font-weight: 600;">Hover Bridge Demo</p>
+          <p style="margin: 0;">Move your mouse from the button to this popover. The invisible hover bridge keeps it open during the gap.</p>
+        </div>
+      </sys-popover>
+    </div>
+  `,
+}
+
+export const CollisionDetection: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+      <p style="margin: 0; font-size: 0.875rem; color: gray;">
+        The popover auto-flips to avoid going off-screen. Try opening the popover near the edges.
+      </p>
+      <div style="display: flex; gap: 2rem;">
+        <sys-popover placement="top" trigger="click">
+          <sys-button slot="trigger" variant="secondary" size="sm">Top (flips if needed)</sys-button>
+          <div style="padding: 0.75rem;">
+            <p style="margin: 0;">Preferred placement: top. Flips to bottom if not enough space.</p>
+          </div>
+        </sys-popover>
+        <sys-popover placement="bottom" trigger="click">
+          <sys-button slot="trigger" variant="secondary" size="sm">Bottom</sys-button>
+          <div style="padding: 0.75rem;">
+            <p style="margin: 0;">Preferred placement: bottom. Flips to top if not enough space.</p>
+          </div>
+        </sys-popover>
+      </div>
+    </div>
+  `,
+}
+
 export const RichContent: Story = {
   render: () => html`
     <div style="display: flex; justify-content: center; padding: 6rem 2rem;">

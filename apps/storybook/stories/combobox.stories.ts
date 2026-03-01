@@ -167,3 +167,36 @@ export const Disabled: Story = {
     </div>
   `,
 }
+
+export const HighlightMatching: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+      <p style="margin: 0; font-size: 0.875rem; color: gray;">
+        Type to see matching text highlighted in the dropdown options.
+      </p>
+      <sys-combobox placeholder="Type to search..." style="max-width: 320px;">
+        <sys-option value="javascript">JavaScript</sys-option>
+        <sys-option value="typescript">TypeScript</sys-option>
+        <sys-option value="java">Java</sys-option>
+        <sys-option value="python">Python</sys-option>
+        <sys-option value="rust">Rust</sys-option>
+        <sys-option value="golang">Go</sys-option>
+      </sys-combobox>
+    </div>
+  `,
+}
+
+export const EmptyState: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+      <p style="margin: 0; font-size: 0.875rem; color: gray;">
+        Type a value that doesn't match any option to see the empty state.
+      </p>
+      <sys-combobox placeholder="Try typing 'xyz'..." style="max-width: 320px;">
+        <sys-option value="apple">Apple</sys-option>
+        <sys-option value="banana">Banana</sys-option>
+        <sys-option value="cherry">Cherry</sys-option>
+      </sys-combobox>
+    </div>
+  `,
+}

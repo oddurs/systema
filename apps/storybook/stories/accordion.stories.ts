@@ -10,9 +10,15 @@ const meta: Meta = {
       control: 'boolean',
       description: 'Allow multiple items to be expanded simultaneously',
     },
+    density: {
+      control: 'select',
+      options: ['default', 'compact', 'spacious'],
+      description: 'Density variant controlling spacing',
+    },
   },
   args: {
     multiple: false,
+    density: 'default',
   },
 }
 
@@ -156,6 +162,56 @@ export const RichContent: Story = {
         </div>
       </sys-accordion-item>
     </sys-accordion>
+  `,
+}
+
+export const DensityVariants: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 2rem;">
+      <div>
+        <h4 style="margin: 0 0 0.5rem;">Compact</h4>
+        <sys-accordion density="compact">
+          <sys-accordion-item>
+            <span slot="header">Compact item one</span>
+            <p>Reduced padding for dense layouts like sidebars or settings panels.</p>
+          </sys-accordion-item>
+          <sys-accordion-item>
+            <span slot="header">Compact item two</span>
+            <p>Uses less vertical space while maintaining readability.</p>
+          </sys-accordion-item>
+          <sys-accordion-item>
+            <span slot="header">Compact item three</span>
+            <p>Ideal for information-dense interfaces.</p>
+          </sys-accordion-item>
+        </sys-accordion>
+      </div>
+      <div>
+        <h4 style="margin: 0 0 0.5rem;">Default</h4>
+        <sys-accordion>
+          <sys-accordion-item>
+            <span slot="header">Default item one</span>
+            <p>Standard padding for general use cases.</p>
+          </sys-accordion-item>
+          <sys-accordion-item>
+            <span slot="header">Default item two</span>
+            <p>Balanced spacing for most interfaces.</p>
+          </sys-accordion-item>
+        </sys-accordion>
+      </div>
+      <div>
+        <h4 style="margin: 0 0 0.5rem;">Spacious</h4>
+        <sys-accordion density="spacious">
+          <sys-accordion-item>
+            <span slot="header">Spacious item one</span>
+            <p>Extra padding for a more relaxed, editorial feel.</p>
+          </sys-accordion-item>
+          <sys-accordion-item>
+            <span slot="header">Spacious item two</span>
+            <p>Great for marketing pages and documentation.</p>
+          </sys-accordion-item>
+        </sys-accordion>
+      </div>
+    </div>
   `,
 }
 

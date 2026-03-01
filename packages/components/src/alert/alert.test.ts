@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysAlert } from './alert.js'
 
 function createElement(
@@ -296,6 +297,23 @@ describe('sys-alert', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('display: block')
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks with info variant', async () => {
+      el = createElement({ variant: 'info' })
+      el.textContent = 'This is an informational message.'
+      await el.updateComplete
+      await checkAccessibility(el)
+    })
+
+    it('passes axe-core checks with error variant', async () => {
+      el = createElement({ variant: 'error' })
+      el.textContent = 'Something went wrong.'
+      await el.updateComplete
+      await checkAccessibility(el)
     })
   })
 })

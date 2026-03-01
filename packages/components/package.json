@@ -4,11 +4,20 @@
   "type": "module",
   "description": "Systema Web Components -- accessible, token-driven, Lit-based custom elements",
   "license": "MIT",
-  "publishConfig": { "access": "public", "provenance": true },
-  "repository": { "type": "git", "url": "https://github.com/user/systema.git", "directory": "packages/components" },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/user/systema.git",
+    "directory": "packages/components"
+  },
   "homepage": "https://systema.dev",
   "bugs": "https://github.com/user/systema/issues",
-  "engines": { "node": ">=20.0.0" },
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -21,11 +30,19 @@
     "./src/*": "./src/*"
   },
   "customElements": "custom-elements.json",
-  "files": ["dist", "src", "custom-elements.json", "vscode.html-custom-data.json", "web-types.json"],
+  "files": [
+    "dist",
+    "src",
+    "custom-elements.json",
+    "vscode.html-custom-data.json",
+    "web-types.json"
+  ],
   "scripts": {
     "build": "tsc",
     "cem": "custom-elements-manifest analyze --config ../../custom-elements-manifest.config.mjs",
     "test": "vitest run",
+    "test:visual": "playwright test --config playwright.config.ts",
+    "test:visual:update": "playwright test --config playwright.config.ts --update-snapshots",
     "lint": "eslint src/",
     "typecheck": "tsc --noEmit"
   },
@@ -35,6 +52,8 @@
     "lit": "^3.2.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "axe-core": "^4.11.1",
     "jsdom": "^28.1.0",
     "vitest": "^2.1.0"
   }

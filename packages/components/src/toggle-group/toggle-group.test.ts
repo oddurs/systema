@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
+import { checkAccessibility } from '../test-utils/axe-helper.js'
 import { SysToggleGroup } from './toggle-group.js'
 import { SysToggleItem } from './toggle-item.js'
 
@@ -63,11 +64,11 @@ describe('sys-toggle-group', () => {
       expect(items.length).toBe(3)
     })
 
-    it('renders with role=group', async () => {
+    it('renders with role=toolbar', async () => {
       el = createGroup()
       await waitForUpdates(el)
       const groupDiv = el.shadowRoot!.querySelector('[part="base"]')
-      expect(groupDiv!.getAttribute('role')).toBe('group')
+      expect(groupDiv!.getAttribute('role')).toBe('toolbar')
     })
 
     it('renders default slot for item labels', async () => {
@@ -453,11 +454,11 @@ describe('sys-toggle-group', () => {
 
   // ── ARIA ──────────────────────────────────────────
   describe('ARIA', () => {
-    it('group has role=group', async () => {
+    it('group has role=toolbar', async () => {
       el = createGroup()
       await waitForUpdates(el)
       const groupDiv = el.shadowRoot!.querySelector('[part="base"]')
-      expect(groupDiv!.getAttribute('role')).toBe('group')
+      expect(groupDiv!.getAttribute('role')).toBe('toolbar')
     })
 
     it('single mode: items have aria-checked', async () => {
@@ -597,6 +598,15 @@ describe('sys-toggle-group', () => {
       el = document.createElement('sys-toggle-group') as SysToggleGroup
       document.body.appendChild(el)
       expect(el.values).toEqual([])
+    })
+  })
+
+  // ── Accessibility ─────────────────────────────────
+  describe('accessibility', () => {
+    it('passes axe-core checks with items', async () => {
+      el = createGroup()
+      await el.updateComplete
+      await checkAccessibility(el)
     })
   })
 })

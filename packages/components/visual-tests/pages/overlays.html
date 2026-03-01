@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overlays — Visual Test</title>
+  <link rel="stylesheet" href="../../../css/dist/tokens.css" />
+  <link rel="stylesheet" href="../../../css/dist/reset.css" />
+  <style>
+    body {
+      padding: 2rem;
+      font-family: system-ui, sans-serif;
+    }
+    .section {
+      margin-block-end: 2rem;
+      padding: 1.5rem;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+    }
+    .section h2 {
+      margin-block-end: 1rem;
+      font-size: 1.25rem;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-block-end: 1rem;
+    }
+    .row-label {
+      width: 100%;
+      font-size: 0.875rem;
+      color: #666;
+      margin-block-end: 0.25rem;
+    }
+    .spacer {
+      height: 200px;
+      position: relative;
+    }
+  </style>
+  <script type="module">
+    import '../../dist/index.js'
+  </script>
+</head>
+<body data-testid="overlays">
+
+  <!-- Dialog -->
+  <div class="section" data-component="dialog">
+    <h2>sys-dialog</h2>
+
+    <div class="row-label">Trigger buttons (open for screenshot)</div>
+    <div class="row" data-state="triggers">
+      <sys-button id="open-dialog" variant="primary">Open Dialog</sys-button>
+      <sys-button id="open-dialog-sm" variant="secondary">Open Small Dialog</sys-button>
+    </div>
+
+    <sys-dialog id="demo-dialog" label="Example Dialog">
+      <p>This is a dialog with some content.</p>
+      <p>It can contain any HTML content.</p>
+      <div slot="footer">
+        <sys-button variant="secondary">Cancel</sys-button>
+        <sys-button variant="primary">Confirm</sys-button>
+      </div>
+    </sys-dialog>
+  </div>
+
+  <!-- Popover -->
+  <div class="section" data-component="popover">
+    <h2>sys-popover</h2>
+
+    <div class="row-label">Trigger buttons</div>
+    <div class="row" data-state="triggers">
+      <sys-button id="popover-trigger-top" variant="outline">Popover Top</sys-button>
+      <sys-button id="popover-trigger-bottom" variant="outline">Popover Bottom</sys-button>
+      <sys-button id="popover-trigger-left" variant="outline">Popover Left</sys-button>
+      <sys-button id="popover-trigger-right" variant="outline">Popover Right</sys-button>
+    </div>
+
+    <sys-popover anchor="popover-trigger-top" placement="top">
+      <p>Popover content (top)</p>
+    </sys-popover>
+    <sys-popover anchor="popover-trigger-bottom" placement="bottom">
+      <p>Popover content (bottom)</p>
+    </sys-popover>
+  </div>
+
+  <!-- Tooltip -->
+  <div class="section" data-component="tooltip">
+    <h2>sys-tooltip</h2>
+
+    <div class="row-label">Tooltip placements</div>
+    <div class="row" data-state="placements" style="padding: 3rem;">
+      <sys-tooltip content="Top tooltip" placement="top">
+        <sys-button variant="outline">Top</sys-button>
+      </sys-tooltip>
+      <sys-tooltip content="Bottom tooltip" placement="bottom">
+        <sys-button variant="outline">Bottom</sys-button>
+      </sys-tooltip>
+      <sys-tooltip content="Left tooltip" placement="left">
+        <sys-button variant="outline">Left</sys-button>
+      </sys-tooltip>
+      <sys-tooltip content="Right tooltip" placement="right">
+        <sys-button variant="outline">Right</sys-button>
+      </sys-tooltip>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="section" data-component="toast">
+    <h2>sys-toast</h2>
+
+    <div class="row-label">Toast variants (static display)</div>
+    <div class="row" data-state="variants" style="flex-direction: column; align-items: stretch;">
+      <sys-toast variant="info" open duration="0">This is an info toast</sys-toast>
+      <sys-toast variant="success" open duration="0">This is a success toast</sys-toast>
+      <sys-toast variant="warning" open duration="0">This is a warning toast</sys-toast>
+      <sys-toast variant="error" open duration="0">This is an error toast</sys-toast>
+    </div>
+  </div>
+
+  <!-- RTL variant -->
+  <div class="section" dir="rtl" data-state="rtl">
+    <h2>RTL — Overlays</h2>
+    <div class="row" style="flex-direction: column; align-items: stretch;">
+      <sys-toast variant="info" open duration="0">هذا إشعار معلوماتي</sys-toast>
+      <sys-toast variant="error" open duration="0">هذا إشعار خطأ</sys-toast>
+    </div>
+  </div>
+
+</body>
+</html>

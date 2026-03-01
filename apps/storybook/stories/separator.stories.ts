@@ -19,10 +19,16 @@ const meta: Meta = {
       control: 'text',
       description: 'Optional label text displayed in the middle of the line',
     },
+    size: {
+      control: 'select',
+      options: ['sm', 'md', 'lg'],
+      description: 'Thickness of the separator line',
+    },
   },
   args: {
     orientation: 'horizontal',
     decorative: false,
+    size: 'sm',
   },
 }
 
@@ -74,6 +80,39 @@ export const InContent: Story = {
       <sys-separator label="More"></sys-separator>
       <h3 style="margin: 0 0 0.5rem;">Section Three</h3>
       <p style="margin: 0;">Some content for the third section.</p>
+    </div>
+  `,
+}
+
+export const Sizes: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1.5rem; max-width: 400px;">
+      <div>
+        <p style="margin: 0 0 0.5rem; font-size: 0.8rem; color: gray;">Small (default)</p>
+        <sys-separator size="sm"></sys-separator>
+      </div>
+      <div>
+        <p style="margin: 0 0 0.5rem; font-size: 0.8rem; color: gray;">Medium</p>
+        <sys-separator size="md"></sys-separator>
+      </div>
+      <div>
+        <p style="margin: 0 0 0.5rem; font-size: 0.8rem; color: gray;">Large</p>
+        <sys-separator size="lg"></sys-separator>
+      </div>
+    </div>
+  `,
+}
+
+export const ContentSlot: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1.5rem; max-width: 400px;">
+      <sys-separator label="OR"></sys-separator>
+      <sys-separator label="Section Break"></sys-separator>
+      <sys-separator>
+        <span slot="content" style="padding: 0 0.5rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: gray;">
+          Chapter 2
+        </span>
+      </sys-separator>
     </div>
   `,
 }

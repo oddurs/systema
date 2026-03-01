@@ -127,3 +127,21 @@ export const WithField: Story = {
     </sys-field>
   `,
 }
+
+export const RovingTabindex: Story = {
+  render: () => html`
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+      <p style="margin: 0; font-size: 0.875rem; color: gray;">
+        Tab into the radio group, then use arrow keys to navigate. Only one radio button is in the tab order at a time (roving tabindex pattern).
+      </p>
+      <sys-button variant="secondary" size="sm">Tab stop before</sys-button>
+      <sys-radio-group orientation="vertical" value="b">
+        <sys-radio value="a">Option A</sys-radio>
+        <sys-radio value="b">Option B (selected)</sys-radio>
+        <sys-radio value="c">Option C</sys-radio>
+        <sys-radio value="d">Option D</sys-radio>
+      </sys-radio-group>
+      <sys-button variant="secondary" size="sm">Tab stop after</sys-button>
+    </div>
+  `,
+}
