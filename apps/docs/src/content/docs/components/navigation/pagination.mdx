@@ -1,43 +1,77 @@
 ---
 title: sys-pagination
-description: Navigation for paginated content with page numbers and navigation buttons.
+description: A pagination control with numbered pages, prev/next navigation, ellipsis truncation, and first/last page buttons.
 ---
 
-Renders a pagination control with prev/next buttons and numbered pages. Automatically truncates long ranges with ellipsis. Fires `sys-change` event when page selected.
+`sys-pagination` renders a `<nav>` landmark with previous/next buttons and numbered page buttons. Long page ranges are automatically truncated with an ellipsis. The component fires `sys-change` when the user selects a page.
 
 ## Usage
 
 ```html
 <sys-pagination total-pages="10" current-page="1"></sys-pagination>
+```
 
+## Examples
+
+### Extended siblings
+
+Show more page numbers around the current page.
+
+```html
 <sys-pagination
   total-pages="50"
-  current-page="15"
+  current-page="25"
   siblings="2"
+></sys-pagination>
+```
+
+### First and last buttons
+
+```html
+<sys-pagination
+  total-pages="20"
+  current-page="10"
   show-first-last
 ></sys-pagination>
+```
 
+### Compact mode
+
+Hides individual page number buttons and shows only prev/next.
+
+```html
 <sys-pagination total-pages="10" current-page="3" compact></sys-pagination>
+```
+
+### Handling page changes
+
+```js
+document.querySelector('sys-pagination').addEventListener('sys-change', (e) => {
+  const { page } = e.detail
+  console.log('Navigate to page:', page)
+})
 ```
 
 ## Properties
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `totalPages` | `number` | `1` | Total pages |
-| `currentPage` | `number` | `1` | Active page (1-based) |
-| `siblings` | `number` | `1` | Pages to show each side of current |
-| `showFirstLast` | `boolean` | `false` | Show first/last buttons |
-| `compact` | `boolean` | `false` | Hide page numbers |
+| Property       | Attribute        | Type      | Default | Description                                              |
+|----------------|------------------|-----------|---------|----------------------------------------------------------|
+| `totalPages`   | `total-pages`    | `number`  | `1`     | Total number of pages.                                   |
+| `currentPage`  | `current-page`   | `number`  | `1`     | The active page (1-based index).                         |
+| `siblings`     | `siblings`       | `number`  | `1`     | Number of page buttons to show on each side of current.  |
+| `showFirstLast` | `show-first-last` | `boolean` | `false` | Shows jump-to-first and jump-to-last buttons.            |
+| `compact`      | `compact`        | `boolean` | `false` | Hides page number buttons; shows only prev/next.         |
 
 ## Events
 
-- `sys-change`: Fires when page selected (includes `page`)
+| Event        | Detail          | Description                            |
+|--------------|-----------------|----------------------------------------|
+| `sys-change` | `{ page: number }` | Fired when the user selects a page. |
 
 ## Accessibility
 
-- Wrapped in `<nav aria-label="Pagination">`
-- Current page has `aria-current="page"`
-- Boundary buttons disabled appropriately
-- Ellipsis hidden from screen readers
-
+- Wrapped in `<nav aria-label="Pagination">` for landmark navigation.
+- The current page button has `aria-current="page"`.
+- The previous button is `disabled` (and `aria-disabled`) when on the first page.
+- The next button is `disabled` (and `aria-disabled`) when on the last page.
+- Ellipsis elements are hidden from screen readers with `aria-hidden="true"`.

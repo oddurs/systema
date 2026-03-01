@@ -1,75 +1,175 @@
 ---
-title: sys-toast
-description: A transient notification message that appears briefly and auto-dismisses, with optional action button and pause-on-hover.
+title: sys-toast / sys-toast-provider
+description: Non-blocking notification toasts with auto-dismiss, action buttons, and a singleton provider for imperative usage.
 ---
 
-`sys-toast` displays a short-lived notification with a message, variant icon, optional action button, and an auto-dismiss timer. The timer pauses while the user hovers over the toast, then resumes on mouse leave.
+`sys-toast-provider` manages the display area and lifecycle for `sys-toast` elements. Toasts can be added declaratively or imperatively via the static `SysToastProvider.show()` method. The provider is a singleton — only one instance controls the toast stack at a time.
 
 ## Usage
 
-```html
-<sys-toast variant="success" message="File saved."></sys-toast>
-```
+### Imperative (recommended)
 
-## Examples
+Place a single `<sys-toast-provider>` in your document (typically at the end of `<body>`), then call `SysToastProvider.show()` from anywhere.
 
 ```html
-<!-- Info toast (default) -->
-<sys-toast message="Update available."></sys-toast>
+<sys-toast-provider position="top-right"></sys-toast-provider>
 
-<!-- Success with shorter duration -->
-<sys-toast variant="success" message="Profile updated." duration="3000"></sys-toast>
+<script type="module">
+  import { SysToastProvider } from '@systema/components'
 
-<!-- Warning -->
-<sys-toast variant="warning" message="Low storage space."></sys-toast>
-
-<!-- Error with action button -->
-<sys-toast variant="error" message="Upload failed." action-text="Retry"></sys-toast>
-
-<!-- Persistent toast (duration 0 = never auto-dismiss) -->
-<sys-toast variant="info" message="You have new messages." duration="0"></sys-toast>
-
-<!-- Non-dismissible -->
-<sys-toast variant="info" message="Processing…" dismissible="false" duration="0"></sys-toast>
+  document.querySelector('sys-button').addEventListener('click', () => {
+    SysToastProvider.show({
+      message: 'File saved successfully.',
+      variant: 'success',
+    })
+  })
+</script>
 ```
 
-## Properties
+If no `<sys-toast-provider>` exists in the DOM when `show()` is called, one is created and appended to `<body>` automatically.
 
-| Property         | Type                                            | Default  | Description                                                             |
-|------------------|-------------------------------------------------|----------|-------------------------------------------------------------------------|
-| `variant`        | `'info' \| 'success' \| 'warning' \| 'error'`   | `'info'` | Severity level; controls color and icon.                                |
-| `message`        | `string`                                        | `''`     | Notification message text.                                              |
-| `duration`       | `number`                                        | `5000`   | Milliseconds before auto-dismiss. Set to `0` to disable auto-dismiss.   |
-| `dismissible`    | `boolean`                                       | `true`   | Shows a manual close (×) button.                                        |
-| `actionText`     | `string`                                        | —        | Label for an optional action button.                                    |
-| `actionCallback` | `() => void`                                    | —        | JavaScript callback invoked when the action button is clicked.          |
+### Declarative
+
+```html
+<sys-toast-provider>
+  <sys-toast variant="success" message="File saved."></sys-toast>
+</sys-toast-provider>
+```
+
+## Variants
+
+```js
+SysToastProvider.show({ message: 'For your information.', variant: 'info' })
+SysToastProvider.show({ message: 'Operation succeeded.', variant: 'success' })
+SysToastProvider.show({ message: 'Proceed with caution.', variant: 'warning' })
+SysToastProvider.show({ message: 'Something went wrong.', variant: 'error' })
+```
+
+## Position
+
+```html
+<sys-toast-provider position="bottom-center"></sys-toast-provider>
+```
+
+Available positions: `top-right` (default), `top-left`, `top-center`, `bottom-right`, `bottom-left`, `bottom-center`.
+
+## Duration
+
+`duration` is in milliseconds. Set `0` to disable auto-dismiss.
+
+```js
+// Dismiss after 10 seconds
+SysToastProvider.show({ message: 'Long message.', duration: 10000 })
+
+// Persistent — must be dismissed manually
+SysToastProvider.show({ message: 'This stays until closed.', duration: 0 })
+```
+
+## Action button
+
+```js
+SysToastProvider.show({
+  message: 'Item deleted.',
+  variant: 'warning',
+  action: {
+    text: 'Undo',
+    callback: () => restoreItem(),
+  },
+})
+```
+
+## Non-dismissible toast
+
+```js
+SysToastProvider.show({
+  message: 'Loading, please wait…',
+  duration: 0,
+  dismissible: false,
+})
+```
+
+## Limiting concurrent toasts
+
+```html
+<sys-toast-provider max-toasts="3"></sys-toast-provider>
+```
+
+When the limit is reached, the oldest toast is dismissed before the new one is added.
+
+## Listening for events
+
+```js
+const provider = document.querySelector('sys-toast-provider')
+
+provider.addEventListener('sys-toast-show', (e) => {
+  console.log('Toast added:', e.detail.id)
+})
+
+provider.addEventListener('sys-toast-dismiss', (e) => {
+  console.log('Toast dismissed:', e.detail.id)
+})
+```
+
+## sys-toast-provider properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `position` | `position` | `'top-right' \| 'top-left' \| 'top-center' \| 'bottom-right' \| 'bottom-left' \| 'bottom-center'` | `'top-right'` | Corner or edge of the viewport where toasts appear |
+| `maxToasts` | `max-toasts` | `number` | `5` | Maximum number of toasts shown simultaneously |
+
+## sys-toast-provider methods
+
+| Method | Signature | Description |
+|--------|-----------|-------------|
+| `addToast()` | `(options: ToastOptions) => string` | Add a toast and return its generated ID |
+| `SysToastProvider.show()` | `(options: ToastOptions) => string` | Static — show a toast via the singleton provider |
+
+### ToastOptions
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| `message` | `string` | — | Text displayed in the toast |
+| `variant` | `'info' \| 'success' \| 'warning' \| 'error'` | `'info'` | Visual style and icon |
+| `duration` | `number` | `5000` | Auto-dismiss delay in ms; `0` disables auto-dismiss |
+| `dismissible` | `boolean` | `true` | Whether to show the manual close button |
+| `action` | `{ text: string; callback: () => void }` | — | Optional action button |
+
+## sys-toast properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `variant` | `variant` | `'info' \| 'success' \| 'warning' \| 'error'` | `'info'` | Visual style and icon |
+| `message` | `message` | `string` | `''` | Toast notification text |
+| `duration` | `duration` | `number` | `5000` | Auto-dismiss delay in ms; `0` disables |
+| `dismissible` | `dismissible` | `boolean` | `true` | Show the close button |
+| `actionText` | — | `string \| undefined` | — | Label for the action button (JS property only) |
+| `actionCallback` | — | `() => void \| undefined` | — | Called when the action button is clicked (JS property only) |
+
+## sys-toast methods
+
+| Method | Description |
+|--------|-------------|
+| `dismiss()` | Programmatically dismiss the toast and trigger its removal |
 
 ## Events
 
-| Event               | Detail   | Description                                         |
-|---------------------|----------|-----------------------------------------------------|
-| `sys-toast-dismiss` | `{ id }` | Fired when the toast is dismissed (auto or manual). |
-| `sys-toast-action`  | `{ id }` | Fired when the action button is clicked.            |
+### sys-toast-provider events
 
-## Methods
+| Event | Detail | Description |
+|-------|--------|-------------|
+| `sys-toast-show` | `{ id: string }` | Fired when a new toast is added to the provider |
 
-| Method      | Description                                                  |
-|-------------|--------------------------------------------------------------|
-| `dismiss()` | Programmatically dismiss the toast and trigger its removal.  |
+### sys-toast events
 
-## CSS Parts
-
-| Part           | Description                             |
-|----------------|-----------------------------------------|
-| `toast`        | The outer toast container.              |
-| `icon`         | The variant icon span.                  |
-| `message`      | The message text span.                  |
-| `action`       | The action button.                      |
-| `close-button` | The dismiss button.                     |
+| Event | Detail | Description |
+|-------|--------|-------------|
+| `sys-toast-dismiss` | `{ id: string }` | Fired when the toast is dismissed (auto or manual) |
+| `sys-toast-action` | `{ id: string }` | Fired when the action button is clicked |
 
 ## Accessibility
 
-- `warning` and `error` variants render `role="alert"` with `aria-live="assertive"` for immediate announcement.
-- `info` and `success` variants use `role="status"` with `aria-live="polite"`.
-- The dismiss button has a built-in `aria-label="Dismiss"`.
-- The auto-dismiss timer pauses when the user hovers over the toast.
+- `sys-toast` renders `role="status"` with `aria-live="polite"` for `info` and `success` variants, so screen readers announce them without interrupting the user.
+- `warning` and `error` variants use `role="alert"` with `aria-live="assertive"` for immediate announcement.
+- Hovering a toast pauses its auto-dismiss timer; moving the pointer away resumes it.
+- The dismiss button has `aria-label="Dismiss"`.
+- Toasts are rendered inside a fixed-position provider container, so they do not disrupt the reading order of the page content.

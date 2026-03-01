@@ -1,9 +1,9 @@
 ---
 title: sys-toggle-group
-description: Group of toggleable button options with single or multiple selection.
+description: A group of toggle buttons for single or multiple selection with roving tabindex keyboard navigation.
 ---
 
-Container for toggle items supporting single or multiple selection modes. Includes keyboard navigation, disabled state, and directional orientation.
+`sys-toggle-group` manages a set of `sys-toggle-item` buttons with roving tabindex keyboard navigation. It supports single-select (radio-like) and multi-select (checkbox-like) modes, and horizontal or vertical layout.
 
 ## Usage
 
@@ -11,35 +11,82 @@ Container for toggle items supporting single or multiple selection modes. Includ
 <sys-toggle-group value="grid">
   <sys-toggle-item value="list">List</sys-toggle-item>
   <sys-toggle-item value="grid">Grid</sys-toggle-item>
+  <sys-toggle-item value="table">Table</sys-toggle-item>
 </sys-toggle-group>
 ```
 
-## Multiple selection
+## Examples
 
 ```html
-<sys-toggle-group multiple value="bold,italic">
+<!-- Single-select (default) — radio-like -->
+<sys-toggle-group value="center">
+  <sys-toggle-item value="left">Left</sys-toggle-item>
+  <sys-toggle-item value="center">Center</sys-toggle-item>
+  <sys-toggle-item value="right">Right</sys-toggle-item>
+</sys-toggle-group>
+
+<!-- Multi-select — independent toggles -->
+<sys-toggle-group multiple value="bold,underline">
   <sys-toggle-item value="bold">B</sys-toggle-item>
   <sys-toggle-item value="italic">I</sys-toggle-item>
+  <sys-toggle-item value="underline">U</sys-toggle-item>
+</sys-toggle-group>
+
+<!-- Vertical orientation -->
+<sys-toggle-group orientation="vertical" value="list">
+  <sys-toggle-item value="list">List</sys-toggle-item>
+  <sys-toggle-item value="grid">Grid</sys-toggle-item>
+</sys-toggle-group>
+
+<!-- Disabled group -->
+<sys-toggle-group disabled value="a">
+  <sys-toggle-item value="a">Option A</sys-toggle-item>
+  <sys-toggle-item value="b">Option B</sys-toggle-item>
 </sys-toggle-group>
 ```
 
-## Properties
+## sys-toggle-group Properties
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `value` | `string` | `''` | Selected value(s) |
-| `multiple` | `boolean` | `false` | Allow multiple selections |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout direction |
-| `disabled` | `boolean` | `false` | Disable all items |
+| Property      | Type                          | Default        | Description                                                              |
+|---------------|-------------------------------|----------------|--------------------------------------------------------------------------|
+| `value`       | `string`                      | `''`           | Selected value (single mode) or comma-separated values (multiple mode).  |
+| `multiple`    | `boolean`                     | `false`        | Allows more than one item to be selected at a time.                      |
+| `orientation` | `'horizontal' \| 'vertical'`  | `'horizontal'` | Layout direction of the toggle items.                                    |
+| `disabled`    | `boolean`                     | `false`        | Disables the entire group and all its items.                             |
 
-## Events
+## sys-toggle-group Events
 
-- `sys-change`: Fires on selection change (includes `value` or `values`)
+| Event        | Detail                                        | Description                                                                      |
+|--------------|-----------------------------------------------|----------------------------------------------------------------------------------|
+| `sys-change` | `{ value: string }` or `{ values: string[] }` | Fired when the selection changes. Single mode emits `value`; multiple emits `values`. |
+
+## sys-toggle-group `values` accessor
+
+The `values` property is a convenience getter/setter that returns the selection as `string[]` and accepts an array, automatically syncing with the comma-separated `value` attribute.
+
+```js
+const group = document.querySelector('sys-toggle-group')
+console.log(group.values)       // ['bold', 'underline']
+group.values = ['bold', 'italic']
+```
+
+## sys-toggle-item Properties
+
+| Property   | Type      | Default | Description                                              |
+|------------|-----------|---------|----------------------------------------------------------|
+| `value`    | `string`  | `''`    | Machine-readable value reported to the parent group.     |
+| `selected` | `boolean` | `false` | Whether this item is selected (managed by parent group). |
+| `disabled` | `boolean` | `false` | Prevents this individual item from being selected.       |
+
+## Slots
+
+| Slot (sys-toggle-item) | Description                         |
+|------------------------|-------------------------------------|
+| (default)              | Label or icon content of the item.  |
 
 ## Accessibility
 
-- Uses `role="group"` with roving tabindex
-- Items have `aria-pressed`
-- Arrow key navigation
-- Enter/Space to toggle
-
+- In single-select mode, items render `role="radio"` with `aria-checked` — arrow-key navigation follows radio group patterns.
+- In multiple-select mode, items render `aria-pressed` — each item operates as an independent toggle button.
+- The group renders `role="group"` with `aria-orientation`.
+- Roving tabindex: only one item is in the tab sequence at a time; arrow keys navigate within the group.

@@ -1,9 +1,9 @@
 ---
 title: sys-breadcrumb
-description: Navigation trail showing current page location in site hierarchy.
+description: A breadcrumb navigation component with automatic separator insertion, collapsible mode, and aria-current tracking.
 ---
 
-Displays breadcrumb navigation with automatic hierarchy marking. Supports collapsing long trails with an ellipsis button and custom separators.
+`sys-breadcrumb` renders a `<nav>` landmark with an ordered list of `sys-breadcrumb-item` elements. It automatically marks the last item as the current page, inserts separators, and optionally collapses long trails behind an expand button.
 
 ## Usage
 
@@ -15,18 +15,77 @@ Displays breadcrumb navigation with automatic hierarchy marking. Supports collap
 </sys-breadcrumb>
 ```
 
-## Properties
+## Examples
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `separator` | `string` | `'/'` | Separator between items |
-| `maxItems` | `number` | - | Collapse after this many items |
+### Custom separator
+
+```html
+<sys-breadcrumb separator=">">
+  <sys-breadcrumb-item href="/">Home</sys-breadcrumb-item>
+  <sys-breadcrumb-item href="/products">Products</sys-breadcrumb-item>
+  <sys-breadcrumb-item>Widget Pro</sys-breadcrumb-item>
+</sys-breadcrumb>
+```
+
+### Collapsed breadcrumb
+
+When `max-items` is set, items beyond that count are hidden behind an expand button showing an ellipsis.
+
+```html
+<sys-breadcrumb max-items="3">
+  <sys-breadcrumb-item href="/">Home</sys-breadcrumb-item>
+  <sys-breadcrumb-item href="/a">Section A</sys-breadcrumb-item>
+  <sys-breadcrumb-item href="/a/b">Subsection B</sys-breadcrumb-item>
+  <sys-breadcrumb-item href="/a/b/c">Category C</sys-breadcrumb-item>
+  <sys-breadcrumb-item>Current Item</sys-breadcrumb-item>
+</sys-breadcrumb>
+```
+
+### Items without links
+
+The last item is typically the current page and should not be a link.
+
+```html
+<sys-breadcrumb>
+  <sys-breadcrumb-item href="/">Home</sys-breadcrumb-item>
+  <sys-breadcrumb-item href="/settings">Settings</sys-breadcrumb-item>
+  <sys-breadcrumb-item>Profile</sys-breadcrumb-item>
+</sys-breadcrumb>
+```
+
+## sys-breadcrumb properties
+
+| Property   | Attribute   | Type     | Default | Description                                               |
+|------------|-------------|----------|---------|-----------------------------------------------------------|
+| `separator` | `separator` | `string` | `'/'`   | Character or string rendered between items.               |
+| `maxItems`  | `max-items` | `number` | —       | Maximum visible items before collapsing with an ellipsis. |
+
+## sys-breadcrumb-item properties
+
+| Property    | Attribute   | Type      | Default | Description                                                         |
+|-------------|-------------|-----------|---------|---------------------------------------------------------------------|
+| `href`      | `href`      | `string`  | —       | URL for the breadcrumb link. Omit for non-link items.               |
+| `current`   | `current`   | `boolean` | `false` | Marks this item as the current page. Auto-set by parent on last item. |
+| `separator` | `separator` | `string`  | —       | Per-item separator override. Inherited from parent if not set.      |
+
+## Slots
+
+### sys-breadcrumb slots
+
+| Slot      | Description                                      |
+|-----------|--------------------------------------------------|
+| (default) | `sys-breadcrumb-item` elements for the trail.    |
+
+### sys-breadcrumb-item slots
+
+| Slot      | Description                  |
+|-----------|------------------------------|
+| (default) | The breadcrumb item label.   |
 
 ## Accessibility
 
-- Wrapped in `<nav aria-label="Breadcrumb">`
-- Uses `<ol>` for semantic ordering
-- Last item has `aria-current="page"`
-- Separators are hidden from screen readers
-- Expand button properly labeled
-
+- `sys-breadcrumb` renders a `<nav aria-label="Breadcrumb">` landmark.
+- Items are placed inside an `<ol>` for semantic ordered list semantics.
+- The last item receives `aria-current="page"` automatically.
+- Separators are rendered with `aria-hidden="true"` so screen readers skip them.
+- When collapsed, the expand button has an accessible label describing its action.
