@@ -1,0 +1,23 @@
+{
+  "name": "@systema/icons",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "SVG icon library as Lit components for Systema",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "tsc",
+    "test": "echo 'no tests yet'",
+    "lint": "eslint src/",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lit": "^3.2.0"
+  }
+}

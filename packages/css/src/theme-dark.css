@@ -1,0 +1,97 @@
+@layer tokens {
+  [data-theme="dark"] {
+    color-scheme: dark;
+
+    --sys-color-primary-default: var(--prim-color-blue-400);
+    --sys-color-primary-hover: var(--prim-color-blue-300);
+    --sys-color-primary-active: var(--prim-color-blue-200);
+    --sys-color-primary-subtle: var(--prim-color-blue-900);
+    --sys-color-on-primary-default: var(--prim-color-gray-950);
+
+    --sys-color-secondary-default: var(--prim-color-purple-400);
+    --sys-color-secondary-hover: var(--prim-color-purple-300);
+    --sys-color-secondary-active: var(--prim-color-purple-200);
+    --sys-color-secondary-subtle: var(--prim-color-purple-900);
+    --sys-color-on-secondary-default: var(--prim-color-gray-950);
+
+    --sys-color-danger-default: var(--prim-color-red-400);
+    --sys-color-danger-hover: var(--prim-color-red-300);
+    --sys-color-danger-active: var(--prim-color-red-200);
+    --sys-color-danger-subtle: var(--prim-color-red-900);
+    --sys-color-on-danger-default: var(--prim-color-gray-950);
+
+    --sys-color-success-default: var(--prim-color-green-400);
+    --sys-color-success-hover: var(--prim-color-green-300);
+    --sys-color-success-active: var(--prim-color-green-200);
+    --sys-color-success-subtle: var(--prim-color-green-900);
+    --sys-color-on-success-default: var(--prim-color-gray-950);
+
+    --sys-color-warning-default: var(--prim-color-yellow-400);
+    --sys-color-warning-hover: var(--prim-color-yellow-300);
+    --sys-color-warning-active: var(--prim-color-yellow-200);
+    --sys-color-warning-subtle: var(--prim-color-yellow-900);
+    --sys-color-on-warning-default: var(--prim-color-gray-950);
+
+    --sys-color-surface-default: var(--prim-color-gray-900);
+    --sys-color-surface-raised: var(--prim-color-gray-800);
+    --sys-color-surface-overlay: var(--prim-color-gray-700);
+    --sys-color-on-surface-default: var(--prim-color-gray-50);
+    --sys-color-on-surface-muted: var(--prim-color-gray-400);
+    --sys-color-on-surface-subtle: var(--prim-color-gray-500);
+
+    --sys-color-border-default: var(--prim-color-gray-700);
+    --sys-color-border-strong: var(--prim-color-gray-600);
+
+    --sys-color-outline-default: var(--prim-color-blue-400);
+    --sys-color-focus-default: var(--prim-color-blue-400);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+
+      --sys-color-primary-default: var(--prim-color-blue-400);
+      --sys-color-primary-hover: var(--prim-color-blue-300);
+      --sys-color-primary-active: var(--prim-color-blue-200);
+      --sys-color-primary-subtle: var(--prim-color-blue-900);
+      --sys-color-on-primary-default: var(--prim-color-gray-950);
+
+      --sys-color-secondary-default: var(--prim-color-purple-400);
+      --sys-color-secondary-hover: var(--prim-color-purple-300);
+      --sys-color-secondary-active: var(--prim-color-purple-200);
+      --sys-color-secondary-subtle: var(--prim-color-purple-900);
+      --sys-color-on-secondary-default: var(--prim-color-gray-950);
+
+      --sys-color-danger-default: var(--prim-color-red-400);
+      --sys-color-danger-hover: var(--prim-color-red-300);
+      --sys-color-danger-active: var(--prim-color-red-200);
+      --sys-color-danger-subtle: var(--prim-color-red-900);
+      --sys-color-on-danger-default: var(--prim-color-gray-950);
+
+      --sys-color-success-default: var(--prim-color-green-400);
+      --sys-color-success-hover: var(--prim-color-green-300);
+      --sys-color-success-active: var(--prim-color-green-200);
+      --sys-color-success-subtle: var(--prim-color-green-900);
+      --sys-color-on-success-default: var(--prim-color-gray-950);
+
+      --sys-color-warning-default: var(--prim-color-yellow-400);
+      --sys-color-warning-hover: var(--prim-color-yellow-300);
+      --sys-color-warning-active: var(--prim-color-yellow-200);
+      --sys-color-warning-subtle: var(--prim-color-yellow-900);
+      --sys-color-on-warning-default: var(--prim-color-gray-950);
+
+      --sys-color-surface-default: var(--prim-color-gray-900);
+      --sys-color-surface-raised: var(--prim-color-gray-800);
+      --sys-color-surface-overlay: var(--prim-color-gray-700);
+      --sys-color-on-surface-default: var(--prim-color-gray-50);
+      --sys-color-on-surface-muted: var(--prim-color-gray-400);
+      --sys-color-on-surface-subtle: var(--prim-color-gray-500);
+
+      --sys-color-border-default: var(--prim-color-gray-700);
+      --sys-color-border-strong: var(--prim-color-gray-600);
+
+      --sys-color-outline-default: var(--prim-color-blue-400);
+      --sys-color-focus-default: var(--prim-color-blue-400);
+    }
+  }
+}

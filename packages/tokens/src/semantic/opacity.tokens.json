@@ -1,0 +1,14 @@
+{
+  "semantic": {
+    "opacity": {
+      "$type": "number",
+      "disabled":      { "$value": "{primitive.opacity.40}" },
+      "hover-overlay": { "$value": "{primitive.opacity.5}" },
+      "press-overlay": { "$value": "{primitive.opacity.10}" },
+      "backdrop":      { "$value": "{primitive.opacity.50}" },
+      "placeholder":   { "$value": "{primitive.opacity.50}" },
+      "drag-ghost":    { "$value": "{primitive.opacity.70}" },
+      "loading":       { "$value": "{primitive.opacity.60}" }
+    }
+  }
+}

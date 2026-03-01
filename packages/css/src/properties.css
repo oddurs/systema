@@ -1,0 +1,905 @@
+@property --prim-border-width-none {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --prim-border-width-thin {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1px;
+}
+
+@property --prim-border-width-medium {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 2px;
+}
+
+@property --prim-border-width-thick {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 3px;
+}
+
+@property --prim-breakpoint-xs {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --prim-breakpoint-sm {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 640px;
+}
+
+@property --prim-breakpoint-md {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 768px;
+}
+
+@property --prim-breakpoint-lg {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1024px;
+}
+
+@property --prim-breakpoint-xl {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1280px;
+}
+
+@property --prim-breakpoint-2xl {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1536px;
+}
+
+@property --prim-color-white {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(1 0 0);
+}
+
+@property --prim-color-black {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0 0 0);
+}
+
+@property --prim-color-blue-50 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.97 0.024 250);
+}
+
+@property --prim-color-blue-100 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.93 0.048 250);
+}
+
+@property --prim-color-blue-200 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.87 0.096 250);
+}
+
+@property --prim-color-blue-300 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.78 0.128 250);
+}
+
+@property --prim-color-blue-400 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.68 0.144 250);
+}
+
+@property --prim-color-blue-500 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.58 0.16 250);
+}
+
+@property --prim-color-blue-600 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.48 0.152 250);
+}
+
+@property --prim-color-blue-700 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.39 0.136 250);
+}
+
+@property --prim-color-blue-800 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.31 0.112 250);
+}
+
+@property --prim-color-blue-900 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.24 0.088 250);
+}
+
+@property --prim-color-blue-950 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.17 0.056 250);
+}
+
+@property --prim-color-gray-50 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.97 0.003 260);
+}
+
+@property --prim-color-gray-100 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.93 0.006 260);
+}
+
+@property --prim-color-gray-200 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.87 0.012 260);
+}
+
+@property --prim-color-gray-300 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.78 0.016 260);
+}
+
+@property --prim-color-gray-400 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.68 0.018 260);
+}
+
+@property --prim-color-gray-500 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.58 0.02 260);
+}
+
+@property --prim-color-gray-600 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.48 0.019 260);
+}
+
+@property --prim-color-gray-700 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.39 0.017 260);
+}
+
+@property --prim-color-gray-800 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.31 0.014 260);
+}
+
+@property --prim-color-gray-900 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.24 0.011 260);
+}
+
+@property --prim-color-gray-950 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.17 0.007 260);
+}
+
+@property --prim-color-red-50 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.97 0.033 25);
+}
+
+@property --prim-color-red-100 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.93 0.066 25);
+}
+
+@property --prim-color-red-200 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.87 0.132 25);
+}
+
+@property --prim-color-red-300 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.78 0.176 25);
+}
+
+@property --prim-color-red-400 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.68 0.198 25);
+}
+
+@property --prim-color-red-500 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.58 0.22 25);
+}
+
+@property --prim-color-red-600 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.48 0.209 25);
+}
+
+@property --prim-color-red-700 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.39 0.187 25);
+}
+
+@property --prim-color-red-800 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.31 0.154 25);
+}
+
+@property --prim-color-red-900 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.24 0.121 25);
+}
+
+@property --prim-color-red-950 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.17 0.077 25);
+}
+
+@property --prim-color-green-50 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.97 0.03 145);
+}
+
+@property --prim-color-green-100 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.93 0.06 145);
+}
+
+@property --prim-color-green-200 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.87 0.12 145);
+}
+
+@property --prim-color-green-300 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.78 0.16 145);
+}
+
+@property --prim-color-green-400 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.68 0.18 145);
+}
+
+@property --prim-color-green-500 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.58 0.2 145);
+}
+
+@property --prim-color-green-600 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.48 0.19 145);
+}
+
+@property --prim-color-green-700 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.39 0.17 145);
+}
+
+@property --prim-color-green-800 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.31 0.14 145);
+}
+
+@property --prim-color-green-900 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.24 0.11 145);
+}
+
+@property --prim-color-green-950 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.17 0.07 145);
+}
+
+@property --prim-color-yellow-50 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.97 0.027 85);
+}
+
+@property --prim-color-yellow-100 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.93 0.054 85);
+}
+
+@property --prim-color-yellow-200 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.87 0.108 85);
+}
+
+@property --prim-color-yellow-300 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.78 0.144 85);
+}
+
+@property --prim-color-yellow-400 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.68 0.162 85);
+}
+
+@property --prim-color-yellow-500 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.58 0.18 85);
+}
+
+@property --prim-color-yellow-600 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.48 0.171 85);
+}
+
+@property --prim-color-yellow-700 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.39 0.153 85);
+}
+
+@property --prim-color-yellow-800 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.31 0.126 85);
+}
+
+@property --prim-color-yellow-900 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.24 0.099 85);
+}
+
+@property --prim-color-yellow-950 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.17 0.063 85);
+}
+
+@property --prim-color-purple-50 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.97 0.023 280);
+}
+
+@property --prim-color-purple-100 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.93 0.046 280);
+}
+
+@property --prim-color-purple-200 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.87 0.091 280);
+}
+
+@property --prim-color-purple-300 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.78 0.122 280);
+}
+
+@property --prim-color-purple-400 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.68 0.137 280);
+}
+
+@property --prim-color-purple-500 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.58 0.152 280);
+}
+
+@property --prim-color-purple-600 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.48 0.144 280);
+}
+
+@property --prim-color-purple-700 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.39 0.129 280);
+}
+
+@property --prim-color-purple-800 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.31 0.106 280);
+}
+
+@property --prim-color-purple-900 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.24 0.084 280);
+}
+
+@property --prim-color-purple-950 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(0.17 0.053 280);
+}
+
+@property --prim-duration-instant {
+  syntax: '<time>';
+  inherits: true;
+  initial-value: 0ms;
+}
+
+@property --prim-duration-fast {
+  syntax: '<time>';
+  inherits: true;
+  initial-value: 100ms;
+}
+
+@property --prim-duration-normal {
+  syntax: '<time>';
+  inherits: true;
+  initial-value: 200ms;
+}
+
+@property --prim-duration-slow {
+  syntax: '<time>';
+  inherits: true;
+  initial-value: 300ms;
+}
+
+@property --prim-duration-slower {
+  syntax: '<time>';
+  inherits: true;
+  initial-value: 500ms;
+}
+
+@property --prim-opacity-0 {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --prim-opacity-5 {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.05;
+}
+
+@property --prim-opacity-10 {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.1;
+}
+
+@property --prim-opacity-20 {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.2;
+}
+
+@property --prim-opacity-30 {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.3;
+}
+
+@property --prim-opacity-40 {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.4;
+}
+
+@property --prim-opacity-50 {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.5;
+}
+
+@property --prim-opacity-60 {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.6;
+}
+
+@property --prim-opacity-70 {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.7;
+}
+
+@property --prim-opacity-80 {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.8;
+}
+
+@property --prim-opacity-90 {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.9;
+}
+
+@property --prim-opacity-95 {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.95;
+}
+
+@property --prim-opacity-100 {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --prim-radius-none {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --prim-radius-sm {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0.25rem;
+}
+
+@property --prim-radius-md {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0.5rem;
+}
+
+@property --prim-radius-lg {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0.75rem;
+}
+
+@property --prim-radius-xl {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1rem;
+}
+
+@property --prim-radius-2xl {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1.5rem;
+}
+
+@property --prim-radius-full {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 9999px;
+}
+
+@property --prim-spacing-0 {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0rem;
+}
+
+@property --prim-spacing-1 {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0.25rem;
+}
+
+@property --prim-spacing-2 {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0.5rem;
+}
+
+@property --prim-spacing-3 {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0.75rem;
+}
+
+@property --prim-spacing-4 {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1rem;
+}
+
+@property --prim-spacing-5 {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1.25rem;
+}
+
+@property --prim-spacing-6 {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1.5rem;
+}
+
+@property --prim-spacing-8 {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 2rem;
+}
+
+@property --prim-spacing-10 {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 2.5rem;
+}
+
+@property --prim-spacing-12 {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 3rem;
+}
+
+@property --prim-spacing-16 {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 4rem;
+}
+
+@property --prim-spacing-20 {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 5rem;
+}
+
+@property --prim-spacing-24 {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 6rem;
+}
+
+@property --prim-spacing-0-5 {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0.125rem;
+}
+
+@property --prim-spacing-1-5 {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0.375rem;
+}
+
+@property --prim-font-size-xs {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0.64rem;
+}
+
+@property --prim-font-size-sm {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0.8rem;
+}
+
+@property --prim-font-size-md {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1rem;
+}
+
+@property --prim-font-size-lg {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1.25rem;
+}
+
+@property --prim-font-size-xl {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1.563rem;
+}
+
+@property --prim-font-size-2xl {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1.953rem;
+}
+
+@property --prim-font-size-3xl {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 2.441rem;
+}
+
+@property --prim-font-size-4xl {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 3.052rem;
+}
+
+@property --prim-font-weight-light {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 300;
+}
+
+@property --prim-font-weight-regular {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 400;
+}
+
+@property --prim-font-weight-medium {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 500;
+}
+
+@property --prim-font-weight-semibold {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 600;
+}
+
+@property --prim-font-weight-bold {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 700;
+}
+
+@property --prim-font-line-height-tight {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1.2;
+}
+
+@property --prim-font-line-height-snug {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1.35;
+}
+
+@property --prim-font-line-height-normal {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1.5;
+}
+
+@property --prim-font-line-height-relaxed {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1.625;
+}
+
+@property --prim-font-line-height-loose {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 2;
+}
+
+@property --prim-font-letter-spacing-tighter {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: -0.05em;
+}
+
+@property --prim-font-letter-spacing-tight {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: -0.025em;
+}
+
+@property --prim-font-letter-spacing-normal {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0em;
+}
+
+@property --prim-font-letter-spacing-wide {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0.025em;
+}
+
+@property --prim-font-letter-spacing-wider {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0.05em;
+}
+
+@property --prim-font-letter-spacing-widest {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0.1em;
+}
+
+@property --prim-z-index-base {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --prim-z-index-dropdown {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 100;
+}
+
+@property --prim-z-index-sticky {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 200;
+}
+
+@property --prim-z-index-overlay {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 300;
+}
+
+@property --prim-z-index-modal {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 400;
+}
+
+@property --prim-z-index-toast {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 500;
+}
+
+@property --prim-z-index-tooltip {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 600;
+}
+
+@property --sys-focus-ring-width {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 2px;
+}
+
+@property --sys-focus-ring-offset {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 2px;
+}

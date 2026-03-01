@@ -1,0 +1,32 @@
+{
+  "name": "@systema/token-builder",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Style Dictionary 5 config, DTCG transforms",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "build:tokens": "tsx src/index.ts",
+    "test": "echo 'no tests yet'",
+    "lint": "eslint src/",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@systema/color-engine": "workspace:*",
+    "style-dictionary": "^4.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.3"
+  }
+}

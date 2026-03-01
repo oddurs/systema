@@ -1,0 +1,22 @@
+{
+  "semantic": {
+    "duration": {
+      "$type": "duration",
+      "instant": { "$value": "{primitive.duration.instant}" },
+      "fast":    { "$value": "{primitive.duration.fast}" },
+      "normal":  { "$value": "{primitive.duration.normal}" },
+      "slow":    { "$value": "{primitive.duration.slow}" },
+      "slower":  { "$value": "{primitive.duration.slower}" }
+    },
+    "ease": {
+      "$type": "cubicBezier",
+      "default": { "$value": "{primitive.ease.default}" },
+      "in":      { "$value": "{primitive.ease.in}" },
+      "out":     { "$value": "{primitive.ease.out}" },
+      "in-out":  { "$value": "{primitive.ease.in-out}" },
+      "spring":  { "$value": "{primitive.ease.spring}" },
+      "bounce":  { "$value": "{primitive.ease.bounce}" },
+      "linear":  { "$value": "{primitive.ease.linear}" }
+    }
+  }
+}

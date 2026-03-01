@@ -1,0 +1,73 @@
+@layer base {
+  body {
+    font-family: var(--prim-font-family-sans);
+    font-size: var(--prim-font-size-md);
+    line-height: var(--prim-font-line-height-normal);
+    color: var(--sys-color-on-surface-default);
+    background-color: var(--sys-color-surface-default);
+  }
+
+  h1 {
+    font-size: var(--prim-font-size-4xl);
+    font-weight: var(--prim-font-weight-bold);
+    line-height: var(--prim-font-line-height-tight);
+  }
+
+  h2 {
+    font-size: var(--prim-font-size-3xl);
+    font-weight: var(--prim-font-weight-bold);
+    line-height: var(--prim-font-line-height-tight);
+  }
+
+  h3 {
+    font-size: var(--prim-font-size-2xl);
+    font-weight: var(--prim-font-weight-semibold);
+    line-height: var(--prim-font-line-height-tight);
+  }
+
+  h4 {
+    font-size: var(--prim-font-size-xl);
+    font-weight: var(--prim-font-weight-semibold);
+    line-height: var(--prim-font-line-height-snug);
+  }
+
+  h5 {
+    font-size: var(--prim-font-size-lg);
+    font-weight: var(--prim-font-weight-medium);
+    line-height: var(--prim-font-line-height-snug);
+  }
+
+  h6 {
+    font-size: var(--prim-font-size-md);
+    font-weight: var(--prim-font-weight-medium);
+    line-height: var(--prim-font-line-height-normal);
+  }
+
+  a {
+    color: var(--sys-color-primary-default);
+    text-decoration-thickness: max(1px, 0.0625rem);
+    text-underline-offset: 0.15em;
+  }
+
+  a:hover {
+    color: var(--sys-color-primary-hover);
+  }
+
+  code,
+  pre {
+    font-family: var(--prim-font-family-mono);
+    font-size: 0.875em;
+  }
+
+  pre {
+    overflow-x: auto;
+    padding: var(--sys-spacing-inset-md);
+    border-radius: var(--sys-radius-default);
+    background-color: var(--sys-color-surface-overlay);
+  }
+
+  :focus-visible {
+    outline: var(--sys-focus-ring-width) solid var(--sys-focus-ring-color);
+    outline-offset: var(--sys-focus-ring-offset);
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@systema/cli",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "CLI tool for Systema (init, add, theme, tokens build)",
+  "license": "MIT",
+  "bin": {
+    "systema": "./dist/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "tsc",
+    "test": "echo 'no tests yet'",
+    "lint": "eslint src/",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "commander": "^12.1.0"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@systema/tokens",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Design tokens for Systema (DTCG source + CSS/JS output)",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "tsc",
+    "build:tokens": "tsx ../../tools/token-builder/src/index.ts",
+    "test": "echo 'no tests yet'",
+    "lint": "eslint src/",
+    "typecheck": "tsc --noEmit"
+  }
+}

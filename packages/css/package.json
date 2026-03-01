@@ -1,0 +1,24 @@
+{
+  "name": "@systema/css",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Standalone CSS for Systema — tokens, reset, utilities, themes (no JavaScript required)",
+  "license": "MIT",
+  "style": "./src/index.css",
+  "exports": {
+    ".": "./src/index.css",
+    "./reset.css": "./src/reset.css",
+    "./tokens.css": "./src/tokens.css",
+    "./base.css": "./src/base.css",
+    "./utilities.css": "./src/utilities.css",
+    "./theme-light.css": "./src/theme-light.css",
+    "./theme-dark.css": "./src/theme-dark.css",
+    "./properties.css": "./src/properties.css"
+  },
+  "files": ["src"],
+  "scripts": {
+    "build": "echo 'Pure CSS — no build needed'",
+    "test": "echo 'Pure CSS — no tests'",
+    "lint": "echo 'no lint yet'"
+  }
+}

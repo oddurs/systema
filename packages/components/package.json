@@ -1,0 +1,25 @@
+{
+  "name": "@systema/components",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Systema Web Components -- accessible, token-driven, Lit-based custom elements",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "tsc",
+    "test": "echo 'no tests yet'",
+    "lint": "eslint src/",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@systema/core": "workspace:*",
+    "@systema/tokens": "workspace:*",
+    "lit": "^3.2.0"
+  }
+}

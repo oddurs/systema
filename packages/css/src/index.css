@@ -1,0 +1,13 @@
+/* @systema/css -- Complete design system CSS */
+
+/* Layer declaration order (determines cascade priority) */
+@layer reset, tokens, base, components, utilities, overrides;
+
+/* @property registrations (must be outside @layer) */
+@import './properties.css';
+
+/* Layers */
+@import './reset.css';
+@import './tokens.css';
+@import './base.css';
+@import './utilities.css';

@@ -1,0 +1,14 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/core" },
+    { "path": "packages/tokens" },
+    { "path": "packages/components" },
+    { "path": "packages/react" },
+    { "path": "packages/icons" },
+    { "path": "packages/icons-react" },
+    { "path": "packages/cli" },
+    { "path": "tools/color-engine" },
+    { "path": "tools/token-builder" }
+  ]
+}

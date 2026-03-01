@@ -1,0 +1,24 @@
+{
+  "name": "@systema/color-engine",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "OKLCH palette generator, contrast verification, gamut mapping",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "lint": "eslint src/",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.0"
+  }
+}

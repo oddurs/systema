@@ -1,0 +1,11 @@
+{
+  "primitive": {
+    "borderWidth": {
+      "$type": "dimension",
+      "none":   { "$value": "0px" },
+      "thin":   { "$value": "1px" },
+      "medium": { "$value": "2px" },
+      "thick":  { "$value": "3px" }
+    }
+  }
+}

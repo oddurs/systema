@@ -1,0 +1,13 @@
+{
+  "semantic": {
+    "breakpoint": {
+      "$type": "dimension",
+      "xs":  { "$value": "{primitive.breakpoint.xs}" },
+      "sm":  { "$value": "{primitive.breakpoint.sm}" },
+      "md":  { "$value": "{primitive.breakpoint.md}" },
+      "lg":  { "$value": "{primitive.breakpoint.lg}" },
+      "xl":  { "$value": "{primitive.breakpoint.xl}" },
+      "2xl": { "$value": "{primitive.breakpoint.2xl}" }
+    }
+  }
+}

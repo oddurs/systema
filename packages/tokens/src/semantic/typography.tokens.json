@@ -1,0 +1,162 @@
+{
+  "semantic": {
+    "typography": {
+      "heading": {
+        "1": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{primitive.font.family.sans}",
+            "fontSize": "{primitive.font.size.4xl}",
+            "fontWeight": "{primitive.font.weight.bold}",
+            "lineHeight": "{primitive.font.lineHeight.tight}",
+            "letterSpacing": "{primitive.font.letterSpacing.tighter}"
+          }
+        },
+        "2": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{primitive.font.family.sans}",
+            "fontSize": "{primitive.font.size.3xl}",
+            "fontWeight": "{primitive.font.weight.bold}",
+            "lineHeight": "{primitive.font.lineHeight.tight}",
+            "letterSpacing": "{primitive.font.letterSpacing.tight}"
+          }
+        },
+        "3": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{primitive.font.family.sans}",
+            "fontSize": "{primitive.font.size.2xl}",
+            "fontWeight": "{primitive.font.weight.semibold}",
+            "lineHeight": "{primitive.font.lineHeight.tight}",
+            "letterSpacing": "{primitive.font.letterSpacing.tight}"
+          }
+        },
+        "4": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{primitive.font.family.sans}",
+            "fontSize": "{primitive.font.size.xl}",
+            "fontWeight": "{primitive.font.weight.semibold}",
+            "lineHeight": "{primitive.font.lineHeight.snug}",
+            "letterSpacing": "{primitive.font.letterSpacing.normal}"
+          }
+        },
+        "5": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{primitive.font.family.sans}",
+            "fontSize": "{primitive.font.size.lg}",
+            "fontWeight": "{primitive.font.weight.semibold}",
+            "lineHeight": "{primitive.font.lineHeight.snug}",
+            "letterSpacing": "{primitive.font.letterSpacing.normal}"
+          }
+        },
+        "6": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{primitive.font.family.sans}",
+            "fontSize": "{primitive.font.size.md}",
+            "fontWeight": "{primitive.font.weight.semibold}",
+            "lineHeight": "{primitive.font.lineHeight.normal}",
+            "letterSpacing": "{primitive.font.letterSpacing.normal}"
+          }
+        }
+      },
+      "body": {
+        "sm": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{primitive.font.family.sans}",
+            "fontSize": "{primitive.font.size.sm}",
+            "fontWeight": "{primitive.font.weight.regular}",
+            "lineHeight": "{primitive.font.lineHeight.normal}",
+            "letterSpacing": "{primitive.font.letterSpacing.normal}"
+          }
+        },
+        "md": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{primitive.font.family.sans}",
+            "fontSize": "{primitive.font.size.md}",
+            "fontWeight": "{primitive.font.weight.regular}",
+            "lineHeight": "{primitive.font.lineHeight.normal}",
+            "letterSpacing": "{primitive.font.letterSpacing.normal}"
+          }
+        },
+        "lg": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{primitive.font.family.sans}",
+            "fontSize": "{primitive.font.size.lg}",
+            "fontWeight": "{primitive.font.weight.regular}",
+            "lineHeight": "{primitive.font.lineHeight.relaxed}",
+            "letterSpacing": "{primitive.font.letterSpacing.normal}"
+          }
+        }
+      },
+      "label": {
+        "sm": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{primitive.font.family.sans}",
+            "fontSize": "{primitive.font.size.xs}",
+            "fontWeight": "{primitive.font.weight.medium}",
+            "lineHeight": "{primitive.font.lineHeight.normal}",
+            "letterSpacing": "{primitive.font.letterSpacing.wide}"
+          }
+        },
+        "md": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{primitive.font.family.sans}",
+            "fontSize": "{primitive.font.size.sm}",
+            "fontWeight": "{primitive.font.weight.medium}",
+            "lineHeight": "{primitive.font.lineHeight.normal}",
+            "letterSpacing": "{primitive.font.letterSpacing.normal}"
+          }
+        },
+        "lg": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{primitive.font.family.sans}",
+            "fontSize": "{primitive.font.size.md}",
+            "fontWeight": "{primitive.font.weight.medium}",
+            "lineHeight": "{primitive.font.lineHeight.normal}",
+            "letterSpacing": "{primitive.font.letterSpacing.normal}"
+          }
+        }
+      },
+      "caption": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontSize": "{primitive.font.size.xs}",
+          "fontWeight": "{primitive.font.weight.regular}",
+          "lineHeight": "{primitive.font.lineHeight.normal}",
+          "letterSpacing": "{primitive.font.letterSpacing.wide}"
+        }
+      },
+      "overline": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontSize": "{primitive.font.size.xs}",
+          "fontWeight": "{primitive.font.weight.semibold}",
+          "lineHeight": "{primitive.font.lineHeight.normal}",
+          "letterSpacing": "{primitive.font.letterSpacing.widest}"
+        }
+      },
+      "code": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{primitive.font.family.mono}",
+          "fontSize": "{primitive.font.size.sm}",
+          "fontWeight": "{primitive.font.weight.regular}",
+          "lineHeight": "{primitive.font.lineHeight.relaxed}",
+          "letterSpacing": "{primitive.font.letterSpacing.normal}"
+        }
+      }
+    }
+  }
+}

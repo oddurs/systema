@@ -1,0 +1,14 @@
+{
+  "semantic": {
+    "zIndex": {
+      "$type": "number",
+      "base":     { "$value": "{primitive.zIndex.base}" },
+      "dropdown": { "$value": "{primitive.zIndex.dropdown}" },
+      "sticky":   { "$value": "{primitive.zIndex.sticky}" },
+      "overlay":  { "$value": "{primitive.zIndex.overlay}" },
+      "modal":    { "$value": "{primitive.zIndex.modal}" },
+      "toast":    { "$value": "{primitive.zIndex.toast}" },
+      "tooltip":  { "$value": "{primitive.zIndex.tooltip}" }
+    }
+  }
+}

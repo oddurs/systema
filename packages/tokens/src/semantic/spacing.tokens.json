@@ -1,0 +1,34 @@
+{
+  "semantic": {
+    "spacing": {
+      "$type": "dimension",
+      "inset": {
+        "xs": { "$value": "{primitive.spacing.1}" },
+        "sm": { "$value": "{primitive.spacing.2}" },
+        "md": { "$value": "{primitive.spacing.4}" },
+        "lg": { "$value": "{primitive.spacing.6}" },
+        "xl": { "$value": "{primitive.spacing.8}" }
+      },
+      "stack": {
+        "xs": { "$value": "{primitive.spacing.1}" },
+        "sm": { "$value": "{primitive.spacing.2}" },
+        "md": { "$value": "{primitive.spacing.4}" },
+        "lg": { "$value": "{primitive.spacing.8}" },
+        "xl": { "$value": "{primitive.spacing.12}" }
+      },
+      "inline": {
+        "xs": { "$value": "{primitive.spacing.0-5}" },
+        "sm": { "$value": "{primitive.spacing.1}" },
+        "md": { "$value": "{primitive.spacing.2}" },
+        "lg": { "$value": "{primitive.spacing.4}" },
+        "xl": { "$value": "{primitive.spacing.6}" }
+      },
+      "gutter": {
+        "sm": { "$value": "{primitive.spacing.3}" },
+        "md": { "$value": "{primitive.spacing.4}" },
+        "lg": { "$value": "{primitive.spacing.6}" },
+        "xl": { "$value": "{primitive.spacing.8}" }
+      }
+    }
+  }
+}

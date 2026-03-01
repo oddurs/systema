@@ -1,0 +1,13 @@
+{
+  "semantic": {
+    "radius": {
+      "$type": "dimension",
+      "none":    { "$value": "{primitive.radius.none}" },
+      "default": { "$value": "{primitive.radius.md}" },
+      "sm":      { "$value": "{primitive.radius.sm}" },
+      "lg":      { "$value": "{primitive.radius.lg}" },
+      "xl":      { "$value": "{primitive.radius.xl}" },
+      "full":    { "$value": "{primitive.radius.full}" }
+    }
+  }
+}

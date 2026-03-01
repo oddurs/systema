@@ -1,0 +1,27 @@
+{
+  "semantic": {
+    "borderWidth": {
+      "$type": "dimension",
+      "none":    { "$value": "{primitive.borderWidth.none}" },
+      "default": { "$value": "{primitive.borderWidth.thin}" },
+      "strong":  { "$value": "{primitive.borderWidth.medium}" },
+      "heavy":   { "$value": "{primitive.borderWidth.thick}" }
+    },
+    "focus": {
+      "ring": {
+        "width": {
+          "$type": "dimension",
+          "$value": "2px"
+        },
+        "offset": {
+          "$type": "dimension",
+          "$value": "2px"
+        },
+        "color": {
+          "$type": "color",
+          "$value": "{semantic.color.outline.default}"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "semantic": {
+    "shadow": {
+      "$type": "shadow",
+      "none":     { "$value": "{primitive.shadow.0}" },
+      "sm":       { "$value": "{primitive.shadow.1}" },
+      "md":       { "$value": "{primitive.shadow.2}" },
+      "lg":       { "$value": "{primitive.shadow.3}" },
+      "xl":       { "$value": "{primitive.shadow.4}" },
+      "2xl":      { "$value": "{primitive.shadow.5}" }
+    }
+  }
+}

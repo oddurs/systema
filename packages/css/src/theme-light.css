@@ -1,0 +1,49 @@
+@layer tokens {
+  :root,
+  [data-theme="light"] {
+    color-scheme: light;
+
+    --sys-color-primary-default: var(--prim-color-blue-500);
+    --sys-color-primary-hover: var(--prim-color-blue-600);
+    --sys-color-primary-active: var(--prim-color-blue-700);
+    --sys-color-primary-subtle: var(--prim-color-blue-100);
+    --sys-color-on-primary-default: var(--prim-color-white);
+
+    --sys-color-secondary-default: var(--prim-color-purple-500);
+    --sys-color-secondary-hover: var(--prim-color-purple-600);
+    --sys-color-secondary-active: var(--prim-color-purple-700);
+    --sys-color-secondary-subtle: var(--prim-color-purple-100);
+    --sys-color-on-secondary-default: var(--prim-color-white);
+
+    --sys-color-danger-default: var(--prim-color-red-500);
+    --sys-color-danger-hover: var(--prim-color-red-600);
+    --sys-color-danger-active: var(--prim-color-red-700);
+    --sys-color-danger-subtle: var(--prim-color-red-100);
+    --sys-color-on-danger-default: var(--prim-color-white);
+
+    --sys-color-success-default: var(--prim-color-green-500);
+    --sys-color-success-hover: var(--prim-color-green-600);
+    --sys-color-success-active: var(--prim-color-green-700);
+    --sys-color-success-subtle: var(--prim-color-green-100);
+    --sys-color-on-success-default: var(--prim-color-white);
+
+    --sys-color-warning-default: var(--prim-color-yellow-500);
+    --sys-color-warning-hover: var(--prim-color-yellow-600);
+    --sys-color-warning-active: var(--prim-color-yellow-700);
+    --sys-color-warning-subtle: var(--prim-color-yellow-100);
+    --sys-color-on-warning-default: var(--prim-color-gray-900);
+
+    --sys-color-surface-default: var(--prim-color-gray-50);
+    --sys-color-surface-raised: var(--prim-color-white);
+    --sys-color-surface-overlay: var(--prim-color-gray-100);
+    --sys-color-on-surface-default: var(--prim-color-gray-900);
+    --sys-color-on-surface-muted: var(--prim-color-gray-500);
+    --sys-color-on-surface-subtle: var(--prim-color-gray-400);
+
+    --sys-color-border-default: var(--prim-color-gray-200);
+    --sys-color-border-strong: var(--prim-color-gray-300);
+
+    --sys-color-outline-default: var(--prim-color-blue-500);
+    --sys-color-focus-default: var(--prim-color-blue-500);
+  }
+}

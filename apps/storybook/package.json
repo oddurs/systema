@@ -1,0 +1,15 @@
+{
+  "name": "systema-storybook",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Systema Storybook development environment",
+  "scripts": {
+    "dev": "echo 'storybook dev not yet configured'",
+    "build": "echo 'storybook build not yet configured'",
+    "test": "echo 'no tests yet'"
+  },
+  "dependencies": {
+    "@storybook/web-components-vite": "^8.4.0"
+  }
+}

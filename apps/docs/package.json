@@ -1,0 +1,16 @@
+{
+  "name": "systema-docs",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Systema documentation site (Astro Starlight)",
+  "scripts": {
+    "dev": "echo 'docs dev not yet configured'",
+    "build": "echo 'docs build not yet configured'",
+    "test": "echo 'no tests yet'"
+  },
+  "dependencies": {
+    "astro": "^5.1.0",
+    "@astrojs/starlight": "^0.32.0"
+  }
+}
