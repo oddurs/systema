@@ -8,7 +8,8 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    }
+    },
+    "./src/*": "./src/*"
   },
   "customElements": "custom-elements.json",
   "files": ["dist", "src", "custom-elements.json", "vscode.html-custom-data.json", "web-types.json"],
