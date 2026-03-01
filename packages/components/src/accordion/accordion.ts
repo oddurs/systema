@@ -4,12 +4,17 @@ import { SysBaseElement } from '@systema/core'
 import { accordionStyles } from './accordion.styles.js'
 import type { SysAccordionItem } from './accordion-item.js'
 
+export type AccordionDensity = 'default' | 'compact' | 'spacious'
+
 @customElement('sys-accordion')
 export class SysAccordion extends SysBaseElement {
   static override styles = accordionStyles
 
   @property({ type: Boolean, reflect: true })
   accessor multiple = false
+
+  @property({ reflect: true })
+  accessor density: AccordionDensity = 'default'
 
   override connectedCallback(): void {
     super.connectedCallback()

@@ -1,10 +1,92 @@
 import { html } from 'lit'
 import { customElement, property, state, query } from 'lit/decorators.js'
-import { SysBaseElement } from '@systema/core'
+import { SysBaseElement, setDefaultAnimation, getAnimation } from '@systema/core'
 import { styles } from './tooltip.styles.js'
 
 // ── Types ─────────────────────────────────────────────
 export type SysTooltipPlacement = 'top' | 'bottom' | 'left' | 'right'
+
+// ── Module-level warmup/cooldown state ────────────────
+// Shared across ALL tooltip instances on the page.
+// When any tooltip opens, we enter "warmed up" state.
+// Subsequent tooltips skip the show delay while warmed up.
+// After all tooltips close, a cooldown timer starts.
+// Once cooldown expires, the next tooltip uses full delay again.
+let _openCount = 0
+let _warmedUp = false
+let _cooldownTimer: ReturnType<typeof setTimeout> | null = null
+
+function _notifyOpen(warmupMs: number): void {
+  _openCount++
+  if (_cooldownTimer) {
+    clearTimeout(_cooldownTimer)
+    _cooldownTimer = null
+  }
+  // After the first tooltip opens, mark as warmed up
+  // (the first tooltip uses full delay; subsequent ones are instant)
+  if (!_warmedUp) {
+    _warmedUp = true
+  }
+}
+
+function _notifyClose(cooldownMs: number): void {
+  _openCount = Math.max(0, _openCount - 1)
+  if (_openCount === 0) {
+    _cooldownTimer = setTimeout(() => {
+      _warmedUp = false
+      _cooldownTimer = null
+    }, cooldownMs)
+  }
+}
+
+function _isWarmedUp(): boolean {
+  // Warmed up only if at least one tooltip has opened AND
+  // either another is still open or cooldown hasn't expired
+  return _warmedUp && _openCount > 0 || (_warmedUp && _cooldownTimer !== null)
+}
+
+// Exported for testing
+export function _resetWarmupState(): void {
+  _openCount = 0
+  _warmedUp = false
+  if (_cooldownTimer) {
+    clearTimeout(_cooldownTimer)
+    _cooldownTimer = null
+  }
+}
+
+// ── Register default animations ───────────────────────
+setDefaultAnimation('sys-tooltip', 'tooltip.show', {
+  keyframes: [
+    { opacity: 0, transform: 'scale(0.9)' },
+    { opacity: 1, transform: 'scale(1)' },
+  ],
+  options: { duration: 100, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'both' },
+})
+
+setDefaultAnimation('sys-tooltip', 'tooltip.hide', {
+  keyframes: [
+    { opacity: 1 },
+    { opacity: 0 },
+  ],
+  options: { duration: 75, easing: 'ease-in', fill: 'both' },
+})
+
+// ── Placement → transform-origin mapping ──────────────
+const ORIGIN_MAP: Record<SysTooltipPlacement, string> = {
+  top: 'center bottom',
+  bottom: 'center top',
+  left: 'right center',
+  right: 'left center',
+}
+
+// ── Opposite placement for collision flip ─────────────
+const FLIP_MAP: Record<SysTooltipPlacement, SysTooltipPlacement> = {
+  top: 'bottom',
+  bottom: 'top',
+  left: 'right',
+  right: 'left',
+}
 
 // ── Component ─────────────────────────────────────────
 @customElement('sys-tooltip')
@@ -31,9 +113,23 @@ export class SysTooltip extends SysBaseElement {
   @property({ attribute: 'for' })
   accessor htmlFor: string | undefined
 
+  /** When true, the tooltip allows pointer interaction (links, buttons). */
+  @property({ type: Boolean, reflect: true })
+  accessor interactive: boolean = false
+
+  @property({ type: Number, attribute: 'warmup' })
+  accessor warmup: number = 1000
+
+  @property({ type: Number, attribute: 'cooldown' })
+  accessor cooldown: number = 1000
+
   // ── Internal State (@state) ─────────────────────────
   @state()
   private accessor _tooltipId = `sys-tooltip-${Math.random().toString(36).slice(2, 9)}`
+
+  /** The resolved placement after collision detection. */
+  @state()
+  accessor effectivePlacement: SysTooltipPlacement = 'top'
 
   // ── Queries (@query) ────────────────────────────────
   @query('[part="base"]')
@@ -45,6 +141,7 @@ export class SysTooltip extends SysBaseElement {
   #triggerEl: Element | null = null
   #longPressTimeout: ReturnType<typeof setTimeout> | null = null
   #touchShown = false
+  #currentAnimation: Animation | null = null
 
   // ── Lifecycle ───────────────────────────────────────
   override connectedCallback(): void {
@@ -56,7 +153,17 @@ export class SysTooltip extends SysBaseElement {
     this.#cleanupTriggerListeners()
     this.#clearTimers()
     this.removeEventListener('keydown', this.#handleKeydown)
+    if (this.open) {
+      _notifyClose(this.cooldown)
+    }
     super.disconnectedCallback()
+  }
+
+  override willUpdate(changed: Map<string, unknown>): void {
+    // Sync effectivePlacement before render so data-placement reflects it immediately
+    if (changed.has('placement')) {
+      this.effectivePlacement = this.placement
+    }
   }
 
   override firstUpdated(): void {
@@ -79,10 +186,8 @@ export class SysTooltip extends SysBaseElement {
       }
     }
 
-    if (changed.has('placement')) {
-      if (this.open) {
-        this.#positionWithJS()
-      }
+    if (changed.has('placement') && this.open) {
+      this.#positionWithJS()
     }
   }
 
@@ -92,6 +197,7 @@ export class SysTooltip extends SysBaseElement {
 
     this.open = true
     this.#updateAriaDescribedBy(true)
+    this.effectivePlacement = this.placement
     this.#positionWithJS()
 
     try {
@@ -100,7 +206,9 @@ export class SysTooltip extends SysBaseElement {
       this._tooltipEl.classList.add('open')
     }
 
-    this.emit('sys-open', { placement: this.placement })
+    _notifyOpen(this.warmup)
+    this.#runShowAnimation()
+    this.emit('sys-open', { placement: this.effectivePlacement })
   }
 
   hide(): void {
@@ -109,13 +217,48 @@ export class SysTooltip extends SysBaseElement {
     this.open = false
     this.#updateAriaDescribedBy(false)
 
-    try {
-      this._tooltipEl.hidePopover()
-    } catch {
-      this._tooltipEl.classList.remove('open')
-    }
+    _notifyClose(this.cooldown)
+    this.#runHideAnimation().then(() => {
+      if (!this.open) {
+        try {
+          this._tooltipEl?.hidePopover()
+        } catch {
+          this._tooltipEl?.classList.remove('open')
+        }
+      }
+    })
 
-    this.emit('sys-close', { placement: this.placement })
+    this.emit('sys-close', { placement: this.effectivePlacement })
+  }
+
+  // ── Animation Methods ─────────────────────────────
+  #runShowAnimation(): void {
+    if (this.#currentAnimation) {
+      this.#currentAnimation.cancel()
+      this.#currentAnimation = null
+    }
+    const config = getAnimation(this, 'tooltip.show')
+    if (!config || !this._tooltipEl || typeof this._tooltipEl.animate !== 'function') return
+
+    this._tooltipEl.style.transformOrigin = ORIGIN_MAP[this.effectivePlacement]
+    this.#currentAnimation = this._tooltipEl.animate(config.keyframes, config.options)
+  }
+
+  async #runHideAnimation(): Promise<void> {
+    if (this.#currentAnimation) {
+      this.#currentAnimation.cancel()
+      this.#currentAnimation = null
+    }
+    const config = getAnimation(this, 'tooltip.hide')
+    if (!config || !this._tooltipEl || typeof this._tooltipEl.animate !== 'function') return
+
+    try {
+      this.#currentAnimation = this._tooltipEl.animate(config.keyframes, config.options)
+      await this.#currentAnimation.finished
+    } catch {
+      // Animation cancelled or not supported
+    }
+    this.#currentAnimation = null
   }
 
   // ── Private Methods ─────────────────────────────────
@@ -176,12 +319,21 @@ export class SysTooltip extends SysBaseElement {
     }
   }
 
+  #getEffectiveShowDelay(): number {
+    // If warmed up, skip the delay entirely
+    if (_isWarmedUp()) {
+      return 0
+    }
+    return this.showDelay
+  }
+
   #scheduleShow(): void {
     this.#clearTimers()
-    if (this.showDelay > 0) {
+    const delay = this.#getEffectiveShowDelay()
+    if (delay > 0) {
       this.#showTimeout = setTimeout(() => {
         this.show()
-      }, this.showDelay)
+      }, delay)
     } else {
       this.show()
     }
@@ -198,13 +350,55 @@ export class SysTooltip extends SysBaseElement {
     }
   }
 
+  // ── Collision Detection ───────────────────────────
+  #detectCollision(placement: SysTooltipPlacement, triggerRect: DOMRect, tooltipRect: DOMRect, gap: number): SysTooltipPlacement {
+    const vw = window.innerWidth
+    const vh = window.innerHeight
+
+    switch (placement) {
+      case 'top':
+        if (triggerRect.top - tooltipRect.height - gap < 0) return 'bottom'
+        break
+      case 'bottom':
+        if (triggerRect.bottom + tooltipRect.height + gap > vh) return 'top'
+        break
+      case 'left':
+        if (triggerRect.left - tooltipRect.width - gap < 0) return 'right'
+        break
+      case 'right':
+        if (triggerRect.right + tooltipRect.width + gap > vw) return 'left'
+        break
+    }
+    return placement
+  }
+
   // ── Event Handlers ──────────────────────────────────
   #handleMouseEnter = (): void => {
     this.#scheduleShow()
   }
 
   #handleMouseLeave = (): void => {
-    this.#scheduleHide()
+    // For interactive tooltips, add a small delay so user can move into tooltip
+    if (this.interactive && this.open) {
+      this.#clearTimers()
+      this.#hideTimeout = setTimeout(() => {
+        this.hide()
+      }, Math.max(this.hideDelay, 100))
+    } else {
+      this.#scheduleHide()
+    }
+  }
+
+  #handleTooltipMouseEnter = (): void => {
+    if (this.interactive) {
+      this.#clearTimers()
+    }
+  }
+
+  #handleTooltipMouseLeave = (): void => {
+    if (this.interactive) {
+      this.#scheduleHide()
+    }
   }
 
   #handleFocusIn = (): void => {
@@ -271,10 +465,14 @@ export class SysTooltip extends SysBaseElement {
     const tooltipRect = this._tooltipEl.getBoundingClientRect()
     const gap = 6
 
+    // Collision detection: auto-flip if near viewport edge
+    const effectivePlacement = this.#detectCollision(this.placement, triggerRect, tooltipRect, gap)
+    this.effectivePlacement = effectivePlacement
+
     let top = 0
     let left = 0
 
-    switch (this.placement) {
+    switch (effectivePlacement) {
       case 'top':
         top = triggerRect.top - tooltipRect.height - gap
         left = triggerRect.left + triggerRect.width / 2 - tooltipRect.width / 2
@@ -295,6 +493,9 @@ export class SysTooltip extends SysBaseElement {
 
     this._tooltipEl.style.top = `${top}px`
     this._tooltipEl.style.left = `${left}px`
+
+    // Update transform origin for animation
+    this._tooltipEl.style.transformOrigin = ORIGIN_MAP[effectivePlacement]
   }
 
   // ── Render ──────────────────────────────────────────
@@ -305,9 +506,13 @@ export class SysTooltip extends SysBaseElement {
         part="base"
         id=${this._tooltipId}
         role="tooltip"
-        data-placement=${this.placement}
+        data-placement=${this.effectivePlacement}
+        @mouseenter=${this.#handleTooltipMouseEnter}
+        @mouseleave=${this.#handleTooltipMouseLeave}
       >
-        ${this.content ?? html`<slot name="content"></slot>`}
+        <div part="body">
+          ${this.content ?? html`<slot name="content"></slot>`}
+        </div>
         <div part="arrow"></div>
       </div>
     `

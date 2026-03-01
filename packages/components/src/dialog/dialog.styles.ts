@@ -8,47 +8,48 @@ export const styles = css`
   /* ── Native dialog reset ──────────────────────────── */
   [part='base'] {
     box-sizing: border-box;
-    max-inline-size: min(90vw, var(--sys-dialog-max-width, 32rem));
-    max-block-size: min(85vh, var(--sys-dialog-max-height, fit-content));
-    inline-size: var(--sys-dialog-width, auto);
+    max-inline-size: min(
+      90vw,
+      var(--sys-dialog-width, var(--_dialog-size, 32rem))
+    );
+    max-block-size: min(
+      85vh,
+      var(--sys-dialog-max-height, fit-content)
+    );
+    inline-size: var(--sys-dialog-width, var(--_dialog-size, auto));
     padding: 0;
-    border: var(--sys-border-width-default, 1px) solid
-      var(--sys-dialog-border, var(--sys-color-border-default, transparent));
-    border-radius: var(--sys-dialog-radius, var(--sys-radius-lg, 0.75rem));
-    background-color: var(
-      --sys-dialog-bg,
-      var(--sys-color-surface-default, Canvas)
-    );
-    color: var(
-      --sys-dialog-text,
-      var(--sys-color-on-surface-default, CanvasText)
-    );
-    box-shadow: var(--sys-dialog-shadow, var(--sys-shadow-xl, 0 8px 32px oklch(0 0 0 / 0.2)));
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    box-shadow: none;
     overflow: hidden;
     display: flex;
     flex-direction: column;
   }
 
-  /* ── Open/close animation ─────────────────────────── */
+  /* ── Open/close animation (CSS-driven, enhanced by JS registry) ── */
   [part='base'] {
     opacity: 0;
-    transform: translateY(1rem);
+    transform: scale(0.95);
     transition:
-      opacity var(--sys-duration-normal, 200ms) var(--sys-ease-default, ease),
-      transform var(--sys-duration-normal, 200ms) var(--sys-ease-default, ease),
-      overlay var(--sys-duration-normal, 200ms) var(--sys-ease-default, ease) allow-discrete,
-      display var(--sys-duration-normal, 200ms) var(--sys-ease-default, ease) allow-discrete;
+      opacity var(--sys-dialog-open-duration, 150ms)
+        var(--sys-ease-spring, cubic-bezier(0.16, 1, 0.3, 1)),
+      transform var(--sys-dialog-open-duration, 150ms)
+        var(--sys-ease-spring, cubic-bezier(0.16, 1, 0.3, 1)),
+      overlay var(--sys-dialog-open-duration, 150ms) allow-discrete,
+      display var(--sys-dialog-open-duration, 150ms) allow-discrete;
   }
 
   [part='base'][open] {
     opacity: 1;
-    transform: translateY(0);
+    transform: scale(1);
   }
 
   @starting-style {
     [part='base'][open] {
       opacity: 0;
-      transform: translateY(1rem);
+      transform: scale(0.95);
     }
   }
 
@@ -57,9 +58,9 @@ export const styles = css`
     background-color: var(--sys-dialog-backdrop-bg, oklch(0 0 0 / 0.4));
     opacity: 0;
     transition:
-      opacity var(--sys-duration-normal, 200ms) var(--sys-ease-default, ease),
-      overlay var(--sys-duration-normal, 200ms) var(--sys-ease-default, ease) allow-discrete,
-      display var(--sys-duration-normal, 200ms) var(--sys-ease-default, ease) allow-discrete;
+      opacity 200ms var(--sys-ease-entrance, ease-out),
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
   }
 
   [part='base'][open]::backdrop {
@@ -72,15 +73,59 @@ export const styles = css`
     }
   }
 
+  /* ── Panel ─────────────────────────────────────────── */
+  [part='panel'] {
+    display: flex;
+    flex-direction: column;
+    max-block-size: inherit;
+    border: var(--sys-border-width-default, 1px) solid
+      var(--sys-dialog-border, var(--sys-color-border-default, transparent));
+    border-radius: var(
+      --sys-dialog-radius,
+      var(--sys-radius-lg, 0.75rem)
+    );
+    background-color: var(
+      --sys-dialog-bg,
+      var(--sys-color-surface-default, Canvas)
+    );
+    color: var(
+      --sys-dialog-text,
+      var(--sys-color-on-surface-default, CanvasText)
+    );
+    box-shadow: var(
+      --sys-dialog-shadow,
+      var(--sys-shadow-xl, 0 8px 32px oklch(0 0 0 / 0.2))
+    );
+    overflow: hidden;
+  }
+
+  .panel--full {
+    border-radius: 0;
+    max-block-size: 100vh;
+    min-block-size: 100vh;
+  }
+
   /* ── Header ───────────────────────────────────────── */
   [part='header'] {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--sys-spacing-md, 0.75rem);
-    padding-inline: var(--sys-dialog-padding-x, var(--sys-spacing-lg, 1.5rem));
-    padding-block-start: var(--sys-dialog-padding-y, var(--sys-spacing-lg, 1.5rem));
+    padding-inline: var(
+      --sys-dialog-header-padding,
+      var(--sys-dialog-padding-x, var(--sys-spacing-lg, 1.5rem))
+    );
+    padding-block-start: var(
+      --sys-dialog-header-padding,
+      var(--sys-dialog-padding-y, var(--sys-spacing-lg, 1.5rem))
+    );
     padding-block-end: var(--sys-spacing-sm, 0.5rem);
+    flex-shrink: 0;
+  }
+
+  [part='title'] {
+    flex: 1;
+    min-inline-size: 0;
   }
 
   .header-content {
@@ -88,12 +133,38 @@ export const styles = css`
     min-inline-size: 0;
   }
 
+  [part='header-actions'] {
+    display: flex;
+    align-items: center;
+    gap: var(--sys-spacing-xs, 0.25rem);
+    flex-shrink: 0;
+  }
+
   /* ── Body ─────────────────────────────────────────── */
   [part='body'] {
     flex: 1;
     overflow-y: auto;
-    padding-inline: var(--sys-dialog-padding-x, var(--sys-spacing-lg, 1.5rem));
+    padding-inline: var(
+      --sys-dialog-body-padding,
+      var(--sys-dialog-padding-x, var(--sys-spacing-lg, 1.5rem))
+    );
     padding-block: var(--sys-spacing-sm, 0.5rem);
+    position: relative;
+  }
+
+  /* ── Scroll shadows ────────────────────────────────── */
+  .body--scroll-top {
+    box-shadow: inset 0 6px 6px -6px oklch(0 0 0 / 0.15);
+  }
+
+  .body--scroll-bottom {
+    box-shadow: inset 0 -6px 6px -6px oklch(0 0 0 / 0.15);
+  }
+
+  .body--scroll-top.body--scroll-bottom {
+    box-shadow:
+      inset 0 6px 6px -6px oklch(0 0 0 / 0.15),
+      inset 0 -6px 6px -6px oklch(0 0 0 / 0.15);
   }
 
   /* ── Footer ───────────────────────────────────────── */
@@ -102,9 +173,16 @@ export const styles = css`
     align-items: center;
     justify-content: flex-end;
     gap: var(--sys-spacing-sm, 0.5rem);
-    padding-inline: var(--sys-dialog-padding-x, var(--sys-spacing-lg, 1.5rem));
+    padding-inline: var(
+      --sys-dialog-footer-padding,
+      var(--sys-dialog-padding-x, var(--sys-spacing-lg, 1.5rem))
+    );
     padding-block-start: var(--sys-spacing-sm, 0.5rem);
-    padding-block-end: var(--sys-dialog-padding-y, var(--sys-spacing-lg, 1.5rem));
+    padding-block-end: var(
+      --sys-dialog-footer-padding,
+      var(--sys-dialog-padding-y, var(--sys-spacing-lg, 1.5rem))
+    );
+    flex-shrink: 0;
   }
 
   /* ── Close button ─────────────────────────────────── */
@@ -124,7 +202,10 @@ export const styles = css`
   }
 
   [part='close-button']:hover {
-    background-color: var(--sys-color-surface-overlay, oklch(0 0 0 / 0.05));
+    background-color: var(
+      --sys-color-surface-overlay,
+      oklch(0 0 0 / 0.05)
+    );
   }
 
   [part='close-button']:focus-visible {
@@ -137,6 +218,43 @@ export const styles = css`
   .header-content:has(slot:not([name])[data-empty]),
   [part='footer']:has(slot[data-empty]) {
     display: none;
+  }
+
+  /* ── Size presets ──────────────────────────────────── */
+  :host([size='sm']) [part='base'] {
+    max-inline-size: min(90vw, 28rem);
+  }
+
+  :host([size='md']) [part='base'] {
+    max-inline-size: min(90vw, 32rem);
+  }
+
+  :host([size='lg']) [part='base'] {
+    max-inline-size: min(90vw, 40rem);
+  }
+
+  :host([size='xl']) [part='base'] {
+    max-inline-size: min(90vw, 48rem);
+  }
+
+  :host([size='full']) [part='base'] {
+    max-inline-size: 100vw;
+    max-block-size: 100vh;
+    inline-size: 100vw;
+  }
+
+  /* ── Fullscreen on mobile ──────────────────────────── */
+  @media (max-width: 640px) {
+    [part='base'] {
+      max-inline-size: 100vw;
+      max-block-size: 100vh;
+      inline-size: 100vw;
+    }
+
+    [part='panel'] {
+      border-radius: 0;
+      min-block-size: 100vh;
+    }
   }
 
   /* ── Reduced motion ──────────────────────────────── */
@@ -153,7 +271,7 @@ export const styles = css`
 
   /* ── Forced colors (high contrast) ───────────────── */
   @media (forced-colors: active) {
-    [part='base'] {
+    [part='panel'] {
       border-color: CanvasText;
       background-color: Canvas;
       color: CanvasText;
@@ -172,6 +290,12 @@ export const styles = css`
     [part='close-button']:hover {
       background-color: Highlight;
       color: HighlightText;
+    }
+
+    .body--scroll-top,
+    .body--scroll-bottom,
+    .body--scroll-top.body--scroll-bottom {
+      box-shadow: none;
     }
   }
 `

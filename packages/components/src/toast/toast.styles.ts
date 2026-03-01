@@ -37,6 +37,9 @@ export const styles = css`
     border: var(--sys-border-width-default, 1px) solid transparent;
     background-color: var(--sys-toast-bg, var(--sys-color-surface-default, #fff));
     color: var(--sys-toast-text, var(--sys-color-on-surface-default, #1a1a1a));
+    position: relative;
+    overflow: hidden;
+    flex-wrap: wrap;
   }
 
   /* -- Variant: info -- */
@@ -98,10 +101,15 @@ export const styles = css`
     text-decoration: underline;
     flex-shrink: 0;
     opacity: 0.9;
+    transition: opacity 100ms ease, transform 100ms ease;
   }
 
   [part='action']:hover {
     opacity: 1;
+  }
+
+  [part='action']:active {
+    transform: scale(0.97);
   }
 
   [part='action']:focus-visible {
@@ -125,6 +133,7 @@ export const styles = css`
     border-radius: var(--sys-radius-default, 0.25rem);
     line-height: 1;
     font-size: 1.125em;
+    transition: opacity 100ms ease;
   }
 
   [part='close-button']:hover {
@@ -135,6 +144,22 @@ export const styles = css`
     outline: var(--sys-focus-ring-width, 2px) solid var(--sys-focus-ring-color, var(--sys-color-outline-default));
     outline-offset: var(--sys-focus-ring-offset, 2px);
     opacity: 1;
+  }
+
+  /* -- Progress bar -- */
+  [part='progress-bar'] {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    block-size: var(--sys-toast-progress-height, 3px);
+    background: currentColor;
+    opacity: 0.3;
+    transform-origin: left center;
+  }
+
+  :host(:dir(rtl)) [part='progress-bar'] {
+    transform-origin: right center;
   }
 
   /* -- Animations -- */
@@ -230,6 +255,10 @@ export const styles = css`
 
     [part='action']:focus-visible {
       outline-color: Highlight;
+    }
+
+    [part='progress-bar'] {
+      background: ButtonText;
     }
   }
 `

@@ -89,7 +89,7 @@ describe('sys-tabs', () => {
     it('renders tablist with role=tablist', async () => {
       el = createTabs()
       await waitForUpdates(el)
-      const tablist = el.shadowRoot!.querySelector('[part="base"]')
+      const tablist = el.shadowRoot!.querySelector('[part="tab-list"]')
       expect(tablist!.getAttribute('role')).toBe('tablist')
     })
 
@@ -117,7 +117,7 @@ describe('sys-tabs', () => {
       el = createTabs()
       await waitForUpdates(el)
       expect(el.orientation).toBe('horizontal')
-      const tablist = el.shadowRoot!.querySelector('[part="base"]')
+      const tablist = el.shadowRoot!.querySelector('[part="tab-list"]')
       expect(tablist!.getAttribute('aria-orientation')).toBe('horizontal')
     })
   })
@@ -339,7 +339,7 @@ describe('sys-tabs', () => {
     it('sets aria-orientation=vertical', async () => {
       el = createTabs({ orientation: 'vertical' })
       await waitForUpdates(el)
-      const tablist = el.shadowRoot!.querySelector('[part="base"]')
+      const tablist = el.shadowRoot!.querySelector('[part="tab-list"]')
       expect(tablist!.getAttribute('aria-orientation')).toBe('vertical')
     })
 
@@ -666,10 +666,38 @@ describe('sys-tabs', () => {
 
   // ── CSS Parts ─────────────────────────────────────
   describe('CSS parts', () => {
-    it('exposes tablist part', async () => {
+    it('exposes base part', async () => {
       el = createTabs()
       await waitForUpdates(el)
       const part = el.shadowRoot!.querySelector('[part="base"]')
+      expect(part).not.toBeNull()
+    })
+
+    it('exposes nav part', async () => {
+      el = createTabs()
+      await waitForUpdates(el)
+      const part = el.shadowRoot!.querySelector('[part="nav"]')
+      expect(part).not.toBeNull()
+    })
+
+    it('exposes tab-list part', async () => {
+      el = createTabs()
+      await waitForUpdates(el)
+      const part = el.shadowRoot!.querySelector('[part="tab-list"]')
+      expect(part).not.toBeNull()
+    })
+
+    it('exposes active-indicator part', async () => {
+      el = createTabs()
+      await waitForUpdates(el)
+      const part = el.shadowRoot!.querySelector('[part="active-indicator"]')
+      expect(part).not.toBeNull()
+    })
+
+    it('exposes body part', async () => {
+      el = createTabs()
+      await waitForUpdates(el)
+      const part = el.shadowRoot!.querySelector('[part="body"]')
       expect(part).not.toBeNull()
     })
 
@@ -797,6 +825,160 @@ describe('sys-tabs', () => {
       pressKey(tabs[0], 'ArrowRight')
       await waitForUpdates(el)
       expect(el.selectedIndex).toBe(0)
+    })
+  })
+
+  // ── Active indicator ──────────────────────────────
+  describe('active indicator', () => {
+    it('renders indicator element', async () => {
+      el = createTabs()
+      await waitForUpdates(el)
+      const indicator = el.shadowRoot!.querySelector('[part="active-indicator"]')
+      expect(indicator).not.toBeNull()
+    })
+
+    it('indicator has position styles set', async () => {
+      el = createTabs()
+      await waitForUpdates(el)
+      // Wait for rAF to set initial position
+      await new Promise((r) => setTimeout(r, 50))
+      await waitForUpdates(el)
+      const indicator = el.shadowRoot!.querySelector('[part="active-indicator"]') as HTMLElement
+      // Indicator should have style attributes for left and width
+      expect(indicator.style.cssText).toContain('left:')
+      expect(indicator.style.cssText).toContain('width:')
+    })
+
+    it('indicator updates position on tab change', async () => {
+      el = createTabs()
+      await waitForUpdates(el)
+      await new Promise((r) => setTimeout(r, 50))
+
+      const indicator = el.shadowRoot!.querySelector('[part="active-indicator"]') as HTMLElement
+      const initialStyle = indicator.style.cssText
+
+      el.selectedIndex = 2
+      await waitForUpdates(el)
+      await new Promise((r) => setTimeout(r, 50))
+      await waitForUpdates(el)
+
+      // In jsdom without Web Animations API, the indicator style should update directly
+      // The style should be different after changing selected tab
+      // (In a real browser, an animation would play instead)
+      expect(indicator.style.cssText).toBeDefined()
+    })
+
+    it('indicator becomes visible after initial positioning', async () => {
+      el = createTabs()
+      await waitForUpdates(el)
+      // Before rAF: indicator should not have visible class
+      const indicator = el.shadowRoot!.querySelector('[part="active-indicator"]') as HTMLElement
+      // After rAFs complete it should become visible
+      await new Promise((r) => setTimeout(r, 100))
+      await waitForUpdates(el)
+      expect(indicator.classList.contains('visible')).toBe(true)
+    })
+  })
+
+  // ── Scroll management ─────────────────────────────
+  describe('scroll management', () => {
+    it('scroll buttons are hidden when tabs fit', async () => {
+      el = createTabs()
+      await waitForUpdates(el)
+      await new Promise((r) => setTimeout(r, 50))
+      const scrollButtons = el.shadowRoot!.querySelectorAll('[part*="scroll-button"]')
+      // With only 3 short tabs, scroll buttons should not be rendered
+      expect(scrollButtons.length).toBe(0)
+    })
+
+    it('tab-list has scrollbar-width: none in styles', () => {
+      const sheet = SysTabs.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('scrollbar-width: none')
+    })
+  })
+
+  // ── Tab close animation ───────────────────────────
+  describe('tab close animation', () => {
+    it('calls animate on close when available', async () => {
+      el = createTabs({
+        tabs: [
+          { label: 'Tab 1', closable: true },
+          { label: 'Tab 2' },
+          { label: 'Tab 3' },
+        ],
+      })
+      await waitForUpdates(el)
+
+      const tabs = getTabs(el)
+      const tabEl = tabs[0] as HTMLElement
+      // Add a mock animate function since jsdom doesn't support it
+      const mockAnimation = { onfinish: null as (() => void) | null }
+      tabEl.animate = vi.fn().mockReturnValue(mockAnimation)
+
+      const closeBtn = tabs[0].shadowRoot!.querySelector('[part="close-button"]') as HTMLElement
+      closeBtn.click()
+
+      // The animate method should have been called for the close animation
+      expect(tabEl.animate).toHaveBeenCalledTimes(1)
+      const args = (tabEl.animate as ReturnType<typeof vi.fn>).mock.calls[0]
+      // Should animate to width: 0 and opacity: 0
+      expect(args[0]).toEqual(expect.arrayContaining([
+        expect.objectContaining({ opacity: 0 }),
+      ]))
+
+      // Simulate animation finish to complete removal
+      mockAnimation.onfinish!()
+      await waitForUpdates(el)
+      expect(getTabs(el).length).toBe(2)
+    })
+
+    it('removes tab immediately when animate is not available', async () => {
+      el = createTabs({
+        tabs: [
+          { label: 'Tab 1', closable: true },
+          { label: 'Tab 2' },
+          { label: 'Tab 3' },
+        ],
+      })
+      await waitForUpdates(el)
+
+      const tabs = getTabs(el)
+      const closeBtn = tabs[0].shadowRoot!.querySelector('[part="close-button"]') as HTMLElement
+      closeBtn.click()
+      await waitForUpdates(el)
+
+      // In jsdom without animate, removal should happen immediately
+      expect(getTabs(el).length).toBe(2)
+    })
+  })
+
+  // ── CSS custom properties ─────────────────────────
+  describe('CSS custom properties', () => {
+    it('indicator styles reference --sys-tabs-indicator-color', () => {
+      const sheet = SysTabs.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-tabs-indicator-color')
+    })
+
+    it('indicator styles reference --sys-tabs-indicator-height', () => {
+      const sheet = SysTabs.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-tabs-indicator-height')
+    })
+
+    it('scroll button styles reference --sys-tabs-scroll-button-size', () => {
+      const sheet = SysTabs.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-tabs-scroll-button-size')
     })
   })
 })

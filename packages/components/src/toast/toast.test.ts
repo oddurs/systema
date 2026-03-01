@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { SysToast } from './toast.js'
+import { SysToast, calculateReadingTime } from './toast.js'
 import { SysToastProvider, _resetSingleton } from './toast-provider.js'
 import type { ToastVariant } from './toast.js'
 
@@ -224,7 +224,7 @@ describe('sys-toast', () => {
   describe('manual dismiss', () => {
     it('dismisses when close button is clicked', async () => {
       el = createToast()
-      el.duration = 0 // prevent auto-dismiss
+      el.duration = 0
       el.message = 'Click to dismiss'
       await el.updateComplete
 
@@ -294,6 +294,14 @@ describe('sys-toast', () => {
       const actionBtn = el.shadowRoot!.querySelector('[part="action"]') as HTMLButtonElement
       actionBtn.click()
       expect(callback).toHaveBeenCalledTimes(1)
+    })
+
+    it('action button has press feedback style', () => {
+      const sheet = SysToast.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('scale(0.97)')
     })
   })
 
@@ -391,7 +399,7 @@ describe('sys-toast', () => {
 
   // -- CSS parts --
   describe('parts', () => {
-    it('has part="toast"', async () => {
+    it('has part="base"', async () => {
       el = createToast()
       await el.updateComplete
       expect(el.shadowRoot!.querySelector('[part="base"]')).toBeTruthy()
@@ -422,6 +430,121 @@ describe('sys-toast', () => {
       el.actionText = 'Undo'
       await el.updateComplete
       expect(el.shadowRoot!.querySelector('[part="action"]')).toBeTruthy()
+    })
+
+    it('has part="progress-bar" when duration > 0', async () => {
+      el = createToast()
+      el.duration = 5000
+      await el.updateComplete
+      expect(el.shadowRoot!.querySelector('[part="progress-bar"]')).toBeTruthy()
+    })
+
+    it('progress-bar is aria-hidden', async () => {
+      el = createToast()
+      el.duration = 5000
+      await el.updateComplete
+      const bar = el.shadowRoot!.querySelector('[part="progress-bar"]')
+      expect(bar!.getAttribute('aria-hidden')).toBe('true')
+    })
+  })
+
+  // -- Progress bar --
+  describe('progress bar', () => {
+    it('renders progress bar when duration > 0 and showProgress', async () => {
+      el = createToast()
+      el.duration = 5000
+      el.showProgress = true
+      await el.updateComplete
+      const bar = el.shadowRoot!.querySelector('[part="progress-bar"]')
+      expect(bar).toBeTruthy()
+    })
+
+    it('does not render progress bar when showProgress is false', async () => {
+      el = createToast()
+      el.duration = 5000
+      el.showProgress = false
+      await el.updateComplete
+      const bar = el.shadowRoot!.querySelector('[part="progress-bar"]')
+      expect(bar).toBeNull()
+    })
+
+    it('does not render progress bar when duration is 0', async () => {
+      el = createToast()
+      el.duration = 0
+      await el.updateComplete
+      const bar = el.shadowRoot!.querySelector('[part="progress-bar"]')
+      expect(bar).toBeNull()
+    })
+
+    it('progress bar styles include scaleX transform-origin', () => {
+      const sheet = SysToast.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('transform-origin')
+    })
+  })
+
+  // -- Reading time formula --
+  describe('reading time', () => {
+    it('calculateReadingTime returns at least 6000ms', () => {
+      expect(calculateReadingTime('Hi', 1000)).toBe(6000)
+    })
+
+    it('calculateReadingTime scales with word count', () => {
+      // 100 words * 80 = 8000 + 1000 base = 9000
+      const words = Array(100).fill('word').join(' ')
+      expect(calculateReadingTime(words, 1000)).toBe(9000)
+    })
+
+    it('calculateReadingTime uses base duration', () => {
+      // 50 words * 80 = 4000 + 5000 base = 9000
+      const words = Array(50).fill('word').join(' ')
+      expect(calculateReadingTime(words, 5000)).toBe(9000)
+    })
+
+    it('calculateReadingTime handles empty message', () => {
+      expect(calculateReadingTime('', 1000)).toBe(6000)
+    })
+
+    it('auto-duration uses reading time formula', async () => {
+      el = createToast()
+      el.message = Array(100).fill('word').join(' ') // 100 words
+      el.duration = 1000
+      el.autoDuration = true
+      await el.updateComplete
+
+      // 100 * 80 + 1000 = 9000
+      expect(el.effectiveDuration).toBe(9000)
+    })
+
+    it('auto-duration auto-dismisses using calculated time', async () => {
+      el = document.createElement('sys-toast') as SysToast
+      el.message = Array(100).fill('word').join(' ') // 100 words
+      el.duration = 1000
+      el.autoDuration = true
+      document.body.appendChild(el)
+      await el.updateComplete
+
+      const handler = vi.fn()
+      el.addEventListener('sys-toast-dismiss', handler)
+
+      // Should use 9000ms (100 * 80 + 1000)
+      vi.advanceTimersByTime(8999)
+      expect(handler).not.toHaveBeenCalled()
+
+      vi.advanceTimersByTime(1)
+      expect(handler).toHaveBeenCalledTimes(1)
+    })
+
+    it('non-auto-duration uses specified duration', async () => {
+      el = createToast()
+      el.message = Array(100).fill('word').join(' ')
+      el.duration = 3000
+      el.autoDuration = false
+      await el.updateComplete
+
+      expect(el.effectiveDuration).toBe(3000)
     })
   })
 })
@@ -578,6 +701,14 @@ describe('sys-toast-provider', () => {
       expect(toasts.length).toBeLessThanOrEqual(3)
       cleanup(provider)
     })
+
+    it('provider styles use smooth transition for children', () => {
+      const sheet = SysToastProvider.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('transition')
+    })
   })
 
   // -- Position --
@@ -648,6 +779,22 @@ describe('sys-toast-provider', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('position: fixed')
+    })
+
+    it('styles reference --sys-toast-offset', () => {
+      const sheet = SysToastProvider.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-toast-offset')
+    })
+
+    it('styles reference --sys-toast-gap', () => {
+      const sheet = SysToastProvider.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-toast-gap')
     })
   })
 })

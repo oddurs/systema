@@ -18,7 +18,6 @@ export const tabStyles = css`
     padding-block: var(--sys-tabs-tab-padding-y, 0.5rem);
     padding-inline: var(--sys-tabs-tab-padding-x, 0.75rem);
     border: none;
-    border-block-end: 2px solid transparent;
     background: transparent;
     color: var(--sys-color-on-surface-muted, var(--prim-color-gray-600));
     font-family: inherit;
@@ -29,13 +28,7 @@ export const tabStyles = css`
     white-space: nowrap;
     user-select: none;
     transition:
-      color var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease),
-      border-color var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
-  }
-
-  :host([orientation='vertical']) [part='base'] {
-    border-block-end: none;
-    border-inline-end: 2px solid transparent;
+      color var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
   }
 
   [part='base']:hover {
@@ -44,7 +37,6 @@ export const tabStyles = css`
 
   :host([selected]) [part='base'] {
     color: var(--sys-color-primary-default, var(--prim-color-blue-600));
-    border-color: var(--sys-color-primary-default, var(--prim-color-blue-600));
   }
 
   [part='base']:focus-visible {
@@ -95,7 +87,6 @@ export const tabStyles = css`
 
     :host([selected]) [part='base'] {
       color: Highlight;
-      border-color: Highlight;
     }
 
     :host([disabled]) [part='base'] {

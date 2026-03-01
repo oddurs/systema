@@ -10,13 +10,25 @@ export const accordionItemStyles = css`
     pointer-events: none;
   }
 
+  /* ── Heading ──────────────────────────────────────── */
+  .heading {
+    margin: 0;
+    font: inherit;
+  }
+
   /* ── Header ──────────────────────────────────────── */
   [part='header'] {
     display: flex;
     align-items: center;
     inline-size: 100%;
-    padding-inline: var(--sys-accordion-header-padding-x, var(--sys-spacing-inline-md, 0.5rem));
-    padding-block: var(--sys-accordion-header-padding-y, var(--sys-spacing-inset-sm, 0.5rem));
+    padding-inline: var(
+      --sys-accordion-header-padding,
+      var(--sys-accordion-header-padding-x, var(--sys-spacing-inline-md, 0.5rem))
+    );
+    padding-block: var(
+      --sys-accordion-header-padding-y,
+      var(--sys-spacing-inset-sm, 0.5rem)
+    );
     border: none;
     background: none;
     color: inherit;
@@ -39,16 +51,16 @@ export const accordionItemStyles = css`
     flex: 1;
   }
 
-  /* ── Indicator ───────────────────────────────────── */
-  [part='indicator'] {
+  /* ── Icon (expand/collapse indicator) ──────────── */
+  [part='icon'] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    transition: transform var(--sys-duration-normal, 200ms) var(--sys-ease-default, ease);
+    transition: transform var(--sys-accordion-transition-duration, 250ms) var(--sys-ease-default, ease);
   }
 
-  :host([open]) [part='indicator'] {
+  :host([open]) [part='icon'] {
     transform: rotate(180deg);
   }
 
@@ -67,7 +79,7 @@ export const accordionItemStyles = css`
   [part='body'] {
     overflow: hidden;
     height: 0;
-    transition: height var(--sys-duration-normal, 200ms) var(--sys-ease-default, ease);
+    transition: height var(--sys-accordion-transition-duration, 250ms) var(--sys-ease-default, ease);
   }
 
   :host([open]) [part='body'] {
@@ -80,14 +92,21 @@ export const accordionItemStyles = css`
     }
   }
 
-  .body-inner {
-    padding-inline: var(--sys-accordion-body-padding-x, var(--sys-spacing-inline-md, 0.5rem));
-    padding-block: var(--sys-accordion-body-padding-y, var(--sys-spacing-inset-sm, 0.5rem));
+  /* ── Content (inner padding wrapper) ─────────────── */
+  [part='content'] {
+    padding-inline: var(
+      --sys-accordion-content-padding,
+      var(--sys-accordion-content-padding-x, var(--sys-spacing-inline-md, 0.5rem))
+    );
+    padding-block: var(
+      --sys-accordion-content-padding-y,
+      var(--sys-spacing-inset-sm, 0.5rem)
+    );
   }
 
   /* ── Reduced motion ──────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
-    [part='indicator'] {
+    [part='icon'] {
       transition: none;
     }
 

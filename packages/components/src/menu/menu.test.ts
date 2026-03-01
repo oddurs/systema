@@ -642,7 +642,7 @@ describe('sys-menu', () => {
       const items = getItems(el)
       // The "Share" item (index 1) should have submenu arrow
       await items[1].updateComplete
-      const arrow = items[1].shadowRoot!.querySelector('[part="submenu-arrow"]')
+      const arrow = items[1].shadowRoot!.querySelector('[part="submenu-icon"]')
       expect(arrow).toBeTruthy()
     })
 
@@ -651,7 +651,7 @@ describe('sys-menu', () => {
       await waitForUpdates(el)
       const items = getItems(el)
       await items[0].updateComplete
-      const arrow = items[0].shadowRoot!.querySelector('[part="submenu-arrow"]')
+      const arrow = items[0].shadowRoot!.querySelector('[part="submenu-icon"]')
       expect(arrow).toBeNull()
     })
 
@@ -813,12 +813,12 @@ describe('sys-menu', () => {
       expect(part).toBeTruthy()
     })
 
-    it('submenu item exposes "submenu-arrow" part', async () => {
+    it('submenu item exposes "submenu-icon" part', async () => {
       el = createMenuWithSubmenu()
       await waitForUpdates(el)
       const items = getItems(el)
       await items[1].updateComplete
-      const part = items[1].shadowRoot!.querySelector('[part="submenu-arrow"]')
+      const part = items[1].shadowRoot!.querySelector('[part="submenu-icon"]')
       expect(part).toBeTruthy()
     })
   })
@@ -908,6 +908,116 @@ describe('sys-menu', () => {
       await waitForUpdates(el)
       const enabledItems = el.getEnabledItems()
       expect(enabledItems.length).toBe(0)
+    })
+  })
+
+  // ── Danger variant ─────────────────────────────
+  describe('danger variant', () => {
+    it('danger variant reflects to attribute', async () => {
+      el = createMenu([
+        { label: 'Delete', value: 'delete' },
+      ])
+      await waitForUpdates(el)
+      const items = getItems(el)
+      items[0].variant = 'danger'
+      await items[0].updateComplete
+      expect(items[0].getAttribute('variant')).toBe('danger')
+    })
+
+    it('danger variant default is "default"', async () => {
+      el = createMenu([
+        { label: 'Copy', value: 'copy' },
+      ])
+      await waitForUpdates(el)
+      const items = getItems(el)
+      expect(items[0].variant).toBe('default')
+    })
+
+    it('danger variant styles include red color', () => {
+      const sheet = SysMenuItem.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain("variant='danger'")
+    })
+  })
+
+  // ── Submenu delay ──────────────────────────────
+  describe('submenu delay', () => {
+    it('has a configurable submenu open delay', () => {
+      expect(SysMenu.submenuOpenDelay).toBe(200)
+    })
+
+    it('has a configurable submenu close delay', () => {
+      expect(SysMenu.submenuCloseDelay).toBe(150)
+    })
+
+    it('keyboard ArrowRight opens submenu immediately (no delay)', async () => {
+      el = createMenuWithSubmenu()
+      await waitForUpdates(el)
+      // Navigate to Share item
+      pressKey(el, 'ArrowDown')
+      await waitForUpdates(el)
+      // Open submenu via keyboard (should be immediate)
+      pressKey(el, 'ArrowRight')
+      await waitForUpdates(el)
+      const items = getItems(el)
+      expect(items[1].hasAttribute('data-submenu-open')).toBe(true)
+    })
+  })
+
+  // ── Hover transitions ─────────────────────────
+  describe('hover transitions', () => {
+    it('item styles include fast hover transition (75ms)', () => {
+      const sheet = SysMenuItem.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('75ms')
+    })
+
+    it('item styles include active press state (50ms)', () => {
+      const sheet = SysMenuItem.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('50ms')
+    })
+  })
+
+  // ── CSS parts (new) ───────────────────────────
+  describe('new CSS parts', () => {
+    it('menu-item exposes prefix part', async () => {
+      el = createMenu()
+      await waitForUpdates(el)
+      const items = getItems(el)
+      const part = items[0].shadowRoot!.querySelector('[part="prefix"]')
+      expect(part).toBeTruthy()
+    })
+
+    it('menu-item exposes label part', async () => {
+      el = createMenu()
+      await waitForUpdates(el)
+      const items = getItems(el)
+      const part = items[0].shadowRoot!.querySelector('[part="label"]')
+      expect(part).toBeTruthy()
+    })
+
+    it('menu-item exposes suffix part', async () => {
+      el = createMenu()
+      await waitForUpdates(el)
+      const items = getItems(el)
+      const part = items[0].shadowRoot!.querySelector('[part="suffix"]')
+      expect(part).toBeTruthy()
+    })
+
+    it('submenu item exposes "submenu-icon" part', async () => {
+      el = createMenuWithSubmenu()
+      await waitForUpdates(el)
+      const items = getItems(el)
+      await items[1].updateComplete
+      const part = items[1].shadowRoot!.querySelector('[part="submenu-icon"]')
+      expect(part).toBeTruthy()
     })
   })
 })

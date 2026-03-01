@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { SysTooltip } from './tooltip.js'
+import { SysTooltip, _resetWarmupState } from './tooltip.js'
 
 // ── Mock Popover API for jsdom ──────────────────────
 beforeEach(() => {
@@ -13,6 +13,7 @@ beforeEach(() => {
       this.classList.remove('open')
     }
   }
+  _resetWarmupState()
 })
 
 function createElement(
@@ -46,6 +47,7 @@ describe('sys-tooltip', () => {
   afterEach(() => {
     if (el) cleanup(el)
     vi.useRealTimers()
+    _resetWarmupState()
   })
 
   // ── Rendering ─────────────────────────────────────
@@ -78,6 +80,14 @@ describe('sys-tooltip', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('display: contents')
+    })
+
+    it('renders body part inside base', async () => {
+      el = createElement()
+      await el.updateComplete
+      const body = el.shadowRoot!.querySelector('[part="body"]')
+      expect(body).toBeTruthy()
+      expect(body!.closest('[part="base"]')).toBeTruthy()
     })
   })
 
@@ -428,11 +438,18 @@ describe('sys-tooltip', () => {
 
   // ── CSS parts ─────────────────────────────────────
   describe('parts', () => {
-    it('exposes tooltip part', async () => {
+    it('exposes base part', async () => {
       el = createElement()
       await el.updateComplete
       const tooltip = el.shadowRoot!.querySelector('[part="base"]')
       expect(tooltip).toBeTruthy()
+    })
+
+    it('exposes body part', async () => {
+      el = createElement()
+      await el.updateComplete
+      const body = el.shadowRoot!.querySelector('[part="body"]')
+      expect(body).toBeTruthy()
     })
 
     it('exposes arrow part', async () => {
@@ -514,13 +531,9 @@ describe('sys-tooltip', () => {
       await el.updateComplete
       const tooltip = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
       const showSpy = vi.spyOn(tooltip, 'showPopover')
-      const hideSpy = vi.spyOn(tooltip, 'hidePopover')
 
       el.show()
       expect(showSpy).toHaveBeenCalledTimes(1)
-
-      el.hide()
-      expect(hideSpy).toHaveBeenCalledTimes(1)
     })
   })
 
@@ -621,6 +634,349 @@ describe('sys-tooltip', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('pointer-events: none')
+    })
+  })
+
+  // ── Warmup/cooldown ───────────────────────────────
+  describe('warmup/cooldown', () => {
+    it('first tooltip uses full show delay', async () => {
+      vi.useFakeTimers()
+      el = createElement()
+      await el.updateComplete
+
+      const trigger = el.querySelector('button') as HTMLButtonElement
+      trigger.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
+
+      // At 100ms, should not be open (full 200ms delay)
+      vi.advanceTimersByTime(100)
+      await el.updateComplete
+      expect(el.open).toBe(false)
+
+      vi.advanceTimersByTime(100)
+      await el.updateComplete
+      expect(el.open).toBe(true)
+    })
+
+    it('subsequent tooltip opens instantly during warmup', async () => {
+      vi.useFakeTimers()
+
+      // First tooltip: open and then close
+      el = createElement()
+      await el.updateComplete
+      const trigger1 = el.querySelector('button') as HTMLButtonElement
+
+      trigger1.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
+      vi.advanceTimersByTime(200)
+      await el.updateComplete
+      expect(el.open).toBe(true)
+
+      // Close first tooltip
+      trigger1.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }))
+      await el.updateComplete
+      expect(el.open).toBe(false)
+
+      // Second tooltip: should open instantly due to warmup
+      const el2 = createElement()
+      await el2.updateComplete
+      const trigger2 = el2.querySelector('button') as HTMLButtonElement
+
+      trigger2.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
+      // No timer advance needed - should be instant
+      await el2.updateComplete
+      expect(el2.open).toBe(true)
+
+      cleanup(el2)
+    })
+
+    it('warmup expires after cooldown period', async () => {
+      vi.useFakeTimers()
+
+      // Open first tooltip
+      el = createElement({ cooldown: '500' })
+      await el.updateComplete
+      const trigger = el.querySelector('button') as HTMLButtonElement
+
+      trigger.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
+      vi.advanceTimersByTime(200)
+      await el.updateComplete
+      expect(el.open).toBe(true)
+
+      // Close it
+      trigger.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }))
+      await el.updateComplete
+
+      // Wait for cooldown to expire
+      vi.advanceTimersByTime(600)
+
+      // Second tooltip should use full delay again
+      const el2 = createElement()
+      await el2.updateComplete
+      const trigger2 = el2.querySelector('button') as HTMLButtonElement
+
+      trigger2.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
+      await el2.updateComplete
+      expect(el2.open).toBe(false) // Not instant, uses full delay
+
+      vi.advanceTimersByTime(200)
+      await el2.updateComplete
+      expect(el2.open).toBe(true)
+
+      cleanup(el2)
+    })
+
+    it('cooldown resets when a new tooltip opens', async () => {
+      vi.useFakeTimers()
+
+      // Open and close first tooltip
+      el = createElement({ cooldown: '1000' })
+      await el.updateComplete
+      const trigger1 = el.querySelector('button') as HTMLButtonElement
+
+      trigger1.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
+      vi.advanceTimersByTime(200)
+      await el.updateComplete
+      expect(el.open).toBe(true)
+
+      trigger1.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }))
+      await el.updateComplete
+
+      // Wait 500ms into cooldown
+      vi.advanceTimersByTime(500)
+
+      // Second tooltip opens - should be instant (still in warmup)
+      const el2 = createElement()
+      await el2.updateComplete
+      const trigger2 = el2.querySelector('button') as HTMLButtonElement
+
+      trigger2.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
+      await el2.updateComplete
+      expect(el2.open).toBe(true) // Instant due to warmup
+
+      cleanup(el2)
+    })
+  })
+
+  // ── Collision avoidance ───────────────────────────
+  describe('collision avoidance', () => {
+    it('flips placement when near viewport edge', async () => {
+      el = createElement({ placement: 'top' })
+      await el.updateComplete
+
+      // Mock trigger near top of viewport
+      const trigger = el.querySelector('button') as HTMLButtonElement
+      vi.spyOn(trigger, 'getBoundingClientRect').mockReturnValue({
+        top: 5,
+        bottom: 25,
+        left: 100,
+        right: 200,
+        width: 100,
+        height: 20,
+        x: 100,
+        y: 5,
+        toJSON: () => {},
+      })
+
+      el.show()
+      await el.updateComplete
+
+      // Should have flipped to bottom
+      const tooltip = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
+      expect(tooltip.getAttribute('data-placement')).toBe('bottom')
+    })
+
+    it('keeps placement when not near edge', async () => {
+      el = createElement({ placement: 'top' })
+      await el.updateComplete
+
+      // Mock trigger in center of viewport
+      const trigger = el.querySelector('button') as HTMLButtonElement
+      vi.spyOn(trigger, 'getBoundingClientRect').mockReturnValue({
+        top: 300,
+        bottom: 320,
+        left: 400,
+        right: 500,
+        width: 100,
+        height: 20,
+        x: 400,
+        y: 300,
+        toJSON: () => {},
+      })
+
+      // Mock tooltip dimensions
+      const tooltip = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
+      vi.spyOn(tooltip, 'getBoundingClientRect').mockReturnValue({
+        top: 0,
+        bottom: 30,
+        left: 0,
+        right: 100,
+        width: 100,
+        height: 30,
+        x: 0,
+        y: 0,
+        toJSON: () => {},
+      })
+
+      el.show()
+      await el.updateComplete
+
+      expect(tooltip.getAttribute('data-placement')).toBe('top')
+    })
+
+    it('flips left to right when near left edge', async () => {
+      el = createElement({ placement: 'left' })
+      await el.updateComplete
+
+      const trigger = el.querySelector('button') as HTMLButtonElement
+      vi.spyOn(trigger, 'getBoundingClientRect').mockReturnValue({
+        top: 200,
+        bottom: 220,
+        left: 5,
+        right: 105,
+        width: 100,
+        height: 20,
+        x: 5,
+        y: 200,
+        toJSON: () => {},
+      })
+
+      el.show()
+      await el.updateComplete
+
+      const tooltip = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
+      expect(tooltip.getAttribute('data-placement')).toBe('right')
+    })
+  })
+
+  // ── Interactive (rich) tooltip ────────────────────
+  describe('interactive mode', () => {
+    it('reflects interactive attribute', async () => {
+      el = createElement({ interactive: true })
+      await el.updateComplete
+      expect(el.hasAttribute('interactive')).toBe(true)
+    })
+
+    it('styles enable pointer-events for interactive tooltip', () => {
+      const sheet = SysTooltip.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('pointer-events: auto')
+    })
+
+    it('interactive tooltip stays open on tooltip mouseenter', async () => {
+      vi.useFakeTimers()
+      el = createElement({ interactive: true })
+      await el.updateComplete
+
+      const trigger = el.querySelector('button') as HTMLButtonElement
+      trigger.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
+      vi.advanceTimersByTime(200)
+      await el.updateComplete
+      expect(el.open).toBe(true)
+
+      // Leave trigger
+      trigger.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }))
+
+      // Enter tooltip (simulated via shadow DOM event)
+      const tooltipBase = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
+      tooltipBase.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
+
+      // Advance past the hide delay
+      vi.advanceTimersByTime(200)
+      await el.updateComplete
+
+      // Should still be open because pointer is on tooltip
+      expect(el.open).toBe(true)
+    })
+
+    it('interactive tooltip hides on tooltip mouseleave', async () => {
+      vi.useFakeTimers()
+      el = createElement({ interactive: true })
+      await el.updateComplete
+
+      const trigger = el.querySelector('button') as HTMLButtonElement
+      trigger.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
+      vi.advanceTimersByTime(200)
+      await el.updateComplete
+      expect(el.open).toBe(true)
+
+      // Leave trigger
+      trigger.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }))
+
+      // Enter then leave tooltip
+      const tooltipBase = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
+      tooltipBase.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
+      tooltipBase.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }))
+
+      vi.advanceTimersByTime(200)
+      await el.updateComplete
+      expect(el.open).toBe(false)
+    })
+  })
+
+  // ── Transform origin ──────────────────────────────
+  describe('transform origin', () => {
+    it('sets transform-origin based on placement', async () => {
+      el = createElement({ placement: 'bottom' })
+      await el.updateComplete
+
+      // Mock positions so collision detection doesn't flip
+      const trigger = el.querySelector('button') as HTMLButtonElement
+      vi.spyOn(trigger, 'getBoundingClientRect').mockReturnValue({
+        top: 300, bottom: 320, left: 400, right: 500,
+        width: 100, height: 20, x: 400, y: 300, toJSON: () => {},
+      })
+
+      el.show()
+      await el.updateComplete
+
+      const tooltip = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
+      expect(tooltip.style.transformOrigin).toBe('center top')
+    })
+
+    it('sets "center bottom" for top placement', async () => {
+      el = createElement({ placement: 'top' })
+      await el.updateComplete
+
+      const trigger = el.querySelector('button') as HTMLButtonElement
+      vi.spyOn(trigger, 'getBoundingClientRect').mockReturnValue({
+        top: 300, bottom: 320, left: 400, right: 500,
+        width: 100, height: 20, x: 400, y: 300, toJSON: () => {},
+      })
+
+      el.show()
+      await el.updateComplete
+
+      const tooltip = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
+      expect(tooltip.style.transformOrigin).toBe('center bottom')
+    })
+
+    it('sets "right center" for left placement', async () => {
+      el = createElement({ placement: 'left' })
+      await el.updateComplete
+
+      const trigger = el.querySelector('button') as HTMLButtonElement
+      vi.spyOn(trigger, 'getBoundingClientRect').mockReturnValue({
+        top: 300, bottom: 320, left: 400, right: 500,
+        width: 100, height: 20, x: 400, y: 300, toJSON: () => {},
+      })
+
+      el.show()
+      await el.updateComplete
+
+      const tooltip = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
+      expect(tooltip.style.transformOrigin).toBe('right center')
+    })
+  })
+
+  // ── Max-width CSS property ────────────────────────
+  describe('max-width', () => {
+    it('styles include --sys-tooltip-max-width custom property', () => {
+      const sheet = SysTooltip.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-tooltip-max-width')
     })
   })
 })

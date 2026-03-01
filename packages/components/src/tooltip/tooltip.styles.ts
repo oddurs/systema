@@ -25,9 +25,19 @@ export const styles = css`
     pointer-events: none;
   }
 
+  /* ── Interactive mode: allow pointer events ─────────── */
+  :host([interactive]) [part='base'] {
+    pointer-events: auto;
+  }
+
   /* ── Native popover reset ──────────────────────────── */
   [part='base'][popover] {
     inset: unset;
+  }
+
+  /* ── Body part ──────────────────────────────────────── */
+  [part='body'] {
+    display: contents;
   }
 
   /* ── Arrow ─────────────────────────────────────────── */

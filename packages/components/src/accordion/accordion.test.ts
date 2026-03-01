@@ -103,13 +103,13 @@ describe('sys-accordion', () => {
       }
     })
 
-    it('renders indicator chevron', async () => {
+    it('renders icon chevron', async () => {
       el = createAccordion()
       await waitForUpdates(el)
       const items = getItems(el)
-      const indicator = items[0].shadowRoot!.querySelector('[part="indicator"]')
-      expect(indicator).toBeTruthy()
-      const svg = indicator!.querySelector('svg')
+      const icon = items[0].shadowRoot!.querySelector('[part="icon"]')
+      expect(icon).toBeTruthy()
+      const svg = icon!.querySelector('svg')
       expect(svg).toBeTruthy()
     })
 
@@ -731,14 +731,14 @@ describe('sys-accordion', () => {
       expect(body).toBeTruthy()
     })
 
-    it('exposes indicator part', async () => {
+    it('exposes icon part', async () => {
       el = createAccordion()
       await waitForUpdates(el)
       const items = getItems(el)
-      const indicator = items[0].shadowRoot!.querySelector(
-        '[part="indicator"]',
+      const icon = items[0].shadowRoot!.querySelector(
+        '[part="icon"]',
       )
-      expect(indicator).toBeTruthy()
+      expect(icon).toBeTruthy()
     })
 
     it('exposes header-content part', async () => {
@@ -752,24 +752,32 @@ describe('sys-accordion', () => {
     })
   })
 
-  // ── Indicator ─────────────────────────────────────
-  describe('indicator', () => {
-    it('indicator has aria-hidden', async () => {
+  // ── Icon / Indicator ─────────────────────────────
+  describe('icon', () => {
+    it('icon has aria-hidden', async () => {
       el = createAccordion()
       await waitForUpdates(el)
       const items = getItems(el)
-      const indicator = items[0].shadowRoot!.querySelector(
-        '[part="indicator"]',
+      const icon = items[0].shadowRoot!.querySelector(
+        '[part="icon"]',
       )
-      expect(indicator!.getAttribute('aria-hidden')).toBe('true')
+      expect(icon!.getAttribute('aria-hidden')).toBe('true')
     })
 
-    it('styles include indicator rotation on open', () => {
+    it('styles include icon rotation on open', () => {
       const sheet = SysAccordionItem.styles
       const cssText = Array.isArray(sheet)
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('rotate(180deg)')
+    })
+
+    it('icon rotation uses configurable duration', () => {
+      const sheet = SysAccordionItem.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-accordion-transition-duration')
     })
   })
 
@@ -852,6 +860,111 @@ describe('sys-accordion', () => {
       const headerEl = items[0].headerElement
       expect(headerEl).toBeTruthy()
       expect(headerEl!.tagName).toBe('BUTTON')
+    })
+  })
+
+  // ── Height animation ───────────────────────────────
+  describe('height animation', () => {
+    it('body has height: 0 when closed (via CSS)', () => {
+      const sheet = SysAccordionItem.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('height: 0')
+    })
+
+    it('body has height: auto when open (via CSS)', () => {
+      const sheet = SysAccordionItem.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('height: auto')
+    })
+
+    it('transition duration uses custom property', () => {
+      const sheet = SysAccordionItem.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-accordion-transition-duration')
+    })
+
+    it('calls animate when opening (if available)', async () => {
+      el = createAccordion()
+      await waitForUpdates(el)
+      const items = getItems(el)
+      const body = items[0].shadowRoot!.querySelector('[part="body"]') as HTMLElement
+      // Mock animate since jsdom doesn't support it
+      const mockAnimation = { onfinish: null as (() => void) | null, cancel: vi.fn() }
+      body.animate = vi.fn().mockReturnValue(mockAnimation)
+
+      getHeaderButton(items[0]).click()
+      await waitForUpdates(el)
+
+      expect(body.animate).toHaveBeenCalledTimes(1)
+      const args = (body.animate as ReturnType<typeof vi.fn>).mock.calls[0]
+      // First keyframe should have height: 0px
+      expect(args[0][0]).toEqual(expect.objectContaining({ height: '0px' }))
+    })
+  })
+
+  // ── Density variants ───────────────────────────────
+  describe('density variants', () => {
+    it('default density is "default"', async () => {
+      el = createAccordion()
+      await waitForUpdates(el)
+      expect(el.density).toBe('default')
+    })
+
+    it('compact density reflects to attribute', async () => {
+      el = createAccordion()
+      await waitForUpdates(el)
+      el.density = 'compact'
+      await el.updateComplete
+      expect(el.getAttribute('density')).toBe('compact')
+    })
+
+    it('spacious density reflects to attribute', async () => {
+      el = createAccordion()
+      await waitForUpdates(el)
+      el.density = 'spacious'
+      await el.updateComplete
+      expect(el.getAttribute('density')).toBe('spacious')
+    })
+
+    it('compact styles reference smaller padding', () => {
+      const sheet = SysAccordion.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain("density='compact'")
+    })
+
+    it('spacious styles reference larger padding', () => {
+      const sheet = SysAccordion.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain("density='spacious'")
+    })
+  })
+
+  // ── Content part ───────────────────────────────────
+  describe('content part', () => {
+    it('exposes content part', async () => {
+      el = createAccordion()
+      await waitForUpdates(el)
+      const items = getItems(el)
+      const content = items[0].shadowRoot!.querySelector('[part="content"]')
+      expect(content).toBeTruthy()
+    })
+
+    it('content has padding custom properties', () => {
+      const sheet = SysAccordionItem.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-accordion-content-padding')
     })
   })
 })

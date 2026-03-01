@@ -1,5 +1,5 @@
 import { html, nothing } from 'lit'
-import { customElement, property } from 'lit/decorators.js'
+import { customElement, property, state } from 'lit/decorators.js'
 import { SysBaseElement } from '@systema/core'
 import { styles } from './toast.styles.js'
 
@@ -10,6 +10,15 @@ const VARIANT_ICONS: Record<ToastVariant, string> = {
   success: '\u2705',
   warning: '\u26A0\uFE0F',
   error: '\u274C',
+}
+
+/**
+ * Calculates reading time based on word count.
+ * Formula: max(6000, baseDuration + wordCount * 80) ms
+ */
+export function calculateReadingTime(message: string, baseDuration: number): number {
+  const wordCount = message.trim().split(/\s+/).filter(Boolean).length
+  return Math.max(6000, baseDuration + wordCount * 80)
 }
 
 @customElement('sys-toast')
@@ -37,9 +46,22 @@ export class SysToast extends SysBaseElement {
   @property({ attribute: false })
   accessor toastId: string = ''
 
+  /** When true, duration is auto-calculated from message word count. */
+  @property({ type: Boolean, attribute: 'auto-duration' })
+  accessor autoDuration: boolean = false
+
+  /** Show countdown progress bar (defaults to true when duration > 0). */
+  @property({ type: Boolean, attribute: 'show-progress' })
+  accessor showProgress: boolean = true
+
+  @state()
+  private accessor _paused: boolean = false
+
   #timerId: ReturnType<typeof setTimeout> | undefined
   #remaining: number = 0
   #startTime: number = 0
+  #progressEl: HTMLElement | null = null
+  #progressAnimation: Animation | null = null
 
   override connectedCallback(): void {
     super.connectedCallback()
@@ -48,6 +70,7 @@ export class SysToast extends SysBaseElement {
   }
 
   protected override firstUpdated(): void {
+    this.#progressEl = this.shadowRoot?.querySelector('[part="progress-bar"]') ?? null
     this.#startAutoDismiss()
   }
 
@@ -55,12 +78,23 @@ export class SysToast extends SysBaseElement {
     this.removeEventListener('mouseenter', this.#handleMouseEnter)
     this.removeEventListener('mouseleave', this.#handleMouseLeave)
     this.#clearTimer()
+    this.#cancelProgressAnimation()
     super.disconnectedCallback()
   }
 
+  /** Returns the effective duration, accounting for auto-duration mode. */
+  get effectiveDuration(): number {
+    if (this.autoDuration && this.message) {
+      return calculateReadingTime(this.message, this.duration)
+    }
+    return this.duration
+  }
+
   #startAutoDismiss(): void {
-    if (this.duration <= 0) return
-    this.#remaining = this.duration
+    const dur = this.effectiveDuration
+    if (dur <= 0) return
+    this.#remaining = dur
+    this.#startProgressAnimation(dur)
     this.#resumeTimer()
   }
 
@@ -79,6 +113,14 @@ export class SysToast extends SysBaseElement {
       const elapsed = Date.now() - this.#startTime
       this.#remaining = Math.max(0, this.#remaining - elapsed)
     }
+    this.#pauseProgressAnimation()
+    this._paused = true
+  }
+
+  #resumeAfterPause(): void {
+    this._paused = false
+    this.#resumeProgressAnimation()
+    this.#resumeTimer()
   }
 
   #clearTimer(): void {
@@ -88,12 +130,47 @@ export class SysToast extends SysBaseElement {
     }
   }
 
+  // ── Progress bar animation ────────────────────────
+  #startProgressAnimation(totalDuration: number): void {
+    if (!this.showProgress) return
+    // Defer until after render so the element exists
+    this.updateComplete.then(() => {
+      this.#progressEl = this.shadowRoot?.querySelector('[part="progress-bar"]') ?? null
+      if (!this.#progressEl || typeof this.#progressEl.animate !== 'function') return
+
+      this.#progressAnimation = this.#progressEl.animate(
+        [{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }],
+        { duration: totalDuration, easing: 'linear', fill: 'forwards' },
+      )
+    })
+  }
+
+  #pauseProgressAnimation(): void {
+    if (this.#progressAnimation) {
+      this.#progressAnimation.pause()
+    }
+  }
+
+  #resumeProgressAnimation(): void {
+    if (this.#progressAnimation) {
+      this.#progressAnimation.play()
+    }
+  }
+
+  #cancelProgressAnimation(): void {
+    if (this.#progressAnimation) {
+      this.#progressAnimation.cancel()
+      this.#progressAnimation = null
+    }
+  }
+
+  // ── Event Handlers ────────────────────────────────
   #handleMouseEnter = (): void => {
     this.#pauseTimer()
   }
 
   #handleMouseLeave = (): void => {
-    this.#resumeTimer()
+    this.#resumeAfterPause()
   }
 
   #handleAction = (): void => {
@@ -107,6 +184,7 @@ export class SysToast extends SysBaseElement {
 
   dismiss(): void {
     this.#clearTimer()
+    this.#cancelProgressAnimation()
     this.setAttribute('removing', '')
     this.emit('sys-toast-dismiss', { id: this.toastId })
 
@@ -128,6 +206,7 @@ export class SysToast extends SysBaseElement {
     const isAssertive = this.variant === 'warning' || this.variant === 'error'
     const role = isAssertive ? 'alert' : 'status'
     const ariaLive = isAssertive ? 'assertive' : 'polite'
+    const dur = this.effectiveDuration
 
     return html`
       <div
@@ -142,6 +221,9 @@ export class SysToast extends SysBaseElement {
           : nothing}
         ${this.dismissible
           ? html`<button part="close-button" aria-label="Dismiss" @click=${this.#handleClose}>\u2715</button>`
+          : nothing}
+        ${this.showProgress && dur > 0
+          ? html`<div part="progress-bar" aria-hidden="true"></div>`
           : nothing}
       </div>
     `

@@ -12,6 +12,13 @@ export class SysMenu extends SysBaseElement {
 
   // ── Internal State ─────────────────────────────
   #activeIndex = -1
+  #submenuOpenTimer: ReturnType<typeof setTimeout> | undefined
+  #submenuCloseTimer: ReturnType<typeof setTimeout> | undefined
+
+  /** Delay (ms) before opening a submenu on hover. */
+  static submenuOpenDelay = 200
+  /** Delay (ms) before closing a submenu when hovering away. */
+  static submenuCloseDelay = 150
 
   // ── Lifecycle ───────────────────────────────────
   override connectedCallback(): void {
@@ -19,12 +26,15 @@ export class SysMenu extends SysBaseElement {
     this.addEventListener('keydown', this.#handleKeydown)
     this.addEventListener('sys-select', this.#handleItemSelect as EventListener)
     this.addEventListener('mouseover', this.#handleMouseover)
+    this.addEventListener('mouseout', this.#handleMouseout)
   }
 
   override disconnectedCallback(): void {
     this.removeEventListener('keydown', this.#handleKeydown)
     this.removeEventListener('sys-select', this.#handleItemSelect as EventListener)
     this.removeEventListener('mouseover', this.#handleMouseover)
+    this.removeEventListener('mouseout', this.#handleMouseout)
+    this.#clearSubmenuTimers()
     super.disconnectedCallback()
   }
 
@@ -105,10 +115,19 @@ export class SysMenu extends SysBaseElement {
     }
   }
 
+  #clearSubmenuTimers(): void {
+    if (this.#submenuOpenTimer != null) {
+      clearTimeout(this.#submenuOpenTimer)
+      this.#submenuOpenTimer = undefined
+    }
+    if (this.#submenuCloseTimer != null) {
+      clearTimeout(this.#submenuCloseTimer)
+      this.#submenuCloseTimer = undefined
+    }
+  }
+
   #handleKeydown = (e: KeyboardEvent): void => {
     // Only handle keys for this menu, not for nested submenus.
-    // If the target is a menu-item, check if its immediate parent menu is this one.
-    // If the target is this menu or a direct descendant, handle it.
     const target = e.target as HTMLElement
     if (target !== this) {
       const closestItem = target.closest('sys-menu-item')
@@ -237,16 +256,64 @@ export class SysMenu extends SysBaseElement {
       this.#setActiveItem(index, enabledItems)
     }
 
-    // Close any open submenus from other items
+    // Cancel any pending close timer for this item's submenu
+    if (this.#submenuCloseTimer != null) {
+      clearTimeout(this.#submenuCloseTimer)
+      this.#submenuCloseTimer = undefined
+    }
+
+    // Close submenus from other items
     for (const other of this.getItems()) {
       if (other !== item && other.hasAttribute('data-submenu-open')) {
         other.removeAttribute('data-submenu-open')
       }
     }
 
-    // Open submenu on hover
+    // Open submenu on hover with delay
     if (item.hasSubmenu) {
-      this.#openSubmenu(item)
+      this.#clearSubmenuTimers()
+      this.#submenuOpenTimer = setTimeout(() => {
+        this.#openSubmenu(item)
+        this.#submenuOpenTimer = undefined
+      }, SysMenu.submenuOpenDelay)
+    }
+  }
+
+  #handleMouseout = (e: Event): void => {
+    const target = e.target as HTMLElement
+    const item = target.closest('sys-menu-item') as SysMenuItem | null
+    if (!item) return
+
+    const parentMenu = item.closest('sys-menu')
+    if (parentMenu !== this) return
+
+    // If hovering away from an item with submenu, schedule close
+    if (item.hasSubmenu && item.hasAttribute('data-submenu-open')) {
+      // Cancel any pending open
+      if (this.#submenuOpenTimer != null) {
+        clearTimeout(this.#submenuOpenTimer)
+        this.#submenuOpenTimer = undefined
+      }
+
+      // Check if we're moving into the submenu (hover bridge)
+      const relatedTarget = (e as MouseEvent).relatedTarget as HTMLElement | null
+      if (relatedTarget) {
+        const submenu = item.querySelector('sys-menu')
+        if (submenu && (submenu === relatedTarget || submenu.contains(relatedTarget))) {
+          return // Moving into the submenu, don't close
+        }
+      }
+
+      this.#submenuCloseTimer = setTimeout(() => {
+        item.removeAttribute('data-submenu-open')
+        this.#submenuCloseTimer = undefined
+      }, SysMenu.submenuCloseDelay)
+    } else if (!item.hasSubmenu) {
+      // Cancel pending open for non-submenu items
+      if (this.#submenuOpenTimer != null) {
+        clearTimeout(this.#submenuOpenTimer)
+        this.#submenuOpenTimer = undefined
+      }
     }
   }
 

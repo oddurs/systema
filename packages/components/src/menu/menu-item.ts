@@ -5,6 +5,7 @@ import { menuItemStyles } from './menu-item.styles.js'
 
 // ── Types ─────────────────────────────────────────
 export type MenuItemType = 'default' | 'checkbox' | 'radio'
+export type MenuItemVariant = 'default' | 'danger'
 
 // ── Component ─────────────────────────────────────
 @customElement('sys-menu-item')
@@ -15,6 +16,9 @@ export class SysMenuItem extends SysBaseElement {
   // ── Reactive Properties (@property) ─────────────
   @property({ reflect: true })
   accessor type: MenuItemType = 'default'
+
+  @property({ reflect: true })
+  accessor variant: MenuItemVariant = 'default'
 
   @property()
   accessor value: string = ''
@@ -125,11 +129,11 @@ export class SysMenuItem extends SysBaseElement {
               </svg></span
             >`
           : nothing}
-        <slot name="icon"></slot>
-        <slot></slot>
-        <slot name="shortcut"></slot>
+        <span part="prefix"><slot name="icon"></slot></span>
+        <span part="label"><slot></slot></span>
+        <span part="suffix"><slot name="shortcut"></slot></span>
         ${this.hasSubmenu
-          ? html`<span part="submenu-arrow" aria-hidden="true">&#9654;</span>`
+          ? html`<span part="submenu-icon" aria-hidden="true">&#9654;</span>`
           : nothing}
       </div>
       <slot name="submenu"></slot>

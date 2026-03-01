@@ -13,7 +13,7 @@ export const styles = css`
     border: var(--sys-popover-border-width, var(--sys-border-width-default, 1px)) solid
       var(--sys-popover-border-color, var(--sys-color-border-default, oklch(0.8 0 0)));
     border-radius: var(--sys-popover-radius, var(--sys-radius-default, 0.5rem));
-    padding: var(--sys-popover-padding, var(--sys-spacing-md, 0.75rem));
+    padding: 0;
     background: var(--sys-popover-bg, var(--sys-color-surface-default, #fff));
     color: var(--sys-popover-text, var(--sys-color-on-surface-default, #000));
     box-shadow: var(--sys-popover-shadow, var(--sys-shadow-md, 0 4px 16px oklch(0 0 0 / 0.12)));
@@ -23,6 +23,13 @@ export const styles = css`
     z-index: var(--sys-popover-z-index, auto);
     box-sizing: border-box;
     overflow: visible;
+    /* GPU-accelerated positioning */
+    will-change: transform, opacity;
+  }
+
+  /* ── Body (content wrapper) ────────────────────────── */
+  [part='body'] {
+    padding: var(--sys-popover-padding, var(--sys-spacing-md, 0.75rem));
   }
 
   /* ── Native popover reset ─────────────────────────── */
@@ -95,11 +102,13 @@ export const styles = css`
     position: absolute;
     inline-size: var(--sys-popover-arrow-size, 8px);
     block-size: var(--sys-popover-arrow-size, 8px);
-    background: var(--sys-popover-bg, var(--sys-color-surface-default, #fff));
+    background: var(--sys-popover-arrow-color, var(--sys-popover-bg, var(--sys-color-surface-default, #fff)));
     border: var(--sys-popover-border-width, var(--sys-border-width-default, 1px)) solid
       var(--sys-popover-border-color, var(--sys-color-border-default, oklch(0.8 0 0)));
     transform: rotate(45deg);
     z-index: -1;
+    /* Smooth repositioning transition */
+    transition: top 150ms ease, left 150ms ease, right 150ms ease, bottom 150ms ease;
   }
 
   /* ── Arrow placement ──────────────────────────────── */
@@ -144,25 +153,25 @@ export const styles = css`
   /* ── Entry/exit animations ────────────────────────── */
   [part='base'] {
     opacity: 0;
-    transform: translateY(4px);
+    transform: scale(0.95);
     transition:
-      opacity var(--sys-duration-fast, 150ms) var(--sys-ease-default, ease),
-      transform var(--sys-duration-fast, 150ms) var(--sys-ease-default, ease),
-      overlay var(--sys-duration-fast, 150ms) allow-discrete,
-      display var(--sys-duration-fast, 150ms) allow-discrete;
+      opacity 150ms var(--sys-ease-spring, cubic-bezier(0.16, 1, 0.3, 1)),
+      transform 150ms var(--sys-ease-spring, cubic-bezier(0.16, 1, 0.3, 1)),
+      overlay 150ms allow-discrete,
+      display 150ms allow-discrete;
   }
 
   [part='base']:popover-open,
   [part='base'].open {
     opacity: 1;
-    transform: translateY(0);
+    transform: scale(1);
   }
 
   @starting-style {
     [part='base']:popover-open,
     [part='base'].open {
       opacity: 0;
-      transform: translateY(4px);
+      transform: scale(0.95);
     }
   }
 
@@ -187,6 +196,10 @@ export const styles = css`
   /* ── Reduced motion ───────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
     [part='base'] {
+      transition: none;
+    }
+
+    [part='arrow'] {
       transition: none;
     }
   }
