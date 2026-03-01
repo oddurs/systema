@@ -345,4 +345,112 @@ describe('sys-badge', () => {
       expect(cssText).toContain('display: inline-flex')
     })
   })
+
+  // ── Pulse animation ────────────────────────────
+  describe('pulse', () => {
+    it('reflects pulse attribute', async () => {
+      el = createElement({ pulse: true })
+      await el.updateComplete
+      expect(el.pulse).toBe(true)
+      expect(el.hasAttribute('pulse')).toBe(true)
+    })
+
+    it('pulse defaults to false', async () => {
+      el = createElement()
+      await el.updateComplete
+      expect(el.pulse).toBe(false)
+      expect(el.hasAttribute('pulse')).toBe(false)
+    })
+
+    it('styles include pulse keyframes', () => {
+      const sheet = SysBadge.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('badge-pulse')
+      expect(cssText).toContain('scale(1.15)')
+    })
+  })
+
+  // ── Positioned mode ────────────────────────────
+  describe('positioned mode', () => {
+    it('reflects position attribute', async () => {
+      el = createElement({ position: 'top-right' })
+      await el.updateComplete
+      expect(el.position).toBe('top-right')
+      expect(el.getAttribute('position')).toBe('top-right')
+    })
+
+    it('position defaults to undefined', async () => {
+      el = createElement()
+      await el.updateComplete
+      expect(el.position).toBeUndefined()
+      expect(el.hasAttribute('position')).toBe(false)
+    })
+
+    it('styles include position absolute for positioned badges', () => {
+      const sheet = SysBadge.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('position: absolute')
+    })
+
+    it('supports all four position values', async () => {
+      const positions = ['top-right', 'top-left', 'bottom-right', 'bottom-left'] as const
+      for (const pos of positions) {
+        el = createElement({ position: pos })
+        await el.updateComplete
+        expect(el.position).toBe(pos)
+        cleanup(el)
+      }
+    })
+  })
+
+  // ── Count animation ────────────────────────────
+  describe('count animation', () => {
+    it('styles include count animation keyframes', () => {
+      const sheet = SysBadge.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('badge-count-tick')
+      expect(cssText).toContain('translateY')
+    })
+
+    it('triggers count animation class on text change', async () => {
+      el = createElement({}, '5')
+      el.max = 99
+      await el.updateComplete
+      // Trigger a text content change
+      el.textContent = '10'
+      // Wait for MutationObserver + requestUpdate + render cycle
+      await new Promise((r) => setTimeout(r, 0))
+      await el.updateComplete
+      const content = el.shadowRoot!.querySelector('[part="content"]')
+      expect(content?.classList.contains('count-animate')).toBe(true)
+    })
+  })
+
+  // ── Entrance animation ─────────────────────────
+  describe('entrance animation', () => {
+    it('styles include entrance animation keyframes', () => {
+      const sheet = SysBadge.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('badge-entrance')
+    })
+  })
+
+  // ── Reduced motion ─────────────────────────────
+  describe('reduced motion', () => {
+    it('styles include prefers-reduced-motion rules', () => {
+      const sheet = SysBadge.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('prefers-reduced-motion')
+    })
+  })
 })

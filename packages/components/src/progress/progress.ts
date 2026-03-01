@@ -1,9 +1,11 @@
 import { html, nothing, svg } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
+import { classMap } from 'lit/directives/class-map.js'
 import { SysBaseElement, SizeMixin } from '@systema/core'
 import { styles } from './progress.styles.js'
 
 export type ProgressVariant = 'linear' | 'circular'
+export type LabelPosition = 'bottom' | 'side'
 
 @customElement('sys-progress')
 export class SysProgress extends SizeMixin(SysBaseElement) {
@@ -26,6 +28,9 @@ export class SysProgress extends SizeMixin(SysBaseElement) {
 
   @property({ type: Boolean, attribute: 'show-label', reflect: true })
   accessor showLabel: boolean = false
+
+  @property({ attribute: 'label-position', reflect: true })
+  accessor labelPosition: LabelPosition = 'bottom'
 
   get #isDeterminate(): boolean {
     return this.value !== undefined
@@ -64,13 +69,19 @@ export class SysProgress extends SizeMixin(SysBaseElement) {
         aria-valuemin=${isDeterminate ? this.min : nothing}
         aria-valuemax=${isDeterminate ? this.max : nothing}
         aria-valuetext=${isDeterminate ? this.#labelText : nothing}
-        class=${isDeterminate ? '' : 'indeterminate'}
+        class=${classMap({
+          'indeterminate': !isDeterminate,
+          'label-side': this.labelPosition === 'side',
+        })}
       >
         <div part="track">
           <div
             part="fill"
             style=${isDeterminate ? `inline-size: ${percentage}%` : nothing}
           ></div>
+          ${!isDeterminate
+            ? html`<div part="fill" class="fill-secondary"></div>`
+            : nothing}
         </div>
         ${this.showLabel && this.#labelText
           ? html`<span part="label">${this.#labelText}</span>`

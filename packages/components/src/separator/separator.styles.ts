@@ -4,11 +4,23 @@ export const styles = css`
   :host {
     display: block;
     --sys-separator-color: var(--sys-color-border-default, oklch(0.8 0 0));
-    --sys-separator-width: var(--sys-border-width-default, 1px);
     --sys-separator-spacing: var(--sys-spacing-block-md, 0.5rem);
     --sys-separator-label-gap: var(--sys-spacing-inline-md, 0.5rem);
     --sys-separator-label-color: var(--sys-color-on-surface-muted, oklch(0.55 0 0));
     --sys-separator-label-font-size: var(--prim-font-size-sm, 0.8rem);
+  }
+
+  /* ── Size variants ─────────────────────────────── */
+  :host([size='sm']) {
+    --sys-separator-width: 1px;
+  }
+
+  :host([size='md']) {
+    --sys-separator-width: 2px;
+  }
+
+  :host([size='lg']) {
+    --sys-separator-width: 4px;
   }
 
   /* -- Horizontal -- */
@@ -19,19 +31,22 @@ export const styles = css`
   :host([orientation='horizontal']) [part='base'] {
     display: flex;
     align-items: center;
-    border-block-start: var(--sys-separator-width) solid var(--sys-separator-color);
+    border-block-start: var(--sys-separator-width, 1px) solid var(--sys-separator-color);
   }
 
-  :host([orientation='horizontal']) [part='base']:has([part='label']) {
+  :host([orientation='horizontal']) [part='base']:has([part='label']),
+  :host([orientation='horizontal']) [part='base']:has([part='content']:not(:empty)) {
     border-block-start: none;
     gap: var(--sys-separator-label-gap);
   }
 
   :host([orientation='horizontal']) [part='base']:has([part='label'])::before,
-  :host([orientation='horizontal']) [part='base']:has([part='label'])::after {
+  :host([orientation='horizontal']) [part='base']:has([part='label'])::after,
+  :host([orientation='horizontal']) [part='base']:has([part='content']:not(:empty))::before,
+  :host([orientation='horizontal']) [part='base']:has([part='content']:not(:empty))::after {
     content: '';
     flex: 1;
-    border-block-start: var(--sys-separator-width) solid var(--sys-separator-color);
+    border-block-start: var(--sys-separator-width, 1px) solid var(--sys-separator-color);
   }
 
   /* -- Vertical -- */
@@ -42,7 +57,7 @@ export const styles = css`
   }
 
   :host([orientation='vertical']) [part='base'] {
-    border-inline-start: var(--sys-separator-width) solid var(--sys-separator-color);
+    border-inline-start: var(--sys-separator-width, 1px) solid var(--sys-separator-color);
     block-size: 100%;
   }
 
@@ -54,6 +69,19 @@ export const styles = css`
     line-height: 1;
   }
 
+  /* -- Content slot -- */
+  [part='content'] {
+    color: var(--sys-separator-label-color);
+    font-size: var(--sys-separator-label-font-size);
+    white-space: nowrap;
+    line-height: 1;
+  }
+
+  /* Hide empty content slot container to prevent layout shift */
+  [part='content']:empty {
+    display: none;
+  }
+
   /* -- Forced colors (high contrast) -- */
   @media (forced-colors: active) {
     :host([orientation='horizontal']) [part='base'] {
@@ -61,7 +89,9 @@ export const styles = css`
     }
 
     :host([orientation='horizontal']) [part='base']:has([part='label'])::before,
-    :host([orientation='horizontal']) [part='base']:has([part='label'])::after {
+    :host([orientation='horizontal']) [part='base']:has([part='label'])::after,
+    :host([orientation='horizontal']) [part='base']:has([part='content']:not(:empty))::before,
+    :host([orientation='horizontal']) [part='base']:has([part='content']:not(:empty))::after {
       border-color: CanvasText;
     }
 
@@ -69,7 +99,8 @@ export const styles = css`
       border-color: CanvasText;
     }
 
-    [part='label'] {
+    [part='label'],
+    [part='content'] {
       color: CanvasText;
     }
   }

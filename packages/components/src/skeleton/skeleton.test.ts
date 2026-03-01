@@ -61,18 +61,18 @@ describe('sys-skeleton', () => {
       expect(inner).toBeTruthy()
     })
 
-    it('renders circular shape', async () => {
-      el = createElement({ shape: 'circular' })
+    it('renders circle shape', async () => {
+      el = createElement({ shape: 'circle' })
       await el.updateComplete
-      expect(el.shape).toBe('circular')
-      expect(el.getAttribute('shape')).toBe('circular')
+      expect(el.shape).toBe('circle')
+      expect(el.getAttribute('shape')).toBe('circle')
     })
 
-    it('renders rectangular shape', async () => {
-      el = createElement({ shape: 'rectangular' })
+    it('renders rectangle shape', async () => {
+      el = createElement({ shape: 'rectangle' })
       await el.updateComplete
-      expect(el.shape).toBe('rectangular')
-      expect(el.getAttribute('shape')).toBe('rectangular')
+      expect(el.shape).toBe('rectangle')
+      expect(el.getAttribute('shape')).toBe('rectangle')
     })
   })
 
@@ -84,11 +84,11 @@ describe('sys-skeleton', () => {
       expect(el.animation).toBe('pulse')
     })
 
-    it('supports wave animation', async () => {
-      el = createElement({ animation: 'wave' })
+    it('supports sheen animation', async () => {
+      el = createElement({ animation: 'sheen' })
       await el.updateComplete
-      expect(el.animation).toBe('wave')
-      expect(el.getAttribute('animation')).toBe('wave')
+      expect(el.animation).toBe('sheen')
+      expect(el.getAttribute('animation')).toBe('sheen')
     })
 
     it('supports no animation', async () => {
@@ -106,12 +106,45 @@ describe('sys-skeleton', () => {
       expect(cssText).toContain('sys-skeleton-pulse')
     })
 
-    it('CSS includes wave keyframes', () => {
+    it('CSS includes sheen keyframes', () => {
       const sheet = SysSkeleton.styles
       const cssText = Array.isArray(sheet)
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
-      expect(cssText).toContain('sys-skeleton-wave')
+      expect(cssText).toContain('sys-skeleton-sheen')
+    })
+
+    it('pulse animation uses 2s duration', () => {
+      const sheet = SysSkeleton.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('2s')
+    })
+
+    it('sheen animation uses 1.5s duration', () => {
+      const sheet = SysSkeleton.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('1.5s')
+    })
+
+    it('sheen gradient uses 30deg angle', () => {
+      const sheet = SysSkeleton.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('30deg')
+    })
+
+    it('pulse oscillates opacity between 0.4 and 1', () => {
+      const sheet = SysSkeleton.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('opacity: 0.4')
+      expect(cssText).toContain('opacity: 1')
     })
 
     it('CSS includes reduced motion media query', () => {
@@ -158,6 +191,33 @@ describe('sys-skeleton', () => {
     })
   })
 
+  // ── Custom clip-path ──────────────────────────────
+  describe('custom clip-path', () => {
+    it('applies custom clip-path', async () => {
+      el = createElement()
+      el.clipPath = 'circle(50%)'
+      await el.updateComplete
+      expect(el.style.getPropertyValue('--sys-skeleton-clip-path')).toBe('circle(50%)')
+    })
+
+    it('removes clip-path when cleared', async () => {
+      el = createElement()
+      el.clipPath = 'circle(50%)'
+      await el.updateComplete
+      el.clipPath = undefined
+      await el.updateComplete
+      expect(el.style.getPropertyValue('--sys-skeleton-clip-path')).toBe('')
+    })
+
+    it('CSS includes clip-path property on base', () => {
+      const sheet = SysSkeleton.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('clip-path')
+    })
+  })
+
   // ── Text lines ──────────────────────────────────
   describe('text lines', () => {
     it('renders single skeleton for lines=1', async () => {
@@ -185,12 +245,22 @@ describe('sys-skeleton', () => {
       expect(container!.getAttribute('part')).toBe('base')
     })
 
-    it('CSS makes last line shorter (80%)', () => {
+    it('CSS applies varying widths (100%, 90%, 70%) pattern', () => {
       const sheet = SysSkeleton.styles
       const cssText = Array.isArray(sheet)
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
-      expect(cssText).toContain('80%')
+      expect(cssText).toContain('90%')
+      expect(cssText).toContain('70%')
+    })
+
+    it('last line is shorter (70%)', () => {
+      const sheet = SysSkeleton.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain(':last-child')
+      expect(cssText).toContain('70%')
     })
   })
 
@@ -231,14 +301,14 @@ describe('sys-skeleton', () => {
 
   // ── Parts ───────────────────────────────────────
   describe('parts', () => {
-    it('has part="skeleton"', async () => {
+    it('has part="base"', async () => {
       el = createElement()
       await el.updateComplete
       const part = el.shadowRoot!.querySelector('[part="base"]')
       expect(part).toBeTruthy()
     })
 
-    it('has part="skeleton" in multi-line mode', async () => {
+    it('has part="base" in multi-line mode', async () => {
       el = createElement({ lines: '3' })
       await el.updateComplete
       const part = el.shadowRoot!.querySelector('[part="base"]')
@@ -254,6 +324,30 @@ describe('sys-skeleton', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('display: block')
+    })
+
+    it('styles include --sys-skeleton-border-radius', () => {
+      const sheet = SysSkeleton.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-skeleton-border-radius')
+    })
+
+    it('styles include --sys-skeleton-color', () => {
+      const sheet = SysSkeleton.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-skeleton-color')
+    })
+
+    it('styles include --sys-skeleton-sheen-color', () => {
+      const sheet = SysSkeleton.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-skeleton-sheen-color')
     })
   })
 })

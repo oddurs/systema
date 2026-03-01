@@ -112,6 +112,99 @@ export const styles = css`
   [part='content'] {
     display: inline-flex;
     align-items: center;
+    overflow: hidden;
+  }
+
+  /* ── Count change animation ─────────────────────── */
+  .count-animate {
+    animation: badge-count-tick 200ms ease-out;
+  }
+
+  @keyframes badge-count-tick {
+    0% {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  /* ── Entrance animation ─────────────────────────── */
+  :host {
+    animation: badge-entrance 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes badge-entrance {
+    from {
+      transform: scale(0);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  /* ── Pulse animation ────────────────────────────── */
+  :host([pulse]) [part='base'] {
+    animation: badge-pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes badge-pulse {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.15);
+    }
+  }
+
+  /* ── Positioned mode ────────────────────────────── */
+  :host([position]) {
+    position: absolute;
+    z-index: 1;
+  }
+
+  :host([position='top-right']) {
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    transform: translate(50%, -50%);
+  }
+
+  :host([position='top-left']) {
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    transform: translate(-50%, -50%);
+  }
+
+  :host([position='bottom-right']) {
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    transform: translate(50%, 50%);
+  }
+
+  :host([position='bottom-left']) {
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    transform: translate(-50%, 50%);
+  }
+
+  /* Entrance animation for positioned badges needs adjusted transform-origin */
+  :host([position]) {
+    animation-name: badge-entrance-positioned;
+  }
+
+  @keyframes badge-entrance-positioned {
+    from {
+      scale: 0;
+      opacity: 0;
+    }
+    to {
+      scale: 1;
+      opacity: 1;
+    }
   }
 
   /* ── Remove button ────────────────────────────────── */
@@ -144,6 +237,18 @@ export const styles = css`
 
   /* ── Reduced motion ───────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
+    :host {
+      animation: none;
+    }
+
+    :host([pulse]) [part='base'] {
+      animation: none;
+    }
+
+    .count-animate {
+      animation: none;
+    }
+
     [part='base'] {
       transition: none;
     }

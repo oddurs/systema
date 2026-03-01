@@ -6,7 +6,7 @@ export const styles = css`
     position: relative;
     --sys-avatar-size: 2.5rem;
     --sys-avatar-font-size: 1rem;
-    --sys-avatar-radius: var(--sys-radius-full, 9999px);
+    --sys-avatar-border-radius: var(--sys-radius-full, 9999px);
     --sys-avatar-bg: var(--sys-color-surface-overlay, oklch(0.7 0.1 0));
     --sys-avatar-color: var(--sys-color-on-surface-default, #fff);
     --sys-avatar-status-size: 0.625rem;
@@ -43,9 +43,15 @@ export const styles = css`
     --sys-avatar-status-size: 0.875rem;
   }
 
+  :host([size='2xl']) {
+    --sys-avatar-size: 6rem;
+    --sys-avatar-font-size: 2rem;
+    --sys-avatar-status-size: 1rem;
+  }
+
   /* ── Shape ────────────────────────────────────────── */
   :host([shape='square']) {
-    --sys-avatar-radius: var(--sys-radius-default, 0.5rem);
+    --sys-avatar-border-radius: var(--sys-radius-default, 0.5rem);
   }
 
   /* ── Avatar container ─────────────────────────────── */
@@ -56,7 +62,7 @@ export const styles = css`
     position: relative;
     inline-size: var(--sys-avatar-size);
     block-size: var(--sys-avatar-size);
-    border-radius: var(--sys-avatar-radius);
+    border-radius: var(--sys-avatar-border-radius);
     background-color: var(--sys-avatar-bg);
     color: var(--sys-avatar-color);
     font-size: var(--sys-avatar-font-size);
@@ -73,6 +79,12 @@ export const styles = css`
     block-size: 100%;
     object-fit: cover;
     border-radius: inherit;
+    opacity: 0;
+    transition: opacity 200ms ease-out;
+  }
+
+  [part='image'].loaded {
+    opacity: 1;
   }
 
   /* ── Initials ─────────────────────────────────────── */
@@ -81,8 +93,8 @@ export const styles = css`
     letter-spacing: 0.025em;
   }
 
-  /* ── Generic icon ─────────────────────────────────── */
-  [part='icon'] {
+  /* ── Generic icon (fallback) ────────────────────────── */
+  [part='fallback-icon'] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -90,7 +102,7 @@ export const styles = css`
     block-size: 60%;
   }
 
-  [part='icon'] svg {
+  [part='fallback-icon'] svg {
     inline-size: 100%;
     block-size: 100%;
     fill: currentColor;
@@ -106,6 +118,16 @@ export const styles = css`
     border-radius: var(--sys-radius-full, 9999px);
     border: 2px solid var(--sys-color-surface-default, #fff);
     box-sizing: content-box;
+    animation: avatar-status-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes avatar-status-in {
+    from {
+      transform: scale(0);
+    }
+    to {
+      transform: scale(1);
+    }
   }
 
   [part='status'][data-status='online'] {
@@ -122,6 +144,18 @@ export const styles = css`
 
   [part='status'][data-status='away'] {
     background-color: var(--sys-color-warning-default, oklch(0.8 0.15 85));
+  }
+
+  /* ── Reduced motion ───────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    [part='image'] {
+      transition: none;
+      opacity: 1;
+    }
+
+    [part='status'] {
+      animation: none;
+    }
   }
 
   /* ── Forced colors (high contrast) ───────────────── */

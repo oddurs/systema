@@ -48,6 +48,10 @@ function getEllipses(el: SysPagination): HTMLElement[] {
   )
 }
 
+function getPageInfo(el: SysPagination): HTMLElement | null {
+  return el.shadowRoot!.querySelector('[part="page-info"]')
+}
+
 describe('sys-pagination', () => {
   let el: SysPagination
 
@@ -268,6 +272,39 @@ describe('sys-pagination', () => {
       expect(getPrevButton(el)).toBeTruthy()
       expect(getNextButton(el)).toBeTruthy()
     })
+
+    it('renders "Page X of Y" text in compact mode', async () => {
+      el = createElement({ 'total-pages': '10', 'current-page': '5', compact: true })
+      await el.updateComplete
+      const info = getPageInfo(el)
+      expect(info).not.toBeNull()
+      expect(info!.textContent).toContain('Page 5 of 10')
+    })
+
+    it('page info has aria-live="polite" for screen readers', async () => {
+      el = createElement({ 'total-pages': '10', 'current-page': '5', compact: true })
+      await el.updateComplete
+      const info = getPageInfo(el)
+      expect(info!.getAttribute('aria-live')).toBe('polite')
+    })
+
+    it('does not render page info in normal mode', async () => {
+      el = createElement({ 'total-pages': '10', 'current-page': '5' })
+      await el.updateComplete
+      expect(getPageInfo(el)).toBeNull()
+    })
+
+    it('compact mode updates text when current page changes', async () => {
+      el = createElement({ 'total-pages': '10', 'current-page': '3', compact: true })
+      await el.updateComplete
+      let info = getPageInfo(el)
+      expect(info!.textContent).toContain('Page 3 of 10')
+
+      el.setAttribute('current-page', '7')
+      await el.updateComplete
+      info = getPageInfo(el)
+      expect(info!.textContent).toContain('Page 7 of 10')
+    })
   })
 
   // -- Events ---------------------------------------------
@@ -453,6 +490,12 @@ describe('sys-pagination', () => {
       await el.updateComplete
       expect(el.shadowRoot!.querySelector('[part="last-button"]')).toBeTruthy()
     })
+
+    it('has part="page-info" in compact mode', async () => {
+      el = createElement({ 'total-pages': '10', 'current-page': '5', compact: true })
+      await el.updateComplete
+      expect(el.shadowRoot!.querySelector('[part="page-info"]')).toBeTruthy()
+    })
   })
 
   // -- Boundary / edge cases ------------------------------
@@ -508,6 +551,14 @@ describe('sys-pagination', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('display: block')
+    })
+
+    it('styles include transition for button', () => {
+      const sheet = SysPagination.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('transition')
     })
   })
 })

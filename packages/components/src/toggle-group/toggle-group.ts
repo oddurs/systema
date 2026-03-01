@@ -1,6 +1,6 @@
 import { html } from 'lit'
-import { customElement, property } from 'lit/decorators.js'
-import { SysBaseElement, DisabledMixin } from '@systema/core'
+import { customElement, property, query, state } from 'lit/decorators.js'
+import { SysBaseElement, DisabledMixin, RovingTabindexController, prefersReducedMotion } from '@systema/core'
 import type { PropertyValues } from 'lit'
 import { toggleGroupStyles } from './toggle-group.styles.js'
 import type { SysToggleItem } from './toggle-item.js'
@@ -19,6 +19,14 @@ export class SysToggleGroup extends DisabledMixin(SysBaseElement) {
   @property({ reflect: true })
   accessor orientation: ToggleOrientation = 'horizontal'
 
+  /** Reduce gap between items. */
+  @property({ type: Boolean, reflect: true })
+  accessor compact = false
+
+  /** Stretch items to fill available width. */
+  @property({ type: Boolean, reflect: true })
+  accessor justified = false
+
   /**
    * Selected value(s).
    * - Single mode: a string (the selected item's value, or '' if none).
@@ -26,6 +34,23 @@ export class SysToggleGroup extends DisabledMixin(SysBaseElement) {
    */
   @property()
   accessor value = ''
+
+  @state()
+  private accessor _indicatorLeft = 0
+
+  @state()
+  private accessor _indicatorWidth = 0
+
+  @state()
+  private accessor _indicatorVisible = false
+
+  @query('[part="indicator"]')
+  private accessor _indicator!: HTMLElement
+
+  #previousIndicatorLeft = -1
+  #previousIndicatorWidth = -1
+  #initialized = false
+  #resizeObserver: ResizeObserver | null = null
 
   /** Selected values as an array. Useful in multiple mode. */
   get values(): string[] {
@@ -37,13 +62,32 @@ export class SysToggleGroup extends DisabledMixin(SysBaseElement) {
     this.value = v.join(',')
   }
 
+  #rovingController = new RovingTabindexController(this, {
+    elements: () => this.#getButtonElements(),
+    mode: 'horizontal',
+    wrap: true,
+    focusInIndex: () => {
+      const items = this.#getItems()
+      const selectedIdx = items.findIndex((i) => i.selected)
+      return selectedIdx >= 0 ? selectedIdx : 0
+    },
+    isFocusableElement: (el: HTMLElement) => {
+      return !(el as HTMLButtonElement).disabled
+    },
+  })
+
   override connectedCallback(): void {
     super.connectedCallback()
     this.addEventListener(
       'sys-toggle-item-click',
       this.#onItemClick as EventListener,
     )
-    this.addEventListener('keydown', this.#onKeydown)
+
+    if (typeof ResizeObserver !== 'undefined') {
+      this.#resizeObserver = new ResizeObserver(() => {
+        this.#updateIndicator(false)
+      })
+    }
   }
 
   override disconnectedCallback(): void {
@@ -51,8 +95,27 @@ export class SysToggleGroup extends DisabledMixin(SysBaseElement) {
       'sys-toggle-item-click',
       this.#onItemClick as EventListener,
     )
-    this.removeEventListener('keydown', this.#onKeydown)
+    this.#resizeObserver?.disconnect()
+    this.#resizeObserver = null
     super.disconnectedCallback()
+  }
+
+  override firstUpdated(): void {
+    this.#syncItems()
+
+    const base = this.shadowRoot?.querySelector('[part="base"]') as HTMLElement
+    if (base) {
+      this.#resizeObserver?.observe(base)
+    }
+
+    // Position indicator after layout
+    requestAnimationFrame(() => {
+      this.#updateIndicator(false)
+      requestAnimationFrame(() => {
+        this._indicatorVisible = true
+        this.#initialized = true
+      })
+    })
   }
 
   override updated(changed: PropertyValues): void {
@@ -60,11 +123,16 @@ export class SysToggleGroup extends DisabledMixin(SysBaseElement) {
 
     if (changed.has('value') || changed.has('disabled') || changed.has('multiple')) {
       this.#syncItems()
+      this.#updateIndicator(this.#initialized)
     }
   }
 
   #getItems(): SysToggleItem[] {
     return Array.from(this.querySelectorAll('sys-toggle-item')) as SysToggleItem[]
+  }
+
+  #getButtonElements(): HTMLElement[] {
+    return this.#getItems().map((item) => item.buttonElement ?? item) as HTMLElement[]
   }
 
   #getEnabledItems(): SysToggleItem[] {
@@ -73,40 +141,79 @@ export class SysToggleGroup extends DisabledMixin(SysBaseElement) {
 
   #syncItems(): void {
     const items = this.#getItems()
-    const enabledItems = this.#getEnabledItems()
     const selectedValues = this.values
-    const firstEnabled = enabledItems[0]
 
     for (const item of items) {
       const isSelected = selectedValues.includes(item.value)
       item.selected = isSelected
       item.multiple = this.multiple
+    }
+  }
 
-      if (this.disabled || item.disabled) {
-        item.tabIndex = -1
-      } else if (isSelected && enabledItems.some((i) => selectedValues.includes(i.value) && i === item)) {
-        // First selected enabled item gets tab focus
-        const firstSelectedEnabled = enabledItems.find((i) => selectedValues.includes(i.value))
-        item.tabIndex = item === firstSelectedEnabled ? 0 : -1
-      } else if (selectedValues.length === 0 && item === firstEnabled) {
-        item.tabIndex = 0
+  #updateIndicator(animate: boolean): void {
+    if (this.multiple) return // No sliding indicator in multiple mode
+
+    const items = this.#getItems()
+    const selectedItem = items.find((i) => i.selected)
+    if (!selectedItem) {
+      this._indicatorVisible = false
+      return
+    }
+
+    const base = this.shadowRoot?.querySelector('[part="base"]') as HTMLElement
+    if (!base) return
+
+    const baseRect = base.getBoundingClientRect()
+    const itemRect = selectedItem.getBoundingClientRect()
+
+    const isHorizontal = this.orientation === 'horizontal'
+    const newLeft = isHorizontal
+      ? itemRect.left - baseRect.left
+      : itemRect.top - baseRect.top
+    const newWidth = isHorizontal ? itemRect.width : itemRect.height
+
+    if (animate && this._indicator && !prefersReducedMotion() && typeof this._indicator.animate === 'function') {
+      const fromLeft = this.#previousIndicatorLeft >= 0 ? this.#previousIndicatorLeft : newLeft
+      const fromWidth = this.#previousIndicatorWidth >= 0 ? this.#previousIndicatorWidth : newWidth
+
+      if (isHorizontal) {
+        this._indicator.animate(
+          [
+            { left: `${fromLeft}px`, width: `${fromWidth}px` },
+            { left: `${newLeft}px`, width: `${newWidth}px` },
+          ],
+          { duration: 200, easing: 'ease-out', fill: 'forwards' },
+        ).onfinish = () => {
+          this._indicatorLeft = newLeft
+          this._indicatorWidth = newWidth
+        }
       } else {
-        item.tabIndex = -1
+        this._indicator.animate(
+          [
+            { top: `${fromLeft}px`, height: `${fromWidth}px` },
+            { top: `${newLeft}px`, height: `${newWidth}px` },
+          ],
+          { duration: 200, easing: 'ease-out', fill: 'forwards' },
+        ).onfinish = () => {
+          this._indicatorLeft = newLeft
+          this._indicatorWidth = newWidth
+        }
       }
+    } else {
+      this._indicatorLeft = newLeft
+      this._indicatorWidth = newWidth
     }
 
-    // If we have selected items but none of the enabled ones are selected,
-    // the first enabled item should be tabbable
-    if (selectedValues.length > 0) {
-      const hasSelectedEnabled = enabledItems.some((i) => selectedValues.includes(i.value))
-      if (!hasSelectedEnabled && firstEnabled) {
-        firstEnabled.tabIndex = 0
-      }
-    }
+    this.#previousIndicatorLeft = newLeft
+    this.#previousIndicatorWidth = newWidth
+    this._indicatorVisible = true
   }
 
   #onSlotChange(): void {
     this.#syncItems()
+    requestAnimationFrame(() => {
+      this.#updateIndicator(false)
+    })
   }
 
   #onItemClick = (e: CustomEvent<{ value: string }>): void => {
@@ -133,52 +240,12 @@ export class SysToggleGroup extends DisabledMixin(SysBaseElement) {
     }
   }
 
-  #onKeydown = (e: KeyboardEvent): void => {
-    if (this.disabled) return
-
-    const isHorizontal = this.orientation === 'horizontal'
-    const nextKeys = isHorizontal
-      ? ['ArrowRight', 'ArrowDown']
-      : ['ArrowDown', 'ArrowRight']
-    const prevKeys = isHorizontal
-      ? ['ArrowLeft', 'ArrowUp']
-      : ['ArrowUp', 'ArrowLeft']
-
-    if ([...nextKeys, ...prevKeys].includes(e.key)) {
-      e.preventDefault()
-      const enabledItems = this.#getEnabledItems()
-      if (enabledItems.length === 0) return
-
-      let currentIndex = enabledItems.findIndex(
-        (item) =>
-          item === document.activeElement ||
-          item.shadowRoot?.activeElement != null,
-      )
-
-      if (currentIndex === -1) {
-        currentIndex = enabledItems.findIndex((item) => item.selected)
-      }
-
-      let nextIndex: number
-      if (nextKeys.includes(e.key)) {
-        nextIndex =
-          currentIndex === -1 ? 0 : (currentIndex + 1) % enabledItems.length
-      } else {
-        nextIndex =
-          currentIndex === -1
-            ? enabledItems.length - 1
-            : (currentIndex - 1 + enabledItems.length) % enabledItems.length
-      }
-
-      const nextItem = enabledItems[nextIndex]
-      // Focus the item's button
-      nextItem.updateComplete.then(() => {
-        nextItem.buttonElement?.focus()
-      })
-    }
-  }
-
   override render() {
+    const isHorizontal = this.orientation === 'horizontal'
+    const indicatorStyle = isHorizontal
+      ? `left: ${this._indicatorLeft}px; width: ${this._indicatorWidth}px;`
+      : `top: ${this._indicatorLeft}px; height: ${this._indicatorWidth}px;`
+
     return html`
       <div
         part="base"
@@ -186,6 +253,13 @@ export class SysToggleGroup extends DisabledMixin(SysBaseElement) {
         aria-orientation=${this.orientation}
       >
         <slot @slotchange=${this.#onSlotChange}></slot>
+        ${!this.multiple
+          ? html`<div
+              part="indicator"
+              class="indicator ${this._indicatorVisible ? 'visible' : ''}"
+              style=${indicatorStyle}
+            ></div>`
+          : ''}
       </div>
     `
   }

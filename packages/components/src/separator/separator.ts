@@ -4,6 +4,7 @@ import { SysBaseElement } from '@systema/core'
 import { styles } from './separator.styles.js'
 
 export type SysSeparatorOrientation = 'horizontal' | 'vertical'
+export type SysSeparatorSize = 'sm' | 'md' | 'lg'
 
 @customElement('sys-separator')
 export class SysSeparator extends SysBaseElement {
@@ -15,12 +16,16 @@ export class SysSeparator extends SysBaseElement {
   @property({ type: Boolean, reflect: true })
   accessor decorative: boolean = false
 
+  @property({ reflect: true })
+  accessor size: SysSeparatorSize = 'sm'
+
   @property()
   accessor label: string | undefined
 
   override render() {
     const role = this.decorative ? 'none' : 'separator'
     const hasLabel = !!this.label
+    const hasContentSlot = true // Always render the slot, CSS hides if empty
 
     return html`
       <div
@@ -30,7 +35,7 @@ export class SysSeparator extends SysBaseElement {
       >
         ${hasLabel
           ? html`<span part="label">${this.label}</span>`
-          : nothing}
+          : html`<span part="content"><slot name="content"></slot></span>`}
       </div>
     `
   }

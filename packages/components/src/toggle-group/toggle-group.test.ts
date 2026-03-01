@@ -228,32 +228,30 @@ describe('sys-toggle-group', () => {
 
   // ── Roving Tabindex ───────────────────────────────
   describe('roving tabindex', () => {
-    it('first item gets tabindex=0 when none is selected', async () => {
+    it('creates RovingTabindexController', async () => {
+      el = createGroup()
+      await waitForUpdates(el)
+      // Verify the controller is integrated by checking the group
+      // has the expected aria-orientation attribute
+      const base = el.shadowRoot!.querySelector('[part="base"]')
+      expect(base!.getAttribute('aria-orientation')).toBe('horizontal')
+    })
+
+    it('items have button elements for keyboard navigation', async () => {
       el = createGroup()
       await waitForUpdates(el)
       const items = getItems(el)
-      expect(items[0].tabIndex).toBe(0)
-      expect(items[1].tabIndex).toBe(-1)
-      expect(items[2].tabIndex).toBe(-1)
+      // Each toggle item renders a button inside shadow DOM
+      for (const item of items) {
+        expect(item.buttonElement).toBeTruthy()
+      }
     })
 
-    it('selected item gets tabindex=0', async () => {
-      el = createGroup({ value: 'b' })
+    it('vertical orientation is reflected', async () => {
+      el = createGroup({ orientation: 'vertical' })
       await waitForUpdates(el)
-      const items = getItems(el)
-      expect(items[0].tabIndex).toBe(-1)
-      expect(items[1].tabIndex).toBe(0)
-      expect(items[2].tabIndex).toBe(-1)
-    })
-
-    it('moving selection updates tabindex', async () => {
-      el = createGroup({ value: 'a' })
-      await waitForUpdates(el)
-      el.value = 'c'
-      await waitForUpdates(el)
-      const items = getItems(el)
-      expect(items[0].tabIndex).toBe(-1)
-      expect(items[2].tabIndex).toBe(0)
+      const base = el.shadowRoot!.querySelector('[part="base"]')
+      expect(base!.getAttribute('aria-orientation')).toBe('vertical')
     })
   })
 

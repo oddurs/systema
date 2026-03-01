@@ -23,6 +23,7 @@ export const breadcrumbItemStyles = css`
     color: var(--sys-breadcrumb-link-text, var(--sys-color-primary-default));
     text-decoration: none;
     border-radius: var(--sys-radius-sm, 0.25rem);
+    transition: color 150ms ease;
   }
 
   [part='base'] a:hover {
@@ -49,11 +50,17 @@ export const breadcrumbItemStyles = css`
       var(--sys-color-on-surface-muted, oklch(0.55 0 0))
     );
     user-select: none;
+    opacity: 1;
+    transition: opacity 150ms ease;
   }
 
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
     [part='base'] a {
+      transition: none;
+    }
+
+    [part='separator'] {
       transition: none;
     }
   }

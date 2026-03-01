@@ -229,8 +229,8 @@ describe('sys-breadcrumb', () => {
         ],
       })
       await waitForUpdates(el)
-      const collapseMenu = el.shadowRoot!.querySelector('[part="collapse-menu"]')
-      expect(collapseMenu).not.toBeNull()
+      const overflowButton = el.shadowRoot!.querySelector('[part="overflow-button"]')
+      expect(overflowButton).not.toBeNull()
     })
 
     it('ellipsis button has accessible label', async () => {
@@ -243,7 +243,7 @@ describe('sys-breadcrumb', () => {
         ],
       })
       await waitForUpdates(el)
-      const button = el.shadowRoot!.querySelector('[part="collapse-menu"] button')
+      const button = el.shadowRoot!.querySelector('[part="overflow-button"]')
       expect(button).not.toBeNull()
       expect(button!.getAttribute('aria-label')).toBe('Show collapsed breadcrumb items')
     })
@@ -259,8 +259,14 @@ describe('sys-breadcrumb', () => {
       })
       await waitForUpdates(el)
 
-      const button = el.shadowRoot!.querySelector('[part="collapse-menu"] button') as HTMLElement
-      button.click()
+      // First open the dropdown
+      const overflowButton = el.shadowRoot!.querySelector('[part="overflow-button"]') as HTMLElement
+      overflowButton.click()
+      await waitForUpdates(el)
+
+      // Then click "Show all"
+      const expandButton = el.shadowRoot!.querySelector('[part="overflow-expand"] button') as HTMLElement
+      expandButton.click()
       await waitForUpdates(el)
 
       const items = getItems(el)
@@ -279,8 +285,8 @@ describe('sys-breadcrumb', () => {
         ],
       })
       await waitForUpdates(el)
-      const collapseMenu = el.shadowRoot!.querySelector('[part="collapse-menu"]')
-      expect(collapseMenu).toBeNull()
+      const overflowButton = el.shadowRoot!.querySelector('[part="overflow-button"]')
+      expect(overflowButton).toBeNull()
     })
 
     it('does not collapse without max-items attribute', async () => {
@@ -295,8 +301,8 @@ describe('sys-breadcrumb', () => {
         ],
       })
       await waitForUpdates(el)
-      const collapseMenu = el.shadowRoot!.querySelector('[part="collapse-menu"]')
-      expect(collapseMenu).toBeNull()
+      const overflowButton = el.shadowRoot!.querySelector('[part="overflow-button"]')
+      expect(overflowButton).toBeNull()
     })
 
     it('with max-items=3, shows first + ellipsis + last 2', async () => {
@@ -320,6 +326,134 @@ describe('sys-breadcrumb', () => {
       // Last 2 visible
       expect(items[3].style.display).not.toBe('none')
       expect(items[4].style.display).not.toBe('none')
+    })
+  })
+
+  // ── Overflow menu (dropdown) ───────────────────────
+  describe('overflow menu', () => {
+    it('overflow button has aria-haspopup and aria-expanded', async () => {
+      el = createBreadcrumb({
+        maxItems: 2,
+        items: [
+          { label: 'Home', href: '/' },
+          { label: 'Middle', href: '/mid' },
+          { label: 'Current' },
+        ],
+      })
+      await waitForUpdates(el)
+      const button = el.shadowRoot!.querySelector('[part="overflow-button"]')
+      expect(button!.getAttribute('aria-haspopup')).toBe('true')
+      expect(button!.getAttribute('aria-expanded')).toBe('false')
+    })
+
+    it('clicking overflow button opens dropdown menu', async () => {
+      el = createBreadcrumb({
+        maxItems: 2,
+        items: [
+          { label: 'Home', href: '/' },
+          { label: 'Middle', href: '/mid' },
+          { label: 'Current' },
+        ],
+      })
+      await waitForUpdates(el)
+
+      const button = el.shadowRoot!.querySelector('[part="overflow-button"]') as HTMLElement
+      button.click()
+      await waitForUpdates(el)
+
+      const menu = el.shadowRoot!.querySelector('[part="overflow-menu"]')
+      expect(menu).not.toBeNull()
+      expect(button.getAttribute('aria-expanded')).toBe('true')
+    })
+
+    it('dropdown menu shows collapsed items', async () => {
+      el = createBreadcrumb({
+        maxItems: 2,
+        items: [
+          { label: 'Home', href: '/' },
+          { label: 'Category', href: '/cat' },
+          { label: 'Subcategory', href: '/sub' },
+          { label: 'Current' },
+        ],
+      })
+      await waitForUpdates(el)
+
+      const button = el.shadowRoot!.querySelector('[part="overflow-button"]') as HTMLElement
+      button.click()
+      await waitForUpdates(el)
+
+      const menuItems = el.shadowRoot!.querySelectorAll('[part="overflow-item"]')
+      expect(menuItems.length).toBe(2) // Category and Subcategory
+    })
+
+    it('dropdown menu items with href render as links', async () => {
+      el = createBreadcrumb({
+        maxItems: 2,
+        items: [
+          { label: 'Home', href: '/' },
+          { label: 'Category', href: '/cat' },
+          { label: 'Current' },
+        ],
+      })
+      await waitForUpdates(el)
+
+      const button = el.shadowRoot!.querySelector('[part="overflow-button"]') as HTMLElement
+      button.click()
+      await waitForUpdates(el)
+
+      const link = el.shadowRoot!.querySelector('[part="overflow-item"] a')
+      expect(link).not.toBeNull()
+      expect(link!.getAttribute('href')).toBe('/cat')
+    })
+
+    it('dropdown menu has "Show all" button', async () => {
+      el = createBreadcrumb({
+        maxItems: 2,
+        items: [
+          { label: 'Home', href: '/' },
+          { label: 'Category', href: '/cat' },
+          { label: 'Current' },
+        ],
+      })
+      await waitForUpdates(el)
+
+      const overflowBtn = el.shadowRoot!.querySelector('[part="overflow-button"]') as HTMLElement
+      overflowBtn.click()
+      await waitForUpdates(el)
+
+      const expandBtn = el.shadowRoot!.querySelector('[part="overflow-expand"] button')
+      expect(expandBtn).not.toBeNull()
+      expect(expandBtn!.textContent).toContain('Show all')
+    })
+
+    it('clicking "Show all" expands and closes dropdown', async () => {
+      el = createBreadcrumb({
+        maxItems: 2,
+        items: [
+          { label: 'Home', href: '/' },
+          { label: 'Category', href: '/cat' },
+          { label: 'Current' },
+        ],
+      })
+      await waitForUpdates(el)
+
+      const overflowBtn = el.shadowRoot!.querySelector('[part="overflow-button"]') as HTMLElement
+      overflowBtn.click()
+      await waitForUpdates(el)
+
+      const expandBtn = el.shadowRoot!.querySelector('[part="overflow-expand"] button') as HTMLElement
+      expandBtn.click()
+      await waitForUpdates(el)
+
+      // Items should all be visible
+      const items = getItems(el)
+      for (const item of items) {
+        expect(item.style.display).not.toBe('none')
+      }
+
+      // Dropdown should be closed
+      const menu = el.shadowRoot!.querySelector('[part="overflow-menu"]')
+      expect(menu).toBeNull()
     })
   })
 
@@ -355,7 +489,7 @@ describe('sys-breadcrumb', () => {
       expect(part).not.toBeNull()
     })
 
-    it('exposes collapse-menu part when collapsed', async () => {
+    it('exposes overflow-button part when collapsed', async () => {
       el = createBreadcrumb({
         maxItems: 2,
         items: [
@@ -365,7 +499,21 @@ describe('sys-breadcrumb', () => {
         ],
       })
       await waitForUpdates(el)
-      const part = el.shadowRoot!.querySelector('[part="collapse-menu"]')
+      const part = el.shadowRoot!.querySelector('[part="overflow-button"]')
+      expect(part).not.toBeNull()
+    })
+
+    it('exposes overflow-trigger part when collapsed', async () => {
+      el = createBreadcrumb({
+        maxItems: 2,
+        items: [
+          { label: 'Home', href: '/' },
+          { label: 'Middle', href: '/mid' },
+          { label: 'Current' },
+        ],
+      })
+      await waitForUpdates(el)
+      const part = el.shadowRoot!.querySelector('[part="overflow-trigger"]')
       expect(part).not.toBeNull()
     })
   })

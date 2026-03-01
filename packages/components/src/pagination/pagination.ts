@@ -90,7 +90,7 @@ export class SysPagination extends SysBaseElement {
           @click=${() => this.#handlePageClick(current - 1)}
         >&lsaquo;</button>
         ${this.compact
-          ? nothing
+          ? html`<span part="page-info" aria-live="polite">Page ${current} of ${total}</span>`
           : this.#pageItems.map((item) =>
               item.type === 'ellipsis'
                 ? html`<span part="ellipsis" aria-hidden="true">&hellip;</span>`

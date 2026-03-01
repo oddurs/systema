@@ -24,7 +24,21 @@ export class SysTag extends SizeMixin(SysBaseElement) {
 
   #handleRemove = (e: Event): void => {
     e.stopPropagation()
-    this.emit('sys-dismiss')
+    const base = this.shadowRoot?.querySelector('[part="base"]') as HTMLElement | null
+    if (base) {
+      const animation = base.animate(
+        [
+          { transform: 'scale(1)', opacity: 1 },
+          { transform: 'scale(0.8)', opacity: 0 },
+        ],
+        { duration: 150, easing: 'ease-in', fill: 'forwards' },
+      )
+      animation.finished.then(() => {
+        this.emit('sys-dismiss')
+      })
+    } else {
+      this.emit('sys-dismiss')
+    }
   }
 
   #handleClick = (): void => {

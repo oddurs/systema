@@ -4,6 +4,7 @@ export const styles = css`
   :host {
     display: inline-flex;
     align-items: center;
+    --sys-avatar-group-offset: -0.5rem;
   }
 
   [part='base'] {
@@ -13,7 +14,7 @@ export const styles = css`
   }
 
   ::slotted(sys-avatar) {
-    margin-inline-start: -0.5rem;
+    margin-inline-start: var(--sys-avatar-group-offset);
     outline: 2px solid var(--sys-color-surface-default, #fff);
     border-radius: var(--sys-radius-full, 9999px);
   }
@@ -34,7 +35,7 @@ export const styles = css`
     color: var(--sys-color-on-surface-default, oklch(0.3 0 0));
     font-size: var(--sys-avatar-group-font-size, 0.875rem);
     font-weight: var(--prim-font-weight-medium, 500);
-    margin-inline-start: -0.5rem;
+    margin-inline-start: var(--sys-avatar-group-offset);
     outline: 2px solid var(--sys-color-surface-default, #fff);
     flex-shrink: 0;
     user-select: none;

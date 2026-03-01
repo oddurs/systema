@@ -3,7 +3,7 @@ import { customElement, property, state } from 'lit/decorators.js'
 import { SysBaseElement } from '@systema/core'
 import { styles } from './avatar.styles.js'
 
-export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
+export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'
 export type AvatarShape = 'circle' | 'square'
 export type AvatarStatus = 'online' | 'offline' | 'busy' | 'away'
 
@@ -51,18 +51,30 @@ export class SysAvatar extends SysBaseElement {
   @property({ reflect: true })
   accessor status: AvatarStatus | undefined
 
+  @property({ type: Boolean, reflect: true })
+  accessor decorative: boolean = false
+
   @state()
   private accessor _imageError: boolean = false
 
+  @state()
+  private accessor _imageLoaded: boolean = false
+
   #handleImageError = () => {
     this._imageError = true
+    this._imageLoaded = false
     this.emit('sys-avatar-error', { src: this.src })
+  }
+
+  #handleImageLoad = () => {
+    this._imageLoaded = true
   }
 
   override willUpdate(changed: Map<string, unknown>): void {
     super.willUpdate(changed)
     if (changed.has('src')) {
       this._imageError = false
+      this._imageLoaded = false
     }
   }
 
@@ -71,10 +83,12 @@ export class SysAvatar extends SysBaseElement {
     if (this.src && !this._imageError) {
       return html`<img
         part="image"
+        class=${this._imageLoaded ? 'loaded' : ''}
         src=${this.src}
         alt=""
         loading="lazy"
         @error=${this.#handleImageError}
+        @load=${this.#handleImageLoad}
       />`
     }
 
@@ -85,7 +99,7 @@ export class SysAvatar extends SysBaseElement {
       }
     }
 
-    return html`<span part="icon">${personIcon}</span>`
+    return html`<span part="fallback-icon">${personIcon}</span>`
   }
 
   override render() {
@@ -97,8 +111,9 @@ export class SysAvatar extends SysBaseElement {
     return html`
       <span
         part="base"
-        role="img"
-        aria-label=${this.name ?? 'Avatar'}
+        role=${this.decorative ? nothing : 'img'}
+        aria-label=${this.decorative ? nothing : (this.name ?? 'Avatar')}
+        aria-hidden=${this.decorative ? 'true' : nothing}
         style=${bgStyle ?? nothing}
       >
         ${this.#renderContent()}

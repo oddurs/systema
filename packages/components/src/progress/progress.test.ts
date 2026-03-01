@@ -106,6 +106,14 @@ describe('sys-progress', () => {
       const dashoffset = fillCircle!.getAttribute('stroke-dashoffset')
       expect(Number(dashoffset)).toBeGreaterThan(0)
     })
+
+    it('uses 300ms transition for smooth value changes', () => {
+      const sheet = SysProgress.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('300ms')
+    })
   })
 
   // -- Indeterminate --------------------------------------
@@ -130,6 +138,29 @@ describe('sys-progress', () => {
       const progress = el.shadowRoot!.querySelector('[part="base"]')
       expect(progress!.classList.contains('indeterminate')).toBe(true)
       expect(progress!.classList.contains('circular')).toBe(true)
+    })
+
+    it('renders two fill bars for indeterminate linear', async () => {
+      el = createElement()
+      await el.updateComplete
+      const fills = el.shadowRoot!.querySelectorAll('[part="fill"]')
+      expect(fills.length).toBe(2)
+    })
+
+    it('second fill bar has fill-secondary class', async () => {
+      el = createElement()
+      await el.updateComplete
+      const secondary = el.shadowRoot!.querySelector('.fill-secondary')
+      expect(secondary).toBeTruthy()
+    })
+
+    it('CSS includes two-bar animation keyframes', () => {
+      const sheet = SysProgress.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('sys-progress-indeterminate-primary')
+      expect(cssText).toContain('sys-progress-indeterminate-secondary')
     })
   })
 
@@ -163,6 +194,46 @@ describe('sys-progress', () => {
       await el.updateComplete
       const label = el.shadowRoot!.querySelector('[part="label"]')
       expect(label!.textContent).toBe('33%')
+    })
+
+    it('label has fade-in transition CSS', () => {
+      const sheet = SysProgress.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('opacity')
+    })
+  })
+
+  // -- Label position -------------------------------------
+  describe('label position', () => {
+    it('defaults to bottom label position', async () => {
+      el = createElement()
+      await el.updateComplete
+      expect(el.labelPosition).toBe('bottom')
+    })
+
+    it('supports side label position', async () => {
+      el = createElement({ 'label-position': 'side', 'show-label': true, value: '50' })
+      await el.updateComplete
+      expect(el.labelPosition).toBe('side')
+      expect(el.getAttribute('label-position')).toBe('side')
+    })
+
+    it('adds label-side class when label-position is side', async () => {
+      el = createElement({ 'label-position': 'side', value: '50' })
+      await el.updateComplete
+      const base = el.shadowRoot!.querySelector('[part="base"]')!
+      expect(base.classList.contains('label-side')).toBe(true)
+    })
+
+    it('CSS includes label-side flex-direction row', () => {
+      const sheet = SysProgress.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('label-side')
+      expect(cssText).toContain('flex-direction')
     })
   })
 
@@ -250,7 +321,7 @@ describe('sys-progress', () => {
 
   // -- Parts ----------------------------------------------
   describe('parts', () => {
-    it('has part="progress"', async () => {
+    it('has part="base"', async () => {
       el = createElement({ value: '50' })
       await el.updateComplete
       expect(el.shadowRoot!.querySelector('[part="base"]')).toBeTruthy()
@@ -283,6 +354,38 @@ describe('sys-progress', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('display: block')
+    })
+
+    it('styles include --sys-progress-border-radius', () => {
+      const sheet = SysProgress.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-progress-border-radius')
+    })
+
+    it('styles include --sys-progress-height', () => {
+      const sheet = SysProgress.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-progress-height')
+    })
+
+    it('styles include --sys-progress-track-color', () => {
+      const sheet = SysProgress.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-progress-track-color')
+    })
+
+    it('styles include --sys-progress-fill-color', () => {
+      const sheet = SysProgress.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-progress-fill-color')
     })
   })
 

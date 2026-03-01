@@ -135,7 +135,7 @@ describe('sys-card', () => {
 
   // ── Parts ─────────────────────────────────────────
   describe('parts', () => {
-    it('has part="card"', async () => {
+    it('has part="base"', async () => {
       el = createElement()
       await el.updateComplete
       const card = el.shadowRoot!.querySelector('[part="base"]')
@@ -226,6 +226,13 @@ describe('sys-card', () => {
       const link = el.shadowRoot!.querySelector('.card-link')
       expect(link).toBeNull()
     })
+
+    it('adds card--interactive class when href is set', async () => {
+      el = createElement({ href: 'https://example.com' })
+      await el.updateComplete
+      const base = el.shadowRoot!.querySelector('[part="base"]')!
+      expect(base.classList.contains('card--interactive')).toBe(true)
+    })
   })
 
   // ── Accessibility ─────────────────────────────────
@@ -248,6 +255,27 @@ describe('sys-card', () => {
       const link = el.shadowRoot!.querySelector('.card-link') as HTMLAnchorElement
       expect(link.hasAttribute('aria-label')).toBe(false)
     })
+
+    it('selectable card has role=option', async () => {
+      el = createElement({ selectable: true })
+      await el.updateComplete
+      const base = el.shadowRoot!.querySelector('[part="base"]')!
+      expect(base.getAttribute('role')).toBe('option')
+    })
+
+    it('selectable card has aria-selected', async () => {
+      el = createElement({ selectable: true })
+      await el.updateComplete
+      const base = el.shadowRoot!.querySelector('[part="base"]')!
+      expect(base.getAttribute('aria-selected')).toBe('false')
+    })
+
+    it('selected card has aria-selected=true', async () => {
+      el = createElement({ selectable: true, selected: true })
+      await el.updateComplete
+      const base = el.shadowRoot!.querySelector('[part="base"]')!
+      expect(base.getAttribute('aria-selected')).toBe('true')
+    })
   })
 
   // ── Attributes ────────────────────────────────────
@@ -267,6 +295,201 @@ describe('sys-card', () => {
       await el.updateComplete
       expect(el.variant).toBe('filled')
       expect(el.getAttribute('variant')).toBe('filled')
+    })
+  })
+
+  // ── Quiet variant ─────────────────────────────────
+  describe('quiet variant', () => {
+    it('renders with variant=quiet', async () => {
+      el = createElement({ variant: 'quiet' })
+      await el.updateComplete
+      expect(el.variant).toBe('quiet')
+      expect(el.getAttribute('variant')).toBe('quiet')
+    })
+
+    it('quiet variant has no visible border or shadow in styles', () => {
+      const sheet = SysCard.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain("variant='quiet'")
+    })
+  })
+
+  // ── Horizontal layout ─────────────────────────────
+  describe('horizontal layout', () => {
+    it('reflects horizontal attribute', async () => {
+      el = createElement({ horizontal: true })
+      await el.updateComplete
+      expect(el.horizontal).toBe(true)
+      expect(el.hasAttribute('horizontal')).toBe(true)
+    })
+
+    it('adds card--horizontal class when horizontal is set', async () => {
+      el = createElement({ horizontal: true })
+      await el.updateComplete
+      const base = el.shadowRoot!.querySelector('[part="base"]')!
+      expect(base.classList.contains('card--horizontal')).toBe(true)
+    })
+
+    it('does not add card--horizontal class by default', async () => {
+      el = createElement()
+      await el.updateComplete
+      const base = el.shadowRoot!.querySelector('[part="base"]')!
+      expect(base.classList.contains('card--horizontal')).toBe(false)
+    })
+
+    it('can toggle horizontal dynamically', async () => {
+      el = createElement()
+      await el.updateComplete
+      el.horizontal = true
+      await el.updateComplete
+      const base = el.shadowRoot!.querySelector('[part="base"]')!
+      expect(base.classList.contains('card--horizontal')).toBe(true)
+    })
+  })
+
+  // ── Selection mode ────────────────────────────────
+  describe('selection mode', () => {
+    it('renders selection indicator when selectable', async () => {
+      el = createElement({ selectable: true })
+      await el.updateComplete
+      const indicator = el.shadowRoot!.querySelector('.selection-indicator')
+      expect(indicator).toBeTruthy()
+    })
+
+    it('does not render selection indicator by default', async () => {
+      el = createElement()
+      await el.updateComplete
+      const indicator = el.shadowRoot!.querySelector('.selection-indicator')
+      expect(indicator).toBeNull()
+    })
+
+    it('toggles selected on click', async () => {
+      el = createElement({ selectable: true })
+      await el.updateComplete
+      expect(el.selected).toBe(false)
+
+      const base = el.shadowRoot!.querySelector('[part="base"]')! as HTMLElement
+      base.click()
+      await el.updateComplete
+
+      expect(el.selected).toBe(true)
+      expect(el.hasAttribute('selected')).toBe(true)
+    })
+
+    it('emits sys-select event on selection toggle', async () => {
+      el = createElement({ selectable: true })
+      await el.updateComplete
+
+      let eventDetail: { selected: boolean } | null = null
+      el.addEventListener('sys-select', ((e: CustomEvent) => {
+        eventDetail = e.detail
+      }) as EventListener)
+
+      const base = el.shadowRoot!.querySelector('[part="base"]')! as HTMLElement
+      base.click()
+      await el.updateComplete
+
+      expect(eventDetail).toEqual({ selected: true })
+    })
+
+    it('toggles selected on Enter key', async () => {
+      el = createElement({ selectable: true })
+      await el.updateComplete
+      expect(el.selected).toBe(false)
+
+      const base = el.shadowRoot!.querySelector('[part="base"]')! as HTMLElement
+      base.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+      await el.updateComplete
+
+      expect(el.selected).toBe(true)
+    })
+
+    it('toggles selected on Space key', async () => {
+      el = createElement({ selectable: true })
+      await el.updateComplete
+      expect(el.selected).toBe(false)
+
+      const base = el.shadowRoot!.querySelector('[part="base"]')! as HTMLElement
+      base.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }))
+      await el.updateComplete
+
+      expect(el.selected).toBe(true)
+    })
+
+    it('reflects selected attribute', async () => {
+      el = createElement({ selectable: true })
+      await el.updateComplete
+      el.selected = true
+      await el.updateComplete
+      expect(el.hasAttribute('selected')).toBe(true)
+    })
+
+    it('adds card--selected class when selected', async () => {
+      el = createElement({ selectable: true, selected: true })
+      await el.updateComplete
+      const base = el.shadowRoot!.querySelector('[part="base"]')!
+      expect(base.classList.contains('card--selected')).toBe(true)
+    })
+
+    it('selectable card has tabindex for keyboard access', async () => {
+      el = createElement({ selectable: true })
+      await el.updateComplete
+      const base = el.shadowRoot!.querySelector('[part="base"]')!
+      expect(base.getAttribute('tabindex')).toBe('0')
+    })
+
+    it('renders checkmark SVG when selected', async () => {
+      el = createElement({ selectable: true, selected: true })
+      await el.updateComplete
+      const svg = el.shadowRoot!.querySelector('.selection-indicator svg')
+      expect(svg).toBeTruthy()
+      const checkPath = el.shadowRoot!.querySelector('.selection-indicator path')
+      expect(checkPath).toBeTruthy()
+    })
+
+    it('does not render checkmark path when not selected', async () => {
+      el = createElement({ selectable: true })
+      await el.updateComplete
+      const checkPath = el.shadowRoot!.querySelector('.selection-indicator path')
+      expect(checkPath).toBeNull()
+    })
+  })
+
+  // ── Hover elevation ───────────────────────────────
+  describe('hover elevation', () => {
+    it('styles include hover shadow CSS custom property', () => {
+      const sheet = SysCard.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-card-hover-shadow')
+    })
+
+    it('styles include hover translate CSS custom property', () => {
+      const sheet = SysCard.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-card-hover-translate')
+    })
+
+    it('styles include 200ms transition duration', () => {
+      const sheet = SysCard.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('200ms')
+    })
+
+    it('styles include active press transition', () => {
+      const sheet = SysCard.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('100ms')
+      expect(cssText).toContain(':active')
     })
   })
 
@@ -315,6 +538,22 @@ describe('sys-card', () => {
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('subgrid')
     })
+
+    it('styles include reduced motion media query', () => {
+      const sheet = SysCard.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('prefers-reduced-motion')
+    })
+
+    it('styles include forced-colors media query', () => {
+      const sheet = SysCard.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('forced-colors')
+    })
   })
 
   // ── Edge cases ────────────────────────────────────
@@ -343,6 +582,25 @@ describe('sys-card', () => {
       expect(el.querySelector('[slot="header"]')).toBeTruthy()
       expect(el.querySelector('[slot="footer"]')).toBeTruthy()
       container.remove()
+    })
+
+    it('can be both selectable and linked', async () => {
+      el = createElement({ selectable: true, href: 'https://example.com' })
+      await el.updateComplete
+      const base = el.shadowRoot!.querySelector('[part="base"]')!
+      expect(base.classList.contains('card--interactive')).toBe(true)
+      const indicator = el.shadowRoot!.querySelector('.selection-indicator')
+      expect(indicator).toBeTruthy()
+      const link = el.shadowRoot!.querySelector('.card-link')
+      expect(link).toBeTruthy()
+    })
+
+    it('can combine horizontal and selectable', async () => {
+      el = createElement({ horizontal: true, selectable: true })
+      await el.updateComplete
+      const base = el.shadowRoot!.querySelector('[part="base"]')!
+      expect(base.classList.contains('card--horizontal')).toBe(true)
+      expect(base.classList.contains('card--interactive')).toBe(true)
     })
   })
 })

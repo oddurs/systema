@@ -60,7 +60,7 @@ describe('sys-avatar', () => {
     it('renders generic icon when no src or name', async () => {
       el = createElement<SysAvatar>('sys-avatar')
       await el.updateComplete
-      const icon = el.shadowRoot!.querySelector('[part="icon"]')
+      const icon = el.shadowRoot!.querySelector('[part="fallback-icon"]')
       expect(icon).toBeTruthy()
       const svgEl = icon!.querySelector('svg')
       expect(svgEl).toBeTruthy()
@@ -101,7 +101,7 @@ describe('sys-avatar', () => {
       img.dispatchEvent(new Event('error'))
       await el.updateComplete
 
-      const icon = el.shadowRoot!.querySelector('[part="icon"]')
+      const icon = el.shadowRoot!.querySelector('[part="fallback-icon"]')
       expect(icon).toBeTruthy()
       expect(el.shadowRoot!.querySelector('[part="image"]')).toBeNull()
     })
@@ -159,7 +159,7 @@ describe('sys-avatar', () => {
       const img = el.shadowRoot!.querySelector('[part="image"]') as HTMLImageElement
       img.dispatchEvent(new Event('error'))
       await el.updateComplete
-      expect(el.shadowRoot!.querySelector('[part="icon"]')).toBeTruthy()
+      expect(el.shadowRoot!.querySelector('[part="fallback-icon"]')).toBeTruthy()
 
       // Change src — willUpdate resets _imageError before render
       el.src = 'https://example.com/new.jpg'
@@ -339,10 +339,10 @@ describe('sys-avatar', () => {
       expect(el.shadowRoot!.querySelector('[part="initials"]')).toBeTruthy()
     })
 
-    it('has icon part as fallback', async () => {
+    it('has fallback-icon part as fallback', async () => {
       el = createElement<SysAvatar>('sys-avatar')
       await el.updateComplete
-      expect(el.shadowRoot!.querySelector('[part="icon"]')).toBeTruthy()
+      expect(el.shadowRoot!.querySelector('[part="fallback-icon"]')).toBeTruthy()
     })
 
     it('has status part when status is set', async () => {

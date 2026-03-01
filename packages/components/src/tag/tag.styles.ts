@@ -3,12 +3,25 @@ import { css } from 'lit'
 export const styles = css`
   :host {
     display: inline-flex;
+    max-inline-size: var(--sys-tag-max-width, 100%);
     --sys-tag-padding-x: var(--sys-spacing-inline-sm, 0.5rem);
     --sys-tag-padding-y: var(--sys-spacing-inset-xs, 0.25rem);
     --sys-tag-radius: var(--sys-radius-full, 9999px);
     --sys-tag-font-size: var(--prim-font-size-sm, 0.75rem);
     --sys-tag-font-weight: var(--prim-font-weight-medium, 500);
     --sys-tag-gap: var(--sys-spacing-inline-xs, 0.25rem);
+    animation: tag-entrance 150ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes tag-entrance {
+    from {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
   }
 
   /* ── Size presets ─────────────────────────────────── */
@@ -46,6 +59,8 @@ export const styles = css`
     border: var(--sys-border-width-default, 1px) solid transparent;
     white-space: nowrap;
     box-sizing: border-box;
+    max-inline-size: 100%;
+    min-inline-size: 0;
   }
 
   /* ── Selectable cursor ─────────────────────────────── */
@@ -111,10 +126,18 @@ export const styles = css`
     border-color: var(--sys-tag-outline-border, var(--sys-color-border-default));
   }
 
-  /* ── Content ──────────────────────────────────────── */
+  /* ── Content (with truncation) ─────────────────────── */
   [part='content'] {
     display: inline-flex;
     align-items: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-inline-size: 0;
+  }
+
+  ::slotted(*) {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   /* ── Icon slot ────────────────────────────────────── */
@@ -122,6 +145,7 @@ export const styles = css`
     display: inline-flex;
     align-items: center;
     font-size: 1.1em;
+    flex-shrink: 0;
   }
 
   ::slotted([slot='icon']) {
@@ -145,6 +169,7 @@ export const styles = css`
     font-size: 1em;
     inline-size: 1em;
     block-size: 1em;
+    flex-shrink: 0;
   }
 
   [part='remove-button']:hover {
@@ -159,6 +184,10 @@ export const styles = css`
 
   /* ── Reduced motion ───────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
+    :host {
+      animation: none;
+    }
+
     [part='base'] {
       transition: none;
     }

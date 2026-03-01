@@ -37,6 +37,7 @@ export const styles = css`
     user-select: none;
     box-sizing: border-box;
     font-variant-numeric: tabular-nums;
+    transition: background-color 150ms ease, color 150ms ease, opacity 150ms ease;
   }
 
   button:hover:not(:disabled) {
@@ -67,6 +68,27 @@ export const styles = css`
     font-size: var(--sys-pagination-font-size);
     color: var(--sys-pagination-color);
     user-select: none;
+  }
+
+  /* -- Compact mode "Page X of Y" ----------------------- */
+  [part='page-info'] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: var(--sys-spacing-inline-sm, 0.5rem);
+    block-size: var(--sys-pagination-button-size);
+    font-size: var(--sys-pagination-font-size);
+    color: var(--sys-pagination-color);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  /* -- Reduced motion ----------------------------------- */
+  @media (prefers-reduced-motion: reduce) {
+    button {
+      transition: none;
+    }
   }
 
   /* -- Forced colors (high contrast) ---------------------- */

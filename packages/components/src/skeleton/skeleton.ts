@@ -3,8 +3,8 @@ import { customElement, property } from 'lit/decorators.js'
 import { SysBaseElement } from '@systema/core'
 import { styles } from './skeleton.styles.js'
 
-export type SkeletonShape = 'text' | 'circular' | 'rectangular'
-export type SkeletonAnimation = 'pulse' | 'wave' | 'none'
+export type SkeletonShape = 'text' | 'circle' | 'rectangle'
+export type SkeletonAnimation = 'pulse' | 'sheen' | 'none'
 
 @customElement('sys-skeleton')
 export class SysSkeleton extends SysBaseElement {
@@ -27,6 +27,9 @@ export class SysSkeleton extends SysBaseElement {
 
   @property()
   accessor label: string = 'Loading'
+
+  @property({ attribute: 'clip-path' })
+  accessor clipPath: string | undefined
 
   override connectedCallback(): void {
     super.connectedCallback()
@@ -57,6 +60,14 @@ export class SysSkeleton extends SysBaseElement {
         this.style.setProperty('--sys-skeleton-height', this.height)
       } else {
         this.style.removeProperty('--sys-skeleton-height')
+      }
+    }
+
+    if (changed.has('clipPath')) {
+      if (this.clipPath) {
+        this.style.setProperty('--sys-skeleton-clip-path', this.clipPath)
+      } else {
+        this.style.removeProperty('--sys-skeleton-clip-path')
       }
     }
   }

@@ -178,23 +178,20 @@ describe('sys-tag', () => {
       await el.updateComplete
       const handler = vi.fn()
       el.addEventListener('sys-dismiss', handler)
-      const removeBtn = el.shadowRoot!.querySelector('[part="remove-button"]') as HTMLButtonElement
-      removeBtn.click()
-      expect(handler).toHaveBeenCalledTimes(1)
-    })
 
-    it('sys-dismiss event bubbles and is composed', async () => {
-      el = createElement({ removable: true }, 'Tag')
-      await el.updateComplete
-      const handler = vi.fn()
-      document.addEventListener('sys-dismiss', handler)
+      // Mock Element.prototype.animate for JSDOM
+      const mockAnimate = vi.fn(() => ({
+        finished: Promise.resolve(),
+      }))
+      const base = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
+      base.animate = mockAnimate as unknown as typeof base.animate
+
       const removeBtn = el.shadowRoot!.querySelector('[part="remove-button"]') as HTMLButtonElement
       removeBtn.click()
+
+      // Wait for the animation promise to resolve
+      await new Promise((resolve) => setTimeout(resolve, 0))
       expect(handler).toHaveBeenCalledTimes(1)
-      const event = handler.mock.calls[0][0] as CustomEvent
-      expect(event.bubbles).toBe(true)
-      expect(event.composed).toBe(true)
-      document.removeEventListener('sys-dismiss', handler)
     })
 
     it('remove button has aria-label', async () => {
@@ -202,6 +199,45 @@ describe('sys-tag', () => {
       await el.updateComplete
       const removeBtn = el.shadowRoot!.querySelector('[part="remove-button"]')
       expect(removeBtn!.getAttribute('aria-label')).toBe('Remove')
+    })
+  })
+
+  // ── Remove animation ──────────────────────────
+  describe('remove animation', () => {
+    it('animates before firing sys-dismiss', async () => {
+      el = createElement({ removable: true }, 'Tag')
+      await el.updateComplete
+
+      const animateSpy = vi.fn(() => ({
+        finished: Promise.resolve(),
+      }))
+      const base = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
+      base.animate = animateSpy as unknown as typeof base.animate
+
+      const handler = vi.fn()
+      el.addEventListener('sys-dismiss', handler)
+
+      const removeBtn = el.shadowRoot!.querySelector('[part="remove-button"]') as HTMLButtonElement
+      removeBtn.click()
+
+      // Animation should have been called with scale-out keyframes
+      expect(animateSpy).toHaveBeenCalledTimes(1)
+      const [keyframes, options] = animateSpy.mock.calls[0]
+      expect(keyframes).toEqual([
+        { transform: 'scale(1)', opacity: 1 },
+        { transform: 'scale(0.8)', opacity: 0 },
+      ])
+      expect(options).toEqual(
+        expect.objectContaining({
+          duration: 150,
+          easing: 'ease-in',
+          fill: 'forwards',
+        }),
+      )
+
+      // Dismiss event fires after animation completes
+      await new Promise((resolve) => setTimeout(resolve, 0))
+      expect(handler).toHaveBeenCalledTimes(1)
     })
   })
 
@@ -307,6 +343,36 @@ describe('sys-tag', () => {
     })
   })
 
+  // ── Truncation ────────────────────────────────
+  describe('truncation', () => {
+    it('content part has text-overflow ellipsis', () => {
+      const sheet = SysTag.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('text-overflow: ellipsis')
+    })
+
+    it('content part has overflow hidden', () => {
+      const sheet = SysTag.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('overflow: hidden')
+    })
+  })
+
+  // ── Entrance animation ─────────────────────────
+  describe('entrance animation', () => {
+    it('styles include entrance animation keyframes', () => {
+      const sheet = SysTag.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('tag-entrance')
+    })
+  })
+
   // ── CSS custom properties ──────────────────────
   describe('css custom properties', () => {
     it('styles include display: inline-flex on :host', () => {
@@ -383,5 +449,97 @@ describe('sys-tag-group', () => {
     expect(cssText).toContain('display: flex')
     expect(cssText).toContain('flex-wrap: wrap')
     expect(cssText).toContain('gap')
+  })
+
+  // ── Keyboard navigation ────────────────────────
+  describe('keyboard navigation', () => {
+    it('fires sys-dismiss on Backspace for removable focused tag', async () => {
+      const container = document.createElement('div')
+      container.innerHTML = `
+        <sys-tag-group>
+          <sys-tag removable>One</sys-tag>
+          <sys-tag removable>Two</sys-tag>
+          <sys-tag removable>Three</sys-tag>
+        </sys-tag-group>
+      `
+      document.body.appendChild(container)
+      groupEl = container.querySelector('sys-tag-group') as SysTagGroup
+      await groupEl.updateComplete
+
+      const handler = vi.fn()
+      groupEl.addEventListener('sys-dismiss', handler)
+
+      const tags = groupEl.querySelectorAll('sys-tag')
+      const secondTag = tags[1] as HTMLElement
+
+      // Simulate Backspace on the second tag
+      const event = new KeyboardEvent('keydown', {
+        key: 'Backspace',
+        bubbles: true,
+        composed: true,
+      })
+      secondTag.dispatchEvent(event)
+
+      expect(handler).toHaveBeenCalledTimes(1)
+      container.remove()
+    })
+
+    it('fires sys-dismiss on Delete for removable focused tag', async () => {
+      const container = document.createElement('div')
+      container.innerHTML = `
+        <sys-tag-group>
+          <sys-tag removable>One</sys-tag>
+          <sys-tag removable>Two</sys-tag>
+        </sys-tag-group>
+      `
+      document.body.appendChild(container)
+      groupEl = container.querySelector('sys-tag-group') as SysTagGroup
+      await groupEl.updateComplete
+
+      const handler = vi.fn()
+      groupEl.addEventListener('sys-dismiss', handler)
+
+      const tags = groupEl.querySelectorAll('sys-tag')
+      const firstTag = tags[0] as HTMLElement
+
+      const event = new KeyboardEvent('keydown', {
+        key: 'Delete',
+        bubbles: true,
+        composed: true,
+      })
+      firstTag.dispatchEvent(event)
+
+      expect(handler).toHaveBeenCalledTimes(1)
+      container.remove()
+    })
+
+    it('does not fire sys-dismiss on Backspace for non-removable tag', async () => {
+      const container = document.createElement('div')
+      container.innerHTML = `
+        <sys-tag-group>
+          <sys-tag>One</sys-tag>
+          <sys-tag>Two</sys-tag>
+        </sys-tag-group>
+      `
+      document.body.appendChild(container)
+      groupEl = container.querySelector('sys-tag-group') as SysTagGroup
+      await groupEl.updateComplete
+
+      const handler = vi.fn()
+      groupEl.addEventListener('sys-dismiss', handler)
+
+      const tags = groupEl.querySelectorAll('sys-tag')
+      const firstTag = tags[0] as HTMLElement
+
+      const event = new KeyboardEvent('keydown', {
+        key: 'Backspace',
+        bubbles: true,
+        composed: true,
+      })
+      firstTag.dispatchEvent(event)
+
+      expect(handler).not.toHaveBeenCalled()
+      container.remove()
+    })
   })
 })

@@ -3,6 +3,8 @@ import { css } from 'lit'
 export const toggleItemStyles = css`
   :host {
     display: inline-flex;
+    position: relative;
+    z-index: 1;
   }
 
   :host([disabled]) {
@@ -30,14 +32,15 @@ export const toggleItemStyles = css`
       background-color var(--sys-duration-fast, 100ms)
         var(--sys-ease-default, ease),
       border-color var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease),
-      color var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
+      color var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease),
+      transform var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
   }
 
   [part='base']:focus-visible {
     outline: var(--sys-focus-ring-width, 2px) solid
       var(--sys-focus-ring-color, var(--sys-color-outline-default));
     outline-offset: var(--sys-focus-ring-offset, 2px);
-    z-index: 1;
+    z-index: 2;
   }
 
   :host([selected]) [part='base'] {
@@ -52,6 +55,11 @@ export const toggleItemStyles = css`
 
   :host([selected]) [part='base']:hover:not(:disabled) {
     background: var(--sys-color-primary-hover);
+  }
+
+  /* Pressed scale feedback */
+  [part='base']:active:not(:disabled) {
+    transform: scale(0.97);
   }
 
   [part='base']:disabled {
@@ -77,6 +85,10 @@ export const toggleItemStyles = css`
   @media (prefers-reduced-motion: reduce) {
     [part='base'] {
       transition: none;
+    }
+
+    [part='base']:active:not(:disabled) {
+      transform: none;
     }
   }
 
