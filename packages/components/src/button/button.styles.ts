@@ -9,6 +9,9 @@ export const styles = css`
     --sys-button-radius: var(--sys-radius-default, 0.5rem);
     --sys-button-font-size: var(--prim-font-size-md, 1rem);
     --sys-button-font-weight: var(--prim-font-weight-medium, 500);
+    --sys-button-press-scale: 0.97;
+    --sys-button-transition-duration: 100ms;
+    --sys-pending-delay: 1000ms;
   }
 
   /* ── Size presets ─────────────────────────────────── */
@@ -39,8 +42,8 @@ export const styles = css`
     pointer-events: none;
   }
 
-  /* ── Loading state ───────────────────────────────── */
-  :host([loading]) {
+  /* ── Pending state ─────────────────────────────────── */
+  :host([pending]) {
     pointer-events: none;
   }
 
@@ -65,10 +68,11 @@ export const styles = css`
     box-sizing: border-box;
     inline-size: 100%;
     transition:
-      background-color var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease),
-      color var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease),
-      border-color var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease),
-      box-shadow var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
+      background-color var(--sys-button-transition-duration) var(--sys-ease-default, ease),
+      color var(--sys-button-transition-duration) var(--sys-ease-default, ease),
+      border-color var(--sys-button-transition-duration) var(--sys-ease-default, ease),
+      box-shadow var(--sys-button-transition-duration) var(--sys-ease-default, ease),
+      transform var(--sys-button-transition-duration) var(--sys-ease-default, ease);
   }
 
   [part='base']:focus-visible {
@@ -76,11 +80,18 @@ export const styles = css`
     outline-offset: var(--sys-focus-ring-offset, 2px);
   }
 
+  /* ── Press feedback ────────────────────────────────── */
+  [part='base']:active:not(:disabled) {
+    transform: scale(var(--sys-button-press-scale));
+    box-shadow: none;
+  }
+
   /* ── Variant: primary ────────────────────────────── */
   :host([variant='primary']) [part='base'] {
     background-color: var(--sys-button-primary-bg, var(--sys-color-primary-default));
     color: var(--sys-button-primary-text, var(--sys-color-on-primary-default));
     border-color: var(--sys-button-primary-border, transparent);
+    box-shadow: 0 1px 2px oklch(0 0 0 / 0.1);
   }
 
   :host([variant='primary']) [part='base']:hover {
@@ -96,6 +107,7 @@ export const styles = css`
     background-color: var(--sys-button-secondary-bg, var(--sys-color-secondary-default));
     color: var(--sys-button-secondary-text, var(--sys-color-on-secondary-default));
     border-color: var(--sys-button-secondary-border, transparent);
+    box-shadow: 0 1px 2px oklch(0 0 0 / 0.08);
   }
 
   :host([variant='secondary']) [part='base']:hover {
@@ -111,6 +123,7 @@ export const styles = css`
     background-color: var(--sys-button-danger-bg, var(--sys-color-danger-default));
     color: var(--sys-button-danger-text, var(--sys-color-on-danger-default));
     border-color: var(--sys-button-danger-border, transparent);
+    box-shadow: 0 1px 2px oklch(0 0 0 / 0.1);
   }
 
   :host([variant='danger']) [part='base']:hover {
@@ -155,6 +168,9 @@ export const styles = css`
   [part='label'] {
     display: inline-flex;
     align-items: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   /* ── Icon slots ──────────────────────────────────── */
@@ -163,6 +179,15 @@ export const styles = css`
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
+  }
+
+  /* ── Icon-only mode ────────────────────────────────── */
+  .is-icon-only [part='label'] {
+    display: none;
+  }
+
+  :host .is-icon-only {
+    aspect-ratio: 1;
   }
 
   /* ── Spinner ─────────────────────────────────────── */
@@ -208,6 +233,10 @@ export const styles = css`
   @media (prefers-reduced-motion: reduce) {
     [part='base'] {
       transition: none;
+    }
+
+    [part='base']:active:not(:disabled) {
+      transform: none;
     }
 
     [part='spinner']::after {

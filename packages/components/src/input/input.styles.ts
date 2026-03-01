@@ -10,6 +10,8 @@ export const styles = css`
     --sys-input-border-color: var(--sys-color-border-default);
     --sys-input-bg: var(--sys-color-surface-raised, #fff);
     --sys-input-text: var(--sys-color-on-surface-default);
+    --sys-input-focus-transition: 150ms;
+    --sys-input-error-shake-duration: 300ms;
   }
 
   /* -- Size presets ---------------------------------------- */
@@ -62,8 +64,9 @@ export const styles = css`
     font-family: inherit;
     line-height: var(--prim-font-line-height-normal, 1.5);
     transition:
-      border-color var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease),
-      box-shadow var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
+      border-color 200ms var(--sys-ease-default, ease),
+      box-shadow var(--sys-input-focus-transition) var(--sys-ease-default, ease),
+      outline-color var(--sys-input-focus-transition) cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   /* -- Focus -------------------------------------------- */
@@ -71,6 +74,10 @@ export const styles = css`
     outline: var(--sys-focus-ring-width, 2px) solid
       var(--sys-focus-ring-color, var(--sys-color-outline-default));
     outline-offset: var(--sys-focus-ring-offset, 2px);
+    transition:
+      border-color 200ms var(--sys-ease-default, ease),
+      box-shadow var(--sys-input-focus-transition) cubic-bezier(0.16, 1, 0.3, 1),
+      outline-color var(--sys-input-focus-transition) cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   /* -- Native input --------------------------------------- */
@@ -92,12 +99,29 @@ export const styles = css`
     opacity: var(--sys-opacity-placeholder, 0.5);
   }
 
+  /* Hide native number input spinner */
+  [part='input']::-webkit-inner-spin-button,
+  [part='input']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  [part='input'][type='number'] {
+    -moz-appearance: textfield;
+  }
+
   /* -- Prefix / Suffix slots ------------------------------ */
   [part='prefix'],
   [part='suffix'] {
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
+  }
+
+  /* -- Search icon ---------------------------------------- */
+  .search-icon {
+    font-size: 0.85em;
+    line-height: 1;
   }
 
   /* -- Clear & password toggle buttons -------------------- */
@@ -115,6 +139,18 @@ export const styles = css`
     font-size: inherit;
     line-height: 1;
     flex-shrink: 0;
+    animation: sys-input-fade-scale-in 150ms ease-out both;
+  }
+
+  @keyframes sys-input-fade-scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
   }
 
   [part='clear-button']:hover,
@@ -130,10 +166,60 @@ export const styles = css`
     outline-offset: var(--sys-focus-ring-offset, 2px);
   }
 
+  /* -- Character count ------------------------------------ */
+  [part='character-count'] {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    font-size: 0.8em;
+    color: var(--sys-color-on-surface-muted);
+    padding-inline-start: var(--sys-spacing-inline-xs, 0.125rem);
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  /* -- Number buttons ------------------------------------- */
+  .number-buttons {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: 1px;
+  }
+
+  .number-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: var(--sys-color-on-surface-muted);
+    cursor: pointer;
+    padding: 0 var(--sys-spacing-inline-xs, 0.125rem);
+    font-size: 0.5em;
+    line-height: 1;
+    border-radius: var(--sys-radius-sm, 0.25rem);
+  }
+
+  .number-btn:hover {
+    color: var(--sys-color-on-surface-default);
+    background-color: var(--sys-color-surface-overlay);
+  }
+
+  .number-btn:focus-visible {
+    outline: var(--sys-focus-ring-width, 2px) solid
+      var(--sys-focus-ring-color, var(--sys-color-outline-default));
+    outline-offset: var(--sys-focus-ring-offset, 2px);
+  }
+
   /* -- Reduced motion ------------------------------------- */
   @media (prefers-reduced-motion: reduce) {
     [part='base'] {
       transition: none;
+    }
+
+    [part='clear-button'],
+    [part='password-toggle'] {
+      animation: none;
     }
   }
 
@@ -156,6 +242,10 @@ export const styles = css`
 
     [part='clear-button'],
     [part='password-toggle'] {
+      color: ButtonText;
+    }
+
+    .number-btn {
       color: ButtonText;
     }
   }

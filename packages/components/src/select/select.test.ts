@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { SysSelect } from './select.js'
 import { SysOption } from './option.js'
+import './option-group.js'
 
 function createSelect(
   attrs: Record<string, string | boolean> = {},
@@ -57,14 +58,14 @@ describe('sys-select', () => {
     if (el) cleanup(el)
   })
 
-  // ── Rendering ─────────────────────────────────────
+  // -- Rendering ------------------------------------------
   describe('rendering', () => {
-    it('renders the trigger with combobox role', async () => {
+    it('renders the combobox with combobox role', async () => {
       el = createSelect({}, defaultOptions)
       await el.updateComplete
-      const trigger = el.shadowRoot!.querySelector('[part="trigger"]')
-      expect(trigger).toBeTruthy()
-      expect(trigger!.getAttribute('role')).toBe('combobox')
+      const combobox = el.shadowRoot!.querySelector('[part="combobox"]')
+      expect(combobox).toBeTruthy()
+      expect(combobox!.getAttribute('role')).toBe('combobox')
     })
 
     it('renders the listbox with listbox role', async () => {
@@ -78,7 +79,7 @@ describe('sys-select', () => {
     it('displays placeholder when no value is selected', async () => {
       el = createSelect({ placeholder: 'Choose a fruit' }, defaultOptions)
       await el.updateComplete
-      const display = el.shadowRoot!.querySelector('[part="display-value"]')
+      const display = el.shadowRoot!.querySelector('[part="display"]')
       expect(display!.textContent).toContain('Choose a fruit')
     })
 
@@ -87,15 +88,15 @@ describe('sys-select', () => {
       await el.updateComplete
       el.value = 'apple'
       await el.updateComplete
-      const display = el.shadowRoot!.querySelector('[part="display-value"]')
+      const display = el.shadowRoot!.querySelector('[part="display"]')
       expect(display!.textContent).toContain('Apple')
     })
 
-    it('renders chevron icon', async () => {
+    it('renders expand-icon', async () => {
       el = createSelect({}, defaultOptions)
       await el.updateComplete
-      const chevron = el.shadowRoot!.querySelector('.chevron')
-      expect(chevron).toBeTruthy()
+      const icon = el.shadowRoot!.querySelector('[part="expand-icon"]')
+      expect(icon).toBeTruthy()
     })
 
     it('renders with size=md by default', async () => {
@@ -103,9 +104,16 @@ describe('sys-select', () => {
       await el.updateComplete
       expect(el.size).toBe('md')
     })
+
+    it('renders base part wrapper', async () => {
+      el = createSelect({}, defaultOptions)
+      await el.updateComplete
+      const base = el.shadowRoot!.querySelector('[part="base"]')
+      expect(base).toBeTruthy()
+    })
   })
 
-  // ── Open / Close ──────────────────────────────────
+  // -- Open / Close ----------------------------------------
   describe('open/close', () => {
     it('listbox is hidden when closed', async () => {
       el = createSelect({}, defaultOptions)
@@ -114,25 +122,25 @@ describe('sys-select', () => {
       expect(listbox!.classList.contains('open')).toBe(false)
     })
 
-    it('click on trigger opens the listbox', async () => {
+    it('click on combobox opens the listbox', async () => {
       el = createSelect({}, defaultOptions)
       await el.updateComplete
-      const trigger = el.shadowRoot!.querySelector('[part="trigger"]') as HTMLElement
-      trigger.click()
+      const combobox = el.shadowRoot!.querySelector('[part="combobox"]') as HTMLElement
+      combobox.click()
       await el.updateComplete
       expect(el.open).toBe(true)
       const listbox = el.shadowRoot!.querySelector('[part="listbox"]')
       expect(listbox!.classList.contains('open')).toBe(true)
     })
 
-    it('click on trigger again closes the listbox', async () => {
+    it('click on combobox again closes the listbox', async () => {
       el = createSelect({}, defaultOptions)
       await el.updateComplete
-      const trigger = el.shadowRoot!.querySelector('[part="trigger"]') as HTMLElement
-      trigger.click()
+      const combobox = el.shadowRoot!.querySelector('[part="combobox"]') as HTMLElement
+      combobox.click()
       await el.updateComplete
       expect(el.open).toBe(true)
-      trigger.click()
+      combobox.click()
       await el.updateComplete
       expect(el.open).toBe(false)
     })
@@ -152,8 +160,8 @@ describe('sys-select', () => {
       await el.updateComplete
       const handler = vi.fn()
       el.addEventListener('sys-open', handler)
-      const trigger = el.shadowRoot!.querySelector('[part="trigger"]') as HTMLElement
-      trigger.click()
+      const combobox = el.shadowRoot!.querySelector('[part="combobox"]') as HTMLElement
+      combobox.click()
       expect(handler).toHaveBeenCalledTimes(1)
     })
 
@@ -162,10 +170,12 @@ describe('sys-select', () => {
       await el.updateComplete
       el.open = true
       await el.updateComplete
-      const handler = vi.fn()
-      el.addEventListener('sys-close', handler)
+      const closePromise = new Promise<void>(resolve => {
+        el.addEventListener('sys-close', () => resolve(), { once: true })
+      })
       triggerKeydown(el, 'Escape')
-      expect(handler).toHaveBeenCalledTimes(1)
+      await closePromise
+      expect(el.open).toBe(false)
     })
 
     it('click outside closes the listbox', async () => {
@@ -190,7 +200,7 @@ describe('sys-select', () => {
     })
   })
 
-  // ── Selection ─────────────────────────────────────
+  // -- Selection -------------------------------------------
   describe('selection', () => {
     it('clicking an option selects it and updates value', async () => {
       el = createSelect({}, defaultOptions)
@@ -211,7 +221,7 @@ describe('sys-select', () => {
       const options = el.querySelectorAll('sys-option')
       options[0].click()
       await el.updateComplete
-      const display = el.shadowRoot!.querySelector('[part="display-value"]')
+      const display = el.shadowRoot!.querySelector('[part="display"]')
       expect(display!.textContent).toContain('Apple')
     })
 
@@ -266,7 +276,7 @@ describe('sys-select', () => {
     })
   })
 
-  // ── Multiple selection ────────────────────────────
+  // -- Multiple selection ----------------------------------
   describe('multiple', () => {
     it('allows toggling multiple options', async () => {
       el = createSelect({ multiple: true }, defaultOptions)
@@ -304,13 +314,12 @@ describe('sys-select', () => {
       expect(el.open).toBe(true)
     })
 
-    it('display value shows comma-separated labels', async () => {
+    it('renders tags for selected values in multiple mode', async () => {
       el = createSelect({ multiple: true }, defaultOptions)
       el.value = ['apple', 'cherry']
       await el.updateComplete
-      const display = el.shadowRoot!.querySelector('[part="display-value"]')
-      expect(display!.textContent).toContain('Apple')
-      expect(display!.textContent).toContain('Cherry')
+      const tags = el.shadowRoot!.querySelectorAll('[part="tag"]')
+      expect(tags.length).toBe(2)
     })
 
     it('sets aria-multiselectable on listbox', async () => {
@@ -321,7 +330,80 @@ describe('sys-select', () => {
     })
   })
 
-  // ── Searchable ────────────────────────────────────
+  // -- Clear-all button ------------------------------------
+  describe('clear-all', () => {
+    it('renders clear button when multiple values are selected', async () => {
+      el = createSelect({ multiple: true }, defaultOptions)
+      el.value = ['apple', 'banana']
+      await el.updateComplete
+      const clearBtn = el.shadowRoot!.querySelector('[part="clear-button"]')
+      expect(clearBtn).toBeTruthy()
+    })
+
+    it('does not render clear button when no values selected', async () => {
+      el = createSelect({ multiple: true }, defaultOptions)
+      el.value = []
+      await el.updateComplete
+      const clearBtn = el.shadowRoot!.querySelector('[part="clear-button"]')
+      expect(clearBtn).toBeNull()
+    })
+
+    it('clearAll() clears all selected values', async () => {
+      el = createSelect({ multiple: true }, defaultOptions)
+      el.value = ['apple', 'banana', 'cherry']
+      await el.updateComplete
+      el.clearAll()
+      await el.updateComplete
+      expect(el.value).toEqual([])
+    })
+
+    it('clearAll() fires sys-change', async () => {
+      el = createSelect({ multiple: true }, defaultOptions)
+      el.value = ['apple', 'banana']
+      await el.updateComplete
+      const handler = vi.fn()
+      el.addEventListener('sys-change', handler)
+      el.clearAll()
+      expect(handler).toHaveBeenCalledTimes(1)
+    })
+
+    it('clicking clear button clears all values', async () => {
+      el = createSelect({ multiple: true }, defaultOptions)
+      el.value = ['apple', 'banana']
+      await el.updateComplete
+      const clearBtn = el.shadowRoot!.querySelector('[part="clear-button"]') as HTMLElement
+      clearBtn.click()
+      await el.updateComplete
+      expect(el.value).toEqual([])
+    })
+  })
+
+  // -- Tag removal -----------------------------------------
+  describe('tag removal', () => {
+    it('clicking tag remove button deselects that value', async () => {
+      el = createSelect({ multiple: true }, defaultOptions)
+      el.value = ['apple', 'banana']
+      await el.updateComplete
+      const removeButtons = el.shadowRoot!.querySelectorAll('[part="tag__remove"]') as NodeListOf<HTMLElement>
+      expect(removeButtons.length).toBe(2)
+      removeButtons[0].click()
+      await el.updateComplete
+      expect(el.value).toEqual(['banana'])
+    })
+
+    it('tag remove fires sys-change', async () => {
+      el = createSelect({ multiple: true }, defaultOptions)
+      el.value = ['apple', 'banana']
+      await el.updateComplete
+      const handler = vi.fn()
+      el.addEventListener('sys-change', handler)
+      const removeButtons = el.shadowRoot!.querySelectorAll('[part="tag__remove"]') as NodeListOf<HTMLElement>
+      removeButtons[0].click()
+      expect(handler).toHaveBeenCalledTimes(1)
+    })
+  })
+
+  // -- Searchable ------------------------------------------
   describe('searchable', () => {
     it('renders search input when searchable', async () => {
       el = createSelect({ searchable: true }, defaultOptions)
@@ -372,9 +454,19 @@ describe('sys-select', () => {
       expect(options[1].hasAttribute('hidden')).toBe(false)
       expect(options[2].hasAttribute('hidden')).toBe(false)
     })
+
+    it('shows search icon in expand-icon when searchable and closed', async () => {
+      el = createSelect({ searchable: true }, defaultOptions)
+      await el.updateComplete
+      const icon = el.shadowRoot!.querySelector('[part="expand-icon"]')
+      expect(icon).toBeTruthy()
+      // The icon should contain a circle (magnifying glass)
+      const circle = icon!.querySelector('circle')
+      expect(circle).toBeTruthy()
+    })
   })
 
-  // ── Keyboard ──────────────────────────────────────
+  // -- Keyboard --------------------------------------------
   describe('keyboard', () => {
     it('ArrowDown opens the listbox when closed', async () => {
       el = createSelect({}, defaultOptions)
@@ -393,9 +485,6 @@ describe('sys-select', () => {
       triggerKeydown(el, 'ArrowDown')
       await el.updateComplete
       const options = el.querySelectorAll('sys-option')
-      // ArrowDown from first -> moves to second (since #activateFirst already set first, and then #activateNext wraps)
-      // Actually: open=true already, so ArrowDown calls #activateNext
-      // _activeDescendant is '', so findIndex returns -1, next = 0 => activates first
       expect(el._activeDescendant).toBe(options[0].id)
       triggerKeydown(el, 'ArrowDown')
       await el.updateComplete
@@ -527,13 +616,124 @@ describe('sys-select', () => {
     })
   })
 
-  // ── Disabled ──────────────────────────────────────
+  // -- Page Up / Page Down ---------------------------------
+  describe('page navigation', () => {
+    it('PageDown moves forward by 10 items', async () => {
+      const manyOptions = Array.from({ length: 20 }, (_, i) => ({
+        value: `opt-${i}`,
+        label: `Option ${i}`,
+      }))
+      el = createSelect({}, manyOptions)
+      await el.updateComplete
+      el.open = true
+      await el.updateComplete
+      // Activate the first option
+      triggerKeydown(el, 'Home')
+      await el.updateComplete
+      const options = el.querySelectorAll('sys-option')
+      expect(el._activeDescendant).toBe(options[0].id)
+      // PageDown should jump forward by 10
+      triggerKeydown(el, 'PageDown')
+      await el.updateComplete
+      expect(el._activeDescendant).toBe(options[10].id)
+    })
+
+    it('PageUp moves backward by 10 items', async () => {
+      const manyOptions = Array.from({ length: 20 }, (_, i) => ({
+        value: `opt-${i}`,
+        label: `Option ${i}`,
+      }))
+      el = createSelect({}, manyOptions)
+      await el.updateComplete
+      el.open = true
+      await el.updateComplete
+      // Go to end
+      triggerKeydown(el, 'End')
+      await el.updateComplete
+      const options = el.querySelectorAll('sys-option')
+      expect(el._activeDescendant).toBe(options[19].id)
+      // PageUp should go back 10
+      triggerKeydown(el, 'PageUp')
+      await el.updateComplete
+      expect(el._activeDescendant).toBe(options[9].id)
+    })
+
+    it('PageDown clamps to last item', async () => {
+      el = createSelect({}, defaultOptions) // only 3 options
+      await el.updateComplete
+      el.open = true
+      await el.updateComplete
+      triggerKeydown(el, 'Home')
+      await el.updateComplete
+      triggerKeydown(el, 'PageDown')
+      await el.updateComplete
+      const options = el.querySelectorAll('sys-option')
+      expect(el._activeDescendant).toBe(options[2].id)
+    })
+
+    it('PageUp clamps to first item', async () => {
+      el = createSelect({}, defaultOptions)
+      await el.updateComplete
+      el.open = true
+      await el.updateComplete
+      triggerKeydown(el, 'End')
+      await el.updateComplete
+      triggerKeydown(el, 'PageUp')
+      await el.updateComplete
+      const options = el.querySelectorAll('sys-option')
+      expect(el._activeDescendant).toBe(options[0].id)
+    })
+  })
+
+  // -- Type-ahead display ----------------------------------
+  describe('type-ahead display', () => {
+    it('shows type-ahead characters when typing', async () => {
+      el = createSelect({}, defaultOptions)
+      await el.updateComplete
+      el.open = true
+      await el.updateComplete
+      triggerKeydown(el, 'b')
+      await el.updateComplete
+      expect(el._typeAheadDisplay).toBe('b')
+      const typeAhead = el.shadowRoot!.querySelector('[part="type-ahead"]')
+      expect(typeAhead).toBeTruthy()
+      expect(typeAhead!.textContent).toBe('b')
+    })
+
+    it('accumulates type-ahead characters', async () => {
+      el = createSelect({}, defaultOptions)
+      await el.updateComplete
+      el.open = true
+      await el.updateComplete
+      triggerKeydown(el, 'b')
+      triggerKeydown(el, 'a')
+      await el.updateComplete
+      expect(el._typeAheadDisplay).toBe('ba')
+    })
+
+    it('clears type-ahead display after timeout', async () => {
+      vi.useFakeTimers()
+      el = createSelect({}, defaultOptions)
+      await el.updateComplete
+      el.open = true
+      await el.updateComplete
+      triggerKeydown(el, 'b')
+      await el.updateComplete
+      expect(el._typeAheadDisplay).toBe('b')
+      vi.advanceTimersByTime(900)
+      await el.updateComplete
+      expect(el._typeAheadDisplay).toBe('')
+      vi.useRealTimers()
+    })
+  })
+
+  // -- Disabled --------------------------------------------
   describe('disabled', () => {
-    it('trigger ignores clicks when disabled', async () => {
+    it('combobox ignores clicks when disabled', async () => {
       el = createSelect({ disabled: true }, defaultOptions)
       await el.updateComplete
-      const trigger = el.shadowRoot!.querySelector('[part="trigger"]') as HTMLElement
-      trigger.click()
+      const combobox = el.shadowRoot!.querySelector('[part="combobox"]') as HTMLElement
+      combobox.click()
       await el.updateComplete
       expect(el.open).toBe(false)
     })
@@ -552,11 +752,11 @@ describe('sys-select', () => {
       expect(el.getAttribute('aria-disabled')).toBe('true')
     })
 
-    it('trigger has tabindex=-1 when disabled', async () => {
+    it('combobox has tabindex=-1 when disabled', async () => {
       el = createSelect({ disabled: true }, defaultOptions)
       await el.updateComplete
-      const trigger = el.shadowRoot!.querySelector('[part="trigger"]')
-      expect(trigger!.getAttribute('tabindex')).toBe('-1')
+      const combobox = el.shadowRoot!.querySelector('[part="combobox"]')
+      expect(combobox!.getAttribute('tabindex')).toBe('-1')
     })
 
     it('disabled options are skipped during keyboard navigation', async () => {
@@ -591,9 +791,18 @@ describe('sys-select', () => {
       await el.updateComplete
       expect(el.value).not.toBe('b')
     })
+
+    it('clearAll does nothing when disabled', async () => {
+      el = createSelect({ multiple: true, disabled: true }, defaultOptions)
+      el.value = ['apple', 'banana']
+      await el.updateComplete
+      el.clearAll()
+      await el.updateComplete
+      expect(el.value).toEqual(['apple', 'banana'])
+    })
   })
 
-  // ── Form participation ────────────────────────────
+  // -- Form participation ----------------------------------
   describe('form participation', () => {
     let form: HTMLFormElement
 
@@ -656,36 +865,36 @@ describe('sys-select', () => {
     })
   })
 
-  // ── ARIA ──────────────────────────────────────────
+  // -- ARIA ------------------------------------------------
   describe('ARIA', () => {
-    it('trigger has role=combobox', async () => {
+    it('combobox has role=combobox', async () => {
       el = createSelect({}, defaultOptions)
       await el.updateComplete
-      const trigger = el.shadowRoot!.querySelector('[part="trigger"]')
-      expect(trigger!.getAttribute('role')).toBe('combobox')
+      const combobox = el.shadowRoot!.querySelector('[part="combobox"]')
+      expect(combobox!.getAttribute('role')).toBe('combobox')
     })
 
-    it('trigger has aria-expanded=false when closed', async () => {
+    it('combobox has aria-expanded=false when closed', async () => {
       el = createSelect({}, defaultOptions)
       await el.updateComplete
-      const trigger = el.shadowRoot!.querySelector('[part="trigger"]')
-      expect(trigger!.getAttribute('aria-expanded')).toBe('false')
+      const combobox = el.shadowRoot!.querySelector('[part="combobox"]')
+      expect(combobox!.getAttribute('aria-expanded')).toBe('false')
     })
 
-    it('trigger has aria-expanded=true when open', async () => {
+    it('combobox has aria-expanded=true when open', async () => {
       el = createSelect({}, defaultOptions)
       await el.updateComplete
       el.open = true
       await el.updateComplete
-      const trigger = el.shadowRoot!.querySelector('[part="trigger"]')
-      expect(trigger!.getAttribute('aria-expanded')).toBe('true')
+      const combobox = el.shadowRoot!.querySelector('[part="combobox"]')
+      expect(combobox!.getAttribute('aria-expanded')).toBe('true')
     })
 
-    it('trigger has aria-haspopup=listbox', async () => {
+    it('combobox has aria-haspopup=listbox', async () => {
       el = createSelect({}, defaultOptions)
       await el.updateComplete
-      const trigger = el.shadowRoot!.querySelector('[part="trigger"]')
-      expect(trigger!.getAttribute('aria-haspopup')).toBe('listbox')
+      const combobox = el.shadowRoot!.querySelector('[part="combobox"]')
+      expect(combobox!.getAttribute('aria-haspopup')).toBe('listbox')
     })
 
     it('listbox has role=listbox', async () => {
@@ -711,9 +920,9 @@ describe('sys-select', () => {
       await el.updateComplete
       triggerKeydown(el, 'ArrowDown')
       await el.updateComplete
-      const trigger = el.shadowRoot!.querySelector('[part="trigger"]')
+      const combobox = el.shadowRoot!.querySelector('[part="combobox"]')
       const options = el.querySelectorAll('sys-option')
-      expect(trigger!.getAttribute('aria-activedescendant')).toBe(options[0].id)
+      expect(combobox!.getAttribute('aria-activedescendant')).toBe(options[0].id)
     })
 
     it('selected option has aria-selected=true', async () => {
@@ -736,15 +945,15 @@ describe('sys-select', () => {
       expect(options[1].getAttribute('aria-disabled')).toBe('true')
     })
 
-    it('trigger has tabindex=0 when enabled', async () => {
+    it('combobox has tabindex=0 when enabled', async () => {
       el = createSelect({}, defaultOptions)
       await el.updateComplete
-      const trigger = el.shadowRoot!.querySelector('[part="trigger"]')
-      expect(trigger!.getAttribute('tabindex')).toBe('0')
+      const combobox = el.shadowRoot!.querySelector('[part="combobox"]')
+      expect(combobox!.getAttribute('tabindex')).toBe('0')
     })
   })
 
-  // ── Sizes ─────────────────────────────────────────
+  // -- Sizes -----------------------------------------------
   describe('sizes', () => {
     it('reflects size=sm', async () => {
       el = createSelect({ size: 'sm' }, defaultOptions)
@@ -767,7 +976,7 @@ describe('sys-select', () => {
     })
   })
 
-  // ── SysOption ─────────────────────────────────────
+  // -- SysOption -------------------------------------------
   describe('sys-option', () => {
     it('renders with role=option', async () => {
       el = createSelect({}, defaultOptions)
@@ -783,7 +992,7 @@ describe('sys-select', () => {
       expect(option.value).toBe('apple')
     })
 
-    it('renders part=option', async () => {
+    it('renders part=base', async () => {
       el = createSelect({}, defaultOptions)
       await el.updateComplete
       const option = el.querySelector('sys-option')!
@@ -810,7 +1019,29 @@ describe('sys-select', () => {
     })
   })
 
-  // ── CSS custom properties ─────────────────────────
+  // -- Option group ----------------------------------------
+  describe('sys-option-group', () => {
+    it('renders option groups with label', async () => {
+      el = document.createElement('sys-select') as SysSelect
+      const group = document.createElement('sys-option-group')
+      group.setAttribute('label', 'Fruits')
+      const opt1 = document.createElement('sys-option') as SysOption
+      opt1.value = 'apple'
+      opt1.textContent = 'Apple'
+      group.appendChild(opt1)
+      el.appendChild(group)
+      document.body.appendChild(el)
+      await el.updateComplete
+      await group.updateComplete
+      expect(group.getAttribute('role')).toBe('group')
+      expect(group.getAttribute('aria-label')).toBe('Fruits')
+      const labelEl = group.shadowRoot!.querySelector('[part="label"]')
+      expect(labelEl).toBeTruthy()
+      expect(labelEl!.textContent).toBe('Fruits')
+    })
+  })
+
+  // -- CSS custom properties --------------------------------
   describe('styles', () => {
     it('styles include display: inline-flex on :host', () => {
       const sheet = SysSelect.styles
@@ -818,6 +1049,22 @@ describe('sys-select', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('display: inline-flex')
+    })
+
+    it('styles include --sys-select-dropdown-duration', () => {
+      const sheet = SysSelect.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-select-dropdown-duration')
+    })
+
+    it('styles include --sys-select-max-visible-items', () => {
+      const sheet = SysSelect.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-select-max-visible-items')
     })
 
     it('option styles include display: block on :host', () => {
@@ -829,7 +1076,44 @@ describe('sys-select', () => {
     })
   })
 
-  // ── Edge cases ────────────────────────────────────
+  // -- Dropdown animation registration ---------------------
+  describe('dropdown animation', () => {
+    it('has select.show animation registered', async () => {
+      const { getAnimation } = await import('@systema/core')
+      el = createSelect({}, defaultOptions)
+      await el.updateComplete
+      const config = getAnimation(el, 'select.show')
+      expect(config).toBeTruthy()
+      expect(config!.keyframes.length).toBeGreaterThan(0)
+    })
+
+    it('has select.hide animation registered', async () => {
+      const { getAnimation } = await import('@systema/core')
+      el = createSelect({}, defaultOptions)
+      await el.updateComplete
+      const config = getAnimation(el, 'select.hide')
+      expect(config).toBeTruthy()
+      expect(config!.keyframes.length).toBeGreaterThan(0)
+    })
+
+    it('has select.tag-in animation registered', async () => {
+      const { getAnimation } = await import('@systema/core')
+      el = createSelect({}, defaultOptions)
+      await el.updateComplete
+      const config = getAnimation(el, 'select.tag-in')
+      expect(config).toBeTruthy()
+    })
+
+    it('has select.tag-out animation registered', async () => {
+      const { getAnimation } = await import('@systema/core')
+      el = createSelect({}, defaultOptions)
+      await el.updateComplete
+      const config = getAnimation(el, 'select.tag-out')
+      expect(config).toBeTruthy()
+    })
+  })
+
+  // -- Edge cases ------------------------------------------
   describe('edge cases', () => {
     it('setting value programmatically syncs selected options', async () => {
       el = createSelect({}, defaultOptions)
@@ -872,6 +1156,8 @@ describe('sys-select', () => {
       triggerKeydown(el, 'ArrowUp')
       triggerKeydown(el, 'Home')
       triggerKeydown(el, 'End')
+      triggerKeydown(el, 'PageDown')
+      triggerKeydown(el, 'PageUp')
       await el.updateComplete
       expect(el._activeDescendant).toBe('')
     })

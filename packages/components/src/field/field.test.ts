@@ -465,6 +465,65 @@ describe('sys-field', () => {
     })
   })
 
+  // ── Error animations ─────────────────────────────
+  describe('error animations', () => {
+    it('error element has slide-in animation in styles', () => {
+      const sheet = SysField.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('error-slide-in')
+    })
+
+    it('label transitions color on error state via CSS', () => {
+      const sheet = SysField.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain(':host([error])')
+    })
+
+    it('required indicator has pulse animation on error', () => {
+      const sheet = SysField.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('required-pulse')
+    })
+
+    it('error attribute is reflected to host', async () => {
+      el = createElement({ error: 'Required' })
+      await el.updateComplete
+      expect(el.hasAttribute('error')).toBe(true)
+    })
+
+    it('error attribute is removed when error is cleared', async () => {
+      el = createElement({ error: 'Required' })
+      await el.updateComplete
+      el.error = undefined
+      await el.updateComplete
+      expect(el.hasAttribute('error')).toBe(false)
+    })
+
+    it('description fades when error is present via CSS', () => {
+      const sheet = SysField.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      // Description should have opacity transition for crossfade
+      expect(cssText).toContain(':host([error])')
+      expect(cssText).toContain('opacity')
+    })
+
+    it('reduced motion disables animations', () => {
+      const sheet = SysField.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('prefers-reduced-motion')
+    })
+  })
+
   // ── Unique IDs ────────────────────────────────────
   describe('unique IDs', () => {
     it('generates unique IDs for label, description, and error', async () => {

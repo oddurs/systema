@@ -1,4 +1,4 @@
-import { html, nothing, type PropertyValues } from 'lit'
+import { html, nothing, type PropertyValues, type TemplateResult } from 'lit'
 import { customElement, property, state } from 'lit/decorators.js'
 import { classMap } from 'lit/directives/class-map.js'
 import {
@@ -511,6 +511,19 @@ export class SysCombobox extends DisabledMixin(SizeMixin(FormMixin(SysBaseElemen
     }
   }
 
+  // -- Highlight matching text ----------------------------
+
+  #highlightMatch(label: string): TemplateResult | string {
+    const query = this._inputValue.toLowerCase()
+    if (!query) return label
+    const idx = label.toLowerCase().indexOf(query)
+    if (idx === -1) return label
+    const before = label.slice(0, idx)
+    const match = label.slice(idx, idx + query.length)
+    const after = label.slice(idx + query.length)
+    return html`${before}<mark>${match}</mark>${after}`
+  }
+
   // -- Render ---------------------------------------------
 
   override render() {
@@ -567,7 +580,7 @@ export class SysCombobox extends DisabledMixin(SizeMixin(FormMixin(SysBaseElemen
       >
         <slot @slotchange=${this.#onSlotChange}></slot>
         ${this.options.length > 0
-          ? visibleOpts.filter(o => o.source === 'prop').map(opt => html`
+          ? visibleOpts.filter(o => o.source === 'prop').map((opt, i) => html`
               <div
                 part="option"
                 id=${opt.id}
@@ -578,8 +591,9 @@ export class SysCombobox extends DisabledMixin(SizeMixin(FormMixin(SysBaseElemen
                   selected: this.#isSelected(opt.value),
                   active: this._activeDescendant === opt.id,
                 })}
+                style="--option-index: ${Math.min(i, 4)}"
                 @click=${() => { if (!opt.disabled) this.#onOptionClick(opt.value) }}
-              >${opt.label}</div>
+              >${this.#highlightMatch(opt.label)}</div>
             `)
           : nothing}
         ${showCreate
@@ -597,7 +611,7 @@ export class SysCombobox extends DisabledMixin(SizeMixin(FormMixin(SysBaseElemen
           ? html`<div part="loading-indicator"><span class="spinner"></span></div>`
           : nothing}
         ${hasNoResults && !this.loading
-          ? html`<div class="no-results">No results found</div>`
+          ? html`<div part="empty-message">No results found</div>`
           : nothing}
       </div>
     `

@@ -39,17 +39,32 @@ export class SysSlider extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
   @property({ type: Boolean, attribute: 'show-value' })
   accessor showValue = false
 
+  @property({ type: Boolean, attribute: 'show-ticks' })
+  accessor showTicks = false
+
+  @property({ type: Number, attribute: 'default-value' })
+  accessor defaultValueAttr: number | undefined
+
+  @property()
+  accessor locale: string | undefined
+
   @property({ attribute: false })
   accessor formatValue: ((value: number) => string) | undefined = undefined
 
+  @property({ attribute: false })
+  accessor numberFormatOptions: Intl.NumberFormatOptions | undefined = undefined
+
   @state()
   private accessor _dragging = false
+
+  @state()
+  private accessor _hovering = false
 
   #defaultValue = 50
 
   override connectedCallback(): void {
     super.connectedCallback()
-    this.#defaultValue = this.value
+    this.#defaultValue = this.defaultValueAttr ?? this.value
   }
 
   override updated(changed: Map<string, unknown>): void {
@@ -81,21 +96,85 @@ export class SysSlider extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
     return ((this.value - this.min) / (this.max - this.min)) * 100
   }
 
+  #formatDisplayValue(val: number): string {
+    if (this.formatValue) return this.formatValue(val)
+    if (this.numberFormatOptions) {
+      return new Intl.NumberFormat(this.locale, this.numberFormatOptions).format(val)
+    }
+    if (this.locale) {
+      return new Intl.NumberFormat(this.locale).format(val)
+    }
+    return String(val)
+  }
+
+  #getTickPositions(): number[] {
+    if (this.max <= this.min || this.step <= 0) return []
+    const ticks: number[] = []
+    for (let v = this.min; v <= this.max; v += this.step) {
+      ticks.push(((v - this.min) / (this.max - this.min)) * 100)
+    }
+    // Ensure max is included
+    const lastPercent = 100
+    if (ticks.length === 0 || Math.abs(ticks[ticks.length - 1] - lastPercent) > 0.001) {
+      ticks.push(lastPercent)
+    }
+    return ticks
+  }
+
   #setValue(newValue: number, fireInput = true): void {
     const clamped = clamp(newValue, this.min, this.max)
     const snapped = snapToStep(clamped, this.min, this.step)
     const final = clamp(snapped, this.min, this.max)
 
     if (final !== this.value) {
+      const oldValue = this.value
       this.value = final
+
+      // Pulse thumb on step snap
+      if (this.step > 1 || this.showTicks) {
+        const oldSnap = snapToStep(oldValue, this.min, this.step)
+        const newSnap = snapToStep(final, this.min, this.step)
+        if (oldSnap !== newSnap) {
+          this.#pulseThumb()
+        }
+      }
+
       if (fireInput) {
         this.emit('sys-input', { value: this.value })
       }
     }
   }
 
+  #pulseThumb(): void {
+    const thumb = this.shadowRoot?.querySelector('[part="thumb"]') as HTMLElement | undefined
+    if (!thumb || typeof thumb.animate !== 'function') return
+
+    thumb.animate(
+      [
+        { transform: 'translate(-50%, -50%) scale(1.3)', offset: 0.5 },
+        { transform: 'translate(-50%, -50%) scale(1)' },
+      ],
+      { duration: 150, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+    )
+  }
+
+  #resetToDefault(): void {
+    const defaultVal = this.defaultValueAttr ?? this.#defaultValue
+    if (this.value !== defaultVal) {
+      this.value = defaultVal
+      this.emit('sys-input', { value: this.value })
+      this.emit('sys-change', { value: this.value })
+    }
+  }
+
   #onKeydown = (e: KeyboardEvent): void => {
     if (this.disabled) return
+
+    if (e.key === 'Escape') {
+      e.preventDefault()
+      this.#resetToDefault()
+      return
+    }
 
     let handled = true
     switch (e.key) {
@@ -127,6 +206,20 @@ export class SysSlider extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
       e.preventDefault()
       this.emit('sys-change', { value: this.value })
     }
+  }
+
+  #onDblClick = (e: MouseEvent): void => {
+    if (this.disabled) return
+    e.preventDefault()
+    this.#resetToDefault()
+  }
+
+  #onPointerEnter = (): void => {
+    this._hovering = true
+  }
+
+  #onPointerLeave = (): void => {
+    this._hovering = false
   }
 
   #onPointerDown = (e: PointerEvent): void => {
@@ -169,7 +262,9 @@ export class SysSlider extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
 
   override render() {
     const percent = this.#getPercent()
-    const valueText = this.formatValue?.(this.value) ?? String(this.value)
+    const valueText = this.#formatDisplayValue(this.value)
+    const showTooltip = this._hovering || this._dragging
+    const ticks = this.showTicks ? this.#getTickPositions() : []
 
     return html`
       <div
@@ -182,14 +277,28 @@ export class SysSlider extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
         aria-valuetext=${valueText}
         aria-disabled=${this.disabled}
         @keydown=${this.#onKeydown}
+        @dblclick=${this.#onDblClick}
         @pointerdown=${this.#onPointerDown}
+        @pointerenter=${this.#onPointerEnter}
+        @pointerleave=${this.#onPointerLeave}
       >
         <div part="track">
           <div part="fill" style="width: ${percent}%"></div>
+          ${ticks.map(
+            (pos) =>
+              html`<span
+                part="tick"
+                style="left: ${pos}%"
+              ></span>`,
+          )}
         </div>
-        <div part="thumb" style="left: ${percent}%"></div>
+        <div part="thumb" style="left: ${percent}%">
+          ${showTooltip
+            ? html`<span part="value-tooltip" class="value-tooltip">${valueText}</span>`
+            : nothing}
+        </div>
       </div>
-      ${this.showValue ? html`<span part="value-display">${this.formatValue?.(this.value) ?? this.value}</span>` : nothing}
+      ${this.showValue ? html`<span part="value-display">${valueText}</span>` : nothing}
     `
   }
 }

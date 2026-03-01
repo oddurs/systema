@@ -64,6 +64,7 @@ export const styles = css`
   [part='control']:focus-visible {
     outline: var(--sys-focus-ring-width, 2px) solid var(--sys-focus-ring-color, var(--sys-color-outline-default));
     outline-offset: var(--sys-focus-ring-offset, 2px);
+    transition: outline-offset 150ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   /* ── Track ────────────────────────────────────────── */
@@ -72,7 +73,7 @@ export const styles = css`
     inset: 0;
     border-radius: var(--sys-radius-full, 9999px);
     background-color: var(--sys-switch-track-bg, var(--sys-color-border-strong, oklch(0.78 0.016 260)));
-    transition: background-color var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
+    transition: background-color 200ms var(--sys-ease-default, ease);
   }
 
   :host([checked]) [part='track'] {
@@ -87,8 +88,22 @@ export const styles = css`
     border-radius: var(--sys-radius-full, 9999px);
     background-color: var(--sys-switch-thumb-bg, var(--sys-color-surface-raised, white));
     inset-inline-start: var(--sys-switch-thumb-offset);
-    transition: transform var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
+    transition: var(--sys-switch-thumb-transition, transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1));
     box-shadow: var(--sys-shadow-sm, 0px 1px 3px 0px oklch(0 0 0 / 0.05));
+  }
+
+  /* ── Pressed squish ────────────────────────────────── */
+  [part='control']:active [part='thumb'] {
+    transform: scaleX(1.1);
+  }
+
+  :host([checked]) [part='control']:active [part='thumb'] {
+    transform: translateX(
+      calc(
+        var(--sys-switch-track-width) - var(--sys-switch-thumb-size) -
+          var(--sys-switch-thumb-offset) * 2
+      )
+    ) scaleX(1.1);
   }
 
   :host([checked]) [part='thumb'] {
@@ -108,6 +123,15 @@ export const styles = css`
           var(--sys-switch-thumb-offset) * 2)
       )
     );
+  }
+
+  :host(:dir(rtl)[checked]) [part='control']:active [part='thumb'] {
+    transform: translateX(
+      calc(
+        -1 * (var(--sys-switch-track-width) - var(--sys-switch-thumb-size) -
+          var(--sys-switch-thumb-offset) * 2)
+      )
+    ) scaleX(1.1);
   }
 
   /* ── Reduced motion ───────────────────────────────── */

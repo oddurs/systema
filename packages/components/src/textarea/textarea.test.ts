@@ -110,19 +110,27 @@ describe('sys-textarea', () => {
 
   // ── Character count ───────────────────────────────
   describe('character count', () => {
-    it('does not show counter by default', async () => {
+    it('does not show counter by default when no maxlength', async () => {
       el = createElement()
       await el.updateComplete
-      const counter = el.shadowRoot!.querySelector('[part="counter"]')
+      const counter = el.shadowRoot!.querySelector('[part="character-count"]')
       expect(counter).toBeNull()
     })
 
     it('shows counter when show-count is set', async () => {
       el = createElement({ 'show-count': true })
       await el.updateComplete
-      const counter = el.shadowRoot!.querySelector('[part="counter"]')
+      const counter = el.shadowRoot!.querySelector('[part="character-count"]')
       expect(counter).toBeTruthy()
       expect(counter!.textContent).toBe('0')
+    })
+
+    it('shows counter automatically when maxlength is set', async () => {
+      el = createElement({ maxlength: '100' })
+      await el.updateComplete
+      const counter = el.shadowRoot!.querySelector('[part="character-count"]')
+      expect(counter).toBeTruthy()
+      expect(counter!.textContent).toBe('0/100')
     })
 
     it('updates counter when value changes', async () => {
@@ -130,7 +138,7 @@ describe('sys-textarea', () => {
       await el.updateComplete
       el.value = 'hello'
       await el.updateComplete
-      const counter = el.shadowRoot!.querySelector('[part="counter"]')
+      const counter = el.shadowRoot!.querySelector('[part="character-count"]')
       expect(counter!.textContent).toBe('5')
     })
 
@@ -139,8 +147,40 @@ describe('sys-textarea', () => {
       await el.updateComplete
       el.value = 'hello'
       await el.updateComplete
-      const counter = el.shadowRoot!.querySelector('[part="counter"]')
+      const counter = el.shadowRoot!.querySelector('[part="character-count"]')
       expect(counter!.textContent).toBe('5/100')
+    })
+
+    it('applies warning class at 90% of maxlength', async () => {
+      el = createElement({ maxlength: '10' })
+      await el.updateComplete
+      el.value = '123456789' // 9/10 = 90%
+      await el.updateComplete
+      const counter = el.shadowRoot!.querySelector('[part="character-count"]')
+      expect(counter).toBeTruthy()
+      expect(counter!.classList.contains('counter-warning')).toBe(true)
+      expect(counter!.classList.contains('counter-error')).toBe(false)
+    })
+
+    it('applies error class at 100% of maxlength', async () => {
+      el = createElement({ maxlength: '10' })
+      await el.updateComplete
+      el.value = '1234567890' // 10/10 = 100%
+      await el.updateComplete
+      const counter = el.shadowRoot!.querySelector('[part="character-count"]')
+      expect(counter).toBeTruthy()
+      expect(counter!.classList.contains('counter-error')).toBe(true)
+    })
+
+    it('does not apply warning or error class below 90%', async () => {
+      el = createElement({ maxlength: '100' })
+      await el.updateComplete
+      el.value = 'hello' // 5/100 = 5%
+      await el.updateComplete
+      const counter = el.shadowRoot!.querySelector('[part="character-count"]')
+      expect(counter).toBeTruthy()
+      expect(counter!.classList.contains('counter-warning')).toBe(false)
+      expect(counter!.classList.contains('counter-error')).toBe(false)
     })
   })
 
@@ -417,10 +457,10 @@ describe('sys-textarea', () => {
       expect(el.shadowRoot!.querySelector('[part="textarea"]')).toBeTruthy()
     })
 
-    it('counter has part="counter" when shown', async () => {
+    it('character-count has part="character-count" when shown', async () => {
       el = createElement({ 'show-count': true })
       await el.updateComplete
-      expect(el.shadowRoot!.querySelector('[part="counter"]')).toBeTruthy()
+      expect(el.shadowRoot!.querySelector('[part="character-count"]')).toBeTruthy()
     })
   })
 
@@ -432,6 +472,31 @@ describe('sys-textarea', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('display: block')
+    })
+
+    it('includes shake animation for error state', () => {
+      const sheet = SysTextarea.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('sys-textarea-shake')
+    })
+
+    it('includes counter warning and error styles', () => {
+      const sheet = SysTextarea.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('counter-warning')
+      expect(cssText).toContain('counter-error')
+    })
+
+    it('includes height transition for auto-resize smoothness', () => {
+      const sheet = SysTextarea.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('height 150ms')
     })
   })
 

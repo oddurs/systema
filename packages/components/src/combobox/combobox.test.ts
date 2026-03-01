@@ -933,7 +933,7 @@ describe('sys-combobox', () => {
       el.open = true
       simulateInput(el, 'xyz')
       await el.updateComplete
-      const noResults = el.shadowRoot!.querySelector('.no-results')
+      const noResults = el.shadowRoot!.querySelector('[part="empty-message"]')
       expect(noResults).toBeTruthy()
       expect(noResults!.textContent).toContain('No results found')
     })
@@ -944,7 +944,7 @@ describe('sys-combobox', () => {
       el.open = true
       simulateInput(el, 'xyz')
       await el.updateComplete
-      const noResults = el.shadowRoot!.querySelector('.no-results')
+      const noResults = el.shadowRoot!.querySelector('[part="empty-message"]')
       expect(noResults).toBeNull()
     })
 
@@ -961,6 +961,148 @@ describe('sys-combobox', () => {
       ;(optionEls[1] as HTMLElement).click()
       await el.updateComplete
       expect(el.value).not.toBe('b')
+    })
+  })
+
+  // -- Dropdown animation ---------------------------------
+  describe('dropdown animation', () => {
+    it('listbox has dropdown animation in styles', () => {
+      const sheet = SysCombobox.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('combobox-dropdown-in')
+    })
+
+    it('option has staggered fade-in animation in styles', () => {
+      const sheet = SysCombobox.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('option-fade-in')
+      expect(cssText).toContain('--option-index')
+    })
+
+    it('tag has scale-in animation in styles', () => {
+      const sheet = SysCombobox.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('tag-scale-in')
+    })
+
+    it('reduced motion disables all animations', () => {
+      const sheet = SysCombobox.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('prefers-reduced-motion')
+    })
+  })
+
+  // -- Highlight matching text ----------------------------
+  describe('highlight matching', () => {
+    it('highlights matching substring in property options', async () => {
+      el = createCombobox()
+      el.options = [
+        { label: 'Apple', value: 'apple' },
+        { label: 'Banana', value: 'banana' },
+      ]
+      await el.updateComplete
+      el.open = true
+      simulateInput(el, 'an')
+      await el.updateComplete
+      const optionEls = el.shadowRoot!.querySelectorAll('[part="option"]')
+      // Banana should have a <mark> element
+      const mark = optionEls[0].querySelector('mark')
+      expect(mark).toBeTruthy()
+      expect(mark!.textContent).toBe('an')
+    })
+
+    it('highlight is case-insensitive', async () => {
+      el = createCombobox()
+      el.options = [
+        { label: 'Apple', value: 'apple' },
+      ]
+      await el.updateComplete
+      el.open = true
+      simulateInput(el, 'APP')
+      await el.updateComplete
+      const optionEls = el.shadowRoot!.querySelectorAll('[part="option"]')
+      const mark = optionEls[0].querySelector('mark')
+      expect(mark).toBeTruthy()
+      expect(mark!.textContent).toBe('App')
+    })
+
+    it('no highlight when input is empty', async () => {
+      el = createCombobox()
+      el.options = [
+        { label: 'Apple', value: 'apple' },
+      ]
+      await el.updateComplete
+      el.open = true
+      await el.updateComplete
+      const optionEls = el.shadowRoot!.querySelectorAll('[part="option"]')
+      const mark = optionEls[0].querySelector('mark')
+      expect(mark).toBeNull()
+    })
+
+    it('options have stagger index style variable', async () => {
+      el = createCombobox()
+      el.options = [
+        { label: 'A', value: 'a' },
+        { label: 'B', value: 'b' },
+        { label: 'C', value: 'c' },
+      ]
+      await el.updateComplete
+      el.open = true
+      await el.updateComplete
+      const optionEls = el.shadowRoot!.querySelectorAll('[part="option"]')
+      expect((optionEls[0] as HTMLElement).style.getPropertyValue('--option-index')).toBeTruthy()
+      expect((optionEls[2] as HTMLElement).style.getPropertyValue('--option-index')).toBeTruthy()
+    })
+  })
+
+  // -- Empty state ----------------------------------------
+  describe('empty state', () => {
+    it('shows empty message with part="empty-message"', async () => {
+      el = createCombobox({}, defaultOptions)
+      await el.updateComplete
+      el.open = true
+      simulateInput(el, 'xyz')
+      await el.updateComplete
+      const emptyMsg = el.shadowRoot!.querySelector('[part="empty-message"]')
+      expect(emptyMsg).toBeTruthy()
+      expect(emptyMsg!.textContent).toContain('No results found')
+    })
+
+    it('does not show empty message when options match', async () => {
+      el = createCombobox({}, defaultOptions)
+      await el.updateComplete
+      el.open = true
+      simulateInput(el, 'app')
+      await el.updateComplete
+      const emptyMsg = el.shadowRoot!.querySelector('[part="empty-message"]')
+      expect(emptyMsg).toBeNull()
+    })
+
+    it('does not show empty message when loading', async () => {
+      el = createCombobox({ loading: true })
+      await el.updateComplete
+      el.open = true
+      simulateInput(el, 'xyz')
+      await el.updateComplete
+      const emptyMsg = el.shadowRoot!.querySelector('[part="empty-message"]')
+      expect(emptyMsg).toBeNull()
+    })
+
+    it('mark element has transparent background in styles', () => {
+      const sheet = SysCombobox.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('mark')
+      expect(cssText).toContain('background: transparent')
     })
   })
 })

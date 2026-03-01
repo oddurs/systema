@@ -8,6 +8,9 @@ export const styles = css`
     --sys-slider-track-height: 4px;
     --sys-slider-thumb-size: 18px;
     --sys-slider-thumb-border: 2px;
+    --sys-slider-thumb-hover-scale: 1.2;
+    --sys-slider-fill-color: var(--sys-color-primary-default);
+    --sys-slider-track-color: var(--sys-color-border-default, var(--prim-color-gray-200));
   }
 
   /* ── Size presets ─────────────────────────────────── */
@@ -58,9 +61,9 @@ export const styles = css`
     position: relative;
     inline-size: 100%;
     block-size: var(--sys-slider-track-height);
-    background-color: var(--sys-slider-track-bg, var(--sys-color-border-default, var(--prim-color-gray-200)));
+    background-color: var(--sys-slider-track-color);
     border-radius: var(--sys-radius-full, 9999px);
-    overflow: hidden;
+    overflow: visible;
   }
 
   /* ── Fill ──────────────────────────────────────────── */
@@ -68,9 +71,21 @@ export const styles = css`
     position: absolute;
     inset-block: 0;
     inset-inline-start: 0;
-    background-color: var(--sys-slider-fill-bg, var(--sys-color-primary-default));
+    background-color: var(--sys-slider-fill-color);
     border-radius: inherit;
     transition: inline-size var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
+  }
+
+  /* ── Tick marks ────────────────────────────────────── */
+  [part='tick'] {
+    position: absolute;
+    inset-block-start: 50%;
+    inline-size: 2px;
+    block-size: calc(var(--sys-slider-track-height) + 4px);
+    background-color: var(--sys-color-border-default, var(--prim-color-gray-300));
+    border-radius: var(--sys-radius-full, 9999px);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
   }
 
   /* ── Thumb ────────────────────────────────────────── */
@@ -81,17 +96,17 @@ export const styles = css`
     block-size: var(--sys-slider-thumb-size);
     border-radius: var(--sys-radius-full, 9999px);
     background-color: var(--sys-slider-thumb-bg, var(--prim-color-white, #fff));
-    border: var(--sys-slider-thumb-border) solid var(--sys-slider-thumb-border-color, var(--sys-color-primary-default));
+    border: var(--sys-slider-thumb-border) solid var(--sys-slider-thumb-border-color, var(--sys-slider-fill-color));
     box-shadow: var(--sys-shadow-sm, 0px 1px 3px 0px oklch(0 0 0 / 0.05));
     transform: translate(-50%, -50%);
     transition:
-      transform var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease),
-      box-shadow var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
+      transform var(--sys-duration-fast, 100ms) cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow var(--sys-duration-fast, 100ms) cubic-bezier(0.16, 1, 0.3, 1);
     box-sizing: border-box;
   }
 
   [part='thumb']:hover {
-    transform: translate(-50%, -50%) scale(1.15);
+    transform: translate(-50%, -50%) scale(var(--sys-slider-thumb-hover-scale, 1.2));
   }
 
   /* ── Active (dragging) ────────────────────────────── */
@@ -100,13 +115,43 @@ export const styles = css`
   }
 
   :host([dragging]) [part='thumb'] {
-    transform: translate(-50%, -50%) scale(1.2);
+    transform: translate(-50%, -50%) scale(1.25);
     box-shadow: var(--sys-shadow-md, 0px 4px 8px -1px oklch(0 0 0 / 0.06));
   }
 
   :host([dragging]) [part='fill'],
   :host([dragging]) [part='thumb'] {
     transition: none;
+  }
+
+  /* ── Value tooltip ─────────────────────────────────── */
+  .value-tooltip {
+    position: absolute;
+    inset-block-end: calc(100% + 6px);
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    padding-inline: var(--sys-spacing-inline-xs, 0.25rem);
+    padding-block: 2px;
+    font-size: var(--prim-font-size-xs, 0.64rem);
+    line-height: 1.2;
+    color: var(--sys-color-on-primary-default, #fff);
+    background-color: var(--sys-color-surface-inverse, var(--prim-color-gray-800, #333));
+    border-radius: var(--sys-radius-sm, 0.25rem);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    animation: sys-slider-tooltip-in var(--sys-duration-fast, 100ms) ease-out both;
+  }
+
+  @keyframes sys-slider-tooltip-in {
+    from {
+      opacity: 0;
+      transform: translateX(-50%) translateY(2px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   }
 
   /* ── Value display ────────────────────────────────── */
@@ -124,6 +169,10 @@ export const styles = css`
     [part='thumb'] {
       transition: none;
     }
+
+    .value-tooltip {
+      animation: none;
+    }
   }
 
   /* ── Forced colors (high contrast) ────────────────── */
@@ -139,6 +188,15 @@ export const styles = css`
     [part='thumb'] {
       background-color: ButtonFace;
       border-color: ButtonText;
+    }
+
+    [part='tick'] {
+      background-color: ButtonBorder;
+    }
+
+    .value-tooltip {
+      background-color: Highlight;
+      color: HighlightText;
     }
 
     :host([disabled]) [part='track'] {
@@ -164,10 +222,10 @@ export const styles = css`
   }
 
   :host(:dir(rtl)) [part='thumb']:hover {
-    transform: translate(50%, -50%) scale(1.15);
+    transform: translate(50%, -50%) scale(var(--sys-slider-thumb-hover-scale, 1.2));
   }
 
   :host(:dir(rtl)[dragging]) [part='thumb'] {
-    transform: translate(50%, -50%) scale(1.2);
+    transform: translate(50%, -50%) scale(1.25);
   }
 `

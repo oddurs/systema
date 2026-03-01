@@ -544,4 +544,50 @@ describe('sys-checkbox', () => {
       expect(el.name).toBe('my-checkbox')
     })
   })
+
+  // ── Check draw animation ───────────────────────────
+  describe('check draw animation', () => {
+    it('check polyline has stroke-dasharray draw-in animation in styles', () => {
+      const sheet = SysCheckbox.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('check-draw-in')
+      expect(cssText).toContain('stroke-dasharray')
+      expect(cssText).toContain('stroke-dashoffset')
+    })
+
+    it('indeterminate line has dash draw-in animation in styles', () => {
+      const sheet = SysCheckbox.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('dash-draw-in')
+    })
+
+    it('focus ring uses spring easing in styles', () => {
+      const sheet = SysCheckbox.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('cubic-bezier(0.16, 1, 0.3, 1)')
+    })
+
+    it('error state has border pulse animation in styles', () => {
+      const sheet = SysCheckbox.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('error-border-pulse')
+      expect(cssText).toContain(':host([error])')
+    })
+
+    it('reduced motion disables stroke animations', () => {
+      const sheet = SysCheckbox.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('prefers-reduced-motion')
+    })
+  })
 })

@@ -46,8 +46,8 @@ export const styles = css`
     border-radius: var(--sys-textarea-radius);
     background-color: var(--sys-textarea-bg);
     transition:
-      border-color var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease),
-      box-shadow var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
+      border-color var(--sys-duration-fast, 100ms) cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow var(--sys-duration-fast, 100ms) cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   [part='base']:focus-within {
@@ -59,10 +59,19 @@ export const styles = css`
   /* ── Error state ─────────────────────────────────── */
   :host([data-invalid]) [part='base'] {
     border-color: var(--sys-color-danger-default);
+    animation: sys-textarea-shake var(--sys-duration-slow, 300ms) var(--sys-ease-default, ease);
   }
 
   :host([data-invalid]) [part='base']:focus-within {
     outline-color: var(--sys-color-danger-default);
+  }
+
+  @keyframes sys-textarea-shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-4px); }
+    40% { transform: translateX(4px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
   }
 
   /* ── Readonly state ──────────────────────────────── */
@@ -86,6 +95,7 @@ export const styles = css`
     outline: none;
     box-sizing: border-box;
     margin: 0;
+    transition: height 150ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   [part='textarea']::placeholder {
@@ -93,8 +103,14 @@ export const styles = css`
     opacity: var(--sys-opacity-placeholder, 0.5);
   }
 
-  /* ── Counter ─────────────────────────────────────── */
-  [part='counter'] {
+  /* ── Custom resize handle ─────────────────────────── */
+  [part='textarea']::-webkit-resizer {
+    background-color: var(--sys-color-border-default, var(--prim-color-gray-300));
+    border-radius: 0 0 var(--sys-textarea-radius) 0;
+  }
+
+  /* ── Character count ──────────────────────────────── */
+  [part='character-count'] {
     position: absolute;
     inset-block-end: var(--sys-spacing-inset-xs, 0.25rem);
     inset-inline-end: var(--sys-spacing-inline-sm, 0.25rem);
@@ -102,12 +118,29 @@ export const styles = css`
     color: var(--sys-color-on-surface-muted);
     pointer-events: none;
     user-select: none;
+    transition: color var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
+  }
+
+  [part='character-count'].counter-warning {
+    color: var(--sys-color-warning-default, oklch(0.75 0.15 85));
+  }
+
+  [part='character-count'].counter-error {
+    color: var(--sys-color-danger-default, oklch(0.55 0.2 25));
   }
 
   /* ── Reduced motion ──────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
     [part='base'] {
       transition: none;
+    }
+
+    [part='textarea'] {
+      transition: none;
+    }
+
+    :host([data-invalid]) [part='base'] {
+      animation: none;
     }
   }
 
@@ -128,6 +161,14 @@ export const styles = css`
 
     :host([disabled]) [part='textarea'] {
       color: GrayText;
+    }
+
+    [part='character-count'].counter-warning {
+      color: ButtonText;
+    }
+
+    [part='character-count'].counter-error {
+      color: LinkText;
     }
   }
 `

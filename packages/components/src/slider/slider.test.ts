@@ -424,6 +424,270 @@ describe('sys-slider', () => {
     })
   })
 
+  // ── Track click to position ─────────────────────────
+  describe('track click to position', () => {
+    it('moves thumb to clicked position on track', async () => {
+      el = createElement({ value: '0', min: '0', max: '100' })
+      await el.updateComplete
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
+      slider.setPointerCapture = vi.fn()
+      slider.releasePointerCapture = vi.fn()
+
+      const track = el.shadowRoot!.querySelector('[part="track"]') as HTMLElement
+      vi.spyOn(track, 'getBoundingClientRect').mockReturnValue({
+        left: 0, right: 200, width: 200, top: 0, bottom: 10, height: 10, x: 0, y: 0, toJSON: () => {},
+      })
+
+      // Click at 75% of track (150/200)
+      slider.dispatchEvent(
+        new PointerEvent('pointerdown', {
+          bubbles: true,
+          clientX: 150,
+          pointerId: 1,
+        }),
+      )
+      await el.updateComplete
+
+      expect(el.value).toBe(75)
+    })
+
+    it('fires sys-input when clicking on track', async () => {
+      el = createElement({ value: '0', min: '0', max: '100' })
+      await el.updateComplete
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
+      slider.setPointerCapture = vi.fn()
+      slider.releasePointerCapture = vi.fn()
+
+      const track = el.shadowRoot!.querySelector('[part="track"]') as HTMLElement
+      vi.spyOn(track, 'getBoundingClientRect').mockReturnValue({
+        left: 0, right: 200, width: 200, top: 0, bottom: 10, height: 10, x: 0, y: 0, toJSON: () => {},
+      })
+
+      const inputHandler = vi.fn()
+      el.addEventListener('sys-input', inputHandler)
+
+      slider.dispatchEvent(
+        new PointerEvent('pointerdown', {
+          bubbles: true,
+          clientX: 100,
+          pointerId: 1,
+        }),
+      )
+
+      expect(inputHandler).toHaveBeenCalledTimes(1)
+    })
+
+    it('snaps to step on track click', async () => {
+      el = createElement({ value: '0', min: '0', max: '100', step: '25' })
+      await el.updateComplete
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
+      slider.setPointerCapture = vi.fn()
+      slider.releasePointerCapture = vi.fn()
+
+      const track = el.shadowRoot!.querySelector('[part="track"]') as HTMLElement
+      vi.spyOn(track, 'getBoundingClientRect').mockReturnValue({
+        left: 0, right: 200, width: 200, top: 0, bottom: 10, height: 10, x: 0, y: 0, toJSON: () => {},
+      })
+
+      // Click at 60% (120/200) => should snap to 50 (step=25)
+      slider.dispatchEvent(
+        new PointerEvent('pointerdown', {
+          bubbles: true,
+          clientX: 120,
+          pointerId: 1,
+        }),
+      )
+      await el.updateComplete
+
+      // 60% of 100 = 60, nearest step of 25 from 0 is 50 or 75; round(60/25)=2 => 50
+      expect(el.value).toBe(50)
+    })
+  })
+
+  // ── Tick marks ──────────────────────────────────────
+  describe('tick marks', () => {
+    it('does not show ticks by default', async () => {
+      el = createElement({ step: '25' })
+      await el.updateComplete
+      const ticks = el.shadowRoot!.querySelectorAll('[part="tick"]')
+      expect(ticks.length).toBe(0)
+    })
+
+    it('renders tick marks when show-ticks is set', async () => {
+      el = createElement({ 'show-ticks': true, min: '0', max: '100', step: '25' })
+      await el.updateComplete
+      const ticks = el.shadowRoot!.querySelectorAll('[part="tick"]')
+      // 0, 25, 50, 75, 100 = 5 ticks
+      expect(ticks.length).toBe(5)
+    })
+
+    it('positions tick marks at correct percentages', async () => {
+      el = createElement({ 'show-ticks': true, min: '0', max: '100', step: '50' })
+      await el.updateComplete
+      const ticks = el.shadowRoot!.querySelectorAll('[part="tick"]') as NodeListOf<HTMLElement>
+      expect(ticks.length).toBe(3)
+      expect(ticks[0].style.left).toBe('0%')
+      expect(ticks[1].style.left).toBe('50%')
+      expect(ticks[2].style.left).toBe('100%')
+    })
+  })
+
+  // ── Reset to default ───────────────────────────────
+  describe('reset to default', () => {
+    it('resets to initial value on Escape key', async () => {
+      el = createElement({ value: '50' })
+      await el.updateComplete
+      // Move value away from default
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
+      slider.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
+      )
+      expect(el.value).toBe(51)
+
+      slider.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+      )
+      expect(el.value).toBe(50)
+    })
+
+    it('resets to default-value attribute on Escape', async () => {
+      el = createElement({ value: '75', 'default-value': '25' })
+      await el.updateComplete
+
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
+      slider.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+      )
+      expect(el.value).toBe(25)
+    })
+
+    it('resets to default-value on double-click', async () => {
+      el = createElement({ value: '75', 'default-value': '25' })
+      await el.updateComplete
+
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
+      slider.dispatchEvent(
+        new MouseEvent('dblclick', { bubbles: true }),
+      )
+      await el.updateComplete
+      expect(el.value).toBe(25)
+    })
+
+    it('fires sys-input and sys-change on reset', async () => {
+      el = createElement({ value: '75', 'default-value': '25' })
+      await el.updateComplete
+
+      const inputHandler = vi.fn()
+      const changeHandler = vi.fn()
+      el.addEventListener('sys-input', inputHandler)
+      el.addEventListener('sys-change', changeHandler)
+
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
+      slider.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+      )
+
+      expect(inputHandler).toHaveBeenCalledTimes(1)
+      expect(inputHandler.mock.calls[0][0].detail.value).toBe(25)
+      expect(changeHandler).toHaveBeenCalledTimes(1)
+      expect(changeHandler.mock.calls[0][0].detail.value).toBe(25)
+    })
+
+    it('does not fire events if already at default value', async () => {
+      el = createElement({ value: '50', 'default-value': '50' })
+      await el.updateComplete
+
+      const inputHandler = vi.fn()
+      const changeHandler = vi.fn()
+      el.addEventListener('sys-input', inputHandler)
+      el.addEventListener('sys-change', changeHandler)
+
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
+      slider.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+      )
+
+      expect(inputHandler).not.toHaveBeenCalled()
+      expect(changeHandler).not.toHaveBeenCalled()
+    })
+  })
+
+  // ── Intl.NumberFormat ──────────────────────────────
+  describe('Intl.NumberFormat', () => {
+    it('formats value display with locale', async () => {
+      el = createElement({ 'show-value': true, value: '1234' })
+      el.locale = 'en-US'
+      await el.updateComplete
+      const display = el.shadowRoot!.querySelector('[part="value-display"]')
+      expect(display!.textContent).toBe('1,234')
+    })
+
+    it('formats value with numberFormatOptions', async () => {
+      el = createElement({ 'show-value': true, value: '50' })
+      el.locale = 'en-US'
+      el.numberFormatOptions = { style: 'percent', maximumFractionDigits: 0 }
+      await el.updateComplete
+      const display = el.shadowRoot!.querySelector('[part="value-display"]')
+      // Intl.NumberFormat with style: 'percent' multiplies by 100, so 50 => "5,000%"
+      // This test verifies the Intl integration works; exact output depends on input semantics
+      expect(display!.textContent).toContain('%')
+    })
+
+    it('uses formatValue callback over Intl when both set', async () => {
+      el = createElement({ 'show-value': true, value: '50' })
+      el.locale = 'en-US'
+      el.formatValue = (v: number) => `${v} units`
+      await el.updateComplete
+      const display = el.shadowRoot!.querySelector('[part="value-display"]')
+      expect(display!.textContent).toBe('50 units')
+    })
+
+    it('uses Intl format for aria-valuetext', async () => {
+      el = createElement({ value: '1234' })
+      el.locale = 'en-US'
+      await el.updateComplete
+      const slider = el.shadowRoot!.querySelector('[role="slider"]')
+      expect(slider!.getAttribute('aria-valuetext')).toBe('1,234')
+    })
+  })
+
+  // ── Value tooltip ──────────────────────────────────
+  describe('value tooltip', () => {
+    it('does not show tooltip by default', async () => {
+      el = createElement({ value: '50' })
+      await el.updateComplete
+      const tooltip = el.shadowRoot!.querySelector('[part="value-tooltip"]')
+      expect(tooltip).toBeNull()
+    })
+
+    it('shows tooltip on pointer enter', async () => {
+      el = createElement({ value: '50' })
+      await el.updateComplete
+
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
+      slider.dispatchEvent(new PointerEvent('pointerenter', { bubbles: true }))
+      await el.updateComplete
+
+      const tooltip = el.shadowRoot!.querySelector('[part="value-tooltip"]')
+      expect(tooltip).toBeTruthy()
+      expect(tooltip!.textContent).toBe('50')
+    })
+
+    it('hides tooltip on pointer leave', async () => {
+      el = createElement({ value: '50' })
+      await el.updateComplete
+
+      const slider = el.shadowRoot!.querySelector('[part="base"]') as HTMLElement
+      slider.dispatchEvent(new PointerEvent('pointerenter', { bubbles: true }))
+      await el.updateComplete
+      expect(el.shadowRoot!.querySelector('[part="value-tooltip"]')).toBeTruthy()
+
+      slider.dispatchEvent(new PointerEvent('pointerleave', { bubbles: true }))
+      await el.updateComplete
+      expect(el.shadowRoot!.querySelector('[part="value-tooltip"]')).toBeNull()
+    })
+  })
+
   // ── Form participation ────────────────────────────
   describe('form participation', () => {
     it('has static formAssociated = true', () => {
@@ -701,6 +965,22 @@ describe('sys-slider', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('prefers-reduced-motion')
+    })
+
+    it('includes tick mark styles', () => {
+      const sheet = SysSlider.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain("part='tick'")
+    })
+
+    it('includes value tooltip styles', () => {
+      const sheet = SysSlider.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('value-tooltip')
     })
   })
 

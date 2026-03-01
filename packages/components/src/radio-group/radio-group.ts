@@ -1,6 +1,6 @@
 import { html } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
-import { SysBaseElement, FormMixin, DisabledMixin } from '@systema/core'
+import { SysBaseElement, FormMixin, DisabledMixin, RovingTabindexController } from '@systema/core'
 import type { PropertyValues } from 'lit'
 import { radioGroupStyles } from './radio-group.styles.js'
 import type { SysRadio } from './radio.js'
@@ -25,16 +25,27 @@ export class SysRadioGroup extends DisabledMixin(FormMixin(SysBaseElement)) {
 
   #initialValue = ''
 
+  #rovingController = new RovingTabindexController(this, {
+    elements: () => this.#getEnabledRadios(),
+    mode: 'both',
+    wrap: true,
+    focusInIndex: () => {
+      const enabledRadios = this.#getEnabledRadios()
+      const checkedIndex = enabledRadios.findIndex((r) => r.value === this.value)
+      return checkedIndex !== -1 ? checkedIndex : 0
+    },
+  })
+
   override connectedCallback(): void {
     super.connectedCallback()
     this.addEventListener('sys-radio-select', this.#onRadioSelect as EventListener)
-    this.addEventListener('keydown', this.#onKeydown)
+    this.addEventListener('focusin', this.#onFocusin)
     this.#initialValue = this.value
   }
 
   override disconnectedCallback(): void {
     this.removeEventListener('sys-radio-select', this.#onRadioSelect as EventListener)
-    this.removeEventListener('keydown', this.#onKeydown)
+    this.removeEventListener('focusin', this.#onFocusin)
     super.disconnectedCallback()
   }
 
@@ -91,6 +102,14 @@ export class SysRadioGroup extends DisabledMixin(FormMixin(SysBaseElement)) {
         radio.tabIndex = -1
       }
     }
+
+    // Keep roving controller in sync with the checked radio
+    if (!this.disabled) {
+      const checkedIdx = enabledRadios.findIndex((r) => r.value === this.value)
+      if (checkedIdx !== -1) {
+        this.#rovingController.setActiveIndex(checkedIdx)
+      }
+    }
   }
 
   #onSlotChange(): void {
@@ -107,49 +126,17 @@ export class SysRadioGroup extends DisabledMixin(FormMixin(SysBaseElement)) {
     }
   }
 
-  #onKeydown = (e: KeyboardEvent): void => {
+  #onFocusin = (e: FocusEvent): void => {
     if (this.disabled) return
-
-    const isHorizontal = this.orientation === 'horizontal'
-    const nextKeys = isHorizontal
-      ? ['ArrowRight', 'ArrowDown']
-      : ['ArrowDown', 'ArrowRight']
-    const prevKeys = isHorizontal
-      ? ['ArrowLeft', 'ArrowUp']
-      : ['ArrowUp', 'ArrowLeft']
-
-    if ([...nextKeys, ...prevKeys].includes(e.key)) {
-      e.preventDefault()
-      const enabledRadios = this.#getEnabledRadios()
-      if (enabledRadios.length === 0) return
-
-      let currentIndex = enabledRadios.findIndex(
-        (r) => r === document.activeElement || r.shadowRoot?.activeElement != null,
-      )
-      // Fall back to checked radio if no focus is found
-      if (currentIndex === -1) {
-        currentIndex = enabledRadios.findIndex((r) => r.checked)
-      }
-
-      let nextIndex: number
-      if (nextKeys.includes(e.key)) {
-        nextIndex =
-          currentIndex === -1 ? 0 : (currentIndex + 1) % enabledRadios.length
-      } else {
-        nextIndex =
-          currentIndex === -1
-            ? enabledRadios.length - 1
-            : (currentIndex - 1 + enabledRadios.length) % enabledRadios.length
-      }
-
-      const nextRadio = enabledRadios[nextIndex]
-      this.value = nextRadio.value
+    const target = e.target as HTMLElement
+    // When a radio receives focus via the roving controller, select it
+    const enabledRadios = this.#getEnabledRadios()
+    const focusedRadio = enabledRadios.find(
+      (r) => r === target || r.contains(target),
+    )
+    if (focusedRadio && focusedRadio.value !== this.value) {
+      this.value = focusedRadio.value
       this.emit('sys-change', { value: this.value })
-
-      // Focus the radio's inner span after update
-      nextRadio.updateComplete.then(() => {
-        nextRadio.radioElement?.focus()
-      })
     }
   }
 

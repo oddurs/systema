@@ -21,7 +21,7 @@ export class SysField extends SysBaseElement {
   @property({ type: Boolean, reflect: true })
   accessor required = false
 
-  @property()
+  @property({ reflect: true })
   accessor error: string | undefined
 
   @property()

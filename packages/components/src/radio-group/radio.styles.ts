@@ -44,6 +44,7 @@ export const radioStyles = css`
   [part='control']:focus-visible {
     outline: var(--sys-focus-ring-width, 2px) solid var(--sys-focus-ring-color, var(--sys-color-outline-default));
     outline-offset: var(--sys-focus-ring-offset, 2px);
+    transition: outline-offset 150ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   :host([checked]) [part='control'] {
@@ -64,12 +65,26 @@ export const radioStyles = css`
     block-size: 0.5rem;
     border-radius: var(--sys-radius-full, 9999px);
     background-color: var(--sys-color-primary-default);
+    animation: dot-scale-in 150ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes dot-scale-in {
+    from {
+      transform: scale(0);
+    }
+    to {
+      transform: scale(1);
+    }
   }
 
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
     [part='control'] {
       transition: none;
+    }
+
+    .dot {
+      animation: none;
     }
   }
 

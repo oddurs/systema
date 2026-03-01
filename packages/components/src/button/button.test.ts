@@ -135,12 +135,12 @@ describe('sys-button', () => {
       expect(el.hasAttribute('disabled')).toBe(true)
     })
 
-    it('reflects loading to attribute', async () => {
+    it('reflects pending to attribute', async () => {
       el = createElement()
       await el.updateComplete
-      el.loading = true
+      el.pending = true
       await el.updateComplete
-      expect(el.hasAttribute('loading')).toBe(true)
+      expect(el.hasAttribute('pending')).toBe(true)
     })
 
     it('sets type attribute on inner button', async () => {
@@ -197,8 +197,8 @@ describe('sys-button', () => {
       expect(handler).not.toHaveBeenCalled()
     })
 
-    it('suppresses click when loading', async () => {
-      el = createElement({ loading: true })
+    it('suppresses click when pending', async () => {
+      el = createElement({ pending: true })
       await el.updateComplete
       const handler = vi.fn()
       el.addEventListener('sys-press', handler)
@@ -306,8 +306,8 @@ describe('sys-button', () => {
       expect(handler).not.toHaveBeenCalled()
     })
 
-    it('suppresses keyboard interaction when loading', async () => {
-      el = createElement({ loading: true })
+    it('suppresses keyboard interaction when pending', async () => {
+      el = createElement({ pending: true })
       await el.updateComplete
       const handler = vi.fn()
       el.addEventListener('sys-press', handler)
@@ -354,48 +354,118 @@ describe('sys-button', () => {
     })
   })
 
-  // ── Loading state ─────────────────────────────────
-  describe('loading state', () => {
-    it('sets aria-busy when loading', async () => {
-      el = createElement({ loading: true })
+  // ── Pending state ─────────────────────────────────
+  describe('pending state', () => {
+    it('sets aria-busy when pending', async () => {
+      el = createElement({ pending: true })
       await el.updateComplete
       expect(el.getAttribute('aria-busy')).toBe('true')
     })
 
-    it('shows spinner when loading', async () => {
-      el = createElement({ loading: true })
-      await el.updateComplete
-      const spinner = el.shadowRoot!.querySelector('[part="spinner"]')
-      expect(spinner).toBeTruthy()
-    })
-
-    it('does not show spinner when not loading', async () => {
+    it('does not show spinner immediately when pending', async () => {
       el = createElement()
       await el.updateComplete
+      el.pending = true
+      await el.updateComplete
+      // Spinner should NOT be visible yet (delay has not elapsed)
+      expect(el.showSpinner).toBe(false)
       const spinner = el.shadowRoot!.querySelector('[part="spinner"]')
       expect(spinner).toBeNull()
     })
 
-    it('sets aria-hidden on label when loading', async () => {
-      el = createElement({ loading: true })
+    it('shows spinner after delay elapses', async () => {
+      el = createElement()
+      // Set a short delay for testing
+      el.style.setProperty('--sys-pending-delay', '10')
       await el.updateComplete
+      el.pending = true
+      await el.updateComplete
+
+      // Wait for the delay to elapse
+      await new Promise((r) => setTimeout(r, 50))
+      await el.updateComplete
+
+      expect(el.showSpinner).toBe(true)
+      const spinner = el.shadowRoot!.querySelector('[part="spinner"]')
+      expect(spinner).toBeTruthy()
+    })
+
+    it('does not flash spinner for fast operations', async () => {
+      el = createElement()
+      // Default delay is 1000ms
+      el.style.setProperty('--sys-pending-delay', '100')
+      await el.updateComplete
+      el.pending = true
+      await el.updateComplete
+
+      // Complete before delay
+      el.pending = false
+      await el.updateComplete
+
+      expect(el.showSpinner).toBe(false)
+      const spinner = el.shadowRoot!.querySelector('[part="spinner"]')
+      expect(spinner).toBeNull()
+    })
+
+    it('sets aria-hidden on label when spinner visible', async () => {
+      el = createElement()
+      el.style.setProperty('--sys-pending-delay', '10')
+      await el.updateComplete
+      el.pending = true
+      await el.updateComplete
+
+      await new Promise((r) => setTimeout(r, 50))
+      await el.updateComplete
+
       const label = el.shadowRoot!.querySelector('[part="label"]')
       expect(label!.getAttribute('aria-hidden')).toBe('true')
     })
 
-    it('does not set aria-hidden on label when not loading', async () => {
+    it('does not set aria-hidden on label when not pending', async () => {
       el = createElement()
       await el.updateComplete
       const label = el.shadowRoot!.querySelector('[part="label"]')
       expect(label!.hasAttribute('aria-hidden')).toBe(false)
     })
 
-    it('unsets aria-busy when loading ends', async () => {
-      el = createElement({ loading: true })
+    it('unsets aria-busy when pending ends', async () => {
+      el = createElement({ pending: true })
       await el.updateComplete
-      el.loading = false
+      el.pending = false
       await el.updateComplete
       expect(el.getAttribute('aria-busy')).toBe('false')
+    })
+
+    it('suppresses click when pending', async () => {
+      el = createElement()
+      el.pending = true
+      await el.updateComplete
+      const handler = vi.fn()
+      el.addEventListener('sys-press', handler)
+      el.click()
+      expect(handler).not.toHaveBeenCalled()
+    })
+
+    it('fires sys-pending-change on pending start', async () => {
+      el = createElement()
+      await el.updateComplete
+      const handler = vi.fn()
+      el.addEventListener('sys-pending-change', handler)
+      el.pending = true
+      await el.updateComplete
+      expect(handler).toHaveBeenCalledTimes(1)
+      expect(handler.mock.calls[0][0].detail.pending).toBe(true)
+    })
+
+    it('fires sys-pending-change on pending end', async () => {
+      el = createElement({ pending: true })
+      await el.updateComplete
+      const handler = vi.fn()
+      el.addEventListener('sys-pending-change', handler)
+      el.pending = false
+      await el.updateComplete
+      expect(handler).toHaveBeenCalledTimes(1)
+      expect(handler.mock.calls[0][0].detail.pending).toBe(false)
     })
   })
 
@@ -587,9 +657,16 @@ describe('sys-button', () => {
     })
 
     it('spinner has aria-hidden', async () => {
-      el = createElement({ loading: true })
+      el = createElement()
+      el.style.setProperty('--sys-pending-delay', '10')
+      el.pending = true
       await el.updateComplete
+
+      await new Promise((r) => setTimeout(r, 50))
+      await el.updateComplete
+
       const spinner = el.shadowRoot!.querySelector('[part="spinner"]')
+      expect(spinner).toBeTruthy()
       expect(spinner!.getAttribute('aria-hidden')).toBe('true')
     })
   })
@@ -604,6 +681,30 @@ describe('sys-button', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('display: inline-flex')
+    })
+
+    it('styles include --sys-button-press-scale', () => {
+      const sheet = SysButton.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-button-press-scale')
+    })
+
+    it('styles include --sys-button-transition-duration', () => {
+      const sheet = SysButton.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-button-transition-duration')
+    })
+
+    it('styles include --sys-pending-delay', () => {
+      const sheet = SysButton.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-pending-delay')
     })
   })
 
@@ -623,9 +724,15 @@ describe('sys-button', () => {
       expect(label).toBeTruthy()
     })
 
-    it('spinner has part="spinner" when loading', async () => {
-      el = createElement({ loading: true })
+    it('spinner has part="spinner" when spinner visible', async () => {
+      el = createElement()
+      el.style.setProperty('--sys-pending-delay', '10')
+      el.pending = true
       await el.updateComplete
+
+      await new Promise((r) => setTimeout(r, 50))
+      await el.updateComplete
+
       const spinner = el.shadowRoot!.querySelector('[part="spinner"]')
       expect(spinner).toBeTruthy()
     })
@@ -642,6 +749,98 @@ describe('sys-button', () => {
       await el.updateComplete
       const iconEnd = el.shadowRoot!.querySelector('[part="suffix"]')
       expect(iconEnd).toBeTruthy()
+    })
+  })
+
+  // ── Press feedback ────────────────────────────────
+  describe('press feedback', () => {
+    it('styles include scale for :active state', () => {
+      const sheet = SysButton.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('scale(var(--sys-button-press-scale))')
+    })
+
+    it('styles include transform transition', () => {
+      const sheet = SysButton.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('transform')
+    })
+
+    it('press scale defaults to 0.97', () => {
+      const sheet = SysButton.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-button-press-scale: 0.97')
+    })
+  })
+
+  // ── Icon-only mode ────────────────────────────────
+  describe('icon-only mode', () => {
+    it('has is-icon-only class when only icon slot has content', async () => {
+      const container = document.createElement('div')
+      container.innerHTML = '<sys-button><span slot="icon-start">X</span></sys-button>'
+      document.body.appendChild(container)
+      el = container.querySelector('sys-button') as SysButton
+      await el.updateComplete
+      // Wait for slotchange event to fire
+      await new Promise((r) => setTimeout(r, 0))
+      await el.updateComplete
+      const inner = el.shadowRoot!.querySelector('.button-inner')
+      expect(inner!.classList.contains('is-icon-only')).toBe(true)
+      container.remove()
+    })
+
+    it('does not have is-icon-only class when label has content', async () => {
+      const container = document.createElement('div')
+      container.innerHTML = '<sys-button><span slot="icon-start">X</span>Click</sys-button>'
+      document.body.appendChild(container)
+      el = container.querySelector('sys-button') as SysButton
+      await el.updateComplete
+      await new Promise((r) => setTimeout(r, 0))
+      await el.updateComplete
+      const inner = el.shadowRoot!.querySelector('.button-inner')
+      expect(inner!.classList.contains('is-icon-only')).toBe(false)
+      container.remove()
+    })
+
+    it('styles include aspect-ratio: 1 for icon-only', () => {
+      const sheet = SysButton.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('aspect-ratio: 1')
+    })
+  })
+
+  // ── Text truncation ───────────────────────────────
+  describe('text truncation', () => {
+    it('label has text-overflow: ellipsis', () => {
+      const sheet = SysButton.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('text-overflow: ellipsis')
+    })
+
+    it('label has overflow: hidden', () => {
+      const sheet = SysButton.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('overflow: hidden')
+    })
+
+    it('label has white-space: nowrap', () => {
+      const sheet = SysButton.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('white-space: nowrap')
     })
   })
 
@@ -665,8 +864,8 @@ describe('sys-button', () => {
       expect(handler).not.toHaveBeenCalled()
     })
 
-    it('loading link button suppresses click', async () => {
-      el = createElement({ href: 'https://example.com', loading: true })
+    it('pending link button suppresses click', async () => {
+      el = createElement({ href: 'https://example.com', pending: true })
       await el.updateComplete
       const handler = vi.fn()
       el.addEventListener('sys-press', handler)
@@ -687,6 +886,25 @@ describe('sys-button', () => {
       await el.updateComplete
       el.formResetCallback()
       expect(el.value).toBe('')
+    })
+  })
+
+  // ── Reduced motion ────────────────────────────────
+  describe('reduced motion', () => {
+    it('styles include prefers-reduced-motion media query', () => {
+      const sheet = SysButton.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('prefers-reduced-motion')
+    })
+
+    it('disables transform in reduced motion', () => {
+      const sheet = SysButton.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('transform: none')
     })
   })
 })

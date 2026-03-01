@@ -6,12 +6,50 @@ import {
   FormMixin,
   SizeMixin,
   DisabledMixin,
+  AnimatableMixin,
+  setDefaultAnimation,
+  getAnimation,
 } from '@systema/core'
 import { selectStyles } from './select.styles.js'
 import type { SysOption } from './option.js'
 
+// Register default select animations
+setDefaultAnimation('sys-select', 'select.show', {
+  keyframes: [
+    { opacity: 0, transform: 'translateY(-0.25rem)' },
+    { opacity: 1, transform: 'translateY(0)' },
+  ],
+  options: { duration: 150, easing: 'ease-out', fill: 'both' },
+})
+
+setDefaultAnimation('sys-select', 'select.hide', {
+  keyframes: [
+    { opacity: 1, transform: 'translateY(0)' },
+    { opacity: 0, transform: 'translateY(-0.25rem)' },
+  ],
+  options: { duration: 100, easing: 'ease-in', fill: 'both' },
+})
+
+setDefaultAnimation('sys-select', 'select.tag-in', {
+  keyframes: [
+    { opacity: 0, transform: 'scale(0.8)' },
+    { opacity: 1, transform: 'scale(1)' },
+  ],
+  options: { duration: 150, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'both' },
+})
+
+setDefaultAnimation('sys-select', 'select.tag-out', {
+  keyframes: [
+    { opacity: 1, transform: 'scale(1)' },
+    { opacity: 0, transform: 'scale(0.8)' },
+  ],
+  options: { duration: 100, easing: 'ease-in', fill: 'both' },
+})
+
 @customElement('sys-select')
-export class SysSelect extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement))) {
+export class SysSelect extends AnimatableMixin(
+  DisabledMixin(SizeMixin(FormMixin(SysBaseElement))),
+) {
   static override styles = selectStyles
 
   @property()
@@ -41,10 +79,15 @@ export class SysSelect extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
   @state()
   accessor _activeDescendant: string = ''
 
+  @state()
+  accessor _typeAheadDisplay = ''
+
   #options: SysOption[] = []
   #defaultValue: string | string[] = ''
   #typeAheadBuffer = ''
   #typeAheadTimeout: ReturnType<typeof setTimeout> | undefined
+  #typeAheadDisplayTimeout: ReturnType<typeof setTimeout> | undefined
+  #closing = false
 
   override connectedCallback(): void {
     super.connectedCallback()
@@ -60,6 +103,7 @@ export class SysSelect extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
     this.removeEventListener('keydown', this.#onKeydown)
     this.removeEventListener('sys-option-select', this.#onOptionSelect as EventListener)
     if (this.#typeAheadTimeout) clearTimeout(this.#typeAheadTimeout)
+    if (this.#typeAheadDisplayTimeout) clearTimeout(this.#typeAheadDisplayTimeout)
     document.removeEventListener('click', this.#onClickOutside)
     super.disconnectedCallback()
   }
@@ -179,14 +223,48 @@ export class SysSelect extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
     return this.#getVisibleOptions().filter(o => !o.disabled)
   }
 
-  toggleOpen(): void {
+  async toggleOpen(): Promise<void> {
     if (this.disabled) return
-    this.open = !this.open
     if (this.open) {
-      this.emit('sys-open')
+      await this.#closeDropdown()
     } else {
-      this.emit('sys-close')
-      this._activeDescendant = ''
+      await this.#openDropdown()
+    }
+  }
+
+  async #openDropdown(): Promise<void> {
+    if (this.open) return
+    this.open = true
+    this.emit('sys-open')
+    await this.updateComplete
+    const listbox = this.shadowRoot?.querySelector('[part="listbox"]') as HTMLElement | null
+    if (listbox) {
+      await this.#animateListbox('select.show', listbox)
+    }
+  }
+
+  async #closeDropdown(): Promise<void> {
+    if (!this.open || this.#closing) return
+    this.#closing = true
+    const listbox = this.shadowRoot?.querySelector('[part="listbox"]') as HTMLElement | null
+    if (listbox) {
+      await this.#animateListbox('select.hide', listbox)
+    }
+    this.open = false
+    this.emit('sys-close')
+    this._activeDescendant = ''
+    this.#closing = false
+  }
+
+  async #animateListbox(animationName: string, target: HTMLElement): Promise<void> {
+    const config = getAnimation(this, animationName)
+    if (!config) return
+    if (typeof target.animate !== 'function') return
+    try {
+      const animation = target.animate(config.keyframes, config.options)
+      await animation.finished
+    } catch {
+      // Animation not supported in test environment
     }
   }
 
@@ -210,11 +288,33 @@ export class SysSelect extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
       this.value = currentValue
     } else {
       this.value = option.value
-      this.open = false
-      this.emit('sys-close')
+      this.#closeDropdown()
     }
 
     this.emit('sys-change', { value: this.value })
+  }
+
+  clearAll(): void {
+    if (!this.multiple || this.disabled) return
+    this.value = []
+    this.emit('sys-change', { value: this.value })
+  }
+
+  #onClearClick = (e: Event): void => {
+    e.stopPropagation()
+    this.clearAll()
+  }
+
+  #removeTag = (tagValue: string, e: Event): void => {
+    e.stopPropagation()
+    if (!this.multiple || this.disabled) return
+    const currentValue = Array.isArray(this.value) ? [...this.value] : []
+    const idx = currentValue.indexOf(tagValue)
+    if (idx >= 0) {
+      currentValue.splice(idx, 1)
+      this.value = currentValue
+      this.emit('sys-change', { value: this.value })
+    }
   }
 
   #onKeydown = (e: KeyboardEvent): void => {
@@ -224,8 +324,7 @@ export class SysSelect extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
       case 'ArrowDown': {
         e.preventDefault()
         if (!this.open) {
-          this.open = true
-          this.emit('sys-open')
+          this.#openDropdown()
           this.#activateFirst()
         } else {
           this.#activateNext()
@@ -235,8 +334,7 @@ export class SysSelect extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
       case 'ArrowUp': {
         e.preventDefault()
         if (!this.open) {
-          this.open = true
-          this.emit('sys-open')
+          this.#openDropdown()
           this.#activateLast()
         } else {
           this.#activatePrev()
@@ -248,8 +346,7 @@ export class SysSelect extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
         if (this.open && this._activeDescendant) {
           this.#selectActive()
         } else if (!this.open) {
-          this.open = true
-          this.emit('sys-open')
+          this.#openDropdown()
         }
         break
       }
@@ -258,8 +355,7 @@ export class SysSelect extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
         if (this.searchable && this.open) return
         e.preventDefault()
         if (!this.open) {
-          this.open = true
-          this.emit('sys-open')
+          this.#openDropdown()
         } else if (this._activeDescendant) {
           this.#selectActive()
         }
@@ -268,11 +364,9 @@ export class SysSelect extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
       case 'Escape': {
         if (this.open) {
           e.preventDefault()
-          this.open = false
-          this.emit('sys-close')
-          this._activeDescendant = ''
+          this.#closeDropdown()
           // Return focus to trigger
-          const trigger = this.shadowRoot?.querySelector('[part="trigger"]') as HTMLElement | undefined
+          const trigger = this.shadowRoot?.querySelector('[part="combobox"]') as HTMLElement | undefined
           trigger?.focus()
         }
         break
@@ -291,11 +385,23 @@ export class SysSelect extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
         }
         break
       }
+      case 'PageDown': {
+        if (this.open) {
+          e.preventDefault()
+          this.#activatePageDown()
+        }
+        break
+      }
+      case 'PageUp': {
+        if (this.open) {
+          e.preventDefault()
+          this.#activatePageUp()
+        }
+        break
+      }
       case 'Tab': {
         if (this.open) {
-          this.open = false
-          this.emit('sys-close')
-          this._activeDescendant = ''
+          this.#closeDropdown()
         }
         break
       }
@@ -317,6 +423,13 @@ export class SysSelect extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
       this.#typeAheadBuffer = ''
     }, 500)
 
+    // Show type-ahead visual feedback
+    this._typeAheadDisplay = this.#typeAheadBuffer
+    if (this.#typeAheadDisplayTimeout) clearTimeout(this.#typeAheadDisplayTimeout)
+    this.#typeAheadDisplayTimeout = setTimeout(() => {
+      this._typeAheadDisplay = ''
+    }, 800)
+
     const options = this.#getEnabledVisibleOptions()
     const match = options.find(o =>
       o.displayLabel.toLowerCase().startsWith(this.#typeAheadBuffer),
@@ -326,8 +439,7 @@ export class SysSelect extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
       this.#updateActiveVisual()
       if (!this.open) {
         // Type-ahead can also just open and highlight
-        this.open = true
-        this.emit('sys-open')
+        this.#openDropdown()
       }
     }
   }
@@ -366,6 +478,26 @@ export class SysSelect extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
     this.#updateActiveVisual()
   }
 
+  #activatePageDown(): void {
+    const options = this.#getEnabledVisibleOptions()
+    if (options.length === 0) return
+    const idx = options.findIndex(o => o.id === this._activeDescendant)
+    const pageSize = 10
+    const next = Math.min(idx + pageSize, options.length - 1)
+    this._activeDescendant = options[next < 0 ? 0 : next].id
+    this.#updateActiveVisual()
+  }
+
+  #activatePageUp(): void {
+    const options = this.#getEnabledVisibleOptions()
+    if (options.length === 0) return
+    const idx = options.findIndex(o => o.id === this._activeDescendant)
+    const pageSize = 10
+    const prev = Math.max((idx < 0 ? 0 : idx) - pageSize, 0)
+    this._activeDescendant = options[prev].id
+    this.#updateActiveVisual()
+  }
+
   #selectActive(): void {
     const option = this.#options.find(o => o.id === this._activeDescendant)
     if (!option || option.disabled) return
@@ -381,8 +513,7 @@ export class SysSelect extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
       this.value = currentValue
     } else {
       this.value = option.value
-      this.open = false
-      this.emit('sys-close')
+      this.#closeDropdown()
     }
 
     this.emit('sys-change', { value: this.value })
@@ -390,7 +521,7 @@ export class SysSelect extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
 
   #updateActiveVisual(): void {
     for (const option of this.#options) {
-      const inner = option.shadowRoot?.querySelector('[part="option"]')
+      const inner = option.shadowRoot?.querySelector('[part="base"]')
       if (inner) {
         if (option.id === this._activeDescendant) {
           inner.classList.add('active')
@@ -447,9 +578,7 @@ export class SysSelect extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
     if (!this.open) return
     const path = e.composedPath()
     if (!path.includes(this)) {
-      this.open = false
-      this.emit('sys-close')
-      this._activeDescendant = ''
+      this.#closeDropdown()
     }
   }
 
@@ -459,47 +588,109 @@ export class SysSelect extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement)
     this.#syncOptionSelected()
   }
 
-  override render() {
-    const displayVal = this.displayValue
-    const showPlaceholder = !displayVal
+  #renderTags() {
+    if (!this.multiple || !Array.isArray(this.value) || this.value.length === 0) {
+      return nothing
+    }
 
     return html`
-      <div
-        part="trigger"
-        role="combobox"
-        aria-expanded=${this.open}
-        aria-haspopup="listbox"
-        aria-activedescendant=${this._activeDescendant || nothing}
-        tabindex=${this.disabled ? -1 : 0}
-        @click=${this.#onTriggerClick}
-      >
-        <span
-          part="display-value"
-          class=${classMap({ placeholder: showPlaceholder })}
-        >${showPlaceholder ? this.placeholder : displayVal}</span>
-        <span part="chevron" class="chevron" aria-hidden="true">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="4,6 8,10 12,6" />
-          </svg>
-        </span>
-      </div>
-      <div
-        part="listbox"
-        role="listbox"
-        aria-multiselectable=${this.multiple || nothing}
-        class=${classMap({ open: this.open })}
-      >
-        ${this.searchable
-          ? html`<input
-              part="search-input"
-              type="text"
-              .value=${this._searchQuery}
-              @input=${this.#onSearchInput}
-              placeholder="Search..."
-              aria-label="Search options"
-            />`
-          : nothing}
-        <slot @slotchange=${this.#onSlotChange}></slot>
+      <span part="tags" class="tags">
+        ${this.value.map(v => {
+          const opt = this.#options.find(o => o.value === v)
+          const label = opt?.displayLabel ?? v
+          return html`
+            <span part="tag" class="tag">
+              <span class="tag__label">${label}</span>
+              <button
+                part="tag__remove"
+                class="tag__remove"
+                aria-label="Remove ${label}"
+                @click=${(e: Event) => this.#removeTag(v, e)}
+              >
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="4" y1="4" x2="12" y2="12" />
+                  <line x1="12" y1="4" x2="4" y2="12" />
+                </svg>
+              </button>
+            </span>
+          `
+        })}
+      </span>
+    `
+  }
+
+  override render() {
+    const displayVal = this.displayValue
+    const showPlaceholder = !displayVal && !(this.multiple && Array.isArray(this.value) && this.value.length > 0)
+    const hasMultipleValues = this.multiple && Array.isArray(this.value) && this.value.length > 0
+
+    return html`
+      <div part="base" class="select">
+        <div
+          part="combobox"
+          role="combobox"
+          aria-expanded=${this.open}
+          aria-haspopup="listbox"
+          aria-activedescendant=${this._activeDescendant || nothing}
+          tabindex=${this.disabled ? -1 : 0}
+          @click=${this.#onTriggerClick}
+        >
+          ${hasMultipleValues
+            ? this.#renderTags()
+            : html`<span
+                part="display"
+                class=${classMap({ placeholder: showPlaceholder })}
+              >${showPlaceholder ? this.placeholder : displayVal}</span>`
+          }
+          ${hasMultipleValues
+            ? html`<button
+                part="clear-button"
+                class="clear-button"
+                aria-label="Clear all"
+                @click=${this.#onClearClick}
+                tabindex="-1"
+              >
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="4" y1="4" x2="12" y2="12" />
+                  <line x1="12" y1="4" x2="4" y2="12" />
+                </svg>
+              </button>`
+            : nothing
+          }
+          <span part="expand-icon" class="chevron" aria-hidden="true">
+            ${this.searchable && !this.open
+              ? html`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="7" cy="7" r="4" />
+                  <line x1="10" y1="10" x2="14" y2="14" />
+                </svg>`
+              : html`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="4,6 8,10 12,6" />
+                </svg>`
+            }
+          </span>
+        </div>
+        ${this._typeAheadDisplay
+          ? html`<span part="type-ahead" class="type-ahead" aria-live="polite">${this._typeAheadDisplay}</span>`
+          : nothing
+        }
+        <div
+          part="listbox"
+          role="listbox"
+          aria-multiselectable=${this.multiple || nothing}
+          class=${classMap({ open: this.open })}
+        >
+          ${this.searchable
+            ? html`<input
+                part="search-input"
+                type="text"
+                .value=${this._searchQuery}
+                @input=${this.#onSearchInput}
+                placeholder="Search..."
+                aria-label="Search options"
+              />`
+            : nothing}
+          <slot @slotchange=${this.#onSlotChange}></slot>
+        </div>
       </div>
     `
   }

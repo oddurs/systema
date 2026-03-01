@@ -125,6 +125,18 @@ export const comboboxStyles = css`
     line-height: 1.4;
     user-select: none;
     white-space: nowrap;
+    animation: tag-scale-in 150ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes tag-scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
   }
 
   .tag-remove {
@@ -169,6 +181,18 @@ export const comboboxStyles = css`
 
   [part='listbox'].open {
     display: block;
+    animation: combobox-dropdown-in 150ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes combobox-dropdown-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   /* -- Internal option (for options property) ------------- */
@@ -186,6 +210,20 @@ export const comboboxStyles = css`
     line-height: var(--prim-font-line-height-normal, 1.5);
     color: var(--sys-color-on-surface-default);
     transition: background-color var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
+    animation: option-fade-in 150ms var(--sys-ease-default, ease) both;
+    animation-delay: calc(var(--option-index, 0) * 50ms);
+  }
+
+  @keyframes option-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* -- Match highlight ------------------------------------ */
+  [part='option'] mark {
+    background: transparent;
+    font-weight: var(--prim-font-weight-bold, 700);
+    color: inherit;
   }
 
   [part='option']:hover {
@@ -256,7 +294,7 @@ export const comboboxStyles = css`
   }
 
   /* -- Empty state ---------------------------------------- */
-  .no-results {
+  [part='empty-message'] {
     padding-inline: var(--sys-spacing-inline-md, 0.5rem);
     padding-block: var(--sys-spacing-inset-xs, 0.25rem);
     color: var(--sys-color-on-surface-muted);
@@ -267,6 +305,9 @@ export const comboboxStyles = css`
   @media (prefers-reduced-motion: reduce) {
     [part='base'],
     .chevron,
+    [part='option'],
+    [part='listbox'].open,
+    [part='tag'],
     .spinner {
       transition: none;
       animation: none;

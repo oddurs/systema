@@ -607,4 +607,101 @@ describe('sys-radio-group', () => {
       expect(el.value).toBe('b')
     })
   })
+
+  // ── RovingTabindexController integration ─────────────
+  describe('RovingTabindexController integration', () => {
+    it('uses RovingTabindexController for keyboard navigation', async () => {
+      el = createGroup({ value: 'a' })
+      await waitForUpdates(el)
+      // ArrowDown via focusin-based selection still works
+      el.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }),
+      )
+      await waitForUpdates(el)
+      expect(el.value).toBe('b')
+    })
+
+    it('Home key moves focus to first radio', async () => {
+      el = createGroup({ value: 'c' })
+      await waitForUpdates(el)
+      el.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Home', bubbles: true }),
+      )
+      await waitForUpdates(el)
+      expect(el.value).toBe('a')
+    })
+
+    it('End key moves focus to last radio', async () => {
+      el = createGroup({ value: 'a' })
+      await waitForUpdates(el)
+      el.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'End', bubbles: true }),
+      )
+      await waitForUpdates(el)
+      expect(el.value).toBe('c')
+    })
+
+    it('wraps navigation from last to first', async () => {
+      el = createGroup({ value: 'c' })
+      await waitForUpdates(el)
+      el.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }),
+      )
+      await waitForUpdates(el)
+      expect(el.value).toBe('a')
+    })
+
+    it('wraps navigation from first to last', async () => {
+      el = createGroup({ value: 'a' })
+      await waitForUpdates(el)
+      el.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }),
+      )
+      await waitForUpdates(el)
+      expect(el.value).toBe('c')
+    })
+  })
+
+  // ── Radio dot animation ────────────────────────────
+  describe('radio dot animation', () => {
+    it('dot element has scale-in animation in styles', () => {
+      const sheet = SysRadio.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('dot-scale-in')
+    })
+
+    it('dot is rendered when radio is checked', async () => {
+      el = createGroup({ value: 'a' })
+      await waitForUpdates(el)
+      const radios = getRadios(el)
+      const dot = radios[0].shadowRoot!.querySelector('.dot')
+      expect(dot).toBeTruthy()
+    })
+
+    it('dot is not rendered when radio is unchecked', async () => {
+      el = createGroup({ value: 'a' })
+      await waitForUpdates(el)
+      const radios = getRadios(el)
+      const dot = radios[1].shadowRoot!.querySelector('.dot')
+      expect(dot).toBeNull()
+    })
+
+    it('focus ring uses spring easing in styles', () => {
+      const sheet = SysRadio.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('cubic-bezier(0.16, 1, 0.3, 1)')
+    })
+
+    it('reduced motion disables dot animation', () => {
+      const sheet = SysRadio.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('prefers-reduced-motion')
+    })
+  })
 })

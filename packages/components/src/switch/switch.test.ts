@@ -442,4 +442,48 @@ describe('sys-switch', () => {
       expect(spy).toHaveBeenCalled()
     })
   })
+
+  // ── Switch spring animation ──────────────────────────
+  describe('switch spring animation', () => {
+    it('thumb uses spring physics easing in styles', () => {
+      const sheet = SysSwitch.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('cubic-bezier(0.34, 1.56, 0.64, 1)')
+    })
+
+    it('thumb transition uses custom property', () => {
+      const sheet = SysSwitch.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-switch-thumb-transition')
+    })
+
+    it('track transition is 200ms', () => {
+      const sheet = SysSwitch.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('200ms')
+    })
+
+    it('pressed state has thumb squish in styles', () => {
+      const sheet = SysSwitch.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('scaleX(1.1)')
+      expect(cssText).toContain(':active')
+    })
+
+    it('focus ring uses spring easing in styles', () => {
+      const sheet = SysSwitch.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('cubic-bezier(0.16, 1, 0.3, 1)')
+    })
+  })
 })

@@ -1,5 +1,6 @@
-import { html, type PropertyValues } from 'lit'
+import { html, nothing, type PropertyValues } from 'lit'
 import { customElement, property, query } from 'lit/decorators.js'
+import { classMap } from 'lit/directives/class-map.js'
 import { ifDefined } from 'lit/directives/if-defined.js'
 import {
   SysBaseElement,
@@ -138,11 +139,22 @@ export class SysTextarea extends DisabledMixin(
     textarea.style.height = `${textarea.scrollHeight}px`
   }
 
+  #getCounterThreshold(): 'normal' | 'warning' | 'error' {
+    if (!this.maxlength) return 'normal'
+    const ratio = this.value.length / this.maxlength
+    if (ratio >= 1) return 'error'
+    if (ratio >= 0.9) return 'warning'
+    return 'normal'
+  }
+
   override render() {
     const resizeStyle =
       this.resize === 'auto'
         ? 'field-sizing: content;'
         : `resize: ${this.resize};`
+
+    const showCounter = this.showCount || this.maxlength !== undefined
+    const counterThreshold = this.#getCounterThreshold()
 
     return html`
       <div part="base">
@@ -161,13 +173,18 @@ export class SysTextarea extends DisabledMixin(
           @input=${this.#onInput}
           @change=${this.#onChange}
         ></textarea>
-        ${this.showCount
-          ? html`<span part="counter"
+        ${showCounter
+          ? html`<span
+              part="character-count"
+              class=${classMap({
+                'counter-warning': counterThreshold === 'warning',
+                'counter-error': counterThreshold === 'error',
+              })}
               >${this.value.length}${this.maxlength
                 ? `/${this.maxlength}`
                 : ''}</span
             >`
-          : ''}
+          : nothing}
       </div>
     `
   }

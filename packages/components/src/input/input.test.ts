@@ -286,6 +286,14 @@ describe('sys-input', () => {
       const btnAfter = el.shadowRoot!.querySelector('[part="clear-button"]')
       expect(btnAfter).toBeNull()
     })
+
+    it('clear button has fade-in animation in styles', () => {
+      const sheet = SysInput.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('sys-input-fade-scale-in')
+    })
   })
 
   // -- Password toggle ------------------------------------
@@ -341,6 +349,127 @@ describe('sys-input', () => {
         '[part="password-toggle"]',
       ) as HTMLButtonElement
       expect(btnAfter.getAttribute('aria-label')).toBe('Hide password')
+    })
+
+    it('password toggle has fade-in animation in styles', () => {
+      const sheet = SysInput.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('sys-input-fade-scale-in')
+    })
+  })
+
+  // -- Search icon ----------------------------------------
+  describe('search icon', () => {
+    it('renders search icon for type=search', async () => {
+      el = createElement({ type: 'search' })
+      await el.updateComplete
+      const icon = el.shadowRoot!.querySelector('.search-icon')
+      expect(icon).toBeTruthy()
+    })
+
+    it('does not render search icon for type=text', async () => {
+      el = createElement({ type: 'text' })
+      await el.updateComplete
+      const icon = el.shadowRoot!.querySelector('.search-icon')
+      expect(icon).toBeNull()
+    })
+
+    it('search icon has aria-hidden', async () => {
+      el = createElement({ type: 'search' })
+      await el.updateComplete
+      const icon = el.shadowRoot!.querySelector('.search-icon')
+      expect(icon!.getAttribute('aria-hidden')).toBe('true')
+    })
+
+    it('search icon has prefix part', async () => {
+      el = createElement({ type: 'search' })
+      await el.updateComplete
+      const icon = el.shadowRoot!.querySelector('.search-icon')
+      expect(icon!.getAttribute('part')).toBe('prefix')
+    })
+  })
+
+  // -- Character count ------------------------------------
+  describe('character count', () => {
+    it('does not show character count by default', async () => {
+      el = createElement()
+      await el.updateComplete
+      const count = el.shadowRoot!.querySelector('[part="character-count"]')
+      expect(count).toBeNull()
+    })
+
+    it('shows character count when show-count is set', async () => {
+      el = createElement({ 'show-count': true })
+      await el.updateComplete
+      const count = el.shadowRoot!.querySelector('[part="character-count"]')
+      expect(count).toBeTruthy()
+    })
+
+    it('displays current character count', async () => {
+      el = createElement({ 'show-count': true })
+      el.value = 'hello'
+      await el.updateComplete
+      const count = el.shadowRoot!.querySelector('[part="character-count"]')
+      expect(count!.textContent).toContain('5')
+    })
+
+    it('displays count/max format when maxlength is set', async () => {
+      el = createElement({ 'show-count': true, maxlength: 100 })
+      el.value = 'hello world'
+      await el.updateComplete
+      const count = el.shadowRoot!.querySelector('[part="character-count"]')
+      expect(count!.textContent).toContain('11/100')
+    })
+
+    it('updates count on input', async () => {
+      el = createElement({ 'show-count': true })
+      await el.updateComplete
+      const input = getInput(el)
+      input.value = 'ab'
+      input.dispatchEvent(new Event('input', { bubbles: true }))
+      await el.updateComplete
+      const count = el.shadowRoot!.querySelector('[part="character-count"]')
+      expect(count!.textContent).toContain('2')
+    })
+
+    it('character count has aria-live', async () => {
+      el = createElement({ 'show-count': true })
+      await el.updateComplete
+      const count = el.shadowRoot!.querySelector('[part="character-count"]')
+      expect(count!.getAttribute('aria-live')).toBe('polite')
+    })
+  })
+
+  // -- Number buttons -------------------------------------
+  describe('number buttons', () => {
+    it('shows number buttons for type=number', async () => {
+      el = createElement({ type: 'number' })
+      await el.updateComplete
+      const buttons = el.shadowRoot!.querySelector('[part="number-buttons"]')
+      expect(buttons).toBeTruthy()
+    })
+
+    it('does not show number buttons for type=text', async () => {
+      el = createElement({ type: 'text' })
+      await el.updateComplete
+      const buttons = el.shadowRoot!.querySelector('[part="number-buttons"]')
+      expect(buttons).toBeNull()
+    })
+
+    it('increment button has aria-label', async () => {
+      el = createElement({ type: 'number' })
+      await el.updateComplete
+      const btn = el.shadowRoot!.querySelector('.number-btn-up')
+      expect(btn!.getAttribute('aria-label')).toBe('Increment')
+    })
+
+    it('decrement button has aria-label', async () => {
+      el = createElement({ type: 'number' })
+      await el.updateComplete
+      const btn = el.shadowRoot!.querySelector('.number-btn-down')
+      expect(btn!.getAttribute('aria-label')).toBe('Decrement')
     })
   })
 
@@ -626,11 +755,70 @@ describe('sys-input', () => {
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('display: block')
     })
+
+    it('styles include --sys-input-focus-transition', () => {
+      const sheet = SysInput.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-input-focus-transition')
+    })
+
+    it('styles include --sys-input-error-shake-duration', () => {
+      const sheet = SysInput.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('--sys-input-error-shake-duration')
+    })
+
+    it('styles include cubic-bezier spring easing for focus', () => {
+      const sheet = SysInput.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('cubic-bezier(0.16, 1, 0.3, 1)')
+    })
+  })
+
+  // -- Animations ------------------------------------------
+  describe('animations', () => {
+    it('styles include fade-scale-in animation keyframes', () => {
+      const sheet = SysInput.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('@keyframes sys-input-fade-scale-in')
+    })
+
+    it('clear button has animation in styles', () => {
+      const sheet = SysInput.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('sys-input-fade-scale-in')
+    })
+
+    it('error state border transition uses 200ms', () => {
+      const sheet = SysInput.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('border-color 200ms')
+    })
+
+    it('styles include prefers-reduced-motion media query', () => {
+      const sheet = SysInput.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('prefers-reduced-motion')
+    })
   })
 
   // -- Parts -----------------------------------------------
   describe('parts', () => {
-    it('has part="wrapper"', async () => {
+    it('has part="base"', async () => {
       el = createElement()
       await el.updateComplete
       expect(el.shadowRoot!.querySelector('[part="base"]')).toBeTruthy()
@@ -652,6 +840,31 @@ describe('sys-input', () => {
       el = createElement()
       await el.updateComplete
       expect(el.shadowRoot!.querySelector('[part="suffix"]')).toBeTruthy()
+    })
+
+    it('has part="clear-button" when value is set', async () => {
+      el = createElement()
+      el.value = 'text'
+      await el.updateComplete
+      expect(el.shadowRoot!.querySelector('[part="clear-button"]')).toBeTruthy()
+    })
+
+    it('has part="password-toggle" for password type', async () => {
+      el = createElement({ type: 'password' })
+      await el.updateComplete
+      expect(el.shadowRoot!.querySelector('[part="password-toggle"]')).toBeTruthy()
+    })
+
+    it('has part="character-count" when show-count is set', async () => {
+      el = createElement({ 'show-count': true })
+      await el.updateComplete
+      expect(el.shadowRoot!.querySelector('[part="character-count"]')).toBeTruthy()
+    })
+
+    it('has part="number-buttons" for number type', async () => {
+      el = createElement({ type: 'number' })
+      await el.updateComplete
+      expect(el.shadowRoot!.querySelector('[part="number-buttons"]')).toBeTruthy()
     })
   })
 

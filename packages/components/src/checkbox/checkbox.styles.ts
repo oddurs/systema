@@ -75,6 +75,7 @@ export const styles = css`
   [part='control']:focus-visible {
     outline: var(--sys-focus-ring-width, 2px) solid var(--sys-focus-ring-color, var(--sys-color-outline-default));
     outline-offset: var(--sys-focus-ring-offset, 2px);
+    transition: outline-offset 150ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   /* ── Checked state ───────────────────────────────── */
@@ -110,10 +111,58 @@ export const styles = css`
     stroke-linejoin: round;
   }
 
+  /* ── Check draw-in animation ──────────────────────── */
+  [part='indicator'] polyline {
+    stroke-dasharray: 20;
+    stroke-dashoffset: 20;
+    animation: check-draw-in 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes check-draw-in {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* ── Indeterminate dash animation ─────────────────── */
+  [part='indicator'] line {
+    stroke-dasharray: 8;
+    stroke-dashoffset: 8;
+    animation: dash-draw-in 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes dash-draw-in {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* ── Error state border pulse ─────────────────────── */
+  :host([error]) [part='control'] {
+    border-color: var(--sys-color-danger-default);
+    animation: error-border-pulse 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes error-border-pulse {
+    0% { box-shadow: 0 0 0 0 var(--sys-color-danger-default); }
+    50% { box-shadow: 0 0 0 3px color-mix(in oklch, var(--sys-color-danger-default) 30%, transparent); }
+    100% { box-shadow: 0 0 0 0 var(--sys-color-danger-default); }
+  }
+
   /* ── Reduced motion ──────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
     [part='control'] {
       transition: none;
+    }
+
+    [part='indicator'] polyline,
+    [part='indicator'] line {
+      animation: none;
+      stroke-dashoffset: 0;
+    }
+
+    :host([error]) [part='control'] {
+      animation: none;
     }
   }
 

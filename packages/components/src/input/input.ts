@@ -7,6 +7,7 @@ import {
   FormMixin,
   SizeMixin,
   DisabledMixin,
+  AnimatableMixin,
 } from '@systema/core'
 import { styles } from './input.styles.js'
 
@@ -20,8 +21,8 @@ export type SysInputType =
   | 'url'
 
 @customElement('sys-input')
-export class SysInput extends DisabledMixin(
-  SizeMixin(FormMixin(SysBaseElement)),
+export class SysInput extends AnimatableMixin(
+  DisabledMixin(SizeMixin(FormMixin(SysBaseElement))),
 ) {
   static override styles = styles
 
@@ -63,8 +64,23 @@ export class SysInput extends DisabledMixin(
   @property({ type: Boolean, reflect: true })
   accessor error = false
 
+  @property({ type: Boolean, attribute: 'show-count' })
+  accessor showCount = false
+
+  @property({ type: Number })
+  accessor min: number | undefined
+
+  @property({ type: Number })
+  accessor max: number | undefined
+
+  @property({ type: Number })
+  accessor step: number | undefined
+
   @state()
   private accessor _passwordVisible = false
+
+  @state()
+  private accessor _prevError = false
 
   @query('[part="input"]')
   private accessor _input!: HTMLInputElement
@@ -83,6 +99,29 @@ export class SysInput extends DisabledMixin(
       this.setFormValue(this.value)
       this.#syncValidity()
     }
+
+    // Animate shake on error transition (false -> true)
+    if (changed.has('error') && this.error && !this._prevError) {
+      const base = this.shadowRoot?.querySelector('[part="base"]') as HTMLElement | null
+      if (base && typeof base.animate === 'function') {
+        base.animate(
+          [
+            { transform: 'translateX(0)' },
+            { transform: 'translateX(-4px)' },
+            { transform: 'translateX(4px)' },
+            { transform: 'translateX(-4px)' },
+            { transform: 'translateX(4px)' },
+            { transform: 'translateX(0)' },
+          ],
+          {
+            duration: 300,
+            easing: 'ease',
+            fill: 'both' as FillMode,
+          },
+        )
+      }
+    }
+    this._prevError = this.error
   }
 
   get showClearButton(): boolean {
@@ -91,6 +130,14 @@ export class SysInput extends DisabledMixin(
 
   get showPasswordToggle(): boolean {
     return this.type === 'password'
+  }
+
+  get showSearchIcon(): boolean {
+    return this.type === 'search'
+  }
+
+  get showNumberButtons(): boolean {
+    return this.type === 'number'
   }
 
   override formResetCallback(): void {
@@ -135,6 +182,24 @@ export class SysInput extends DisabledMixin(
     this._passwordVisible = !this._passwordVisible
   }
 
+  #incrementNumber = (): void => {
+    if (!this._input) return
+    this._input.stepUp()
+    this.value = this._input.value
+    this.#syncValidity()
+    this.emit('sys-input', { value: this.value })
+    this.emit('sys-change', { value: this.value })
+  }
+
+  #decrementNumber = (): void => {
+    if (!this._input) return
+    this._input.stepDown()
+    this.value = this._input.value
+    this.#syncValidity()
+    this.emit('sys-input', { value: this.value })
+    this.emit('sys-change', { value: this.value })
+  }
+
   #syncValidity(): void {
     if (!this._input) return
     const v = this._input.validity
@@ -163,13 +228,22 @@ export class SysInput extends DisabledMixin(
     return this.type
   }
 
+  get #characterCountText(): string {
+    if (this.maxlength != null) {
+      return `${this.value.length}/${this.maxlength}`
+    }
+    return `${this.value.length}`
+  }
+
   override render() {
     const hasError = this.error
     const describedBy = undefined
 
     return html`
       <div part="base">
-        <slot name="prefix"><span part="prefix"></span></slot>
+        ${this.showSearchIcon
+          ? html`<span part="prefix" class="search-icon" aria-hidden="true">\u{1F50D}</span>`
+          : html`<slot name="prefix"><span part="prefix"></span></slot>`}
         <input
           part="input"
           .type=${this.#effectiveType}
@@ -182,6 +256,9 @@ export class SysInput extends DisabledMixin(
           ?readonly=${this.readonly}
           name=${ifDefined(this.name)}
           autocomplete=${ifDefined(this.autocomplete)}
+          min=${ifDefined(this.min)}
+          max=${ifDefined(this.max)}
+          step=${ifDefined(this.step)}
           aria-invalid=${hasError || nothing}
           aria-describedby=${ifDefined(describedBy)}
           @input=${this.#handleInput}
@@ -208,6 +285,28 @@ export class SysInput extends DisabledMixin(
             >
               ${this._passwordVisible ? '\u25C9' : '\u25CE'}
             </button>`
+          : nothing}
+        ${this.showNumberButtons
+          ? html`
+              <span part="number-buttons" class="number-buttons">
+                <button
+                  type="button"
+                  class="number-btn number-btn-up"
+                  @click=${this.#incrementNumber}
+                  aria-label="Increment"
+                  tabindex="-1"
+                >\u25B2</button>
+                <button
+                  type="button"
+                  class="number-btn number-btn-down"
+                  @click=${this.#decrementNumber}
+                  aria-label="Decrement"
+                  tabindex="-1"
+                >\u25BC</button>
+              </span>`
+          : nothing}
+        ${this.showCount
+          ? html`<span part="character-count" aria-live="polite">${this.#characterCountText}</span>`
           : nothing}
         <slot name="suffix"><span part="suffix"></span></slot>
       </div>
