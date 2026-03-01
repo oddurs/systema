@@ -8,16 +8,29 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./registry": {
+      "types": "./dist/registry.d.ts",
+      "default": "./dist/registry.js"
+    },
+    "./icons/*": {
+      "types": "./dist/icons/*.d.ts",
+      "default": "./dist/icons/*.js"
     }
   },
   "files": ["dist", "src"],
   "scripts": {
     "build": "tsc",
-    "test": "echo 'no tests yet'",
+    "test": "vitest run",
     "lint": "eslint src/",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@systema/core": "workspace:*",
     "lit": "^3.2.0"
+  },
+  "devDependencies": {
+    "jsdom": "^28.1.0",
+    "vitest": "^2.1.0"
   }
 }

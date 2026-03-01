@@ -10,10 +10,12 @@
       "default": "./dist/index.js"
     }
   },
-  "files": ["dist", "src"],
+  "customElements": "custom-elements.json",
+  "files": ["dist", "src", "custom-elements.json", "vscode.html-custom-data.json", "web-types.json"],
   "scripts": {
     "build": "tsc",
-    "test": "echo 'no tests yet'",
+    "cem": "custom-elements-manifest analyze --config ../../custom-elements-manifest.config.mjs",
+    "test": "vitest run",
     "lint": "eslint src/",
     "typecheck": "tsc --noEmit"
   },
@@ -21,5 +23,9 @@
     "@systema/core": "workspace:*",
     "@systema/tokens": "workspace:*",
     "lit": "^3.2.0"
+  },
+  "devDependencies": {
+    "jsdom": "^28.1.0",
+    "vitest": "^2.1.0"
   }
 }

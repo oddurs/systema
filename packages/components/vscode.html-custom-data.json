@@ -1,0 +1,93 @@
+{
+  "version": 1.1,
+  "tags": [
+    {
+      "name": "sys-button",
+      "description": "",
+      "attributes": [
+        {
+          "name": "variant"
+        },
+        {
+          "name": "type"
+        },
+        {
+          "name": "href"
+        },
+        {
+          "name": "target"
+        },
+        {
+          "name": "rel"
+        },
+        {
+          "name": "pressed"
+        },
+        {
+          "name": "expanded"
+        },
+        {
+          "name": "controls"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "value"
+        }
+      ]
+    },
+    {
+      "name": "sys-visually-hidden",
+      "description": "Visually hides content while keeping it accessible to screen readers.\n\nWhen the `focusable` attribute is set, the content becomes visible\nwhen any element inside receives focus (useful for skip links).",
+      "attributes": [
+        {
+          "name": "focusable",
+          "description": "When true, content becomes visible on :focus-within.",
+          "values": [
+            {
+              "name": "true"
+            },
+            {
+              "name": "false"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sys-icon",
+      "description": "Displays an SVG icon from the registry, a remote URL, or slotted content.\n\nResolution priority:\n1. Slotted SVG (highest priority — rendered via `<slot>`)\n2. `src` attribute (fetches SVG from URL)\n3. `name` attribute (looks up in the icon registry)",
+      "attributes": [
+        {
+          "name": "name",
+          "description": "Icon name to look up in the registry."
+        },
+        {
+          "name": "src",
+          "description": "URL to fetch an SVG icon from."
+        },
+        {
+          "name": "size",
+          "description": "Size preset."
+        },
+        {
+          "name": "label",
+          "description": "Accessible label. When set, the host gets `role=\"img\"` and `aria-label`."
+        },
+        {
+          "name": "flip-rtl",
+          "description": "Mirror the icon horizontally in RTL layouts.",
+          "values": [
+            {
+              "name": "true"
+            },
+            {
+              "name": "false"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

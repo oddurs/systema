@@ -1,3 +1,4 @@
 // @systema/components — All sys-* Web Components
-// TODO: Implement in Phase 1
-export {}
+export { SysButton } from './button/index.js'
+export type { SysButtonType } from './button/index.js'
+export { SysVisuallyHidden } from './visually-hidden/index.js'

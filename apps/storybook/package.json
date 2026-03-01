@@ -5,11 +5,21 @@
   "type": "module",
   "description": "Systema Storybook development environment",
   "scripts": {
-    "dev": "echo 'storybook dev not yet configured'",
-    "build": "echo 'storybook build not yet configured'",
+    "dev": "storybook dev -p 6006",
+    "build": "storybook build",
     "test": "echo 'no tests yet'"
   },
   "dependencies": {
-    "@storybook/web-components-vite": "^8.4.0"
+    "@systema/components": "workspace:*",
+    "@systema/icons": "workspace:*",
+    "@systema/css": "workspace:*",
+    "lit": "^3.2.0"
+  },
+  "devDependencies": {
+    "@storybook/web-components": "^8.4.0",
+    "@storybook/web-components-vite": "^8.4.0",
+    "@storybook/addon-essentials": "^8.4.0",
+    "@storybook/addon-a11y": "^8.4.0",
+    "storybook": "^8.4.0"
   }
 }

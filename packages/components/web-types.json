@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json.schemastore.org/web-types.json",
+  "framework": "lit",
+  "name": "@systema/components",
+  "version": "0.0.1",
+  "js-types-syntax": "typescript",
+  "description-markup": "markdown",
+  "contributions": {
+    "html": {
+      "elements": [
+        {
+          "name": "sys-button",
+          "description": "",
+          "attributes": [
+            {
+              "name": "variant",
+              "value": {
+                "type": "Variant",
+                "default": "'primary'"
+              }
+            },
+            {
+              "name": "type",
+              "value": {
+                "type": "SysButtonType",
+                "default": "'submit'"
+              }
+            },
+            {
+              "name": "href",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "target",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "rel",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "pressed",
+              "value": {
+                "type": "boolean | undefined"
+              }
+            },
+            {
+              "name": "expanded",
+              "value": {
+                "type": "boolean | undefined"
+              }
+            },
+            {
+              "name": "controls",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "name",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            }
+          ]
+        },
+        {
+          "name": "sys-visually-hidden",
+          "description": "Visually hides content while keeping it accessible to screen readers.\n\nWhen the `focusable` attribute is set, the content becomes visible\nwhen any element inside receives focus (useful for skip links).",
+          "attributes": [
+            {
+              "name": "focusable",
+              "description": "When true, content becomes visible on :focus-within.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Content to visually hide"
+            }
+          ],
+          "css-parts": [
+            {
+              "name": "container",
+              "description": "The span wrapping the slotted content"
+            }
+          ],
+          "css-properties": [
+            {
+              "name": "--sys-visually-hidden-focus-padding",
+              "description": "Padding when focused"
+            },
+            {
+              "name": "--sys-visually-hidden-focus-bg",
+              "description": "Background color when focused"
+            },
+            {
+              "name": "--sys-visually-hidden-focus-text",
+              "description": "Text color when focused"
+            },
+            {
+              "name": "--sys-visually-hidden-focus-radius",
+              "description": "Border radius when focused"
+            },
+            {
+              "name": "--sys-visually-hidden-focus-z-index",
+              "description": "Z-index when focused"
+            }
+          ]
+        },
+        {
+          "name": "sys-icon",
+          "description": "Displays an SVG icon from the registry, a remote URL, or slotted content.\n\nResolution priority:\n1. Slotted SVG (highest priority — rendered via `<slot>`)\n2. `src` attribute (fetches SVG from URL)\n3. `name` attribute (looks up in the icon registry)",
+          "attributes": [
+            {
+              "name": "name",
+              "description": "Icon name to look up in the registry.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "src",
+              "description": "URL to fetch an SVG icon from.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "size",
+              "description": "Size preset.",
+              "value": {
+                "type": "IconSize",
+                "default": "'md'"
+              }
+            },
+            {
+              "name": "label",
+              "description": "Accessible label. When set, the host gets `role=\"img\"` and `aria-label`.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "flip-rtl",
+              "description": "Mirror the icon horizontally in RTL layouts.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "sys-icon-loaded",
+              "description": "After the icon has been resolved successfully."
+            },
+            {
+              "name": "sys-icon-error",
+              "description": "When an icon fetch (via `src`) fails."
+            }
+          ],
+          "css-parts": [
+            {
+              "name": "icon",
+              "description": "The wrapper `<span>` around the icon content."
+            }
+          ],
+          "css-properties": [
+            {
+              "name": "--sys-icon-size",
+              "description": "The width and height of the icon."
+            },
+            {
+              "name": "--sys-icon-color",
+              "description": "The icon color (defaults to `currentColor`)."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -9,3 +9,6 @@ export { emit } from './utilities/events.js'
 export { queryAssignedElements, getTextContent } from './utilities/dom.js'
 export { applyDsd } from './dsd-ponyfill.js'
 export type { Size, Variant, ColorVariant, Status, Constructor } from './types.js'
+
+// Testing utilities are available via '@systema/core/testing' import path.
+// See packages/core/src/testing/index.ts for exports.

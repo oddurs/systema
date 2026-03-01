@@ -8,6 +8,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "default": "./dist/testing/index.js"
     }
   },
   "files": [
@@ -26,6 +30,7 @@
   "devDependencies": {
     "@open-wc/testing": "^4.0.0",
     "@vitest/coverage-v8": "^2.1.0",
+    "axe-core": "^4.11.1",
     "jsdom": "^28.1.0",
     "vitest": "^2.1.0"
   }
