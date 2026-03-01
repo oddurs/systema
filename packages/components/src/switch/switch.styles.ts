@@ -1,0 +1,137 @@
+import { css } from 'lit'
+
+export const styles = css`
+  :host {
+    display: inline-flex;
+    --sys-switch-track-width: 40px;
+    --sys-switch-track-height: 22px;
+    --sys-switch-thumb-size: 18px;
+    --sys-switch-thumb-offset: 2px;
+    --sys-switch-label-gap: var(--sys-spacing-inline-sm, 0.25rem);
+  }
+
+  /* ── Size presets ─────────────────────────────────── */
+  :host([size='sm']) {
+    --sys-switch-track-width: 32px;
+    --sys-switch-track-height: 18px;
+    --sys-switch-thumb-size: 14px;
+  }
+
+  :host([size='md']) {
+    --sys-switch-track-width: 40px;
+    --sys-switch-track-height: 22px;
+    --sys-switch-thumb-size: 18px;
+  }
+
+  :host([size='lg']) {
+    --sys-switch-track-width: 48px;
+    --sys-switch-track-height: 26px;
+    --sys-switch-thumb-size: 22px;
+  }
+
+  /* ── Disabled state ───────────────────────────────── */
+  :host([disabled]) {
+    opacity: var(--sys-opacity-disabled, 0.4);
+    pointer-events: none;
+  }
+
+  /* ── Label wrapper ────────────────────────────────── */
+  [part='label'] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sys-switch-label-gap);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  :host([disabled]) [part='label'] {
+    cursor: default;
+  }
+
+  /* ── Switch (role=switch container) ───────────────── */
+  [part='switch'] {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    inline-size: var(--sys-switch-track-width);
+    block-size: var(--sys-switch-track-height);
+    border-radius: var(--sys-radius-full, 9999px);
+    outline: none;
+    cursor: pointer;
+  }
+
+  [part='switch']:focus-visible {
+    outline: var(--sys-focus-ring-width, 2px) solid var(--sys-focus-ring-color, var(--sys-color-outline-default));
+    outline-offset: var(--sys-focus-ring-offset, 2px);
+  }
+
+  /* ── Track ────────────────────────────────────────── */
+  [part='track'] {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--sys-radius-full, 9999px);
+    background-color: var(--sys-switch-track-bg, var(--sys-color-border-strong, oklch(0.78 0.016 260)));
+    transition: background-color var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
+  }
+
+  :host([checked]) [part='track'] {
+    background-color: var(--sys-switch-track-bg-checked, var(--sys-color-primary-default));
+  }
+
+  /* ── Thumb ────────────────────────────────────────── */
+  [part='thumb'] {
+    position: absolute;
+    inline-size: var(--sys-switch-thumb-size);
+    block-size: var(--sys-switch-thumb-size);
+    border-radius: var(--sys-radius-full, 9999px);
+    background-color: var(--sys-switch-thumb-bg, var(--sys-color-surface-raised, white));
+    inset-inline-start: var(--sys-switch-thumb-offset);
+    transition: transform var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
+    box-shadow: var(--sys-shadow-sm, 0px 1px 3px 0px oklch(0 0 0 / 0.05));
+  }
+
+  :host([checked]) [part='thumb'] {
+    transform: translateX(
+      calc(
+        var(--sys-switch-track-width) - var(--sys-switch-thumb-size) -
+          var(--sys-switch-thumb-offset) * 2
+      )
+    );
+  }
+
+  /* ── Reduced motion ───────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    [part='track'],
+    [part='thumb'] {
+      transition-duration: 0s;
+    }
+  }
+
+  /* ── Forced colors (high contrast) ────────────────── */
+  @media (forced-colors: active) {
+    [part='track'] {
+      background-color: ButtonBorder;
+    }
+
+    :host([checked]) [part='track'] {
+      background-color: Highlight;
+    }
+
+    [part='thumb'] {
+      background-color: ButtonText;
+    }
+
+    :host([checked]) [part='thumb'] {
+      background-color: HighlightText;
+    }
+
+    :host([disabled]) [part='track'] {
+      background-color: GrayText;
+    }
+
+    [part='switch']:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+`
