@@ -1,18 +1,22 @@
 import { describe, it, expect, vi, beforeAll, afterEach } from 'vitest'
 import { svg } from 'lit'
 import { registerIcons, getIcon, hasIcon } from './registry.js'
+import { check, x as xIcon, search } from './icons/action.js'
+import { chevronDown, arrowLeft } from './icons/navigation.js'
+import { info, circleCheck } from './icons/status.js'
+import { registerAllIcons } from './icons/all.js'
 import './icon.js'
 import type { SysIcon } from './icon.js'
 
-// Register test icons before all tests
+// Register test icons before all tests — using Lucide-wrapped icons
 beforeAll(() => {
   registerIcons({
     'test-check': () =>
-      svg`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>`,
+      svg`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>`,
     'test-x': () =>
-      svg`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+      svg`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>`,
     'test-star': () =>
-      svg`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+      svg`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg>`,
   })
 })
 
@@ -67,6 +71,39 @@ describe('Icon Registry', () => {
   })
 })
 
+// ── Lucide icon module tests ──
+
+describe('Lucide-wrapped icons', () => {
+  it('icon factory functions return SVGTemplateResult', () => {
+    const result = check()
+    expect(result).toBeTruthy()
+    // Lit SVGTemplateResult has strings and values properties
+    expect(result).toHaveProperty('strings')
+    expect(result).toHaveProperty('values')
+  })
+
+  it('icon functions are importable from category modules', () => {
+    expect(typeof check).toBe('function')
+    expect(typeof xIcon).toBe('function')
+    expect(typeof search).toBe('function')
+    expect(typeof chevronDown).toBe('function')
+    expect(typeof arrowLeft).toBe('function')
+    expect(typeof info).toBe('function')
+    expect(typeof circleCheck).toBe('function')
+  })
+
+  it('registerAllIcons registers icons in the registry', () => {
+    registerAllIcons()
+    // Check a sample from each category
+    expect(hasIcon('check')).toBe(true)
+    expect(hasIcon('chevron-down')).toBe(true)
+    expect(hasIcon('info')).toBe(true)
+    expect(hasIcon('image')).toBe(true)
+    expect(hasIcon('settings')).toBe(true)
+    expect(hasIcon('user')).toBe(true)
+  })
+})
+
 // ── Component rendering tests ──
 
 describe('SysIcon', () => {
@@ -83,6 +120,25 @@ describe('SysIcon', () => {
     const svg = el.shadowRoot?.querySelector('svg')
     expect(svg).toBeTruthy()
     expect(svg?.getAttribute('viewBox')).toBe('0 0 24 24')
+  })
+
+  it('rendered SVG has Lucide stroke attributes', async () => {
+    const el = createElement({ name: 'test-check' })
+    await el.updateComplete
+    const svg = el.shadowRoot?.querySelector('svg')
+    expect(svg).toBeTruthy()
+    expect(svg?.getAttribute('fill')).toBe('none')
+    expect(svg?.getAttribute('stroke')).toBe('currentColor')
+    expect(svg?.getAttribute('stroke-width')).toBe('2')
+    expect(svg?.getAttribute('stroke-linecap')).toBe('round')
+    expect(svg?.getAttribute('stroke-linejoin')).toBe('round')
+  })
+
+  it('rendered SVG uses path elements (Lucide style)', async () => {
+    const el = createElement({ name: 'test-check' })
+    await el.updateComplete
+    const path = el.shadowRoot?.querySelector('svg path')
+    expect(path).toBeTruthy()
   })
 
   it('renders nothing when name is not in registry', async () => {
@@ -109,13 +165,13 @@ describe('SysIcon', () => {
   it('updates when name changes', async () => {
     const el = createElement({ name: 'test-check' })
     await el.updateComplete
-    let svg = el.shadowRoot?.querySelector('svg polyline')
-    expect(svg).toBeTruthy()
+    let path = el.shadowRoot?.querySelector('svg path')
+    expect(path).toBeTruthy()
 
     el.name = 'test-x'
     await el.updateComplete
-    const lines = el.shadowRoot?.querySelectorAll('svg line')
-    expect(lines?.length).toBeGreaterThan(0)
+    const paths = el.shadowRoot?.querySelectorAll('svg path')
+    expect(paths?.length).toBe(2) // Lucide X has two path elements
   })
 })
 
@@ -258,10 +314,10 @@ describe('SysIcon color', () => {
   it('inherits currentColor by default', async () => {
     const el = createElement({ name: 'test-check' })
     await el.updateComplete
-    // The styles set color: var(--sys-icon-color, currentColor)
-    // We verify the SVG uses stroke="currentColor"
+    // Lucide icons use stroke="currentColor" with fill="none"
     const svg = el.shadowRoot?.querySelector('svg')
     expect(svg?.getAttribute('stroke')).toBe('currentColor')
+    expect(svg?.getAttribute('fill')).toBe('none')
   })
 })
 

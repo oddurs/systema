@@ -4,11 +4,20 @@
   "type": "module",
   "description": "SVG icon library as Lit components for Systema",
   "license": "MIT",
-  "publishConfig": { "access": "public", "provenance": true },
-  "repository": { "type": "git", "url": "https://github.com/user/systema.git", "directory": "packages/icons" },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/user/systema.git",
+    "directory": "packages/icons"
+  },
   "homepage": "https://systema.dev",
   "bugs": "https://github.com/user/systema/issues",
-  "engines": { "node": ">=20.0.0" },
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -18,12 +27,19 @@
       "types": "./dist/registry.d.ts",
       "default": "./dist/registry.js"
     },
+    "./lucide": {
+      "types": "./dist/lucide.d.ts",
+      "default": "./dist/lucide.js"
+    },
     "./icons/*": {
       "types": "./dist/icons/*.d.ts",
       "default": "./dist/icons/*.js"
     }
   },
-  "files": ["dist", "src"],
+  "files": [
+    "dist",
+    "src"
+  ],
   "scripts": {
     "build": "tsc",
     "test": "vitest run",
@@ -32,7 +48,8 @@
   },
   "dependencies": {
     "@systema/core": "workspace:*",
-    "lit": "^3.2.0"
+    "lit": "^3.2.0",
+    "lucide-static": "^0.575.0"
   },
   "devDependencies": {
     "jsdom": "^28.1.0",

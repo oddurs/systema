@@ -35,7 +35,11 @@ export const iconStyles = css`
   svg {
     width: 100%;
     height: 100%;
-    fill: currentColor;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   :host([flip-rtl]):dir(rtl) {

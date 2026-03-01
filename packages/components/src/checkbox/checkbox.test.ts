@@ -59,12 +59,11 @@ describe('sys-checkbox', () => {
       expect(checkbox).toBeTruthy()
     })
 
-    it('renders an indicator SVG', async () => {
+    it('renders an indicator container', async () => {
       el = createElement()
       await el.updateComplete
-      const svg = el.shadowRoot!.querySelector('[part="indicator"]')
-      expect(svg).toBeTruthy()
-      expect(svg!.tagName).toBe('svg')
+      const indicator = el.shadowRoot!.querySelector('[part="indicator"]')
+      expect(indicator).toBeTruthy()
     })
 
     it('renders a default slot for label content', async () => {
@@ -74,20 +73,18 @@ describe('sys-checkbox', () => {
       expect(slot).toBeTruthy()
     })
 
-    it('does not render checkmark when unchecked', async () => {
+    it('does not render check icon when unchecked', async () => {
       el = createElement()
       await el.updateComplete
-      const polyline = el.shadowRoot!.querySelector('polyline')
-      const line = el.shadowRoot!.querySelector('line')
-      expect(polyline).toBeNull()
-      expect(line).toBeNull()
+      const svg = el.shadowRoot!.querySelector('[part="indicator"] svg')
+      expect(svg).toBeNull()
     })
 
-    it('renders checkmark polyline when checked', async () => {
+    it('renders check icon when checked', async () => {
       el = createElement({ checked: true })
       await el.updateComplete
-      const polyline = el.shadowRoot!.querySelector('polyline')
-      expect(polyline).toBeTruthy()
+      const svg = el.shadowRoot!.querySelector('[part="indicator"] svg')
+      expect(svg).toBeTruthy()
     })
   })
 
@@ -171,12 +168,12 @@ describe('sys-checkbox', () => {
       expect(el.hasAttribute('indeterminate')).toBe(true)
     })
 
-    it('renders dash indicator when indeterminate', async () => {
+    it('renders minus icon when indeterminate', async () => {
       el = createElement()
       el.indeterminate = true
       await el.updateComplete
-      const line = el.shadowRoot!.querySelector('line')
-      expect(line).toBeTruthy()
+      const svg = el.shadowRoot!.querySelector('[part="indicator"] svg')
+      expect(svg).toBeTruthy()
     })
 
     it('clears on user click', async () => {

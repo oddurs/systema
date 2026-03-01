@@ -2,6 +2,7 @@ import { html, nothing } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 import { SysBaseElement } from '@systema/core'
 import { menuItemStyles } from './menu-item.styles.js'
+import { iconCheck } from '../_internal/icons.js'
 
 // ── Types ─────────────────────────────────────────
 export type MenuItemType = 'default' | 'checkbox' | 'radio'
@@ -116,18 +117,7 @@ export class SysMenuItem extends SysBaseElement {
           : nothing}
       >
         ${showCheck
-          ? html`<span part="check-indicator"
-              ><svg
-                class="check-icon"
-                viewBox="0 0 16 16"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0z"
-                />
-              </svg></span
-            >`
+          ? html`<span part="check-indicator">${iconCheck()}</span>`
           : nothing}
         <span part="prefix"><slot name="icon"></slot></span>
         <span part="label"><slot></slot></span>

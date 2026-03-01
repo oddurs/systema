@@ -3,6 +3,7 @@ import { customElement, property, query } from 'lit/decorators.js'
 import { SysBaseElement, prefersReducedMotion } from '@systema/core'
 import type { PropertyValues } from 'lit'
 import { accordionItemStyles } from './accordion-item.styles.js'
+import { iconChevronDown } from '../_internal/icons.js'
 
 let idCounter = 0
 
@@ -160,11 +161,7 @@ export class SysAccordionItem extends SysBaseElement {
                 <slot name="expand-icon" ?hidden=${this.open}></slot>
                 <slot name="collapse-icon" ?hidden=${!this.open}></slot>
               `
-            : html`
-                <svg class="chevron" viewBox="0 0 24 24">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              `}
+            : iconChevronDown()}
         </span>
       </button>
     `

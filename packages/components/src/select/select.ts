@@ -12,6 +12,7 @@ import {
 } from '@systema/core'
 import { selectStyles } from './select.styles.js'
 import type { SysOption } from './option.js'
+import { iconX, iconChevronDown, iconSearch } from '../_internal/icons.js'
 
 // Register default select animations
 setDefaultAnimation('sys-select', 'select.show', {
@@ -607,10 +608,7 @@ export class SysSelect extends AnimatableMixin(
                 aria-label="Remove ${label}"
                 @click=${(e: Event) => this.#removeTag(v, e)}
               >
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <line x1="4" y1="4" x2="12" y2="12" />
-                  <line x1="12" y1="4" x2="4" y2="12" />
-                </svg>
+                ${iconX()}
               </button>
             </span>
           `
@@ -650,22 +648,14 @@ export class SysSelect extends AnimatableMixin(
                 @click=${this.#onClearClick}
                 tabindex="-1"
               >
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <line x1="4" y1="4" x2="12" y2="12" />
-                  <line x1="12" y1="4" x2="4" y2="12" />
-                </svg>
+                ${iconX()}
               </button>`
             : nothing
           }
           <span part="expand-icon" class="chevron" aria-hidden="true">
             ${this.searchable && !this.open
-              ? html`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="7" cy="7" r="4" />
-                  <line x1="10" y1="10" x2="14" y2="14" />
-                </svg>`
-              : html`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="4,6 8,10 12,6" />
-                </svg>`
+              ? iconSearch()
+              : iconChevronDown()
             }
           </span>
         </div>

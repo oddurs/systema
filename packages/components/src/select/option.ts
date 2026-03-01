@@ -2,6 +2,7 @@ import { html } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 import { SysBaseElement } from '@systema/core'
 import { optionStyles } from './option.styles.js'
+import { iconCheck } from '../_internal/icons.js'
 
 let optionIdCounter = 0
 
@@ -57,9 +58,7 @@ export class SysOption extends SysBaseElement {
   override render() {
     const checkIcon = this.selected
       ? html`<span class="check-icon" aria-hidden="true">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="3,8 7,12 13,4" />
-          </svg>
+          ${iconCheck()}
         </span>`
       : html`<span class="check-icon"></span>`
 

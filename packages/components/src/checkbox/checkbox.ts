@@ -3,6 +3,7 @@ import { customElement, property } from 'lit/decorators.js'
 import type { PropertyValues } from 'lit'
 import { SysBaseElement, FormMixin, SizeMixin, DisabledMixin } from '@systema/core'
 import { styles } from './checkbox.styles.js'
+import { iconCheck, iconMinus } from '../_internal/icons.js'
 
 @customElement('sys-checkbox')
 export class SysCheckbox extends DisabledMixin(SizeMixin(FormMixin(SysBaseElement))) {
@@ -96,13 +97,13 @@ export class SysCheckbox extends DisabledMixin(SizeMixin(FormMixin(SysBaseElemen
           @click=${this.#handleClick}
           @keydown=${this.#handleKeydown}
         >
-          <svg part="indicator" viewBox="0 0 16 16" aria-hidden="true">
+          <span part="indicator" aria-hidden="true">
             ${this.checked
-              ? html`<polyline points="3.5 8 6.5 11 12.5 5"></polyline>`
+              ? iconCheck()
               : this.indeterminate
-                ? html`<line x1="4" y1="8" x2="12" y2="8"></line>`
+                ? iconMinus()
                 : nothing}
-          </svg>
+          </span>
         </span>
         <slot></slot>
       </label>

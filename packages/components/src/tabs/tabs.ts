@@ -5,6 +5,7 @@ import type { PropertyValues } from 'lit'
 import { tabsStyles } from './tabs.styles.js'
 import type { SysTab } from './tab.js'
 import type { SysTabPanel } from './tab-panel.js'
+import { iconChevronLeft, iconChevronRight } from '../_internal/icons.js'
 
 export type TabActivation = 'auto' | 'manual'
 export type TabOrientation = 'horizontal' | 'vertical'
@@ -499,11 +500,7 @@ export class SysTabs extends SysBaseElement {
                 tabindex="-1"
                 @click=${() => this.#scrollBy(-1)}
               >
-                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                  <path d=${isHorizontal
-                    ? 'M10.354 3.354a.5.5 0 0 0-.708-.708l-5 5a.5.5 0 0 0 0 .708l5 5a.5.5 0 0 0 .708-.708L5.707 8l4.647-4.646z'
-                    : 'M3.354 10.354a.5.5 0 0 1-.708-.708l5-5a.5.5 0 0 1 .708 0l5 5a.5.5 0 0 1-.708.708L8 5.707l-4.646 4.647z'} />
-                </svg>
+                ${iconChevronLeft()}
               </button>
             `
           : nothing}
@@ -539,11 +536,7 @@ export class SysTabs extends SysBaseElement {
                 tabindex="-1"
                 @click=${() => this.#scrollBy(1)}
               >
-                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                  <path d=${isHorizontal
-                    ? 'M5.646 3.354a.5.5 0 0 1 .708-.708l5 5a.5.5 0 0 1 0 .708l-5 5a.5.5 0 0 1-.708-.708L10.293 8 5.646 3.354z'
-                    : 'M3.354 5.646a.5.5 0 0 1 .708-.708L8 9.293l4.646-4.647a.5.5 0 0 1 .708.708l-5 5a.5.5 0 0 1-.708 0l-5-5z'} />
-                </svg>
+                ${iconChevronRight()}
               </button>
             `
           : nothing}

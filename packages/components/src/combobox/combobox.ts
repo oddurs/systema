@@ -9,6 +9,7 @@ import {
 } from '@systema/core'
 import { comboboxStyles } from './combobox.styles.js'
 import type { SysOption } from '../select/option.js'
+import { iconChevronDown } from '../_internal/icons.js'
 
 export interface ComboboxOption {
   label: string
@@ -566,9 +567,7 @@ export class SysCombobox extends DisabledMixin(SizeMixin(FormMixin(SysBaseElemen
           @focus=${this.#onInputFocus}
         />
         <span class="chevron" aria-hidden="true" @click=${this.#onChevronClick}>
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="4,6 8,10 12,6" />
-          </svg>
+          ${iconChevronDown()}
         </span>
       </div>
       <div

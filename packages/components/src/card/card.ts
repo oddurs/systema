@@ -4,6 +4,7 @@ import { ifDefined } from 'lit/directives/if-defined.js'
 import { classMap } from 'lit/directives/class-map.js'
 import { SysBaseElement } from '@systema/core'
 import { styles } from './card.styles.js'
+import { iconCheck } from '../_internal/icons.js'
 
 export type CardVariant = 'elevated' | 'outlined' | 'filled' | 'quiet'
 
@@ -52,27 +53,7 @@ export class SysCard extends SysBaseElement {
       >
         ${this.selectable
           ? html`<div part="selection-indicator" class="selection-indicator">
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <rect
-                  x="0.5"
-                  y="0.5"
-                  width="15"
-                  height="15"
-                  rx="3"
-                  stroke="currentColor"
-                  stroke-width="1"
-                  fill=${this.selected ? 'currentColor' : 'none'}
-                />
-                ${this.selected
-                  ? html`<path
-                      d="M4.5 8L7 10.5L11.5 5.5"
-                      stroke="white"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />`
-                  : nothing}
-              </svg>
+              ${this.selected ? iconCheck() : nothing}
             </div>`
           : nothing}
         <slot name="media" part="media"></slot>

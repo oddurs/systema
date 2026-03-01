@@ -182,6 +182,9 @@ importers:
       lit:
         specifier: ^3.2.0
         version: 3.3.2
+      lucide-static:
+        specifier: ^0.575.0
+        version: 0.575.0
     devDependencies:
       jsdom:
         specifier: ^28.1.0
@@ -3756,6 +3759,9 @@ packages:
   lru-cache@8.0.5:
     resolution: {integrity: sha512-MhWWlVnuab1RG5/zMRRcVGXZLCXrZTgfwMikgzCegsPnG62yDQo5JnqKkrK4jO5iKqDAZGItAqN5CtKBCBWRUA==}
     engines: {node: '>=16.14'}
+
+  lucide-static@0.575.0:
+    resolution: {integrity: sha512-XbHfIufz9ZDW6iLjUphffUmcEWg6gLjufIQOb6heDjYZCRk+ePRbkp8Ax/Rq3Ek4OkT8tyBO/gTCOPDvFMuC4w==}
 
   lz-string@1.5.0:
     resolution: {integrity: sha512-h5bgJWpxJNswbU7qCrV0tIKQCaS3blPDrqKWx+QxzuzL1zGUzij9XCWLrSLsJPu5t+eWA/ycetzYAO5IOMcWAQ==}
@@ -9301,6 +9307,8 @@ snapshots:
   lru-cache@11.2.6: {}
 
   lru-cache@8.0.5: {}
+
+  lucide-static@0.575.0: {}
 
   lz-string@1.5.0: {}
 
