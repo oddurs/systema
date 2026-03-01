@@ -1,0 +1,121 @@
+---
+title: Systema
+description: The design system built for the modern web platform — Web Components, OKLCH color, W3C design tokens.
+template: splash
+hero:
+  tagline: The design system built for the modern web platform
+  actions:
+    - text: Get Started
+      link: /getting-started/installation/
+      icon: right-arrow
+      variant: primary
+    - text: View Components
+      link: /components/form/button/
+      icon: right-arrow
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components'
+import LiveDemo from '../../components/LiveDemo.astro'
+import SystemaLoader from '../../components/SystemaLoader.astro'
+
+<SystemaLoader />
+
+<CardGrid>
+  <Card title="Framework Agnostic" icon="puzzle">
+    Custom Elements work in React, Vue, Svelte, Angular, or plain HTML. No adapter packages, no framework lock-in.
+  </Card>
+  <Card title="OKLCH Color System" icon="sun">
+    Perceptually uniform color space with guaranteed WCAG AA contrast ratios. Vivid, consistent colors across every theme.
+  </Card>
+  <Card title="W3C Design Tokens" icon="setting">
+    Standards-compliant DTCG tokens built with Style Dictionary 5. Interoperable with Figma, Tokens Studio, and any toolchain.
+  </Card>
+  <Card title="Modern CSS" icon="laptop">
+    Popover API, CSS Anchor Positioning, cascade layers, container queries. Built on the platform, not around it.
+  </Card>
+  <Card title="Accessible by Default" icon="approve-check-circle">
+    ARIA APG patterns, full keyboard navigation, and screen reader testing baked in from the start — not bolted on after.
+  </Card>
+  <Card title="Zero Bundler Required" icon="rocket">
+    Pure ES modules. Drop a `<script type="module">` tag in any HTML page and you're running. No build step for consumers.
+  </Card>
+</CardGrid>
+
+## Live Demos
+
+<LiveDemo title="Button — variants" code={`<sys-button variant="primary">Primary</sys-button>
+<sys-button variant="secondary">Secondary</sys-button>
+<sys-button variant="outline">Outline</sys-button>
+<sys-button variant="ghost">Ghost</sys-button>
+<sys-button variant="danger">Danger</sys-button>`} />
+
+<LiveDemo title="Button — sizes" code={`<sys-button variant="primary" size="sm">Small</sys-button>
+<sys-button variant="primary" size="md">Medium</sys-button>
+<sys-button variant="primary" size="lg">Large</sys-button>`} />
+
+<LiveDemo title="Input" code={`<sys-input placeholder="Enter your email" type="email" style="max-width: 20rem; width: 100%"></sys-input>`} />
+
+<LiveDemo title="Tabs" minHeight="9rem" code={`<sys-tabs>
+  <sys-tab slot="tab">Overview</sys-tab>
+  <sys-tab slot="tab">Details</sys-tab>
+  <sys-tab slot="tab">Settings</sys-tab>
+  <sys-tab-panel>Overview content goes here.</sys-tab-panel>
+  <sys-tab-panel>Details content goes here.</sys-tab-panel>
+  <sys-tab-panel>Settings content goes here.</sys-tab-panel>
+</sys-tabs>`} />
+
+<LiveDemo title="Popover" minHeight="10rem" code={`<sys-popover placement="bottom">
+  <sys-button slot="trigger" variant="outline">Open Popover</sys-button>
+  <div style="padding: 0.75rem 1rem; max-width: 16rem;">
+    <strong>Popover heading</strong>
+    <p style="margin: 0.25rem 0 0; font-size: 0.875rem; color: inherit; opacity: 0.8;">
+      Positioned with CSS Anchor Positioning. No JavaScript layout math.
+    </p>
+  </div>
+</sys-popover>`} />
+
+<LiveDemo title="Dialog" minHeight="5rem" code={`<sys-button variant="primary" id="open-dialog">Open Dialog</sys-button>
+<sys-dialog id="demo-dialog" label="Example Dialog">
+  <p>Dialogs use the native &lt;dialog&gt; element with ARIA best practices built in.</p>
+  <sys-button slot="footer" variant="primary" id="close-dialog">Close</sys-button>
+</sys-dialog>
+<script>
+  document.getElementById('open-dialog').addEventListener('click', () => {
+    document.getElementById('demo-dialog').open = true;
+  });
+  document.getElementById('close-dialog').addEventListener('click', () => {
+    document.getElementById('demo-dialog').open = false;
+  });
+</script>`} />
+
+## Quick Start
+
+Install via npm, or load directly in any HTML page — no build tool required.
+
+```bash
+npm install @systema/components @systema/css
+```
+
+```html
+<!-- Option A: ES module import -->
+<script type="module">
+  import '@systema/components'
+</script>
+
+<!-- Option B: CDN (no install needed) -->
+<script type="module" src="https://cdn.jsdelivr.net/npm/@systema/components/dist/index.js"></script>
+
+<!-- Add the design tokens -->
+<link rel="stylesheet" href="node_modules/@systema/css/src/index.css" />
+
+<!-- Use any component -->
+<sys-button variant="primary">Get Started</sys-button>
+<sys-input placeholder="Your email" type="email"></sys-input>
+```
+
+## By the Numbers
+
+**50+ accessible components** &nbsp;·&nbsp; **1,500+ tests** &nbsp;·&nbsp; **30+ design tokens**
+
+Built with [Lit 3](https://lit.dev), TypeScript, Web Components, OKLCH, and W3C DTCG.

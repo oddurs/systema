@@ -1,0 +1,102 @@
+---
+interface Props {
+  code: string;
+  title?: string;
+}
+
+const { code, title } = Astro.props;
+const id = `demo-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+<div class="component-demo">
+  {title && <div class="component-demo__title">{title}</div>}
+  <div class="component-demo__tabs">
+    <button class="component-demo__tab active" data-tab={`${id}-preview`}>Preview</button>
+    <button class="component-demo__tab" data-tab={`${id}-code`}>Code</button>
+  </div>
+  <div class="component-demo__panel active" id={`${id}-preview`}>
+    <div class="component-demo__preview" set:html={code} />
+  </div>
+  <div class="component-demo__panel" id={`${id}-code`}>
+    <pre class="component-demo__code"><code>{code}</code></pre>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.component-demo__tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const parent = tab.closest('.component-demo');
+      if (!parent) return;
+      parent.querySelectorAll('.component-demo__tab').forEach((t) => t.classList.remove('active'));
+      parent.querySelectorAll('.component-demo__panel').forEach((p) => p.classList.remove('active'));
+      tab.classList.add('active');
+      const targetId = tab.getAttribute('data-tab');
+      if (targetId) {
+        const target = document.getElementById(targetId);
+        target?.classList.add('active');
+      }
+    });
+  });
+</script>
+
+<style>
+  .component-demo {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    margin: 1rem 0;
+  }
+
+  .component-demo__title {
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+    background: var(--sl-color-gray-6);
+  }
+
+  .component-demo__tabs {
+    display: flex;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+    background: var(--sl-color-gray-6);
+  }
+
+  .component-demo__tab {
+    padding: 0.5rem 1rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 0.875rem;
+    color: var(--sl-color-gray-2);
+    border-bottom: 2px solid transparent;
+  }
+
+  .component-demo__tab.active {
+    color: var(--sl-color-white);
+    border-bottom-color: var(--sl-color-accent);
+  }
+
+  .component-demo__panel {
+    display: none;
+  }
+
+  .component-demo__panel.active {
+    display: block;
+  }
+
+  .component-demo__preview {
+    padding: 1.5rem;
+  }
+
+  .component-demo__code {
+    margin: 0;
+    padding: 1rem;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    background: var(--sl-color-gray-6);
+  }
+
+  .component-demo__code code {
+    white-space: pre;
+  }
+</style>

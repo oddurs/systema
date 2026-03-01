@@ -1,0 +1,190 @@
+---
+title: Vanilla HTML & JS
+description: Use Systema Web Components in plain HTML with a script tag or CDN import map.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components'
+
+Web Components work natively in the browser — no build step required. You can load Systema from a CDN or install it locally.
+
+## CDN with import maps
+
+Use an import map to load Systema directly from [esm.sh](https://esm.sh) with no installation:
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My App</title>
+
+    <!-- Import map -->
+    <script type="importmap">
+      {
+        "imports": {
+          "@systema/components": "https://esm.sh/@systema/components",
+          "@systema/css": "https://esm.sh/@systema/css"
+        }
+      }
+    </script>
+
+    <!-- Global stylesheet -->
+    <link rel="stylesheet" href="https://esm.sh/@systema/css/src/index.css" />
+  </head>
+  <body>
+    <sys-button>Hello</sys-button>
+
+    <script type="module">
+      import '@systema/components'
+    </script>
+  </body>
+</html>
+```
+
+## Local install
+
+<Tabs>
+  <TabItem label="npm">
+    ```sh
+    npm install @systema/components @systema/css
+    ```
+  </TabItem>
+  <TabItem label="pnpm">
+    ```sh
+    pnpm add @systema/components @systema/css
+    ```
+  </TabItem>
+</Tabs>
+
+Then import in a module script:
+
+```html
+<script type="module">
+  import '@systema/components'
+</script>
+```
+
+## Complete form example
+
+A full HTML page with a login form using Systema components:
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "@systema/components": "https://esm.sh/@systema/components"
+        }
+      }
+    </script>
+
+    <link rel="stylesheet" href="https://esm.sh/@systema/css/src/index.css" />
+
+    <style>
+      body {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+        max-width: 360px;
+      }
+    </style>
+  </head>
+  <body>
+    <form id="login-form">
+      <sys-field label="Email">
+        <sys-input
+          id="email"
+          type="email"
+          name="email"
+          placeholder="you@example.com"
+          required
+        ></sys-input>
+      </sys-field>
+
+      <sys-field label="Password">
+        <sys-input
+          id="password"
+          type="password"
+          name="password"
+          required
+        ></sys-input>
+      </sys-field>
+
+      <sys-select id="role" name="role">
+        <sys-option value="user">User</sys-option>
+        <sys-option value="admin">Admin</sys-option>
+      </sys-select>
+
+      <sys-button type="submit" variant="primary">Sign in</sys-button>
+    </form>
+
+    <script type="module">
+      import '@systema/components'
+
+      const form = document.getElementById('login-form')
+      const role = document.getElementById('role')
+
+      // Listen for custom events on Web Components
+      role.addEventListener('sys-change', (event) => {
+        console.log('Role changed to:', event.detail.value)
+      })
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault()
+        const data = new FormData(form)
+        console.log('Email:', data.get('email'))
+        console.log('Role:', data.get('role'))
+      })
+    </script>
+  </body>
+</html>
+```
+
+## Listening to events
+
+Systema components dispatch custom events prefixed with `sys-`. Use `addEventListener` to handle them:
+
+```js
+const input = document.querySelector('sys-input')
+
+// Fires when the value changes
+input.addEventListener('sys-change', (event) => {
+  console.log(event.detail.value)
+})
+
+// Fires on every keystroke
+input.addEventListener('sys-input', (event) => {
+  console.log(event.detail.value)
+})
+```
+
+## Setting properties
+
+Some component APIs use properties (not just attributes). Set these directly on the element:
+
+```js
+const button = document.querySelector('sys-button')
+button.loading = true
+button.disabled = false
+```
+
+Boolean attributes work as expected in HTML:
+
+```html
+<sys-button disabled>Can't click me</sys-button>
+<sys-input required></sys-input>
+```

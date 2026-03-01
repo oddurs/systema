@@ -1,0 +1,80 @@
+---
+title: sys-switch
+description: A toggle switch for on/off boolean settings with native form participation.
+---
+
+`sys-switch` renders a toggle switch using `role="switch"`. It participates in HTML forms natively, submitting its value only when checked. Use it for immediate settings that take effect without a submit action.
+
+## Usage
+
+```html
+<sys-switch name="notifications">Email notifications</sys-switch>
+```
+
+## Checked
+
+```html
+<sys-switch name="darkMode" checked>Dark mode</sys-switch>
+```
+
+## Custom value
+
+```html
+<sys-switch name="feature" value="enabled">Enable feature</sys-switch>
+```
+
+## Sizes
+
+```html
+<sys-switch size="sm">Small</sys-switch>
+<sys-switch size="md">Medium</sys-switch>
+<sys-switch size="lg">Large</sys-switch>
+```
+
+## Disabled
+
+```html
+<sys-switch disabled>Disabled</sys-switch>
+<sys-switch disabled checked>Always on</sys-switch>
+```
+
+## In a form
+
+```html
+<form>
+  <sys-switch name="marketing" value="yes">Marketing emails</sys-switch>
+  <sys-switch name="analytics" value="yes" checked>Analytics</sys-switch>
+  <sys-button type="submit">Save preferences</sys-button>
+</form>
+```
+
+## Properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `checked` | `checked` | `boolean` | `false` | Whether the switch is on |
+| `value` | `value` | `string` | `'on'` | Form value submitted when `checked` is `true` |
+| `name` | `name` | `string \| undefined` | — | Form field name |
+| `required` | `required` | `boolean` | `false` | Marks the switch as required |
+| `disabled` | `disabled` | `boolean` | `false` | Disables the switch |
+| `size` | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
+
+## Events
+
+| Event | Detail | Description |
+|-------|--------|-------------|
+| `sys-change` | `{ checked: boolean }` | Fired when the switch is toggled |
+
+## Slots
+
+| Slot | Description |
+|------|-------------|
+| (default) | Switch label |
+
+## Accessibility
+
+- The inner control has `role="switch"` and `aria-checked` reflecting the on/off state.
+- `aria-disabled` is set when disabled; the element is removed from the tab order (`tabindex="-1"`).
+- Keyboard: `Space` toggles the switch. `Enter` does **not** toggle — this follows the ARIA switch pattern to differentiate from buttons.
+- Form reset restores the initial `checked` state from when the component was first connected.
+- Use `sys-field` to associate a visible label and descriptive/error text.

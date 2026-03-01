@@ -1,0 +1,63 @@
+---
+title: sys-switcher
+description: A layout primitive that switches between a horizontal row and a vertical stack based on a container width threshold.
+---
+
+`sys-switcher` arranges its children in a horizontal row until the container width drops below the `threshold`, at which point they stack vertically. This responds to container width rather than viewport width, producing a container-query-like layout without JavaScript. Inspired by the Every Layout Switcher primitive.
+
+## Usage
+
+```html
+<sys-switcher threshold="640px" gap="1.5rem">
+  <div>Column one</div>
+  <div>Column two</div>
+  <div>Column three</div>
+</sys-switcher>
+```
+
+## Switching a feature section
+
+```html
+<sys-switcher threshold="480px" gap="2rem">
+  <figure>
+    <img src="feature.png" alt="Feature illustration" />
+  </figure>
+  <div>
+    <h2>Feature heading</h2>
+    <p>Description that sits beside the image at wider widths.</p>
+  </div>
+</sys-switcher>
+```
+
+## Using a rem threshold
+
+```html
+<sys-switcher threshold="30rem" gap="var(--sys-space-6)">
+  <section>Primary content</section>
+  <section>Secondary content</section>
+</sys-switcher>
+```
+
+## Attributes
+
+| Attribute | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `threshold` | CSS length | — | Container width at which children switch from row to column layout. Sets `--sys-switcher-threshold`. |
+| `gap` | CSS length | — | Space between children in both row and column arrangements. Sets `--sys-switcher-gap`. |
+
+## CSS Custom Properties
+
+| Property | Description |
+|----------|-------------|
+| `--sys-switcher-threshold` | The breakpoint width that triggers the layout switch. |
+| `--sys-switcher-gap` | Gap between children in both orientations. |
+
+## Notes
+
+- Light DOM element — inherits font, color, and layout from context.
+- Layout is controlled entirely by CSS — no JavaScript or `ResizeObserver` required.
+- Each child gets equal width in horizontal mode (`flex: 1`).
+
+## Accessibility
+
+Presentational layout element. The visual switch between row and column is purely cosmetic — DOM order remains unchanged. Ensure content reads logically in source order, as screen readers follow the DOM, not the visual layout.

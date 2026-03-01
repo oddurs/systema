@@ -1,0 +1,86 @@
+---
+title: sys-progress
+description: Indicates task completion as a linear bar or circular ring, with determinate and indeterminate modes.
+---
+
+`sys-progress` communicates loading or task progress. It supports linear and circular variants, both determinate (with a known value) and indeterminate (animated spinner/bar).
+
+## Usage
+
+```html
+<!-- Determinate linear -->
+<sys-progress value="60"></sys-progress>
+
+<!-- Indeterminate linear -->
+<sys-progress></sys-progress>
+
+<!-- Circular -->
+<sys-progress variant="circular" value="75"></sys-progress>
+```
+
+## Variants
+
+```html
+<sys-progress variant="linear" value="40"></sys-progress>
+<sys-progress variant="circular" value="40"></sys-progress>
+```
+
+## Indeterminate
+
+Omit `value` to enter indeterminate (animated) mode.
+
+```html
+<sys-progress variant="linear"></sys-progress>
+<sys-progress variant="circular"></sys-progress>
+```
+
+## Custom range
+
+```html
+<sys-progress value="3" min="0" max="10"></sys-progress>
+```
+
+## Sizes
+
+```html
+<sys-progress size="sm" value="50"></sys-progress>
+<sys-progress size="md" value="50"></sys-progress>
+<sys-progress size="lg" value="50"></sys-progress>
+```
+
+## With label
+
+```html
+<!-- Auto-computed percentage label -->
+<sys-progress value="72" show-label></sys-progress>
+
+<!-- Custom label text -->
+<sys-progress value="3" max="10" label="3 of 10 steps" show-label></sys-progress>
+```
+
+## Properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `variant` | `variant` | `'linear' \| 'circular'` | `'linear'` | Visual style |
+| `value` | `value` | `number \| undefined` | — | Current value; omit for indeterminate mode |
+| `min` | `min` | `number` | `0` | Minimum value |
+| `max` | `max` | `number` | `100` | Maximum value |
+| `label` | `label` | `string \| undefined` | — | Custom label text; overrides the auto percentage |
+| `showLabel` | `show-label` | `boolean` | `false` | Renders the label visually |
+| `size` | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
+
+## CSS Parts
+
+| Part | Description |
+|------|-------------|
+| `progress` | The outer container with ARIA role |
+| `track` | The background track |
+| `fill` | The filled portion |
+| `label` | The visible label text |
+
+## Accessibility
+
+- The container has `role="progressbar"` with `aria-valuenow`, `aria-valuemin`, `aria-valuemax`, and `aria-valuetext` set automatically in determinate mode.
+- In indeterminate mode, value attributes are omitted per ARIA spec — assistive technology announces it as an indeterminate progress bar.
+- Add an `aria-label` or `aria-labelledby` on the element itself to identify what is loading, e.g. `<sys-progress value="50" aria-label="Uploading file"></sys-progress>`.

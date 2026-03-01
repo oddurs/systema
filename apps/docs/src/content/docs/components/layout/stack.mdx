@@ -1,0 +1,86 @@
+---
+title: sys-stack
+description: A layout primitive that stacks children vertically with consistent spacing. Optionally renders separators between items.
+---
+
+`sys-stack` arranges children in a vertical column with a configurable gap. It is a Light DOM element — no Shadow DOM — so it participates in normal document flow and inherits styles from its context.
+
+## Usage
+
+```html
+<sys-stack>
+  <div>First item</div>
+  <div>Second item</div>
+  <div>Third item</div>
+</sys-stack>
+```
+
+## Gap
+
+The `gap` attribute accepts any valid CSS length or design token.
+
+```html
+<sys-stack gap="0.5rem">
+  <p>Tight spacing</p>
+  <p>Between items</p>
+</sys-stack>
+
+<sys-stack gap="2rem">
+  <section>Section one</section>
+  <section>Section two</section>
+</sys-stack>
+```
+
+## Alignment
+
+Controls `align-items` on the flex container.
+
+```html
+<sys-stack align="start"><!-- children align to inline-start --></sys-stack>
+<sys-stack align="center"><!-- children are centered --></sys-stack>
+<sys-stack align="end"><!-- children align to inline-end --></sys-stack>
+<sys-stack align="stretch"><!-- children stretch full width (default) --></sys-stack>
+```
+
+## Separators
+
+Add a visual divider between items using the `separator` boolean attribute.
+
+```html
+<sys-stack separator>
+  <div>Item one</div>
+  <div>Item two</div>
+  <div>Item three</div>
+</sys-stack>
+```
+
+The separator line is styled via CSS custom properties:
+
+```css
+sys-stack {
+  --sys-stack-separator-width: 1px;
+  --sys-stack-separator-color: var(--sys-color-border-default);
+}
+```
+
+## Attributes
+
+| Attribute | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `gap` | `string` | `'1rem'` | Space between children. Any CSS length value. |
+| `align` | `'start' \| 'center' \| 'end' \| 'stretch'` | `'stretch'` | Cross-axis alignment of children. |
+| `separator` | `boolean` | `false` | Renders a border between each child. |
+
+## CSS Custom Properties
+
+| Property | Default | Description |
+|----------|---------|-------------|
+| `--sys-stack-gap` | `1rem` | Gap between items (set by `gap` attribute). |
+| `--sys-stack-separator-width` | `1px` | Separator border width. |
+| `--sys-stack-separator-color` | `--sys-color-border-default` | Separator border color. |
+
+## Notes
+
+- Light DOM element — inherits font, color, and layout from its context.
+- Uses `display: flex; flex-direction: column` under the hood.
+- The `gap` attribute sets `--sys-stack-gap` as an inline style, which overrides the stylesheet default.

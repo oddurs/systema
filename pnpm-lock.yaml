@@ -50,6 +50,15 @@ importers:
       '@astrojs/starlight':
         specifier: ^0.32.0
         version: 0.32.6(astro@5.18.0(@types/node@25.3.3)(rollup@4.59.0)(tsx@4.21.0)(typescript@5.9.3)(yaml@2.8.2))
+      '@systema/components':
+        specifier: workspace:*
+        version: link:../../packages/components
+      '@systema/css':
+        specifier: workspace:*
+        version: link:../../packages/css
+      '@systema/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
       astro:
         specifier: ^5.1.0
         version: 5.18.0(@types/node@25.3.3)(rollup@4.59.0)(tsx@4.21.0)(typescript@5.9.3)(yaml@2.8.2)

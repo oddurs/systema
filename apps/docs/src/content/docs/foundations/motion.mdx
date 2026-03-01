@@ -1,0 +1,226 @@
+---
+title: Motion
+description: Systema's animation tokens — durations, easing curves, reduced-motion support, and animation patterns used in components.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import MotionTokens from '../../../components/foundations/MotionTokens.astro';
+
+Motion in Systema is controlled by two sets of tokens: **durations** and **easing curves**. Together they define how UI elements transition between states — fast enough to feel responsive, deliberate enough to communicate what changed.
+
+## Interactive Playground
+
+Click any duration button to preview the animation speed. Click any easing button to preview the curve.
+
+<MotionTokens />
+
+## Duration Tokens
+
+| Token | CSS Property | Value | Use |
+|-------|-------------|-------|-----|
+| `primitive.duration.instant` | `--prim-duration-instant` | `0ms` | Immediate feedback (no animation) |
+| `primitive.duration.fast` | `--prim-duration-fast` | `100ms` | Micro-interactions (hover states, checkbox tick) |
+| `primitive.duration.normal` | `--prim-duration-normal` | `200ms` | Standard transitions (color, opacity, scale) |
+| `primitive.duration.slow` | `--prim-duration-slow` | `300ms` | Larger movements (drawer open, modal enter) |
+| `primitive.duration.slower` | `--prim-duration-slower` | `500ms` | Complex sequences (page transitions, skeleton shimmer) |
+
+Semantic aliases expose the same values:
+
+| CSS Property | Maps To |
+|-------------|---------|
+| `--sys-duration-instant` | `--prim-duration-instant` |
+| `--sys-duration-fast` | `--prim-duration-fast` |
+| `--sys-duration-normal` | `--prim-duration-normal` |
+| `--sys-duration-slow` | `--prim-duration-slow` |
+| `--sys-duration-slower` | `--prim-duration-slower` |
+
+## Easing Curves
+
+| Token | CSS Property | Cubic Bezier | Character |
+|-------|-------------|--------------|-----------|
+| `primitive.ease.default` | `--prim-ease-default` | `cubic-bezier(0.2, 0, 0, 1)` | Standard — fast start, smooth deceleration |
+| `primitive.ease.in` | `--prim-ease-in` | `cubic-bezier(0.4, 0, 1, 1)` | Accelerating — elements leaving the screen |
+| `primitive.ease.out` | `--prim-ease-out` | `cubic-bezier(0, 0, 0.2, 1)` | Decelerating — elements entering the screen |
+| `primitive.ease.in-out` | `--prim-ease-in-out` | `cubic-bezier(0.4, 0, 0.2, 1)` | Symmetric — elements moving across the screen |
+| `primitive.ease.spring` | `--prim-ease-spring` | `cubic-bezier(0.175, 0.885, 0.32, 1.275)` | Slight overshoot — playful, springy feel |
+| `primitive.ease.bounce` | `--prim-ease-bounce` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Pronounced overshoot — energetic, bouncy |
+| `primitive.ease.linear` | `--prim-ease-linear` | `cubic-bezier(0, 0, 1, 1)` | Constant speed — progress bars, loaders |
+
+Semantic aliases:
+
+| CSS Property | Maps To |
+|-------------|---------|
+| `--sys-ease-default` | `--prim-ease-default` |
+| `--sys-ease-in` | `--prim-ease-in` |
+| `--sys-ease-out` | `--prim-ease-out` |
+| `--sys-ease-in-out` | `--prim-ease-in-out` |
+| `--sys-ease-spring` | `--prim-ease-spring` |
+| `--sys-ease-bounce` | `--prim-ease-bounce` |
+| `--sys-ease-linear` | `--prim-ease-linear` |
+
+## Choosing Duration + Easing
+
+| Element | Duration | Easing | Reasoning |
+|---------|----------|--------|-----------|
+| Button hover state | `fast` | `default` | Immediate feedback |
+| Tooltip appear | `fast` | `out` | Pops in quickly |
+| Tooltip disappear | `fast` | `in` | Fades out naturally |
+| Modal enter | `slow` | `out` | Content settling into place |
+| Modal exit | `normal` | `in` | Exits faster than it entered |
+| Accordion expand | `normal` | `out` | Content revealing |
+| Accordion collapse | `normal` | `in` | Content hiding |
+| Toast enter | `slow` | `spring` | Attention-grabbing |
+| Toast exit | `normal` | `in` | Unobtrusive exit |
+| Dropdown open | `normal` | `out` | Menu appearing |
+| Page transition | `slower` | `in-out` | Major context change |
+| Progress bar | any | `linear` | Constant-speed progress |
+
+<Aside>
+Elements that **enter** the screen use `ease-out` (decelerating, feels like it "lands"). Elements that **leave** use `ease-in` (accelerating, feels like it "departs").
+</Aside>
+
+## Reduced Motion
+
+Always respect `prefers-reduced-motion`. Wrap animations in a media query that only applies them when motion is acceptable:
+
+```css
+.my-element {
+  /* Base state — no animation */
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .my-element {
+    transition:
+      opacity var(--sys-duration-normal) var(--sys-ease-out),
+      transform var(--sys-duration-normal) var(--sys-ease-out);
+  }
+}
+
+.my-element.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+```
+
+For CSS animations (`@keyframes`):
+
+```css
+@media (prefers-reduced-motion: no-preference) {
+  .spinner {
+    animation: spin var(--sys-duration-slower) var(--sys-ease-linear) infinite;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+```
+
+## Usage Examples
+
+### Standard transition
+
+```css
+.button {
+  background-color: var(--sys-color-primary-default);
+  transition: background-color var(--sys-duration-fast) var(--sys-ease-default);
+}
+
+.button:hover {
+  background-color: var(--sys-color-primary-hover);
+}
+```
+
+### Multiple properties
+
+```css
+.card {
+  box-shadow: var(--sys-shadow-sm);
+  transform: translateY(0);
+  transition:
+    box-shadow var(--sys-duration-normal) var(--sys-ease-out),
+    transform var(--sys-duration-normal) var(--sys-ease-out);
+}
+
+.card:hover {
+  box-shadow: var(--sys-shadow-md);
+  transform: translateY(-2px);
+}
+```
+
+### Accordion expand/collapse
+
+```css
+.accordion-content {
+  overflow: hidden;
+  transition: height var(--sys-duration-normal) var(--sys-ease-out);
+}
+
+.accordion-content[data-state="closed"] {
+  height: 0;
+}
+
+.accordion-content[data-state="open"] {
+  height: var(--accordion-content-height);
+}
+```
+
+### Toast slide in
+
+```css
+.toast {
+  transform: translateX(calc(100% + 1rem));
+  transition: transform var(--sys-duration-slow) var(--sys-ease-spring);
+}
+
+.toast[data-visible="true"] {
+  transform: translateX(0);
+}
+```
+
+### Fade
+
+```css
+.overlay {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--sys-duration-normal) var(--sys-ease-default);
+}
+
+.overlay[data-visible="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+```
+
+### Progress bar
+
+```css
+.progress-bar {
+  transition: width var(--sys-duration-normal) var(--sys-ease-linear);
+}
+```
+
+### Skeleton shimmer
+
+```css
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to   { background-position: 200% 0; }
+  }
+
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--sys-color-surface-overlay) 25%,
+      var(--sys-color-surface-raised) 50%,
+      var(--sys-color-surface-overlay) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer var(--sys-duration-slower) var(--sys-ease-linear) infinite;
+  }
+}
+```

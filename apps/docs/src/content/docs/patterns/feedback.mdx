@@ -1,0 +1,312 @@
+---
+title: Feedback Patterns
+description: Patterns for communicating status, loading, errors, and empty states to users.
+---
+
+Good feedback keeps users informed at every stage: while data loads, when actions succeed or fail, and when there is nothing to show yet.
+
+## Toast after form submission
+
+Fire a toast notification after save, delete, or publish actions to confirm the change without interrupting workflow.
+
+```html
+<sys-toast-provider position="top-right"></sys-toast-provider>
+
+<form id="profile-form">
+  <sys-stack gap="1.25rem">
+    <sys-field required>
+      <span slot="label">Display name</span>
+      <sys-input name="display_name" required></sys-input>
+    </sys-field>
+
+    <sys-button id="save-btn" type="submit" variant="primary">Save profile</sys-button>
+  </sys-stack>
+</form>
+
+<script>
+  const form = document.getElementById('profile-form')
+  const btn = document.getElementById('save-btn')
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    btn.loading = true
+
+    try {
+      await saveProfile(new FormData(form))
+      SysToastProvider.show({
+        message: 'Profile saved successfully.',
+        variant: 'success',
+      })
+    } catch (err) {
+      SysToastProvider.show({
+        message: 'Failed to save profile. Try again.',
+        variant: 'error',
+        duration: 0,
+      })
+    } finally {
+      btn.loading = false
+    }
+  })
+</script>
+```
+
+## Alert banners
+
+`sys-alert` displays persistent in-page messages. Use the `variant` attribute to communicate severity. The `title` slot is optional — use it when the message needs a heading.
+
+```html
+<!-- Information -->
+<sys-alert variant="info">
+  <span slot="title">Scheduled maintenance</span>
+  The service will be unavailable on Saturday from 02:00–04:00 UTC.
+</sys-alert>
+
+<!-- Success -->
+<sys-alert variant="success">
+  <span slot="title">Payment confirmed</span>
+  Your subscription has been activated. Check your email for a receipt.
+</sys-alert>
+
+<!-- Warning -->
+<sys-alert variant="warning">
+  <span slot="title">Storage almost full</span>
+  You have used 90% of your 5 GB storage limit.
+  <sys-button slot="action" variant="outline" size="sm" href="/billing">Upgrade</sys-button>
+</sys-alert>
+
+<!-- Error -->
+<sys-alert variant="error">
+  <span slot="title">Could not load data</span>
+  There was a problem connecting to the server. Please refresh the page.
+</sys-alert>
+
+<!-- Dismissible alert -->
+<sys-alert id="notice" variant="info" dismissible>
+  <span slot="title">New feature available</span>
+  Try the new dashboard layout in your settings.
+</sys-alert>
+
+<script>
+  document.getElementById('notice').addEventListener('sys-dismiss', (e) => {
+    e.target.remove()
+  })
+</script>
+```
+
+## Loading states
+
+### Button loading state
+
+Disable the button and show a spinner while an async action is in progress.
+
+```html
+<sys-button id="action-btn" variant="primary">Publish</sys-button>
+
+<script>
+  document.getElementById('action-btn').addEventListener('click', async (e) => {
+    const btn = e.currentTarget
+    btn.loading = true
+    await publishContent()
+    btn.loading = false
+    SysToastProvider.show({ message: 'Published!', variant: 'success' })
+  })
+</script>
+```
+
+### Skeleton loading
+
+Use `sys-skeleton` to reserve space while content loads. Match the shape to the content it replaces.
+
+```html
+<!-- Loading state -->
+<sys-stack gap="1rem" id="loading-state">
+  <sys-skeleton shape="rectangular" height="200px"></sys-skeleton>
+  <sys-skeleton shape="text" lines="3"></sys-skeleton>
+  <sys-skeleton shape="text" width="60%"></sys-skeleton>
+</sys-stack>
+
+<!-- Actual content (hidden during load) -->
+<sys-stack gap="1rem" id="content-state" hidden>
+  <img src="/article-image.jpg" alt="Article illustration" style="width: 100%;" />
+  <p>Article content goes here with multiple lines of text.</p>
+  <p>More content below.</p>
+</sys-stack>
+
+<script>
+  async function loadContent() {
+    const data = await fetchArticle()
+    document.getElementById('loading-state').hidden = true
+    document.getElementById('content-state').hidden = false
+    // populate content
+  }
+  loadContent()
+</script>
+```
+
+### Skeleton card grid
+
+Replace a card grid with skeletons while the list is loading.
+
+```html
+<sys-grid id="card-grid" min="280px" gap="1.5rem">
+  <!-- Skeleton cards -->
+  <div class="skeleton-card">
+    <sys-skeleton shape="rectangular" height="180px"></sys-skeleton>
+    <sys-stack gap="0.5rem" style="padding: 1rem;">
+      <sys-skeleton shape="text" width="70%"></sys-skeleton>
+      <sys-skeleton shape="text" lines="2"></sys-skeleton>
+    </sys-stack>
+  </div>
+  <div class="skeleton-card">
+    <sys-skeleton shape="rectangular" height="180px"></sys-skeleton>
+    <sys-stack gap="0.5rem" style="padding: 1rem;">
+      <sys-skeleton shape="text" width="80%"></sys-skeleton>
+      <sys-skeleton shape="text" lines="2"></sys-skeleton>
+    </sys-stack>
+  </div>
+  <div class="skeleton-card">
+    <sys-skeleton shape="rectangular" height="180px"></sys-skeleton>
+    <sys-stack gap="0.5rem" style="padding: 1rem;">
+      <sys-skeleton shape="text" width="60%"></sys-skeleton>
+      <sys-skeleton shape="text" lines="2"></sys-skeleton>
+    </sys-stack>
+  </div>
+</sys-grid>
+```
+
+### Progress bar
+
+Use `sys-progress` for operations with a measurable percentage (file upload, multi-step process).
+
+```html
+<!-- Determinate progress -->
+<sys-stack gap="0.5rem">
+  <sys-cluster justify="space-between">
+    <span>Uploading file…</span>
+    <span id="progress-label">0%</span>
+  </sys-cluster>
+  <sys-progress id="upload-progress" value="0" max="100"></sys-progress>
+</sys-stack>
+
+<!-- Indeterminate progress (unknown duration) -->
+<sys-stack gap="0.5rem">
+  <span>Processing…</span>
+  <sys-progress></sys-progress>
+</sys-stack>
+
+<script>
+  const progress = document.getElementById('upload-progress')
+  const label = document.getElementById('progress-label')
+
+  async function uploadFile(file) {
+    await uploadWithProgress(file, (pct) => {
+      progress.value = pct
+      label.textContent = `${Math.round(pct)}%`
+    })
+    SysToastProvider.show({ message: 'Upload complete!', variant: 'success' })
+  }
+</script>
+```
+
+## Empty states
+
+Show empty states when a list has no items. Include a heading, a short description, and a primary call-to-action.
+
+```html
+<!-- Empty list state -->
+<sys-center max-width="36ch" gutters="1.5rem">
+  <sys-stack gap="1rem" align="center" style="text-align: center; padding: 3rem 0;">
+    <!-- Illustration or icon -->
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" stroke="var(--sys-color-border)" stroke-width="2"/>
+      <path d="M22 32h20M32 22v20" stroke="var(--sys-color-border)" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+
+    <h2 style="font-size: 1.25rem; font-weight: 600;">No projects yet</h2>
+    <p style="color: var(--sys-color-text-subtle);">
+      Create your first project to get started. Projects let you organize your work and collaborate with your team.
+    </p>
+    <sys-button variant="primary" id="create-first">Create project</sys-button>
+  </sys-stack>
+</sys-center>
+```
+
+### Empty search results
+
+```html
+<sys-center max-width="36ch" gutters="1.5rem">
+  <sys-stack gap="0.75rem" align="center" style="text-align: center; padding: 2rem 0;">
+    <p style="font-weight: 600;">No results for "<span id="search-term"></span>"</p>
+    <p style="color: var(--sys-color-text-subtle);">
+      Try a different keyword or check your spelling.
+    </p>
+    <sys-button variant="ghost" id="clear-search">Clear search</sys-button>
+  </sys-stack>
+</sys-center>
+```
+
+## Error states
+
+Use a full-page or inline error state when data cannot be loaded.
+
+```html
+<!-- Inline error with retry -->
+<sys-stack gap="1rem" id="error-state" hidden align="center" style="padding: 2rem; text-align: center;">
+  <sys-alert variant="error">
+    <span slot="title">Failed to load projects</span>
+    There was a problem connecting to the server. Check your connection and try again.
+  </sys-alert>
+  <sys-button variant="outline" id="retry-btn">Retry</sys-button>
+</sys-stack>
+
+<script>
+  async function loadData() {
+    try {
+      const data = await fetchProjects()
+      renderProjects(data)
+    } catch {
+      document.getElementById('error-state').hidden = false
+    }
+  }
+
+  document.getElementById('retry-btn').addEventListener('click', () => {
+    document.getElementById('error-state').hidden = true
+    loadData()
+  })
+
+  loadData()
+</script>
+```
+
+### Form field error
+
+Surface server-side errors on individual fields after submission.
+
+```html
+<form id="signup-form">
+  <sys-stack gap="1.25rem">
+    <sys-field required id="field-email">
+      <span slot="label">Email</span>
+      <sys-input id="input-email" type="email" name="email" required></sys-input>
+    </sys-field>
+
+    <sys-button type="submit" variant="primary">Sign up</sys-button>
+  </sys-stack>
+</form>
+
+<script>
+  document.getElementById('signup-form').addEventListener('submit', async (e) => {
+    e.preventDefault()
+    try {
+      await signup(new FormData(e.target))
+    } catch (err) {
+      if (err.field === 'email') {
+        const field = document.getElementById('field-email')
+        const input = document.getElementById('input-email')
+        field.error = err.message  // e.g. "An account with this email already exists"
+        input.error = true
+      }
+    }
+  })
+</script>
+```

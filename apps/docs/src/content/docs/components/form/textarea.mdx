@@ -1,0 +1,105 @@
+---
+title: sys-textarea
+description: A multi-line text input with auto-resize, character count, min/max length validation, and native form participation.
+---
+
+`sys-textarea` wraps a native `<textarea>` with design system sizing, resize control, optional character counter, and constraint validation with native form participation.
+
+## Usage
+
+```html
+<sys-textarea name="bio" placeholder="Tell us about yourself"></sys-textarea>
+```
+
+## Custom rows
+
+```html
+<sys-textarea name="message" rows="6" placeholder="Your message…"></sys-textarea>
+```
+
+## Character limits
+
+```html
+<sys-textarea name="tweet" maxlength="280" show-count placeholder="What's happening?"></sys-textarea>
+```
+
+## Resize modes
+
+```html
+<!-- Vertical only (default) -->
+<sys-textarea resize="vertical" placeholder="Vertical resize"></sys-textarea>
+
+<!-- Auto-grow -->
+<sys-textarea resize="auto" placeholder="Grows as you type"></sys-textarea>
+
+<!-- Both axes -->
+<sys-textarea resize="both" placeholder="Both axes"></sys-textarea>
+
+<!-- No resize -->
+<sys-textarea resize="none" placeholder="Fixed size"></sys-textarea>
+```
+
+## States
+
+```html
+<!-- Disabled -->
+<sys-textarea disabled placeholder="Disabled"></sys-textarea>
+
+<!-- Readonly -->
+<sys-textarea readonly value="This text cannot be edited."></sys-textarea>
+
+<!-- Required -->
+<sys-textarea name="terms" required placeholder="Required"></sys-textarea>
+```
+
+## Sizes
+
+```html
+<sys-textarea size="sm" placeholder="Small"></sys-textarea>
+<sys-textarea size="md" placeholder="Medium"></sys-textarea>
+<sys-textarea size="lg" placeholder="Large"></sys-textarea>
+```
+
+## In a form
+
+```html
+<form>
+  <sys-field description="Maximum 500 characters">
+    <span slot="label">Cover letter</span>
+    <sys-textarea name="cover" maxlength="500" show-count rows="8" required></sys-textarea>
+  </sys-field>
+  <sys-button type="submit">Submit application</sys-button>
+</form>
+```
+
+## Properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `value` | `value` | `string` | `''` | Current text value |
+| `placeholder` | `placeholder` | `string \| undefined` | — | Placeholder text |
+| `rows` | `rows` | `number` | `3` | Visible row count |
+| `resize` | `resize` | `'none' \| 'vertical' \| 'both' \| 'auto'` | `'vertical'` | Controls resize behavior |
+| `showCount` | `show-count` | `boolean` | `false` | Shows a character counter below the textarea |
+| `minlength` | `minlength` | `number \| undefined` | — | Minimum character length |
+| `maxlength` | `maxlength` | `number \| undefined` | — | Maximum character length |
+| `required` | `required` | `boolean` | `false` | Marks the field as required |
+| `readonly` | `readonly` | `boolean` | `false` | Makes the textarea read-only |
+| `disabled` | `disabled` | `boolean` | `false` | Disables the textarea |
+| `name` | `name` | `string \| undefined` | — | Form field name |
+| `size` | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
+
+## Events
+
+| Event | Detail | Description |
+|-------|--------|-------------|
+| `sys-input` | `{ value: string }` | Fired on every keystroke |
+| `sys-change` | `{ value: string }` | Fired when the value is committed (on blur) |
+
+## Accessibility
+
+- Delegates focus to the inner `<textarea>` via `delegatesFocus`.
+- The native `<textarea>` handles constraint validation (`required`, `minlength`, `maxlength`), and validity is forwarded to the custom element.
+- `aria-disabled` is set alongside the native `disabled` attribute.
+- `resize="auto"` uses the CSS `field-sizing: content` property when supported, with a JavaScript `scrollHeight` fallback for other browsers.
+- Use `sys-field` to associate a visible label and error/description messages.

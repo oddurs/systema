@@ -1,0 +1,138 @@
+---
+title: Radius
+description: Systema's border radius scale — from sharp to fully rounded, with CSS custom property names and guidance on when to use each value.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import RadiusScale from '../../../components/foundations/RadiusScale.astro';
+
+Border radius shapes the personality of the UI. Smaller radii feel precise and technical; larger radii feel friendly and approachable. Systema provides a scale from `none` (0px) to `full` (pill shapes).
+
+## Scale
+
+<RadiusScale />
+
+## Token Reference
+
+| Token | CSS Property | Value | Character |
+|-------|-------------|-------|-----------|
+| `primitive.radius.none` | `--prim-radius-none` | `0px` | Sharp, no rounding |
+| `primitive.radius.sm` | `--prim-radius-sm` | `0.25rem` (4px) | Subtle rounding |
+| `primitive.radius.md` | `--prim-radius-md` | `0.5rem` (8px) | Standard |
+| `primitive.radius.lg` | `--prim-radius-lg` | `0.75rem` (12px) | Soft |
+| `primitive.radius.xl` | `--prim-radius-xl` | `1rem` (16px) | Very soft |
+| `primitive.radius.2xl` | `--prim-radius-2xl` | `1.5rem` (24px) | Rounded card style |
+| `primitive.radius.full` | `--prim-radius-full` | `9999px` | Pill / fully circular |
+
+## Semantic Tokens
+
+Semantic radius tokens map to specific component roles. Use these in your components — they can be globally adjusted to shift the "roundness" of the entire system.
+
+| Token | CSS Property | Maps To | Use |
+|-------|-------------|---------|-----|
+| `sys.radius.none` | `--sys-radius-none` | `none` (0px) | Sharp elements |
+| `sys.radius.default` | `--sys-radius-default` | `md` (8px) | Standard components |
+| `sys.radius.sm` | `--sys-radius-sm` | `sm` (4px) | Small components |
+| `sys.radius.lg` | `--sys-radius-lg` | `lg` (12px) | Large cards, panels |
+| `sys.radius.xl` | `--sys-radius-xl` | `xl` (16px) | Very large containers |
+| `sys.radius.full` | `--sys-radius-full` | `full` (9999px) | Pills, badges, avatars |
+
+<Aside type="tip">
+To globally adjust the roundness of your UI, override `--sys-radius-default`. Components that use `var(--sys-radius-default)` will all update at once.
+</Aside>
+
+## When to Use Each Radius
+
+| Component | Recommended | Token |
+|-----------|------------|-------|
+| Input, textarea | 6–8px | `--sys-radius-sm` or `--sys-radius-default` |
+| Button (standard) | 8px | `--sys-radius-default` |
+| Button (pill) | 9999px | `--sys-radius-full` |
+| Card | 8–12px | `--sys-radius-default` or `--sys-radius-lg` |
+| Dialog / modal | 12–16px | `--sys-radius-lg` or `--sys-radius-xl` |
+| Tooltip | 4–6px | `--sys-radius-sm` |
+| Badge / tag | 4px or 9999px | `--sys-radius-sm` or `--sys-radius-full` |
+| Avatar (circular) | 9999px | `--sys-radius-full` |
+| Avatar (rounded square) | 8px | `--sys-radius-default` |
+| Dropdown menu | 8px | `--sys-radius-default` |
+| Popover | 8–12px | `--sys-radius-default` or `--sys-radius-lg` |
+| Progress bar | 9999px | `--sys-radius-full` |
+| Image | depends | varies by context |
+
+## Usage Examples
+
+### Standard component
+
+```css
+.button {
+  border-radius: var(--sys-radius-default);
+}
+
+.input {
+  border-radius: var(--sys-radius-default);
+}
+```
+
+### Pill shape
+
+```css
+.badge {
+  border-radius: var(--sys-radius-full);
+}
+
+.button-pill {
+  border-radius: var(--sys-radius-full);
+}
+```
+
+### Card
+
+```css
+.card {
+  border-radius: var(--sys-radius-lg);
+  overflow: hidden; /* Clip children to the rounded corners */
+}
+```
+
+### Circular avatar
+
+```css
+.avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--sys-radius-full);
+  overflow: hidden;
+}
+```
+
+### Mixed radii (one rounded side)
+
+```css
+/* Dropdown anchored to bottom of a button */
+.dropdown-menu {
+  border-radius:
+    0                        /* top-left */
+    0                        /* top-right */
+    var(--sys-radius-default) /* bottom-right */
+    var(--sys-radius-default); /* bottom-left */
+}
+```
+
+### Global override to change UI roundness
+
+```css
+:root {
+  /* Sharper UI */
+  --sys-radius-default: var(--prim-radius-sm); /* 4px */
+
+  /* Or rounder UI */
+  --sys-radius-default: var(--prim-radius-xl); /* 16px */
+}
+```
+
+## Consistency Tips
+
+- Use `--sys-radius-default` as the baseline for most interactive elements (buttons, inputs, selects).
+- Scale up one step for containers that hold components (cards, panels, dialogs).
+- Use `--sys-radius-full` for status indicators, progress bars, and pill buttons.
+- Use `--sys-radius-none` when elements butt up against an edge (e.g., a full-bleed header or a mobile bottom sheet).

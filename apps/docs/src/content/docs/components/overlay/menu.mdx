@@ -1,0 +1,198 @@
+---
+title: sys-menu
+description: A keyboard-navigable menu with support for items, groups, separators, submenus, checkboxes, and radio buttons.
+---
+
+`sys-menu` implements the ARIA `menu` pattern. It manages roving `tabindex`, keyboard navigation, and item selection. Four sub-elements compose a full menu: `sys-menu-item`, `sys-menu-group`, `sys-menu-separator`, and nested `sys-menu` for submenus. Typically placed inside a `sys-popover`.
+
+## Usage
+
+```html
+<sys-popover trigger="click">
+  <sys-button slot="trigger">Open menu</sys-button>
+  <sys-menu>
+    <sys-menu-item value="new">New file</sys-menu-item>
+    <sys-menu-item value="open">Open…</sys-menu-item>
+    <sys-menu-separator></sys-menu-separator>
+    <sys-menu-item value="save">Save</sys-menu-item>
+    <sys-menu-item value="save-as">Save as…</sys-menu-item>
+  </sys-menu>
+</sys-popover>
+```
+
+## Item types
+
+### Default items
+
+```html
+<sys-menu>
+  <sys-menu-item value="cut">Cut</sys-menu-item>
+  <sys-menu-item value="copy">Copy</sys-menu-item>
+  <sys-menu-item value="paste">Paste</sys-menu-item>
+</sys-menu>
+```
+
+### Checkbox items
+
+```html
+<sys-menu>
+  <sys-menu-item type="checkbox" value="bold" checked>Bold</sys-menu-item>
+  <sys-menu-item type="checkbox" value="italic">Italic</sys-menu-item>
+</sys-menu>
+```
+
+### Radio items
+
+Items of type `radio` inside the same `sys-menu-group` (or `sys-menu`) form an exclusive group — selecting one unchecks the others automatically.
+
+```html
+<sys-menu>
+  <sys-menu-group label="Sort by">
+    <sys-menu-item type="radio" value="name" checked>Name</sys-menu-item>
+    <sys-menu-item type="radio" value="date">Date modified</sys-menu-item>
+    <sys-menu-item type="radio" value="size">Size</sys-menu-item>
+  </sys-menu-group>
+</sys-menu>
+```
+
+## Groups and separators
+
+```html
+<sys-menu>
+  <sys-menu-group label="Edit">
+    <sys-menu-item value="cut">Cut</sys-menu-item>
+    <sys-menu-item value="copy">Copy</sys-menu-item>
+  </sys-menu-group>
+  <sys-menu-separator></sys-menu-separator>
+  <sys-menu-group label="View">
+    <sys-menu-item value="zoom-in">Zoom in</sys-menu-item>
+    <sys-menu-item value="zoom-out">Zoom out</sys-menu-item>
+  </sys-menu-group>
+</sys-menu>
+```
+
+## Disabled items
+
+```html
+<sys-menu>
+  <sys-menu-item value="undo">Undo</sys-menu-item>
+  <sys-menu-item value="redo" disabled>Redo</sys-menu-item>
+</sys-menu>
+```
+
+## Icons and keyboard shortcuts
+
+```html
+<sys-menu>
+  <sys-menu-item value="save">
+    <svg slot="icon" aria-hidden="true"><!-- save icon --></svg>
+    Save
+    <kbd slot="shortcut">⌘S</kbd>
+  </sys-menu-item>
+</sys-menu>
+```
+
+## Submenu
+
+Nest a `sys-menu` inside the `submenu` slot of a `sys-menu-item`. The item detects the nested menu and shows an arrow indicator.
+
+```html
+<sys-menu>
+  <sys-menu-item value="export">
+    Export as
+    <sys-menu slot="submenu">
+      <sys-menu-item value="pdf">PDF</sys-menu-item>
+      <sys-menu-item value="csv">CSV</sys-menu-item>
+    </sys-menu>
+  </sys-menu-item>
+</sys-menu>
+```
+
+## Handling selection
+
+```js
+document.querySelector('sys-menu').addEventListener('sys-select', (e) => {
+  const { value, checked } = e.detail
+  console.log('Selected:', value, checked)
+})
+```
+
+## sys-menu properties
+
+`sys-menu` has no configurable attributes. Use its methods to control focus programmatically.
+
+## sys-menu methods
+
+| Method | Signature | Description |
+|--------|-----------|-------------|
+| `getItems()` | `() => SysMenuItem[]` | Returns all items including those inside groups |
+| `getEnabledItems()` | `() => SysMenuItem[]` | Returns non-disabled items |
+| `focusFirst()` | `() => void` | Focus the first enabled item |
+| `focusLast()` | `() => void` | Focus the last enabled item |
+
+## sys-menu-item properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `type` | `type` | `'default' \| 'checkbox' \| 'radio'` | `'default'` | Item type; determines ARIA role and selection behaviour |
+| `value` | `value` | `string` | `''` | Value passed in the `sys-select` event detail |
+| `checked` | `checked` | `boolean` | `false` | Checked state for `checkbox` and `radio` items |
+| `disabled` | `disabled` | `boolean` | `false` | Prevents selection and skips keyboard focus |
+
+## sys-menu-group properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `label` | `label` | `string` | `''` | Visible group heading rendered above the items |
+
+## Events
+
+### sys-menu events
+
+| Event | Detail | Description |
+|-------|--------|-------------|
+| `sys-close` | — | Fired when `Escape` is pressed; use this to close a parent popover |
+
+### sys-menu-item events
+
+| Event | Detail | Description |
+|-------|--------|-------------|
+| `sys-select` | `{ item, value, checked? }` | Fired when an item is activated |
+
+## Slots
+
+### sys-menu slots
+
+| Slot | Description |
+|------|-------------|
+| (default) | `sys-menu-item`, `sys-menu-group`, and `sys-menu-separator` elements |
+
+### sys-menu-item slots
+
+| Slot | Description |
+|------|-------------|
+| (default) | Item label text |
+| `icon` | Icon shown before the label |
+| `shortcut` | Keyboard shortcut label shown at the trailing edge |
+| `submenu` | Nested `sys-menu` for a flyout submenu |
+
+### sys-menu-group slots
+
+| Slot | Description |
+|------|-------------|
+| (default) | `sys-menu-item` elements belonging to the group |
+
+## Accessibility
+
+- `sys-menu` renders a `<div role="menu">`.
+- `sys-menu-item` renders `role="menuitem"`, `role="menuitemcheckbox"`, or `role="menuitemradio"` based on `type`.
+- `aria-checked` is set automatically on checkbox and radio items.
+- `aria-disabled` is set on disabled items; they are excluded from roving tabindex and keyboard navigation.
+- `sys-menu-group` renders `role="group"` with `aria-labelledby` pointing to the visible group label.
+- Keyboard navigation:
+  - `ArrowDown` / `ArrowUp` — move between enabled items.
+  - `Home` / `End` — jump to first or last enabled item.
+  - `Enter` / `Space` — activate the focused item.
+  - `ArrowRight` — open a submenu if the item has one.
+  - `ArrowLeft` — close a submenu and return focus to the parent item.
+  - `Escape` — emit `sys-close` so a parent popover or dialog can dismiss the menu.

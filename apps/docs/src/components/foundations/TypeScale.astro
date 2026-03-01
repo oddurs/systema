@@ -1,0 +1,83 @@
+---
+const sizes = [
+  { name: 'xs',  prop: '--prim-font-size-xs',  label: 'font-size-xs',  sample: 'The quick brown fox' },
+  { name: 'sm',  prop: '--prim-font-size-sm',  label: 'font-size-sm',  sample: 'The quick brown fox' },
+  { name: 'md',  prop: '--prim-font-size-md',  label: 'font-size-md',  sample: 'The quick brown fox' },
+  { name: 'lg',  prop: '--prim-font-size-lg',  label: 'font-size-lg',  sample: 'The quick brown fox' },
+  { name: 'xl',  prop: '--prim-font-size-xl',  label: 'font-size-xl',  sample: 'The quick brown fox' },
+  { name: '2xl', prop: '--prim-font-size-2xl', label: 'font-size-2xl', sample: 'The quick fox' },
+  { name: '3xl', prop: '--prim-font-size-3xl', label: 'font-size-3xl', sample: 'Display text' },
+  { name: '4xl', prop: '--prim-font-size-4xl', label: 'font-size-4xl', sample: 'Hero' },
+];
+
+const values: Record<string, string> = {
+  xs: '0.64rem', sm: '0.8rem', md: '1rem', lg: '1.25rem',
+  xl: '1.563rem', '2xl': '1.953rem', '3xl': '2.441rem', '4xl': '3.052rem',
+};
+---
+
+<div class="ts-root">
+  {sizes.map(({ name, prop, label, sample }) => (
+    <div class="ts-row">
+      <div class="ts-meta">
+        <code class="ts-token">--prim-{label}</code>
+        <span class="ts-value">{values[name]}</span>
+      </div>
+      <div class="ts-sample" style={`font-size: var(${prop}); line-height: var(--prim-font-line-height-tight, 1.2);`}>
+        {sample}
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .ts-root {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    font-family: var(--prim-font-family-sans, system-ui, sans-serif);
+    border: 1px solid var(--sl-color-gray-5, oklch(0.87 0 0));
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  .ts-row {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--sl-color-gray-5, oklch(0.87 0 0));
+  }
+
+  .ts-row:last-child {
+    border-bottom: none;
+  }
+
+  .ts-meta {
+    width: 12rem;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .ts-token {
+    font-size: 0.7rem;
+    font-family: var(--prim-font-family-mono, monospace);
+    color: var(--sl-color-gray-2, #888);
+    background: none;
+    padding: 0;
+  }
+
+  .ts-value {
+    font-size: 0.7rem;
+    color: var(--sl-color-gray-3, #aaa);
+  }
+
+  .ts-sample {
+    color: var(--sl-color-white, #fff);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+</style>

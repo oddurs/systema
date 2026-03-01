@@ -1,0 +1,87 @@
+---
+title: sys-alert
+description: Prominent inline feedback banner with info, success, warning, and error variants, optional title, action, and dismiss button.
+---
+
+`sys-alert` displays contextual feedback messages in four severity levels. It includes a built-in icon matched to the variant, optional title and action slots, and an optional dismiss button.
+
+## Usage
+
+```html
+<sys-alert>Your changes have been saved.</sys-alert>
+```
+
+## Examples
+
+```html
+<!-- Info (default) -->
+<sys-alert variant="info">
+  <span slot="title">Information</span>
+  This feature is in beta.
+</sys-alert>
+
+<!-- Success -->
+<sys-alert variant="success">
+  <span slot="title">Success</span>
+  Your account has been created.
+</sys-alert>
+
+<!-- Warning with action -->
+<sys-alert variant="warning">
+  <span slot="title">Session expiring</span>
+  Your session will expire in 5 minutes.
+  <a slot="action" href="#">Extend session</a>
+</sys-alert>
+
+<!-- Error, dismissible -->
+<sys-alert variant="error" dismissible>
+  <span slot="title">Upload failed</span>
+  The file size exceeds the 10 MB limit.
+</sys-alert>
+
+<!-- Custom icon -->
+<sys-alert variant="info">
+  <svg slot="icon" aria-hidden="true" viewBox="0 0 20 20"><!-- icon --></svg>
+  Custom icon alert.
+</sys-alert>
+```
+
+## Properties
+
+| Property      | Type                                            | Default  | Description                                      |
+|---------------|-------------------------------------------------|----------|--------------------------------------------------|
+| `variant`     | `'info' \| 'success' \| 'warning' \| 'error'`   | `'info'` | Severity level; controls color and default icon. |
+| `dismissible` | `boolean`                                       | `false`  | Shows a close button that fires `sys-dismiss`.   |
+
+## Events
+
+| Event         | Detail | Description                                |
+|---------------|--------|--------------------------------------------|
+| `sys-dismiss` | —      | Fired when the dismiss button is clicked.  |
+
+## Slots
+
+| Slot      | Description                                           |
+|-----------|-------------------------------------------------------|
+| `icon`    | Custom icon to replace the default variant icon.      |
+| `title`   | Bold heading displayed above the body.                |
+| (default) | Main description or body content of the alert.        |
+| `action`  | Call-to-action content such as a link or button.      |
+
+## CSS Parts
+
+| Part           | Description                              |
+|----------------|------------------------------------------|
+| `alert`        | The outer alert container.               |
+| `icon`         | The icon slot wrapper.                   |
+| `title`        | The title slot wrapper.                  |
+| `description`  | The default slot wrapper.                |
+| `action`       | The action slot wrapper.                 |
+| `close-button` | The dismiss button (when `dismissible`). |
+
+## Accessibility
+
+- `error` and `warning` variants render `role="alert"` for immediate screen reader announcement.
+- `info` and `success` variants use `role="status"` for a polite announcement.
+- Built-in icons are hidden from screen readers with `aria-hidden="true"`.
+- The dismiss button has a built-in `aria-label="Dismiss"`.

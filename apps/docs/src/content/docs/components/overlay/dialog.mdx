@@ -1,0 +1,143 @@
+---
+title: sys-dialog
+description: A modal or non-modal dialog built on the native HTML dialog element with focus management and scroll locking.
+---
+
+`sys-dialog` wraps the native `<dialog>` element and adds reactive open/close state, automatic focus-return to the trigger element, body scroll-locking in modal mode, and Escape/backdrop-click dismissal.
+
+## Usage
+
+```html
+<sys-button onclick="document.querySelector('#my-dialog').showModal()">
+  Open dialog
+</sys-button>
+
+<sys-dialog id="my-dialog" label="Confirm action">
+  <span slot="header">Confirm action</span>
+  Are you sure you want to continue?
+  <div slot="footer">
+    <sys-button variant="ghost" onclick="document.querySelector('#my-dialog').close()">Cancel</sys-button>
+    <sys-button>Confirm</sys-button>
+  </div>
+</sys-dialog>
+```
+
+## Modal vs non-modal
+
+`modal` is `true` by default, which calls `showModal()` internally and adds a backdrop with scroll-locking. Set `modal="false"` (or call `show()`) for a non-modal dialog.
+
+```html
+<!-- Modal (default) -->
+<sys-dialog open label="Modal dialog">
+  Modal dialog content.
+</sys-dialog>
+
+<!-- Non-modal -->
+<sys-dialog open modal="false" label="Non-modal dialog">
+  Non-modal dialog content.
+</sys-dialog>
+```
+
+## Open via attribute
+
+```html
+<sys-dialog open label="Auto-opened">
+  This dialog opens immediately on page load.
+</sys-dialog>
+```
+
+## Preventing dismiss
+
+```html
+<!-- Prevent Escape from closing -->
+<sys-dialog close-on-escape="false" label="Required action">
+  You must complete this step.
+</sys-dialog>
+
+<!-- Prevent backdrop click from closing -->
+<sys-dialog close-on-backdrop="false" label="Required action">
+  Clicking outside won't close this.
+  <div slot="footer">
+    <sys-button onclick="this.closest('sys-dialog').close('done')">Done</sys-button>
+  </div>
+</sys-dialog>
+```
+
+## Custom close button
+
+Replace the default close button by providing content in the `close-button` slot.
+
+```html
+<sys-dialog label="Settings">
+  <span slot="header">Settings</span>
+  <sys-button slot="close-button" variant="ghost" onclick="this.closest('sys-dialog').close()">
+    Done
+  </sys-button>
+  Dialog content here.
+</sys-dialog>
+```
+
+## JavaScript API
+
+```js
+const dialog = document.querySelector('sys-dialog')
+
+// Open as modal (backdrop + scroll lock)
+dialog.showModal()
+
+// Open as non-modal
+dialog.show()
+
+// Close with optional return value
+dialog.close('confirmed')
+
+// Read return value after closing
+dialog.addEventListener('sys-close', () => {
+  console.log(dialog.returnValue) // 'confirmed'
+})
+```
+
+## Properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `open` | `open` | `boolean` | `false` | Whether the dialog is visible |
+| `modal` | `modal` | `boolean` | `true` | Use modal mode (backdrop + scroll lock) vs non-modal |
+| `closeOnEscape` | `close-on-escape` | `boolean` | `true` | Close when `Escape` is pressed |
+| `closeOnBackdrop` | `close-on-backdrop` | `boolean` | `true` | Close when the backdrop is clicked (modal only) |
+| `label` | `label` | `string \| undefined` | — | Sets `aria-label` on the `<dialog>` element |
+| `returnValue` | `return-value` | `string` | `''` | Value returned when the dialog is closed |
+
+## Methods
+
+| Method | Signature | Description |
+|--------|-----------|-------------|
+| `show()` | `() => void` | Open as a non-modal dialog |
+| `showModal()` | `() => void` | Open as a modal dialog with backdrop |
+| `close()` | `(returnValue?: string) => void` | Close the dialog, optionally setting `returnValue` |
+
+## Events
+
+| Event | Detail | Description |
+|-------|--------|-------------|
+| `sys-open` | `{ modal: boolean }` | Fired after the dialog opens |
+| `sys-close` | `{ returnValue: string }` | Fired after the dialog closes |
+| `sys-cancel` | — | Fired when dismissed via Escape or backdrop click |
+
+## Slots
+
+| Slot | Description |
+|------|-------------|
+| `header` | Content placed in the dialog header area |
+| `close-button` | Replaces the default close button |
+| (default) | Main dialog body content |
+| `footer` | Content placed in the dialog footer (hidden when empty) |
+
+## Accessibility
+
+- Built on the native `<dialog>` element — the browser handles focus trapping automatically in modal mode.
+- When opened, the browser moves focus into the dialog; when closed, focus returns to the element that triggered the open.
+- In modal mode, body scroll is locked and restored on close.
+- `aria-label` is applied via the `label` property when no visible heading identifies the dialog purpose.
+- The default close button has `aria-label="Close"`.
+- `Escape` fires `sys-cancel` and then closes the dialog unless `close-on-escape="false"`.

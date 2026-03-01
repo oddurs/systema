@@ -1,0 +1,258 @@
+---
+title: Navigation Patterns
+description: Common navigation patterns using Systema breadcrumb, tabs, menu, pagination, and sidebar components.
+---
+
+Navigation patterns help users orient themselves and move through your application. Systema provides purpose-built components for each navigation type.
+
+## Breadcrumb navigation
+
+Use `sys-breadcrumb` and `sys-breadcrumb-item` to show the current page's location in the hierarchy. The last item should be `aria-current="page"`.
+
+```html
+<sys-breadcrumb>
+  <sys-breadcrumb-item href="/">Home</sys-breadcrumb-item>
+  <sys-breadcrumb-item href="/docs">Docs</sys-breadcrumb-item>
+  <sys-breadcrumb-item href="/docs/patterns">Patterns</sys-breadcrumb-item>
+  <sys-breadcrumb-item>Navigation</sys-breadcrumb-item>
+</sys-breadcrumb>
+```
+
+## Tab-based navigation
+
+`sys-tabs` manages keyboard navigation, ARIA linkage, and panel visibility automatically. Tabs are placed in the `tab` slot; panels follow as direct children.
+
+```html
+<sys-tabs selected-index="0">
+  <sys-tab slot="tab">Overview</sys-tab>
+  <sys-tab slot="tab">Usage</sys-tab>
+  <sys-tab slot="tab">API</sys-tab>
+  <sys-tab slot="tab" disabled>Changelog</sys-tab>
+
+  <sys-tab-panel>
+    <sys-stack gap="1rem">
+      <h2>Overview</h2>
+      <p>General introduction to this component.</p>
+    </sys-stack>
+  </sys-tab-panel>
+
+  <sys-tab-panel>
+    <sys-stack gap="1rem">
+      <h2>Usage</h2>
+      <p>How to install and use this component.</p>
+    </sys-stack>
+  </sys-tab-panel>
+
+  <sys-tab-panel>
+    <sys-stack gap="1rem">
+      <h2>API</h2>
+      <p>Properties, events, and slots.</p>
+    </sys-stack>
+  </sys-tab-panel>
+
+  <sys-tab-panel>
+    <p>Changelog coming soon.</p>
+  </sys-tab-panel>
+</sys-tabs>
+```
+
+### Vertical tabs
+
+Set `orientation="vertical"` for a sidebar-style tab list. Arrow keys change orientation accordingly.
+
+```html
+<sys-tabs orientation="vertical" selected-index="0" style="display: flex; gap: 1.5rem;">
+  <div>
+    <sys-tab slot="tab">Account</sys-tab>
+    <sys-tab slot="tab">Security</sys-tab>
+    <sys-tab slot="tab">Notifications</sys-tab>
+    <sys-tab slot="tab">Billing</sys-tab>
+  </div>
+
+  <div style="flex: 1;">
+    <sys-tab-panel>Account settings content</sys-tab-panel>
+    <sys-tab-panel>Security settings content</sys-tab-panel>
+    <sys-tab-panel>Notification preferences</sys-tab-panel>
+    <sys-tab-panel>Billing information</sys-tab-panel>
+  </div>
+</sys-tabs>
+```
+
+### Reacting to tab changes
+
+Listen to `sys-change` on `sys-tabs` to respond when the active tab changes.
+
+```html
+<sys-tabs id="my-tabs">
+  <sys-tab slot="tab">Tab A</sys-tab>
+  <sys-tab slot="tab">Tab B</sys-tab>
+  <sys-tab-panel>Panel A</sys-tab-panel>
+  <sys-tab-panel>Panel B</sys-tab-panel>
+</sys-tabs>
+
+<script>
+  document.getElementById('my-tabs').addEventListener('sys-change', (e) => {
+    console.log('Selected index:', e.detail.index)
+  })
+</script>
+```
+
+## Menu navigation
+
+`sys-menu` with `sys-menu-item` creates accessible dropdown menus. Combine with `sys-popover` for positioned dropdowns.
+
+### Standalone menu
+
+```html
+<sys-menu>
+  <sys-menu-item>Dashboard</sys-menu-item>
+  <sys-menu-item>Settings</sys-menu-item>
+  <sys-menu-separator></sys-menu-separator>
+  <sys-menu-item>Help</sys-menu-item>
+  <sys-menu-item disabled>Admin</sys-menu-item>
+</sys-menu>
+```
+
+### Dropdown menu with popover
+
+Use `sys-popover` with `trigger="click"` and place `sys-menu` inside it.
+
+```html
+<sys-popover placement="bottom-start" trigger="click">
+  <sys-button slot="trigger" variant="ghost" aria-haspopup="menu">
+    Actions
+  </sys-button>
+
+  <sys-menu>
+    <sys-menu-item>Edit</sys-menu-item>
+    <sys-menu-item>Duplicate</sys-menu-item>
+    <sys-menu-separator></sys-menu-separator>
+    <sys-menu-item>Archive</sys-menu-item>
+    <sys-menu-item variant="danger">Delete</sys-menu-item>
+  </sys-menu>
+</sys-popover>
+```
+
+### User account menu
+
+A common pattern: an avatar button that opens a user menu.
+
+```html
+<sys-popover placement="bottom-end" trigger="click">
+  <button slot="trigger" aria-label="Open user menu">
+    <sys-avatar initials="AL"></sys-avatar>
+  </button>
+
+  <sys-menu style="min-width: 14rem;">
+    <sys-menu-item>
+      <strong>Ada Lovelace</strong><br>
+      <small>ada@example.com</small>
+    </sys-menu-item>
+    <sys-menu-separator></sys-menu-separator>
+    <sys-menu-item>Profile</sys-menu-item>
+    <sys-menu-item>Settings</sys-menu-item>
+    <sys-menu-separator></sys-menu-separator>
+    <sys-menu-item>Sign out</sys-menu-item>
+  </sys-menu>
+</sys-popover>
+```
+
+## Pagination
+
+`sys-pagination` handles large lists of content. Listen to `sys-change` to load new pages.
+
+```html
+<sys-pagination
+  id="pagination"
+  total="150"
+  page-size="10"
+  current-page="1"
+></sys-pagination>
+
+<script>
+  document.getElementById('pagination').addEventListener('sys-change', (e) => {
+    const { page } = e.detail
+    loadPage(page)
+  })
+
+  function loadPage(page) {
+    console.log('Loading page', page)
+    // fetch data for the requested page
+  }
+</script>
+```
+
+## Sidebar navigation layout
+
+Combine `sys-sidebar` and `sys-stack` for a responsive two-column layout that stacks on narrow screens.
+
+```html
+<sys-container max-width="xl">
+  <sys-sidebar side-width="220px" content-min="60%" gap="1.5rem">
+
+    <!-- Sidebar nav -->
+    <nav aria-label="Site navigation">
+      <sys-stack gap="0.25rem">
+        <a href="/dashboard" class="nav-link">Dashboard</a>
+        <a href="/projects" class="nav-link">Projects</a>
+        <a href="/team" class="nav-link">Team</a>
+        <sys-separator></sys-separator>
+        <a href="/settings" class="nav-link">Settings</a>
+      </sys-stack>
+    </nav>
+
+    <!-- Main content -->
+    <main>
+      <sys-stack gap="1.5rem">
+        <h1>Dashboard</h1>
+        <p>Your main content goes here.</p>
+      </sys-stack>
+    </main>
+
+  </sys-sidebar>
+</sys-container>
+```
+
+### Full application shell
+
+Combine `sys-stack`, `sys-cluster`, `sys-container`, and `sys-sidebar` for a complete page shell with header, sidebar, and footer.
+
+```html
+<sys-stack gap="0">
+
+  <!-- Header -->
+  <header style="padding: 0.75rem 1.5rem; border-block-end: 1px solid var(--sys-color-border);">
+    <sys-cluster justify="space-between" align="center" gap="1rem">
+      <a href="/" aria-label="Home">
+        <strong>Acme</strong>
+      </a>
+      <sys-cluster gap="0.5rem">
+        <sys-button variant="ghost" href="/docs">Docs</sys-button>
+        <sys-button variant="primary" href="/login">Sign in</sys-button>
+      </sys-cluster>
+    </sys-cluster>
+  </header>
+
+  <!-- Body -->
+  <sys-container max-width="xl" style="flex: 1;">
+    <sys-sidebar side-width="220px" content-min="65%" gap="2rem" style="padding-block: 2rem;">
+      <nav aria-label="Main navigation">
+        <sys-stack gap="0.25rem">
+          <a href="/dashboard">Dashboard</a>
+          <a href="/projects">Projects</a>
+          <a href="/settings">Settings</a>
+        </sys-stack>
+      </nav>
+      <main>
+        <p>Page content</p>
+      </main>
+    </sys-sidebar>
+  </sys-container>
+
+  <!-- Footer -->
+  <footer style="padding: 1rem 1.5rem; border-block-start: 1px solid var(--sys-color-border); text-align: center;">
+    <small>© 2026 Acme</small>
+  </footer>
+
+</sys-stack>
+```

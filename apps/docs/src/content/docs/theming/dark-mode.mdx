@@ -1,0 +1,255 @@
+---
+title: Dark Mode
+description: How Systema handles dark mode using OKLCH and the light-dark() CSS function — automatic detection, manual toggle, and customization.
+---
+
+import { Aside } from '@astrojs/starlight/components'
+
+Systema implements dark mode using the CSS `light-dark()` function and OKLCH color space. Both light and dark values live in a single token declaration. The browser picks the right value based on the active color scheme.
+
+## How it works
+
+Semantic color tokens use `light-dark()` to hold both values in one property:
+
+```css
+:root {
+  color-scheme: light dark;
+
+  --sys-color-surface:    light-dark(oklch(0.97 0.003 260), oklch(0.24 0.011 260));
+  --sys-color-on-surface: light-dark(oklch(0.24 0.011 260), oklch(0.97 0.003 260));
+  --sys-color-primary:    light-dark(oklch(0.58 0.16 250),  oklch(0.68 0.144 250));
+}
+```
+
+The `light-dark(light-value, dark-value)` function returns the first value when the color scheme is light, the second when dark.
+
+In Systema's actual implementation, the dark theme remaps semantic tokens to different primitive values:
+
+```css
+/* theme-light.css — semantic tokens point to light-appropriate primitives */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --sys-color-primary-default: var(--prim-color-blue-500);   /* L=0.58 */
+  --sys-color-surface-default: var(--prim-color-gray-50);    /* L=0.97 */
+  --sys-color-on-surface-default: var(--prim-color-gray-900); /* L=0.24 */
+}
+
+/* theme-dark.css — same tokens, different primitive targets */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --sys-color-primary-default: var(--prim-color-blue-400);   /* L=0.68, lighter */
+  --sys-color-surface-default: var(--prim-color-gray-900);   /* L=0.24, dark bg */
+  --sys-color-on-surface-default: var(--prim-color-gray-50); /* L=0.97, light text */
+}
+```
+
+## Why OKLCH enables good dark mode
+
+HSL and RGB dark modes often produce muddy or over-saturated results because their lightness channels are not perceptually uniform. OKLCH fixes this.
+
+In OKLCH, two colors at the same `L` value have the same perceived brightness regardless of hue. This means dark mode is a predictable lightness inversion:
+
+```
+                Light Mode          Dark Mode
+Surface:        L=0.97 (near white)  L=0.24 (dark gray)
+Primary:        L=0.58 (mid blue)    L=0.68 (lighter blue, +0.10)
+Text on surface: L=0.24 (dark text) L=0.97 (light text)
+```
+
+Key rules for dark mode color adjustment:
+- **Boost mid-range lightness** by ~0.10 to maintain vibrancy on dark backgrounds
+- **Reduce chroma slightly** at high lightness to prevent over-saturation
+- **Flip surface/text** mappings — light backgrounds become dark, dark text becomes light
+
+## Automatic dark mode
+
+By default, Systema follows the OS color scheme preference via `prefers-color-scheme`:
+
+```css
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --sys-color-primary-default: var(--prim-color-blue-400);
+    --sys-color-surface-default: var(--prim-color-gray-900);
+    --sys-color-on-surface-default: var(--prim-color-gray-50);
+    /* ... all other dark tokens */
+  }
+}
+```
+
+No JavaScript required. Load the Systema stylesheet and dark mode works automatically.
+
+The `:not([data-theme="light"])` guard ensures a manually forced light theme always wins over the OS preference.
+
+## Manual dark mode toggle
+
+Set `data-theme` on any element to force a color scheme for that element and its descendants:
+
+```html
+<!-- Force dark mode -->
+<body data-theme="dark">
+
+<!-- Force light mode (overrides OS dark preference) -->
+<body data-theme="light">
+
+<!-- Specific section in dark mode, rest of page is light -->
+<aside data-theme="dark">
+  <sys-card>Dark sidebar</sys-card>
+</aside>
+```
+
+### Theme toggle implementation
+
+Here is a minimal theme toggle in vanilla JavaScript:
+
+```html
+<button id="theme-toggle" aria-label="Toggle dark mode">
+  Toggle theme
+</button>
+
+<script>
+  const root = document.documentElement;
+  const button = document.getElementById('theme-toggle');
+
+  // Initialize from saved preference
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+
+  button.addEventListener('click', () => {
+    const current = root.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  });
+</script>
+```
+
+### React example
+
+```jsx
+import { useState, useEffect } from 'react'
+
+function ThemeToggle() {
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('theme') ?? 'auto'
+  })
+
+  useEffect(() => {
+    const root = document.documentElement
+    if (theme === 'auto') {
+      root.removeAttribute('data-theme')
+    } else {
+      root.setAttribute('data-theme', theme)
+    }
+    localStorage.setItem('theme', theme)
+  }, [theme])
+
+  return (
+    <button onClick={() => setTheme(t => t === 'dark' ? 'light' : 'dark')}>
+      {theme === 'dark' ? 'Switch to light' : 'Switch to dark'}
+    </button>
+  )
+}
+```
+
+### Respecting the OS preference on first load
+
+To avoid a flash of the wrong theme, read the OS preference before the page renders:
+
+```html
+<head>
+  <!-- Runs before render — no flash -->
+  <script>
+    (function() {
+      const saved = localStorage.getItem('theme');
+      if (saved) {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="node_modules/@systema/css/src/index.css" />
+</head>
+```
+
+<Aside type="note">
+The inline script must run before the stylesheet is applied to prevent a flash of incorrectly themed content. Place it in `<head>` before the CSS link.
+</Aside>
+
+## Per-section color schemes
+
+You can mix light and dark sections on the same page using `color-scheme` directly:
+
+```css
+.dark-hero {
+  color-scheme: dark;
+}
+
+.light-card {
+  color-scheme: light;
+}
+```
+
+```html
+<section class="dark-hero">
+  <sys-button>Sign up</sys-button> <!-- renders in dark scheme -->
+</section>
+```
+
+This works because `color-scheme` is an inherited property — components inside the section read the nearest `color-scheme` value.
+
+## Customizing dark mode colors
+
+To override dark mode token values, scope your overrides to `[data-theme="dark"]` and the `prefers-color-scheme: dark` media query:
+
+```css
+/* Custom dark mode primary — purple instead of blue */
+[data-theme="dark"] {
+  --sys-color-primary-default: var(--prim-color-purple-400);
+  --sys-color-primary-hover:   var(--prim-color-purple-300);
+  --sys-color-primary-active:  var(--prim-color-purple-200);
+  --sys-color-primary-subtle:  var(--prim-color-purple-900);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sys-color-primary-default: var(--prim-color-purple-400);
+    --sys-color-primary-hover:   var(--prim-color-purple-300);
+    --sys-color-primary-active:  var(--prim-color-purple-200);
+    --sys-color-primary-subtle:  var(--prim-color-purple-900);
+  }
+}
+```
+
+Or use `light-dark()` to handle both in one block:
+
+```css
+:root {
+  color-scheme: light dark;
+
+  --sys-color-primary-default: light-dark(
+    oklch(0.58 0.16 250),  /* light: blue-500 */
+    oklch(0.68 0.144 250)  /* dark: blue-400, slightly lighter */
+  );
+}
+```
+
+## Dark mode token reference
+
+Tokens that differ between light and dark mode (from `theme-dark.css`):
+
+| Token | Light value | Dark value |
+|---|---|---|
+| `--sys-color-primary-default` | `blue-500` (L=0.58) | `blue-400` (L=0.68) |
+| `--sys-color-primary-hover` | `blue-600` | `blue-300` |
+| `--sys-color-primary-active` | `blue-700` | `blue-200` |
+| `--sys-color-primary-subtle` | `blue-100` | `blue-900` |
+| `--sys-color-on-primary-default` | `white` | `gray-950` |
+| `--sys-color-surface-default` | `gray-50` | `gray-900` |
+| `--sys-color-surface-raised` | `white` | `gray-800` |
+| `--sys-color-surface-overlay` | `gray-100` | `gray-700` |
+| `--sys-color-on-surface-default` | `gray-900` | `gray-50` |
+| `--sys-color-on-surface-muted` | `gray-500` | `gray-400` |
+| `--sys-color-border-default` | `gray-200` | `gray-700` |
+| `--sys-color-border-strong` | `gray-300` | `gray-600` |
+
+The same pattern applies for secondary, danger, success, and warning tokens — lighter palette steps in dark mode to maintain vibrancy against the dark background.

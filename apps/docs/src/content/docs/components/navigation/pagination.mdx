@@ -1,0 +1,43 @@
+---
+title: sys-pagination
+description: Navigation for paginated content with page numbers and navigation buttons.
+---
+
+Renders a pagination control with prev/next buttons and numbered pages. Automatically truncates long ranges with ellipsis. Fires `sys-change` event when page selected.
+
+## Usage
+
+```html
+<sys-pagination total-pages="10" current-page="1"></sys-pagination>
+
+<sys-pagination
+  total-pages="50"
+  current-page="15"
+  siblings="2"
+  show-first-last
+></sys-pagination>
+
+<sys-pagination total-pages="10" current-page="3" compact></sys-pagination>
+```
+
+## Properties
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `totalPages` | `number` | `1` | Total pages |
+| `currentPage` | `number` | `1` | Active page (1-based) |
+| `siblings` | `number` | `1` | Pages to show each side of current |
+| `showFirstLast` | `boolean` | `false` | Show first/last buttons |
+| `compact` | `boolean` | `false` | Hide page numbers |
+
+## Events
+
+- `sys-change`: Fires when page selected (includes `page`)
+
+## Accessibility
+
+- Wrapped in `<nav aria-label="Pagination">`
+- Current page has `aria-current="page"`
+- Boundary buttons disabled appropriately
+- Ellipsis hidden from screen readers
+

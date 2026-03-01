@@ -1,0 +1,45 @@
+---
+title: sys-toggle-group
+description: Group of toggleable button options with single or multiple selection.
+---
+
+Container for toggle items supporting single or multiple selection modes. Includes keyboard navigation, disabled state, and directional orientation.
+
+## Usage
+
+```html
+<sys-toggle-group value="grid">
+  <sys-toggle-item value="list">List</sys-toggle-item>
+  <sys-toggle-item value="grid">Grid</sys-toggle-item>
+</sys-toggle-group>
+```
+
+## Multiple selection
+
+```html
+<sys-toggle-group multiple value="bold,italic">
+  <sys-toggle-item value="bold">B</sys-toggle-item>
+  <sys-toggle-item value="italic">I</sys-toggle-item>
+</sys-toggle-group>
+```
+
+## Properties
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `value` | `string` | `''` | Selected value(s) |
+| `multiple` | `boolean` | `false` | Allow multiple selections |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout direction |
+| `disabled` | `boolean` | `false` | Disable all items |
+
+## Events
+
+- `sys-change`: Fires on selection change (includes `value` or `values`)
+
+## Accessibility
+
+- Uses `role="group"` with roving tabindex
+- Items have `aria-pressed`
+- Arrow key navigation
+- Enter/Space to toggle
+

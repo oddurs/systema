@@ -1,0 +1,195 @@
+---
+title: React
+description: Use Systema Web Components in React applications.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components'
+
+Systema's Web Components work in React. For the best experience, use the `@systema/react` wrappers which handle custom events and property binding automatically.
+
+## Install
+
+<Tabs>
+  <TabItem label="npm">
+    ```sh
+    npm install @systema/components @systema/react
+    ```
+  </TabItem>
+  <TabItem label="pnpm">
+    ```sh
+    pnpm add @systema/components @systema/react
+    ```
+  </TabItem>
+  <TabItem label="yarn">
+    ```sh
+    yarn add @systema/components @systema/react
+    ```
+  </TabItem>
+</Tabs>
+
+## Register components
+
+Import the package once at your app entry point (e.g. `main.tsx` or `index.tsx`):
+
+```tsx
+// main.tsx
+import '@systema/components'
+import '@systema/css'
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import App from './App'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+)
+```
+
+## Using the React wrappers
+
+`@systema/react` provides typed React components that forward refs and map custom events to standard React event props:
+
+```tsx
+import { SysButton, SysInput, SysField } from '@systema/react'
+
+export function LoginForm() {
+  function handleSubmit(event: React.FormEvent) {
+    event.preventDefault()
+  }
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <SysField label="Email">
+        <SysInput type="email" name="email" placeholder="you@example.com" required />
+      </SysField>
+
+      <SysField label="Password">
+        <SysInput type="password" name="password" required />
+      </SysField>
+
+      <SysButton type="submit" variant="primary">
+        Sign in
+      </SysButton>
+    </form>
+  )
+}
+```
+
+## Using components directly (without wrappers)
+
+You can also use the raw custom elements in JSX. React 19+ has full support for custom elements including event handling. For React 18 and earlier, use `ref` to attach custom event listeners manually.
+
+### React 19+
+
+Custom events work directly on JSX elements:
+
+```tsx
+import '@systema/components'
+
+export function Counter() {
+  return (
+    <sys-button
+      variant="primary"
+      onClick={() => console.log('clicked')}
+    >
+      Click me
+    </sys-button>
+  )
+}
+```
+
+### React 18 and earlier
+
+React 18 does not forward unknown event props to custom elements. Use `ref` to attach custom event listeners:
+
+```tsx
+import '@systema/components'
+import { useEffect, useRef } from 'react'
+
+export function RoleSelector() {
+  const selectRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const el = selectRef.current
+    if (!el) return
+
+    function handleChange(event: Event) {
+      const customEvent = event as CustomEvent
+      console.log('Selected:', customEvent.detail.value)
+    }
+
+    el.addEventListener('sys-change', handleChange)
+    return () => el.removeEventListener('sys-change', handleChange)
+  }, [])
+
+  return (
+    <sys-select ref={selectRef}>
+      <sys-option value="user">User</sys-option>
+      <sys-option value="admin">Admin</sys-option>
+    </sys-select>
+  )
+}
+```
+
+## TypeScript
+
+The React wrappers include full type definitions. When using raw custom elements in JSX with TypeScript, add the element types to the JSX namespace in a `.d.ts` file:
+
+```ts
+// custom-elements.d.ts
+import type { HTMLAttributes } from 'react'
+
+declare module 'react' {
+  namespace JSX {
+    interface IntrinsicElements {
+      'sys-button': HTMLAttributes<HTMLElement> & {
+        variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
+        disabled?: boolean
+        loading?: boolean
+        type?: 'button' | 'submit' | 'reset'
+      }
+      'sys-input': HTMLAttributes<HTMLElement> & {
+        type?: string
+        value?: string
+        placeholder?: string
+        disabled?: boolean
+        required?: boolean
+        name?: string
+      }
+      // Add more as needed
+    }
+  }
+}
+```
+
+Using `@systema/react` wrappers avoids this — types are included automatically.
+
+## Controlled inputs
+
+Use state with `@systema/react` wrappers for controlled form inputs:
+
+```tsx
+import { useState } from 'react'
+import { SysInput, SysField, SysButton } from '@systema/react'
+
+export function SearchForm() {
+  const [query, setQuery] = useState('')
+
+  return (
+    <form>
+      <SysField label="Search">
+        <SysInput
+          value={query}
+          onSysInput={(e) => setQuery(e.detail.value)}
+          placeholder="Search..."
+        />
+      </SysField>
+
+      <SysButton type="submit" variant="primary">
+        Search
+      </SysButton>
+    </form>
+  )
+}
+```

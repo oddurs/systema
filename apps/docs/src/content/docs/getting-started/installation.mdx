@@ -1,0 +1,118 @@
+---
+title: Installation
+description: Install Systema packages and get your first component rendering.
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components'
+
+Systema is a collection of Web Components built on Lit. The components work in any framework or plain HTML — install once, use everywhere.
+
+## Packages
+
+| Package | Description |
+|---|---|
+| `@systema/components` | All Web Components (custom elements) |
+| `@systema/css` | Standalone CSS — reset, tokens, utilities, themes |
+| `@systema/tokens` | Design tokens as JS/CSS variables |
+| `@systema/react` | React wrappers for better DX |
+
+Most projects only need `@systema/components`. Add `@systema/css` if you want the global reset and utility classes.
+
+## Install
+
+<Tabs>
+  <TabItem label="npm">
+    ```sh
+    npm install @systema/components
+    ```
+  </TabItem>
+  <TabItem label="pnpm">
+    ```sh
+    pnpm add @systema/components
+    ```
+  </TabItem>
+  <TabItem label="yarn">
+    ```sh
+    yarn add @systema/components
+    ```
+  </TabItem>
+</Tabs>
+
+To also include the global stylesheet:
+
+<Tabs>
+  <TabItem label="npm">
+    ```sh
+    npm install @systema/components @systema/css
+    ```
+  </TabItem>
+  <TabItem label="pnpm">
+    ```sh
+    pnpm add @systema/components @systema/css
+    ```
+  </TabItem>
+  <TabItem label="yarn">
+    ```sh
+    yarn add @systema/components @systema/css
+    ```
+  </TabItem>
+</Tabs>
+
+## Register components
+
+Import the package once — this registers every custom element with the browser:
+
+```js
+import '@systema/components'
+```
+
+You can also import individual components to keep bundles small:
+
+```js
+import '@systema/components/src/button/index.js'
+import '@systema/components/src/input/index.js'
+```
+
+## Your first component
+
+Once registered, use the custom elements anywhere in your HTML:
+
+```html
+<sys-button>Click me</sys-button>
+```
+
+## Add the stylesheet
+
+The global stylesheet provides the CSS reset, design token custom properties, and base utility classes. Import it once at the root of your app:
+
+```js
+import '@systema/css'
+```
+
+Or link it directly in HTML:
+
+```html
+<link rel="stylesheet" href="node_modules/@systema/css/src/index.css" />
+```
+
+## TypeScript
+
+Type definitions are included in all packages — no separate `@types` install needed. If your editor does not pick up types automatically, add the package to your `tsconfig.json` includes:
+
+```json
+{
+  "compilerOptions": {
+    "types": ["@systema/components"]
+  }
+}
+```
+
+## Next steps
+
+Pick your framework for a more detailed guide:
+
+- [Vanilla HTML/JS](/getting-started/vanilla/)
+- [React](/getting-started/react/)
+- [Vue](/getting-started/vue/)
+- [Svelte](/getting-started/svelte/)
+- [Astro](/getting-started/astro/)

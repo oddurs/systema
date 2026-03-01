@@ -1,0 +1,132 @@
+---
+title: sys-accordion
+description: A vertically stacked set of expandable sections with keyboard navigation and optional multi-open support.
+---
+
+`sys-accordion` and `sys-accordion-item` together create a disclosure widget. Each item has a header button that toggles a collapsible body panel. By default only one item can be open at a time; set `multiple` to allow several open simultaneously.
+
+## Usage
+
+```html
+<sys-accordion>
+  <sys-accordion-item>
+    <span slot="header">What is Systema?</span>
+    Systema is a web-component design system built on Lit.
+  </sys-accordion-item>
+
+  <sys-accordion-item>
+    <span slot="header">How do I install it?</span>
+    Run <code>npm install @systema/components</code>.
+  </sys-accordion-item>
+
+  <sys-accordion-item>
+    <span slot="header">Is it accessible?</span>
+    Yes — it follows the ARIA Accordion pattern.
+  </sys-accordion-item>
+</sys-accordion>
+```
+
+## Open by default
+
+Set `open` on any item to expand it on first render.
+
+```html
+<sys-accordion>
+  <sys-accordion-item open>
+    <span slot="header">Expanded by default</span>
+    This panel starts open.
+  </sys-accordion-item>
+  <sys-accordion-item>
+    <span slot="header">Collapsed by default</span>
+    This panel starts closed.
+  </sys-accordion-item>
+</sys-accordion>
+```
+
+## Multiple open panels
+
+```html
+<sys-accordion multiple>
+  <sys-accordion-item open>
+    <span slot="header">First</span>
+    Content A
+  </sys-accordion-item>
+  <sys-accordion-item open>
+    <span slot="header">Second</span>
+    Content B
+  </sys-accordion-item>
+</sys-accordion>
+```
+
+## Disabled item
+
+```html
+<sys-accordion>
+  <sys-accordion-item disabled>
+    <span slot="header">Unavailable section</span>
+    This item cannot be opened.
+  </sys-accordion-item>
+</sys-accordion>
+```
+
+## Custom heading level
+
+The header button is wrapped in a semantic heading element. Use `heading-level` to match the surrounding page hierarchy.
+
+```html
+<sys-accordion>
+  <sys-accordion-item heading-level="2">
+    <span slot="header">H2 heading</span>
+    Content here.
+  </sys-accordion-item>
+</sys-accordion>
+```
+
+## sys-accordion properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `multiple` | `multiple` | `boolean` | `false` | When true, more than one item can be open simultaneously |
+
+## sys-accordion-item properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `open` | `open` | `boolean` | `false` | Whether the panel is expanded |
+| `disabled` | `disabled` | `boolean` | `false` | Prevents the item from being toggled |
+| `headingLevel` | `heading-level` | `number` | `3` | Heading element level (`1`–`6`) wrapping the header button |
+
+## Events
+
+Events are emitted by `sys-accordion-item` and bubble up through `sys-accordion`.
+
+| Event | Detail | Description |
+|-------|--------|-------------|
+| `sys-open` | — | Fired when an item's panel opens |
+| `sys-close` | — | Fired when an item's panel closes |
+
+## Slots
+
+### sys-accordion slots
+
+| Slot | Description |
+|------|-------------|
+| (default) | `sys-accordion-item` elements |
+
+### sys-accordion-item slots
+
+| Slot | Description |
+|------|-------------|
+| `header` | Label shown in the clickable header button |
+| (default) | Panel body content revealed when open |
+
+## Accessibility
+
+- Each item renders a heading (`h1`–`h6`) containing a `<button part="header">` with `aria-expanded` and `aria-controls` pointing to the associated panel.
+- The panel has `role="region"` and `aria-labelledby` pointing back to the header button.
+- `heading-level` should match the surrounding document outline — defaults to `3`.
+- Keyboard navigation is handled by `sys-accordion`:
+  - `ArrowDown` / `ArrowUp` — move focus between enabled headers.
+  - `Home` / `End` — jump to first or last enabled header.
+  - `Enter` / `Space` — toggle the focused item (standard button behaviour).
+- Disabled items are skipped by arrow-key navigation.

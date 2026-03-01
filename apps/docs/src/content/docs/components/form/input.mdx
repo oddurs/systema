@@ -1,0 +1,102 @@
+---
+title: sys-input
+description: A text input component that participates in forms and supports multiple input types, validation, clear, and password toggle.
+---
+
+`sys-input` wraps a native `<input>` element inside a Shadow DOM. It participates in HTML forms natively and exposes events for controlled usage.
+
+## Usage
+
+```html
+<sys-input placeholder="Enter your name"></sys-input>
+```
+
+## Types
+
+```html
+<sys-input type="text" placeholder="Text"></sys-input>
+<sys-input type="email" placeholder="Email"></sys-input>
+<sys-input type="password" placeholder="Password"></sys-input>
+<sys-input type="number" placeholder="Number"></sys-input>
+<sys-input type="search" placeholder="Search"></sys-input>
+<sys-input type="tel" placeholder="Phone"></sys-input>
+<sys-input type="url" placeholder="URL"></sys-input>
+```
+
+## Sizes
+
+```html
+<sys-input size="sm" placeholder="Small"></sys-input>
+<sys-input size="md" placeholder="Medium"></sys-input>
+<sys-input size="lg" placeholder="Large"></sys-input>
+```
+
+## States
+
+```html
+<sys-input disabled placeholder="Disabled"></sys-input>
+<sys-input readonly value="Read only value"></sys-input>
+<sys-input error placeholder="Invalid value"></sys-input>
+<sys-input required placeholder="Required field"></sys-input>
+```
+
+## With prefix/suffix slots
+
+```html
+<sys-input>
+  <svg slot="prefix" aria-hidden="true"><!-- search icon --></svg>
+</sys-input>
+
+<sys-input>
+  <span slot="suffix">kg</span>
+</sys-input>
+```
+
+## Form participation
+
+```html
+<form>
+  <sys-input name="username" required placeholder="Username"></sys-input>
+  <sys-input name="email" type="email" placeholder="Email"></sys-input>
+  <button type="submit">Submit</button>
+</form>
+```
+
+## Properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `value` | `value` | `string` | `''` | Current value |
+| `type` | `type` | `'text' \| 'email' \| 'password' \| 'number' \| 'search' \| 'tel' \| 'url'` | `'text'` | Input type |
+| `placeholder` | `placeholder` | `string \| undefined` | — | Placeholder text |
+| `required` | `required` | `boolean` | `false` | Makes the field required |
+| `readonly` | `readonly` | `boolean` | `false` | Makes the field read-only |
+| `disabled` | `disabled` | `boolean` | `false` | Disables the input |
+| `error` | `error` | `boolean` | `false` | Shows error state and sets `aria-invalid` |
+| `name` | `name` | `string \| undefined` | — | Form field name |
+| `autocomplete` | `autocomplete` | `string \| undefined` | — | Autocomplete hint |
+| `minlength` | `minlength` | `number \| undefined` | — | Minimum character length |
+| `maxlength` | `maxlength` | `number \| undefined` | — | Maximum character length |
+| `pattern` | `pattern` | `string \| undefined` | — | Validation regex pattern |
+| `size` | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
+
+## Events
+
+| Event | Detail | Description |
+|-------|--------|-------------|
+| `sys-input` | `{ value: string }` | Fired on every keystroke |
+| `sys-change` | `{ value: string }` | Fired when the value is committed (blur or Enter) |
+
+## Slots
+
+| Slot | Description |
+|------|-------------|
+| `prefix` | Content before the input (icon, text) |
+| `suffix` | Content after the input (icon, unit) |
+
+## Accessibility
+
+- The inner `<input>` receives `aria-invalid` when `error` is true.
+- Password inputs include a built-in show/hide toggle button with an accessible label.
+- Search inputs show a clear button when a value is present.
+- Use `sys-field` to associate a visible label and error/description messages.

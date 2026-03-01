@@ -1,0 +1,49 @@
+---
+title: sys-separator
+description: A visual divider for separating content sections horizontally or vertically, with optional centered label.
+---
+
+`sys-separator` draws a thin line to divide content regions. It can be oriented horizontally or vertically, carry a text label, and be marked as purely decorative when it provides no semantic meaning.
+
+## Usage
+
+```html
+<sys-separator></sys-separator>
+```
+
+## Examples
+
+```html
+<!-- Default horizontal separator -->
+<sys-separator></sys-separator>
+
+<!-- Vertical separator (place inside a flex row) -->
+<sys-separator orientation="vertical"></sys-separator>
+
+<!-- Separator with a centered label -->
+<sys-separator label="or"></sys-separator>
+
+<!-- Decorative — no ARIA role, screen readers skip it -->
+<sys-separator decorative></sys-separator>
+```
+
+## Properties
+
+| Property      | Type                          | Default        | Description                                                          |
+|---------------|-------------------------------|----------------|----------------------------------------------------------------------|
+| `orientation` | `'horizontal' \| 'vertical'`  | `'horizontal'` | Direction of the dividing line.                                      |
+| `decorative`  | `boolean`                     | `false`        | When `true`, sets `role="none"` so the separator is purely visual.   |
+| `label`       | `string`                      | —              | Optional text label rendered centered on the separator line.         |
+
+## CSS Parts
+
+| Part        | Description                                |
+|-------------|--------------------------------------------|
+| `separator` | The outer container element.               |
+| `label`     | The text label span (when `label` is set). |
+
+## Accessibility
+
+- Renders with `role="separator"` and `aria-orientation` by default.
+- Setting `decorative` removes the semantic role so screen readers skip the element entirely.
+- Provide a `label` to give sighted users additional context at a dividing point (e.g. "or" between two forms).

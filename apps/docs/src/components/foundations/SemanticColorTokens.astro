@@ -1,0 +1,143 @@
+---
+// Shows semantic color tokens as live color chips with label and CSS property name
+const groups: { label: string; tokens: { name: string; prop: string; text?: string }[] }[] = [
+  {
+    label: 'Primary',
+    tokens: [
+      { name: 'default',  prop: '--sys-color-primary-default',   text: '--sys-color-on-primary-default' },
+      { name: 'hover',    prop: '--sys-color-primary-hover',     text: '--sys-color-on-primary-default' },
+      { name: 'active',   prop: '--sys-color-primary-active',    text: '--sys-color-on-primary-default' },
+      { name: 'subtle',   prop: '--sys-color-primary-subtle',    text: '--sys-color-on-surface-default' },
+    ],
+  },
+  {
+    label: 'Secondary',
+    tokens: [
+      { name: 'default',  prop: '--sys-color-secondary-default', text: '--sys-color-on-secondary-default' },
+      { name: 'hover',    prop: '--sys-color-secondary-hover',   text: '--sys-color-on-secondary-default' },
+      { name: 'active',   prop: '--sys-color-secondary-active',  text: '--sys-color-on-secondary-default' },
+      { name: 'subtle',   prop: '--sys-color-secondary-subtle',  text: '--sys-color-on-surface-default' },
+    ],
+  },
+  {
+    label: 'Danger',
+    tokens: [
+      { name: 'default',  prop: '--sys-color-danger-default',    text: '--sys-color-on-danger-default' },
+      { name: 'subtle',   prop: '--sys-color-danger-subtle',     text: '--sys-color-on-surface-default' },
+    ],
+  },
+  {
+    label: 'Success',
+    tokens: [
+      { name: 'default',  prop: '--sys-color-success-default',   text: '--sys-color-on-success-default' },
+      { name: 'subtle',   prop: '--sys-color-success-subtle',    text: '--sys-color-on-surface-default' },
+    ],
+  },
+  {
+    label: 'Warning',
+    tokens: [
+      { name: 'default',  prop: '--sys-color-warning-default',   text: '--sys-color-on-warning-default' },
+      { name: 'subtle',   prop: '--sys-color-warning-subtle',    text: '--sys-color-on-surface-default' },
+    ],
+  },
+  {
+    label: 'Surface',
+    tokens: [
+      { name: 'default',  prop: '--sys-color-surface-default',   text: '--sys-color-on-surface-default' },
+      { name: 'raised',   prop: '--sys-color-surface-raised',    text: '--sys-color-on-surface-default' },
+      { name: 'overlay',  prop: '--sys-color-surface-overlay',   text: '--sys-color-on-surface-default' },
+    ],
+  },
+  {
+    label: 'On-surface',
+    tokens: [
+      { name: 'default',  prop: '--sys-color-on-surface-default', text: '--sys-color-surface-raised' },
+      { name: 'muted',    prop: '--sys-color-on-surface-muted',   text: '--sys-color-surface-raised' },
+      { name: 'subtle',   prop: '--sys-color-on-surface-subtle',  text: '--sys-color-surface-raised' },
+    ],
+  },
+  {
+    label: 'Border',
+    tokens: [
+      { name: 'default',  prop: '--sys-color-border-default',   text: '--sys-color-on-surface-default' },
+      { name: 'strong',   prop: '--sys-color-border-strong',    text: '--sys-color-on-surface-default' },
+    ],
+  },
+];
+---
+
+<div class="sct-root">
+  {groups.map(({ label, tokens }) => (
+    <div class="sct-group">
+      <div class="sct-group-label">{label}</div>
+      <div class="sct-chips">
+        {tokens.map(({ name, prop, text }) => (
+          <div
+            class="sct-chip"
+            style={`background: var(${prop}); color: ${text ? `var(${text})` : 'inherit'};`}
+            title={prop}
+          >
+            <span class="sct-chip-name">{name}</span>
+            <code class="sct-chip-prop">{prop}</code>
+          </div>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .sct-root {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    font-family: var(--prim-font-family-sans, system-ui, sans-serif);
+  }
+
+  .sct-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+  }
+
+  .sct-group-label {
+    width: 5.5rem;
+    padding-top: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--sl-color-gray-2, #888);
+    flex-shrink: 0;
+  }
+
+  .sct-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    flex: 1;
+  }
+
+  .sct-chip {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.375rem;
+    min-width: 9rem;
+    border: 1px solid oklch(0 0 0 / 0.08);
+    gap: 0.25rem;
+  }
+
+  .sct-chip-name {
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .sct-chip-prop {
+    font-size: 0.65rem;
+    font-family: var(--prim-font-family-mono, monospace);
+    opacity: 0.65;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>

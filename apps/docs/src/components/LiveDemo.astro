@@ -1,0 +1,111 @@
+---
+interface Props {
+  title?: string;
+  code: string;
+  minHeight?: string;
+}
+
+const { title, code, minHeight = '5rem' } = Astro.props;
+const id = `live-${Math.random().toString(36).slice(2, 9)}`;
+// Escape backticks and backslashes for template literal embedding
+const escapedCode = code.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${');
+---
+
+<div class="live-demo" style={`--demo-min-height: ${minHeight}`}>
+  {title && <div class="live-demo__title">{title}</div>}
+  <div class="live-demo__tabs">
+    <button class="live-demo__tab is-active" data-target={`${id}-preview`}>Preview</button>
+    <button class="live-demo__tab" data-target={`${id}-code`}>Code</button>
+  </div>
+  <div class="live-demo__panel is-active" id={`${id}-preview`}>
+    <div class="live-demo__canvas" set:html={code} />
+  </div>
+  <div class="live-demo__panel" id={`${id}-code`}>
+    <pre class="live-demo__pre"><code class="live-demo__code">{code}</code></pre>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.live-demo__tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const demo = tab.closest('.live-demo')!;
+      const targetId = tab.dataset.target!;
+      demo.querySelectorAll('.live-demo__tab').forEach((t) => t.classList.remove('is-active'));
+      demo.querySelectorAll('.live-demo__panel').forEach((p) => p.classList.remove('is-active'));
+      tab.classList.add('is-active');
+      demo.querySelector(`#${targetId}`)?.classList.add('is-active');
+    });
+  });
+</script>
+
+<style>
+  .live-demo {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    margin-block: 1rem;
+    background: var(--sl-color-bg);
+  }
+
+  .live-demo__title {
+    padding: 0.5rem 1rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--sl-color-gray-2);
+    background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+    border-bottom: 1px solid var(--sl-color-gray-5);
+  }
+
+  .live-demo__tabs {
+    display: flex;
+    background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+    border-bottom: 1px solid var(--sl-color-gray-5);
+  }
+
+  .live-demo__tab {
+    padding: 0.4rem 0.875rem;
+    font-size: 0.8125rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: var(--sl-color-gray-3);
+    border-bottom: 2px solid transparent;
+    transition: color 120ms ease, border-color 120ms ease;
+  }
+
+  .live-demo__tab.is-active {
+    color: var(--sl-color-white);
+    border-bottom-color: var(--sl-color-accent);
+  }
+
+  .live-demo__panel {
+    display: none;
+  }
+
+  .live-demo__panel.is-active {
+    display: block;
+  }
+
+  .live-demo__canvas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    min-height: var(--demo-min-height);
+  }
+
+  .live-demo__pre {
+    margin: 0;
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    background: var(--sl-color-gray-6);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .live-demo__code {
+    white-space: pre;
+    font-family: var(--sl-font-mono, monospace);
+  }
+</style>

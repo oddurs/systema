@@ -1,0 +1,63 @@
+---
+title: sys-center
+description: A centering layout primitive that horizontally centers content within a max-width boundary with optional gutters.
+---
+
+`sys-center` horizontally centers its content within a maximum width using auto margins. Optional `gutters` add minimum horizontal padding so content never touches viewport edges on smaller screens. Inspired by the Every Layout Center primitive.
+
+## Usage
+
+```html
+<sys-center max-width="60ch">
+  <p>This paragraph is centered and constrained to a comfortable reading width.</p>
+</sys-center>
+```
+
+## With gutters
+
+Gutters ensure content has minimum padding even when the viewport is narrower than `max-width`.
+
+```html
+<sys-center max-width="800px" gutters="1rem">
+  <article>
+    <h1>Article title</h1>
+    <p>Content that always has at least 1rem of side padding.</p>
+  </article>
+</sys-center>
+```
+
+## Centering a login form
+
+```html
+<sys-center max-width="400px" gutters="var(--sys-space-4)">
+  <form>
+    <label for="email">Email</label>
+    <input id="email" type="email" />
+    <button type="submit">Sign in</button>
+  </form>
+</sys-center>
+```
+
+## Attributes
+
+| Attribute | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `max-width` | CSS length | — | Maximum width of the centered content area. Sets `--sys-center-max-width`. |
+| `gutters` | CSS length | — | Minimum horizontal padding preventing edge contact. Sets `--sys-center-gutters`. |
+
+## CSS Custom Properties
+
+| Property | Description |
+|----------|-------------|
+| `--sys-center-max-width` | Maximum width for the centered content. |
+| `--sys-center-gutters` | Minimum horizontal padding applied as gutters. |
+
+## Notes
+
+- Light DOM element — inherits font, color, and layout from context.
+- Use `60ch` for prose content to maintain a comfortable line length for readability.
+- Unlike `sys-container`, `sys-center` is designed for centering a single piece of content rather than constraining a full page layout.
+
+## Accessibility
+
+Purely presentational element with no semantic role. Does not affect reading order or document structure. Gutters improve readability on small viewports by preventing text from running edge-to-edge.

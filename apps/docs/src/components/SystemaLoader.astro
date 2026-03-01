@@ -1,0 +1,15 @@
+---
+// Loads all Systema Web Components and the design token CSS.
+// Include this once per page that needs live component demos.
+---
+
+<script>
+  // Registers all sys-* custom elements via Vite/Rollup bundling.
+  // Side-effect import — components self-register via @customElement().
+  import '@systema/components'
+</script>
+
+<style is:global>
+  /* Import the Systema token layer so custom properties resolve inside demos. */
+  @import '@systema/css';
+</style>

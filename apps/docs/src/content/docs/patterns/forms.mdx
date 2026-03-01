@@ -1,0 +1,311 @@
+---
+title: Form Patterns
+description: Complete form patterns combining Systema components for login, registration, settings, and validation.
+---
+
+Forms are built by composing `sys-field`, form controls (`sys-input`, `sys-select`, `sys-checkbox`, `sys-switch`), and `sys-button`. Use `sys-stack` to lay out fields vertically and native `<form>` elements for submission.
+
+## Login form
+
+The minimal login form pairs `sys-field` with `sys-input` for accessible labeling, then submits with a `sys-button type="submit"`.
+
+```html
+<form id="login-form">
+  <sys-stack gap="1.25rem">
+    <sys-field required>
+      <span slot="label">Email</span>
+      <sys-input
+        type="email"
+        name="email"
+        placeholder="you@example.com"
+        required
+        autocomplete="email"
+      ></sys-input>
+    </sys-field>
+
+    <sys-field required>
+      <span slot="label">Password</span>
+      <sys-input
+        type="password"
+        name="password"
+        required
+        autocomplete="current-password"
+      ></sys-input>
+    </sys-field>
+
+    <sys-button type="submit" variant="primary">Sign in</sys-button>
+  </sys-stack>
+</form>
+
+<script>
+  document.getElementById('login-form').addEventListener('submit', (e) => {
+    e.preventDefault()
+    const data = new FormData(e.target)
+    console.log(Object.fromEntries(data))
+  })
+</script>
+```
+
+## Registration form with validation
+
+Show inline error messages by setting the `error` attribute on `sys-field`. Add `error` to `sys-input` to style the control itself.
+
+```html
+<form id="register-form" novalidate>
+  <sys-stack gap="1.25rem">
+    <sys-switcher threshold="28rem" gap="1rem">
+      <sys-field required id="field-first">
+        <span slot="label">First name</span>
+        <sys-input name="first_name" required></sys-input>
+      </sys-field>
+      <sys-field required id="field-last">
+        <span slot="label">Last name</span>
+        <sys-input name="last_name" required></sys-input>
+      </sys-field>
+    </sys-switcher>
+
+    <sys-field required id="field-email">
+      <span slot="label">Email</span>
+      <sys-input
+        type="email"
+        name="email"
+        placeholder="you@example.com"
+        required
+        autocomplete="email"
+      ></sys-input>
+    </sys-field>
+
+    <sys-field
+      required
+      id="field-password"
+      description="At least 8 characters"
+    >
+      <span slot="label">Password</span>
+      <sys-input
+        type="password"
+        name="password"
+        required
+        minlength="8"
+        autocomplete="new-password"
+      ></sys-input>
+    </sys-field>
+
+    <sys-button type="submit" variant="primary">Create account</sys-button>
+  </sys-stack>
+</form>
+
+<script>
+  const form = document.getElementById('register-form')
+
+  function validate(form) {
+    let valid = true
+    for (const input of form.querySelectorAll('sys-input')) {
+      const field = input.closest('sys-field')
+      if (!input.validity?.valid) {
+        field.error = input.validationMessage
+        input.error = true
+        valid = false
+      } else {
+        field.error = undefined
+        input.error = false
+      }
+    }
+    return valid
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault()
+    if (validate(form)) {
+      const data = new FormData(form)
+      console.log('Submitting', Object.fromEntries(data))
+    }
+  })
+</script>
+```
+
+## Settings form
+
+Settings forms often mix different control types. Use `sys-switch` for toggles, `sys-select` for single-choice options, and `sys-checkbox` for multi-select.
+
+```html
+<form id="settings-form">
+  <sys-stack gap="1.5rem">
+    <sys-field>
+      <span slot="label">Display name</span>
+      <sys-input
+        name="display_name"
+        value="Ada Lovelace"
+        autocomplete="name"
+      ></sys-input>
+    </sys-field>
+
+    <sys-field>
+      <span slot="label">Language</span>
+      <sys-select name="language" value="en">
+        <sys-option value="en">English</sys-option>
+        <sys-option value="fr">French</sys-option>
+        <sys-option value="de">German</sys-option>
+        <sys-option value="es">Spanish</sys-option>
+      </sys-select>
+    </sys-field>
+
+    <sys-field>
+      <span slot="label">Theme</span>
+      <sys-select name="theme" value="system">
+        <sys-option value="system">System</sys-option>
+        <sys-option value="light">Light</sys-option>
+        <sys-option value="dark">Dark</sys-option>
+      </sys-select>
+    </sys-field>
+
+    <sys-field label-position="start" description="Receive product updates by email">
+      <span slot="label">Email notifications</span>
+      <sys-switch name="email_notifications" checked></sys-switch>
+    </sys-field>
+
+    <sys-field label-position="start" description="Get alerts for security events">
+      <span slot="label">Security alerts</span>
+      <sys-switch name="security_alerts" checked></sys-switch>
+    </sys-field>
+
+    <sys-field>
+      <span slot="label">Interests</span>
+      <sys-stack gap="0.5rem">
+        <sys-checkbox name="interests" value="design">Design</sys-checkbox>
+        <sys-checkbox name="interests" value="engineering" checked>Engineering</sys-checkbox>
+        <sys-checkbox name="interests" value="product">Product</sys-checkbox>
+      </sys-stack>
+    </sys-field>
+
+    <sys-cluster gap="0.75rem">
+      <sys-button type="submit" variant="primary">Save changes</sys-button>
+      <sys-button type="reset" variant="ghost">Reset</sys-button>
+    </sys-cluster>
+  </sys-stack>
+</form>
+```
+
+## Form submission with loading state
+
+Show a loading state on the submit button while the request is in flight to prevent double-submission.
+
+```html
+<form id="contact-form">
+  <sys-stack gap="1.25rem">
+    <sys-field required>
+      <span slot="label">Name</span>
+      <sys-input name="name" required></sys-input>
+    </sys-field>
+
+    <sys-field required>
+      <span slot="label">Message</span>
+      <sys-textarea name="message" rows="4" required></sys-textarea>
+    </sys-field>
+
+    <sys-button id="submit-btn" type="submit" variant="primary">
+      Send message
+    </sys-button>
+  </sys-stack>
+</form>
+
+<script>
+  const form = document.getElementById('contact-form')
+  const btn = document.getElementById('submit-btn')
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    btn.loading = true
+    btn.disabled = true
+
+    try {
+      await fetch('/api/contact', {
+        method: 'POST',
+        body: new FormData(form),
+      })
+      SysToastProvider.show({ message: 'Message sent!', variant: 'success' })
+      form.reset()
+    } catch {
+      SysToastProvider.show({ message: 'Something went wrong.', variant: 'error' })
+    } finally {
+      btn.loading = false
+      btn.disabled = false
+    }
+  })
+</script>
+```
+
+## Inline validation
+
+Validate fields as users leave them (`blur` / `sys-change` events) for a more responsive experience.
+
+```html
+<form id="inline-form">
+  <sys-stack gap="1.25rem">
+    <sys-field required id="field-username" description="3–20 characters, letters and numbers only">
+      <span slot="label">Username</span>
+      <sys-input
+        id="input-username"
+        name="username"
+        required
+        minlength="3"
+        maxlength="20"
+        pattern="[A-Za-z0-9]+"
+      ></sys-input>
+    </sys-field>
+
+    <sys-button type="submit" variant="primary">Check availability</sys-button>
+  </sys-stack>
+</form>
+
+<script>
+  const input = document.getElementById('input-username')
+  const field = document.getElementById('field-username')
+
+  input.addEventListener('sys-change', () => {
+    if (!input.value) {
+      field.error = undefined
+      input.error = false
+    } else if (input.validity && !input.validity.valid) {
+      field.error = input.validationMessage
+      input.error = true
+    } else {
+      field.error = undefined
+      input.error = false
+    }
+  })
+</script>
+```
+
+## Form layout with sys-stack
+
+`sys-stack` stacks fields vertically with uniform spacing. Use `sys-switcher` to put two fields side-by-side above a threshold width, falling back to single-column on narrow screens.
+
+```html
+<form>
+  <sys-stack gap="1.5rem">
+    <!-- Two-column row that stacks below 28rem -->
+    <sys-switcher threshold="28rem" gap="1rem">
+      <sys-field required>
+        <span slot="label">First name</span>
+        <sys-input name="first_name" required></sys-input>
+      </sys-field>
+      <sys-field required>
+        <span slot="label">Last name</span>
+        <sys-input name="last_name" required></sys-input>
+      </sys-field>
+    </sys-switcher>
+
+    <sys-field required>
+      <span slot="label">Email</span>
+      <sys-input type="email" name="email" required></sys-input>
+    </sys-field>
+
+    <sys-field>
+      <span slot="label">Phone</span>
+      <sys-input type="tel" name="phone" autocomplete="tel"></sys-input>
+    </sys-field>
+
+    <sys-button type="submit" variant="primary">Continue</sys-button>
+  </sys-stack>
+</form>
+```

@@ -1,0 +1,220 @@
+---
+title: Vue
+description: Use Systema Web Components in Vue 3 applications.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components'
+
+Systema's Web Components integrate cleanly with Vue 3. You need to configure Vue to treat `sys-*` elements as custom elements rather than components — then they work like any other HTML element.
+
+## Install
+
+<Tabs>
+  <TabItem label="npm">
+    ```sh
+    npm install @systema/components
+    ```
+  </TabItem>
+  <TabItem label="pnpm">
+    ```sh
+    pnpm add @systema/components
+    ```
+  </TabItem>
+  <TabItem label="yarn">
+    ```sh
+    yarn add @systema/components
+    ```
+  </TabItem>
+</Tabs>
+
+## Configure Vue
+
+Tell Vue to treat elements starting with `sys-` as native custom elements. Without this, Vue will warn that it cannot resolve `sys-button` as a component.
+
+### Vite + vue-plugin
+
+In `vite.config.ts`:
+
+```ts
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+
+export default defineConfig({
+  plugins: [
+    vue({
+      template: {
+        compilerOptions: {
+          // Treat all elements starting with sys- as custom elements
+          isCustomElement: (tag) => tag.startsWith('sys-'),
+        },
+      },
+    }),
+  ],
+})
+```
+
+### Vue CLI / webpack
+
+In `vue.config.js`:
+
+```js
+module.exports = {
+  chainWebpack: (config) => {
+    config.module
+      .rule('vue')
+      .use('vue-loader')
+      .tap((options) => ({
+        ...options,
+        compilerOptions: {
+          isCustomElement: (tag) => tag.startsWith('sys-'),
+        },
+      }))
+  },
+}
+```
+
+## Register components
+
+Import once in `main.ts`:
+
+```ts
+// main.ts
+import '@systema/components'
+import '@systema/css'
+import { createApp } from 'vue'
+import App from './App.vue'
+
+createApp(App).mount('#app')
+```
+
+## Using in templates
+
+Once configured, use `sys-*` elements in any Vue template. Use `:property` for property binding and `@sys-event` for custom events:
+
+```vue
+<template>
+  <form @submit.prevent="handleSubmit">
+    <sys-field label="Username">
+      <sys-input
+        :value="username"
+        placeholder="Enter username"
+        @sys-input="username = $event.detail.value"
+      />
+    </sys-field>
+
+    <sys-field label="Role">
+      <sys-select
+        :value="role"
+        @sys-change="role = $event.detail.value"
+      >
+        <sys-option value="user">User</sys-option>
+        <sys-option value="editor">Editor</sys-option>
+        <sys-option value="admin">Admin</sys-option>
+      </sys-select>
+    </sys-field>
+
+    <sys-button type="submit" variant="primary">Save</sys-button>
+  </form>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const username = ref('')
+const role = ref('user')
+
+function handleSubmit() {
+  console.log({ username: username.value, role: role.value })
+}
+</script>
+```
+
+## Complete example component
+
+A profile settings card:
+
+```vue
+<template>
+  <sys-card>
+    <h2>Profile Settings</h2>
+
+    <sys-field label="Display name">
+      <sys-input
+        :value="name"
+        placeholder="Your name"
+        @sys-input="name = $event.detail.value"
+      />
+    </sys-field>
+
+    <sys-field label="Bio">
+      <sys-textarea
+        :value="bio"
+        rows="4"
+        placeholder="Tell us about yourself"
+        @sys-input="bio = $event.detail.value"
+      />
+    </sys-field>
+
+    <sys-field label="Notifications">
+      <sys-switch
+        :checked="notifications"
+        @sys-change="notifications = $event.detail.checked"
+      />
+    </sys-field>
+
+    <div style="display: flex; gap: 0.5rem; margin-top: 1rem">
+      <sys-button variant="primary" :loading="saving" @click="save">
+        Save changes
+      </sys-button>
+      <sys-button variant="ghost" @click="reset">
+        Reset
+      </sys-button>
+    </div>
+  </sys-card>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const name = ref('')
+const bio = ref('')
+const notifications = ref(true)
+const saving = ref(false)
+
+async function save() {
+  saving.value = true
+  await new Promise((r) => setTimeout(r, 1000)) // replace with real API call
+  saving.value = false
+}
+
+function reset() {
+  name.value = ''
+  bio.value = ''
+  notifications.value = true
+}
+</script>
+```
+
+## TypeScript support
+
+Vue infers element types from the DOM typings. For full autocompletion on `sys-*` elements, you can augment the global element interface. The Systema package ships with a `custom-elements.json` manifest that some editors use automatically.
+
+For explicit typing, add a `.d.ts` file to your project:
+
+```ts
+// env.d.ts
+declare module 'vue' {
+  export interface GlobalComponents {
+    // Vue treats custom elements as components in the type system
+  }
+}
+
+// Extend the HTML element namespace
+declare global {
+  interface HTMLElementTagNameMap {
+    'sys-button': HTMLElement
+    'sys-input': HTMLElement
+    'sys-select': HTMLElement
+  }
+}
+```

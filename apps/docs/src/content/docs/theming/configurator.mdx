@@ -1,0 +1,179 @@
+---
+title: Theme Configurator
+description: Generate a custom Systema theme from a seed color — interactive live preview with downloadable CSS output.
+---
+
+import { Aside } from '@astrojs/starlight/components'
+import ThemeConfigurator from '../../../components/ThemeConfigurator.astro'
+
+Pick a seed color and watch the entire component palette update in real time. When you're happy with the result, download the CSS file and drop it into your project.
+
+<ThemeConfigurator />
+
+---
+
+## How it works
+
+The configurator generates a complete OKLCH-based theme from a single seed color. No color theory expertise required — the algorithm handles the math.
+
+### The core idea
+
+Every Systema palette starts from one seed color. The color engine:
+
+1. Parses the seed to OKLCH (Lightness, Chroma, Hue)
+2. Generates an 11-step lightness scale with chroma easing
+3. Derives a secondary hue (seed + 30°) for supporting UI
+4. Maps the palette to semantic tokens for both light and dark mode
+
+Because OKLCH lightness is perceptually uniform, a color at `L=0.58` always reads as mid-tone regardless of hue. This makes the output visually consistent across any seed color.
+
+### The three controls
+
+**Seed color** — the brand color that anchors the whole system. Picks the hue. The specific lightness and chroma of the seed are used as the starting point for step 500 in the generated palette, but you can override chroma independently.
+
+**Chroma** — how saturated the palette is. Low chroma (0.04–0.08) gives you muted, professional tones. High chroma (0.24–0.32) gives vivid, expressive colors. Most brands land between 0.12 and 0.22.
+
+**Radius** — the default corner radius applied to all components. Matches `--sys-radius-default`. The configurator derives `sm`, `lg`, and `xl` variants relative to this base value.
+
+---
+
+## The lightness scale
+
+From the seed hue, the configurator creates 11 palette steps. Each step has a fixed lightness value; chroma follows a curve that peaks at step 500 and tapers at the extremes (matching the natural sRGB gamut boundary):
+
+| Step | Lightness | Chroma factor | Use case |
+|---|---|---|---|
+| 50 | 0.97 | 0.15× | Subtle tinted backgrounds |
+| 100 | 0.93 | 0.30× | Tinted backgrounds |
+| 200 | 0.87 | 0.60× | Hover backgrounds |
+| 300 | 0.78 | 0.80× | Active backgrounds |
+| 400 | 0.68 | 0.90× | Borders, lighter fills |
+| 500 | 0.58 | 1.00× | Brand color, solid fills |
+| 600 | 0.48 | 0.95× | Hover on solid fills |
+| 700 | 0.39 | 0.85× | Active on solid fills |
+| 800 | 0.31 | 0.70× | High-contrast text |
+| 900 | 0.24 | 0.55× | Heading text |
+| 950 | 0.17 | 0.35× | Maximum contrast |
+
+With a seed of `oklch(0.58 0.18 180)` (teal):
+
+```
+step 50:  oklch(0.97  0.027  180)   ← 0.18 × 0.15
+step 100: oklch(0.93  0.054  180)   ← 0.18 × 0.30
+step 500: oklch(0.58  0.180  180)   ← 0.18 × 1.00 (seed)
+step 900: oklch(0.24  0.099  180)   ← 0.18 × 0.55
+```
+
+---
+
+## Derived hues
+
+From a single seed hue, the full system derives:
+
+| Role | Formula | Purpose |
+|---|---|---|
+| Primary | seed hue | CTAs, focus indicators |
+| Secondary | seed + 30° | Supporting UI, secondary actions |
+| Neutral | seed hue, C ≤ 0.015 | Backgrounds, text, borders |
+
+The secondary hue uses the same lightness scale as primary but at 85% chroma — enough differentiation to feel distinct, not enough to clash.
+
+---
+
+## Dark mode generation
+
+Dark mode remaps semantic tokens to lighter palette steps. The same primitives are reused — only the token assignments change:
+
+```
+Light mode:  --sys-color-primary-default → blue-500 (L=0.58)
+Dark mode:   --sys-color-primary-default → blue-400 (L=0.68)
+```
+
+Boosting lightness by ~0.10 preserves vibrancy against dark backgrounds. Surfaces and text values flip completely:
+
+```
+Light mode:  surface → gray-50 (L=0.97), text → gray-900 (L=0.24)
+Dark mode:   surface → gray-900 (L=0.24), text → gray-50 (L=0.97)
+```
+
+---
+
+## Using the generated CSS
+
+After downloading, load the file after the Systema base stylesheet:
+
+```html
+<link rel="stylesheet" href="node_modules/@systema/css/src/index.css" />
+<link rel="stylesheet" href="./systema-theme.css" />
+```
+
+The generated file overrides the primitive palette and semantic token mappings. It does not touch component tokens — those automatically inherit from the updated semantic layer.
+
+---
+
+## Programmatic generation
+
+For a build-time workflow, generate the CSS programmatically using the Culori library:
+
+```js
+import { converter, formatCss } from 'culori'
+
+const toOklch = converter('oklch')
+
+const STEPS = [
+  { name: '50',  l: 0.97, cFactor: 0.15 },
+  { name: '100', l: 0.93, cFactor: 0.30 },
+  { name: '200', l: 0.87, cFactor: 0.60 },
+  { name: '300', l: 0.78, cFactor: 0.80 },
+  { name: '400', l: 0.68, cFactor: 0.90 },
+  { name: '500', l: 0.58, cFactor: 1.00 },
+  { name: '600', l: 0.48, cFactor: 0.95 },
+  { name: '700', l: 0.39, cFactor: 0.85 },
+  { name: '800', l: 0.31, cFactor: 0.70 },
+  { name: '900', l: 0.24, cFactor: 0.55 },
+  { name: '950', l: 0.17, cFactor: 0.35 },
+]
+
+function generatePalette(seedHex, paletteName, chromaOverride) {
+  const seed = toOklch(seedHex)
+  const maxC = chromaOverride ?? seed.c
+  const { h: hue } = seed
+
+  const lines = STEPS.map(({ name, l, cFactor }) => {
+    const value = formatCss({ mode: 'oklch', l, c: maxC * cFactor, h: hue })
+    return `  --prim-color-${paletteName}-${name}: ${value};`
+  })
+
+  return `:root {\n${lines.join('\n')}\n}`
+}
+
+console.log(generatePalette('#0d9488', 'teal', 0.18))
+```
+
+---
+
+## Contrast verification
+
+Before shipping a custom theme, verify token pairings meet WCAG 2.2 AA (4.5:1 for normal text, 3:1 for large text and UI).
+
+Use the OKLCH lightness heuristic for a quick check:
+
+| L delta | Approx. WCAG ratio | Meets |
+|---|---|---|
+| 0.40 | ~3:1 | Large text AA, UI AA |
+| 0.50 | ~4.5:1 | Normal text AA |
+| 0.58 | ~7:1 | Normal text AAA |
+
+For programmatic verification:
+
+```js
+import { apcach, crToBg, maxChroma, apcachToCss } from 'apcach'
+
+// Most vivid teal that meets APCA Lc 60 on white
+const accessibleTeal = apcach(crToBg('#ffffff', 60), maxChroma(), 181)
+console.log(apcachToCss(accessibleTeal))
+```
+
+<Aside type="caution">
+The OKLCH lightness delta is a heuristic, not a guarantee. Always verify with a proper contrast checker before publishing.
+</Aside>

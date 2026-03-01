@@ -1,0 +1,274 @@
+---
+title: Overlay Patterns
+description: When and how to use sys-dialog, sys-popover, sys-tooltip, and sys-toast for overlaying content.
+---
+
+Systema provides four overlay primitives. Choose the right one for your use case:
+
+| Component | Use when… |
+|---|---|
+| `sys-dialog` | You need the user's full attention — confirmations, forms, blocking tasks |
+| `sys-popover` | Content is contextual and non-blocking — menus, pickers, rich tooltips |
+| `sys-tooltip` | You need a short label or hint for a UI element |
+| `sys-toast` | You need non-blocking status feedback after an action |
+
+## Confirmation dialog
+
+Use a modal dialog with Cancel and Confirm buttons in the `footer` slot. Keep the message short and make the destructive action visually distinct.
+
+```html
+<sys-button id="open-confirm" variant="danger">Delete project</sys-button>
+
+<sys-dialog id="confirm-dialog" label="Delete project?">
+  <span slot="header">Delete project</span>
+
+  <p>This will permanently delete <strong>My Project</strong> and all its data. This action cannot be undone.</p>
+
+  <sys-cluster slot="footer" justify="end" gap="0.75rem">
+    <sys-button id="cancel-btn" variant="ghost">Cancel</sys-button>
+    <sys-button id="confirm-btn" variant="danger">Delete</sys-button>
+  </sys-cluster>
+</sys-dialog>
+
+<script>
+  const dialog = document.getElementById('confirm-dialog')
+  document.getElementById('open-confirm').addEventListener('click', () => {
+    dialog.showModal()
+  })
+  document.getElementById('cancel-btn').addEventListener('click', () => {
+    dialog.close('cancel')
+  })
+  document.getElementById('confirm-btn').addEventListener('click', async () => {
+    document.getElementById('confirm-btn').loading = true
+    await deleteProject()
+    dialog.close('confirm')
+    SysToastProvider.show({ message: 'Project deleted.', variant: 'success' })
+  })
+</script>
+```
+
+### Close on backdrop click or Escape
+
+Both are enabled by default. Disable them for forms that must be explicitly submitted or cancelled.
+
+```html
+<!-- Prevent accidental close while filling out a form -->
+<sys-dialog close-on-backdrop="false" close-on-escape="false" label="New project">
+  <span slot="header">Create project</span>
+  <!-- form content -->
+</sys-dialog>
+```
+
+## Form in a dialog
+
+Place a full `<form>` inside the dialog body. Put the action buttons in the `footer` slot.
+
+```html
+<sys-button id="open-form-dialog" variant="primary">New project</sys-button>
+
+<sys-dialog
+  id="form-dialog"
+  label="Create a new project"
+  close-on-backdrop="false"
+>
+  <span slot="header">New project</span>
+
+  <form id="project-form">
+    <sys-stack gap="1.25rem">
+      <sys-field required>
+        <span slot="label">Project name</span>
+        <sys-input name="name" required placeholder="My project"></sys-input>
+      </sys-field>
+
+      <sys-field>
+        <span slot="label">Description</span>
+        <sys-textarea name="description" rows="3" placeholder="Optional description"></sys-textarea>
+      </sys-field>
+
+      <sys-field>
+        <span slot="label">Visibility</span>
+        <sys-select name="visibility" value="private">
+          <sys-option value="private">Private</sys-option>
+          <sys-option value="team">Team</sys-option>
+          <sys-option value="public">Public</sys-option>
+        </sys-select>
+      </sys-field>
+    </sys-stack>
+  </form>
+
+  <sys-cluster slot="footer" justify="end" gap="0.75rem">
+    <sys-button id="dialog-cancel" variant="ghost">Cancel</sys-button>
+    <sys-button id="dialog-submit" variant="primary">Create project</sys-button>
+  </sys-cluster>
+</sys-dialog>
+
+<script>
+  const dialog = document.getElementById('form-dialog')
+
+  document.getElementById('open-form-dialog').addEventListener('click', () => {
+    dialog.showModal()
+  })
+  document.getElementById('dialog-cancel').addEventListener('click', () => {
+    dialog.close('cancel')
+  })
+  document.getElementById('dialog-submit').addEventListener('click', async () => {
+    const form = document.getElementById('project-form')
+    if (!form.checkValidity()) {
+      form.reportValidity()
+      return
+    }
+    const data = new FormData(form)
+    document.getElementById('dialog-submit').loading = true
+    await createProject(Object.fromEntries(data))
+    dialog.close('created')
+    form.reset()
+  })
+</script>
+```
+
+## Dropdown menu
+
+Pair `sys-popover` with `sys-menu` for a positioned dropdown. The popover handles positioning and light-dismiss automatically.
+
+```html
+<sys-popover placement="bottom-start" trigger="click">
+  <sys-button slot="trigger" variant="outline">
+    Options
+  </sys-button>
+
+  <sys-menu>
+    <sys-menu-item>View details</sys-menu-item>
+    <sys-menu-item>Edit</sys-menu-item>
+    <sys-menu-item>Duplicate</sys-menu-item>
+    <sys-menu-separator></sys-menu-separator>
+    <sys-menu-item>Export as CSV</sys-menu-item>
+    <sys-menu-separator></sys-menu-separator>
+    <sys-menu-item>Delete</sys-menu-item>
+  </sys-menu>
+</sys-popover>
+```
+
+### Controlled popover
+
+Set `trigger="manual"` and call `show()` / `hide()` yourself when you need full control.
+
+```html
+<sys-button id="picker-trigger" variant="outline">Choose color</sys-button>
+<sys-popover id="color-picker" trigger="manual" placement="bottom-start">
+  <div style="padding: 1rem;">
+    <!-- custom color picker UI -->
+    <p>Color picker content</p>
+  </div>
+</sys-popover>
+
+<script>
+  const popover = document.getElementById('color-picker')
+  document.getElementById('picker-trigger').addEventListener('click', () => {
+    popover.toggle()
+  })
+</script>
+```
+
+## Tooltip on buttons and icons
+
+`sys-tooltip` wraps a trigger element and shows a short label on hover or focus. The `content` attribute sets the tooltip text.
+
+```html
+<!-- Tooltip on an icon button -->
+<sys-tooltip content="Copy to clipboard">
+  <sys-button variant="ghost" aria-label="Copy">
+    <svg slot="icon-start" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="5" y="5" width="9" height="9" rx="1"></rect>
+      <path d="M11 5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h2"></path>
+    </svg>
+  </sys-button>
+</sys-tooltip>
+
+<!-- Tooltip on a disabled button -->
+<sys-tooltip content="You don't have permission to do this">
+  <span>
+    <!-- wrapping span required because disabled elements don't receive mouse events -->
+    <sys-button variant="primary" disabled>Publish</sys-button>
+  </span>
+</sys-tooltip>
+
+<!-- Tooltip with different placement -->
+<sys-tooltip content="Learn more about this feature" placement="right">
+  <sys-button variant="ghost" size="sm" aria-label="Help">?</sys-button>
+</sys-tooltip>
+```
+
+## Toast notifications
+
+Use `SysToastProvider.show()` to fire notifications from anywhere in your app. Place `sys-toast-provider` once near the root of your document.
+
+```html
+<!-- Place once in your app shell -->
+<sys-toast-provider position="top-right"></sys-toast-provider>
+
+<!-- Trigger toasts from any button or action -->
+<sys-cluster gap="0.75rem">
+  <sys-button variant="primary" id="btn-success">Success</sys-button>
+  <sys-button variant="ghost" id="btn-error">Error</sys-button>
+  <sys-button variant="ghost" id="btn-action">With action</sys-button>
+</sys-cluster>
+
+<script>
+  document.getElementById('btn-success').addEventListener('click', () => {
+    SysToastProvider.show({
+      message: 'Changes saved successfully.',
+      variant: 'success',
+    })
+  })
+
+  document.getElementById('btn-error').addEventListener('click', () => {
+    SysToastProvider.show({
+      message: 'Failed to save. Please try again.',
+      variant: 'error',
+      duration: 0, // persist until dismissed
+    })
+  })
+
+  document.getElementById('btn-action').addEventListener('click', () => {
+    SysToastProvider.show({
+      message: 'Item moved to trash.',
+      variant: 'info',
+      action: {
+        text: 'Undo',
+        callback: () => restoreItem(),
+      },
+    })
+  })
+</script>
+```
+
+### Toast after form submission
+
+Show feedback immediately after a form is processed.
+
+```html
+<form id="save-form">
+  <sys-stack gap="1rem">
+    <sys-field>
+      <span slot="label">Bio</span>
+      <sys-textarea name="bio" rows="3"></sys-textarea>
+    </sys-field>
+    <sys-button type="submit" variant="primary">Save</sys-button>
+  </sys-stack>
+</form>
+
+<script>
+  document.getElementById('save-form').addEventListener('submit', async (e) => {
+    e.preventDefault()
+    try {
+      await saveProfile(new FormData(e.target))
+      SysToastProvider.show({ message: 'Profile updated.', variant: 'success' })
+    } catch {
+      SysToastProvider.show({
+        message: 'Could not save profile.',
+        variant: 'error',
+      })
+    }
+  })
+</script>
+```

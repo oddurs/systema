@@ -1,0 +1,137 @@
+---
+title: Shadows
+description: Systema's elevation system — shadow tokens from flat (0) to dramatic (5), with CSS custom property names and usage guidance.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import ShadowScale from '../../../components/foundations/ShadowScale.astro';
+
+Shadows communicate elevation — how far above the baseline surface an element appears to float. Systema uses a six-level scale from `0` (no shadow, flat) to `5` (dramatic, high elevation).
+
+## Elevation Scale
+
+All shadows use OKLCH black (`oklch(0 0 0 / alpha)`) at low opacity. Two shadow layers per level create depth: a diffused ambient shadow and a tighter directional shadow.
+
+<ShadowScale />
+
+### Primitive Tokens
+
+| Token | CSS Property | Shadow | Use |
+|-------|-------------|--------|-----|
+| `primitive.shadow.0` | `--prim-shadow-0` | None | Flat, no elevation |
+| `primitive.shadow.1` | `--prim-shadow-1` | `0 1px 3px oklch(0 0 0 / 5%), 0 1px 2px -1px oklch(0 0 0 / 10%)` | Subtle lift |
+| `primitive.shadow.2` | `--prim-shadow-2` | `0 4px 8px -1px oklch(0 0 0 / 6%), 0 2px 4px -2px oklch(0 0 0 / 10%)` | Card, raised element |
+| `primitive.shadow.3` | `--prim-shadow-3` | `0 10px 20px -3px oklch(0 0 0 / 7%), 0 4px 8px -3px oklch(0 0 0 / 10%)` | Dropdown, popover |
+| `primitive.shadow.4` | `--prim-shadow-4` | `0 20px 40px -4px oklch(0 0 0 / 8%), 0 8px 16px -6px oklch(0 0 0 / 10%)` | Dialog, modal |
+| `primitive.shadow.5` | `--prim-shadow-5` | `0 32px 64px -8px oklch(0 0 0 / 9%), 0 12px 24px -8px oklch(0 0 0 / 10%)` | High-elevation overlays |
+
+### Semantic Tokens
+
+Semantic shadow tokens give each level a name that maps to usage context:
+
+| Token | CSS Property | Maps To | Elevation |
+|-------|-------------|---------|-----------|
+| `sys.shadow.none` | `--sys-shadow-none` | `shadow.0` | Flat |
+| `sys.shadow.sm` | `--sys-shadow-sm` | `shadow.1` | Low |
+| `sys.shadow.md` | `--sys-shadow-md` | `shadow.2` | Medium |
+| `sys.shadow.lg` | `--sys-shadow-lg` | `shadow.3` | High |
+| `sys.shadow.xl` | `--sys-shadow-xl` | `shadow.4` | Very high |
+| `sys.shadow.2xl` | `--sys-shadow-2xl` | `shadow.5` | Maximum |
+
+## When to Use Each Level
+
+| Component / Context | Shadow Level | Token |
+|--------------------|-------------|-------|
+| Flat card, table row | None | `--sys-shadow-none` |
+| Interactive card (default) | sm | `--sys-shadow-sm` |
+| Interactive card (hover) | md | `--sys-shadow-md` |
+| Sticky header | sm | `--sys-shadow-sm` |
+| Dropdown menu | lg | `--sys-shadow-lg` |
+| Popover | lg | `--sys-shadow-lg` |
+| Tooltip | md | `--sys-shadow-md` |
+| Dialog / modal | xl | `--sys-shadow-xl` |
+| Toast notification | lg | `--sys-shadow-lg` |
+| Floating action button | xl | `--sys-shadow-xl` |
+| Command palette | 2xl | `--sys-shadow-2xl` |
+
+<Aside type="tip">
+Keep shadows subtle. The goal is to suggest layering, not to create dramatic lighting. If a shadow feels too prominent, go down one level.
+</Aside>
+
+## Usage Examples
+
+### Card with hover elevation
+
+```css
+.card {
+  box-shadow: var(--sys-shadow-sm);
+  transition: box-shadow var(--sys-duration-normal) var(--sys-ease-out);
+}
+
+.card:hover {
+  box-shadow: var(--sys-shadow-md);
+}
+```
+
+### Dropdown menu
+
+```css
+.dropdown-menu {
+  box-shadow: var(--sys-shadow-lg);
+  border-radius: var(--sys-radius-default);
+}
+```
+
+### Modal dialog
+
+```css
+.dialog {
+  box-shadow: var(--sys-shadow-xl);
+  border-radius: var(--sys-radius-lg);
+}
+```
+
+### Sticky header that gains shadow on scroll
+
+```css
+.header {
+  box-shadow: var(--sys-shadow-none);
+  transition: box-shadow var(--sys-duration-fast) var(--sys-ease-default);
+}
+
+.header[data-scrolled="true"] {
+  box-shadow: var(--sys-shadow-sm);
+}
+```
+
+### Focus ring (inset shadow)
+
+```css
+.input:focus-visible {
+  outline: none;
+  box-shadow:
+    var(--sys-shadow-sm),                                     /* keep existing elevation */
+    0 0 0 2px var(--sys-color-surface-default),               /* offset ring */
+    0 0 0 4px var(--sys-color-focus-default);                 /* focus ring */
+}
+```
+
+## Dark Mode
+
+The shadow tokens use OKLCH black at low opacity, which works reasonably in dark mode as well. For darker interfaces where black shadows disappear into the background, you can supplement with subtle inner borders or increase opacity slightly:
+
+```css
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Add a subtle border to help separate elevated elements */
+    --sys-shadow-sm:
+      0 1px 3px oklch(0 0 0 / 0.3),
+      0 1px 2px -1px oklch(0 0 0 / 0.4),
+      inset 0 0 0 1px oklch(1 0 0 / 0.05);
+  }
+}
+```
+
+<Aside>
+In dark mode, colored tinted shadows can feel more natural than pure black shadows. Consider using a slightly tinted shadow color that matches your brand hue for elevated components like modals.
+</Aside>

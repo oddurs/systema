@@ -1,0 +1,213 @@
+---
+const durations = [
+  { name: 'instant', prop: '--prim-duration-instant', value: '0ms',   ms: 0 },
+  { name: 'fast',    prop: '--prim-duration-fast',    value: '100ms', ms: 100 },
+  { name: 'normal',  prop: '--prim-duration-normal',  value: '200ms', ms: 200 },
+  { name: 'slow',    prop: '--prim-duration-slow',    value: '300ms', ms: 300 },
+  { name: 'slower',  prop: '--prim-duration-slower',  value: '500ms', ms: 500 },
+];
+
+const easings = [
+  { name: 'default', prop: '--prim-ease-default', value: 'cubic-bezier(0.2, 0, 0, 1)',          desc: 'Standard UI transitions' },
+  { name: 'in',      prop: '--prim-ease-in',      value: 'cubic-bezier(0.4, 0, 1, 1)',           desc: 'Elements leaving screen' },
+  { name: 'out',     prop: '--prim-ease-out',      value: 'cubic-bezier(0, 0, 0.2, 1)',           desc: 'Elements entering screen' },
+  { name: 'in-out',  prop: '--prim-ease-in-out',   value: 'cubic-bezier(0.4, 0, 0.2, 1)',         desc: 'Elements moving across screen' },
+  { name: 'spring',  prop: '--prim-ease-spring',   value: 'cubic-bezier(0.175, 0.885, 0.32, 1.275)', desc: 'Slight overshoot, springy' },
+  { name: 'bounce',  prop: '--prim-ease-bounce',   value: 'cubic-bezier(0.34, 1.56, 0.64, 1)',   desc: 'Pronounced bounce' },
+  { name: 'linear',  prop: '--prim-ease-linear',   value: 'cubic-bezier(0, 0, 1, 1)',             desc: 'Progress bars, loaders' },
+];
+---
+
+<div class="mt-root">
+  <h4 class="mt-heading">Durations</h4>
+  <div class="mt-durations">
+    {durations.map(({ name, prop, value, ms }) => (
+      <button
+        class="mt-dur-btn"
+        data-duration={ms}
+        title={`${prop} = ${value}`}
+        aria-label={`Animate with ${name} duration (${value})`}
+      >
+        <div class="mt-dot" />
+        <div class="mt-dur-info">
+          <code class="mt-token-name">{name}</code>
+          <span class="mt-token-val">{value}</span>
+        </div>
+      </button>
+    ))}
+  </div>
+
+  <h4 class="mt-heading">Easing curves</h4>
+  <div class="mt-easings">
+    {easings.map(({ name, prop, value, desc }) => (
+      <button
+        class="mt-ease-btn"
+        data-easing={value}
+        title={`${prop} = ${value}`}
+        aria-label={`Preview ${name} easing`}
+      >
+        <div class="mt-ease-preview">
+          <div class="mt-ease-ball" />
+        </div>
+        <div class="mt-ease-info">
+          <code class="mt-token-name">{name}</code>
+          <span class="mt-ease-desc">{desc}</span>
+        </div>
+      </button>
+    ))}
+  </div>
+</div>
+
+<script>
+  // Duration demo: click a button to watch the dot animate
+  document.querySelectorAll<HTMLElement>('.mt-dur-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const dot = btn.querySelector<HTMLElement>('.mt-dot');
+      if (!dot) return;
+      const ms = btn.dataset.duration ?? '200';
+      dot.style.transition = `transform ${ms}ms cubic-bezier(0.2, 0, 0, 1)`;
+      const active = dot.dataset.active === 'true';
+      dot.style.transform = active ? '' : 'translateX(4rem)';
+      dot.dataset.active = active ? 'false' : 'true';
+    });
+  });
+
+  // Easing demo: click a button to watch the ball animate
+  document.querySelectorAll<HTMLElement>('.mt-ease-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const ball = btn.querySelector<HTMLElement>('.mt-ease-ball');
+      if (!ball) return;
+      const easing = btn.dataset.easing ?? 'ease';
+      ball.style.transition = `transform 400ms ${easing}`;
+      const active = ball.dataset.active === 'true';
+      ball.style.transform = active ? '' : 'translateX(calc(100% + 0.5rem)) scaleX(0.8)';
+      ball.dataset.active = active ? 'false' : 'true';
+    });
+  });
+</script>
+
+<style>
+  .mt-root {
+    font-family: var(--prim-font-family-sans, system-ui, sans-serif);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .mt-heading {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--sl-color-gray-2, #888);
+    margin: 0;
+  }
+
+  /* Duration row */
+  .mt-durations {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .mt-dur-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--sl-color-gray-5, oklch(0.87 0 0));
+    border-radius: 0.375rem;
+    background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+    cursor: pointer;
+    min-width: 9rem;
+    transition: border-color 120ms ease;
+  }
+
+  .mt-dur-btn:hover {
+    border-color: var(--prim-color-blue-400, oklch(0.68 0.144 250));
+  }
+
+  .mt-dot {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: var(--prim-color-blue-500, oklch(0.58 0.16 250));
+    flex-shrink: 0;
+  }
+
+  .mt-dur-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    text-align: left;
+  }
+
+  /* Easing grid */
+  .mt-easings {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 0.5rem;
+  }
+
+  .mt-ease-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--sl-color-gray-5, oklch(0.87 0 0));
+    border-radius: 0.375rem;
+    background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+    cursor: pointer;
+    transition: border-color 120ms ease;
+    text-align: left;
+  }
+
+  .mt-ease-btn:hover {
+    border-color: var(--prim-color-blue-400, oklch(0.68 0.144 250));
+  }
+
+  .mt-ease-preview {
+    width: 3rem;
+    height: 1.25rem;
+    background: var(--sl-color-gray-6, oklch(0.93 0 0));
+    border-radius: 0.25rem;
+    overflow: hidden;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .mt-ease-ball {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: var(--prim-color-blue-500, oklch(0.58 0.16 250));
+    position: absolute;
+    left: 0;
+  }
+
+  .mt-ease-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    overflow: hidden;
+  }
+
+  .mt-ease-desc {
+    font-size: 0.65rem;
+    color: var(--sl-color-gray-3, #aaa);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mt-token-name {
+    font-size: 0.75rem;
+    font-family: var(--prim-font-family-mono, monospace);
+    color: var(--sl-color-gray-2, #ccc);
+    background: none;
+    padding: 0;
+  }
+
+  .mt-token-val {
+    font-size: 0.65rem;
+    color: var(--sl-color-gray-3, #aaa);
+  }
+</style>

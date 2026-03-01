@@ -1,0 +1,87 @@
+---
+title: sys-field
+description: A form field wrapper that provides a label, description, and error message with automatic ARIA wiring for the slotted control.
+---
+
+`sys-field` connects a label to a form control using ARIA. It automatically sets `aria-labelledby` on the slotted control, and `aria-describedby` when description or error text is present.
+
+## Usage
+
+```html
+<sys-field>
+  <span slot="label">Email address</span>
+  <input type="email" name="email" />
+</sys-field>
+```
+
+## With description and error
+
+```html
+<sys-field
+  description="We'll never share your email."
+  error="Please enter a valid email address."
+>
+  <span slot="label">Email address</span>
+  <input type="email" name="email" />
+</sys-field>
+```
+
+## Required indicator
+
+```html
+<sys-field required>
+  <span slot="label">Full name</span>
+  <input type="text" name="name" required />
+</sys-field>
+```
+
+## Label position
+
+```html
+<!-- Default: label above -->
+<sys-field label-position="top">
+  <span slot="label">Username</span>
+  <input type="text" name="username" />
+</sys-field>
+
+<!-- Label inline to the start -->
+<sys-field label-position="start">
+  <span slot="label">Notifications</span>
+  <sys-switch name="notifications"></sys-switch>
+</sys-field>
+```
+
+## With design system controls
+
+```html
+<sys-field description="Choose one or more tags">
+  <span slot="label">Tags</span>
+  <sys-combobox name="tags" multiple placeholder="Select tags">
+    <sys-option value="bug">Bug</sys-option>
+    <sys-option value="feature">Feature</sys-option>
+  </sys-combobox>
+</sys-field>
+```
+
+## Properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `labelPosition` | `label-position` | `'top' \| 'start'` | `'top'` | Position of the label relative to the control |
+| `required` | `required` | `boolean` | `false` | Shows a required indicator (`*`) next to the label |
+| `error` | `error` | `string \| undefined` | — | Error message displayed below the control |
+| `description` | `description` | `string \| undefined` | — | Helper text displayed below the control |
+
+## Slots
+
+| Slot | Description |
+|------|-------------|
+| `label` | The visible label text |
+| (default) | The form control |
+
+## Accessibility
+
+- The label element has a stable generated ID; the slotted control receives `aria-labelledby` pointing to it on slot change.
+- When `description` or `error` are set, `aria-describedby` on the slotted control is updated to include the relevant IDs.
+- The error container uses `role="alert"` so screen readers announce it immediately when it appears.
+- The required indicator (`*`) is wrapped in `aria-hidden="true"` — convey required state on the control itself via the `required` attribute.

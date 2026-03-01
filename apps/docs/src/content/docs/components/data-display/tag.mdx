@@ -1,0 +1,77 @@
+---
+title: sys-tag
+description: Compact label for categorization with optional icon, removable button, and selectable toggle mode.
+---
+
+`sys-tag` displays a keyword or category label. Tags can be made removable (with a dismiss button) or selectable (acting as toggleable filter chips).
+
+## Usage
+
+```html
+<sys-tag>Design</sys-tag>
+```
+
+## Examples
+
+```html
+<!-- Color variants -->
+<sys-tag variant="primary">Primary</sys-tag>
+<sys-tag variant="success">Success</sys-tag>
+<sys-tag variant="warning">Warning</sys-tag>
+<sys-tag variant="error">Error</sys-tag>
+<sys-tag variant="outline">Outline</sys-tag>
+
+<!-- With a leading icon -->
+<sys-tag>
+  <svg slot="icon" aria-hidden="true" viewBox="0 0 16 16"><!-- icon --></svg>
+  React
+</sys-tag>
+
+<!-- Removable tag -->
+<sys-tag removable>JavaScript</sys-tag>
+
+<!-- Selectable tag (toggle) -->
+<sys-tag selectable>TypeScript</sys-tag>
+
+<!-- Pre-selected selectable tag -->
+<sys-tag selectable selected>CSS</sys-tag>
+```
+
+## Properties
+
+| Property     | Type                                                                                     | Default     | Description                                              |
+|--------------|------------------------------------------------------------------------------------------|-------------|----------------------------------------------------------|
+| `variant`    | `'primary' \| 'secondary' \| 'success' \| 'warning' \| 'error' \| 'outline'`           | `'primary'` | Visual color style.                                      |
+| `removable`  | `boolean`                                                                                | `false`     | Shows a remove (×) button inside the tag.               |
+| `selectable` | `boolean`                                                                                | `false`     | Makes the tag act as a toggle button.                    |
+| `selected`   | `boolean`                                                                                | `false`     | Current selected state (used together with `selectable`).|
+| `size`       | `'sm' \| 'md' \| 'lg'`                                                                   | `'md'`      | Size of the tag (from `SizeMixin`).                      |
+
+## Events
+
+| Event         | Detail                    | Description                                   |
+|---------------|---------------------------|-----------------------------------------------|
+| `sys-dismiss` | —                         | Fired when the remove button is clicked.      |
+| `sys-change`  | `{ selected: boolean }`   | Fired when a selectable tag is toggled.       |
+
+## Slots
+
+| Slot      | Description                              |
+|-----------|------------------------------------------|
+| `icon`    | Icon displayed before the tag label.     |
+| (default) | Tag label text.                          |
+
+## CSS Parts
+
+| Part            | Description                                   |
+|-----------------|-----------------------------------------------|
+| `tag`           | The outer container element.                  |
+| `icon`          | The icon slot wrapper.                        |
+| `content`       | The label text wrapper.                       |
+| `remove-button` | The dismiss button (when `removable` is set). |
+
+## Accessibility
+
+- Selectable tags render with `role="button"`, `aria-pressed`, and `tabindex="0"`.
+- The remove button has a built-in `aria-label="Remove"`.
+- Keyboard: `Enter` or `Space` toggles a selectable tag; `Enter` or `Space` on the remove button fires `sys-dismiss`.

@@ -1,0 +1,77 @@
+---
+title: sys-sidebar
+description: A two-column layout primitive with a fixed-width sidebar and a fluid main content area.
+---
+
+`sys-sidebar` creates a two-column layout where one column (the sidebar) has a fixed or intrinsic width and the other (the content) fills the remaining space. When the content column would shrink below the `content-min` threshold, both columns automatically stack vertically. Inspired by the Every Layout Sidebar primitive.
+
+## Usage
+
+```html
+<sys-sidebar side="start" side-width="20rem" gap="2rem">
+  <nav>
+    <ul>
+      <li><a href="/page-1">Page 1</a></li>
+      <li><a href="/page-2">Page 2</a></li>
+    </ul>
+  </nav>
+  <main>
+    <h1>Main content</h1>
+    <p>This area fills the remaining space.</p>
+  </main>
+</sys-sidebar>
+```
+
+## Sidebar on the right
+
+```html
+<sys-sidebar side="end" side-width="16rem" content-min="50%" gap="2rem">
+  <article>
+    <h1>Article</h1>
+    <p>Primary content on the left.</p>
+  </article>
+  <aside>
+    <p>Related links and metadata.</p>
+  </aside>
+</sys-sidebar>
+```
+
+## Intrinsic sidebar width
+
+Omit `side-width` to let the sidebar size to its content.
+
+```html
+<sys-sidebar gap="1.5rem">
+  <img src="avatar.png" alt="User avatar" width="80" height="80" />
+  <div>
+    <h2>User Name</h2>
+    <p>User bio text.</p>
+  </div>
+</sys-sidebar>
+```
+
+## Attributes
+
+| Attribute | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `side` | `start` \| `end` | `start` | Which side the sidebar sits on. `start` = left in LTR, `end` = right in LTR. |
+| `side-width` | CSS length | — | Width of the sidebar column. If omitted, the sidebar sizes to its content. Sets `--sys-sidebar-side-width`. |
+| `content-min` | CSS length | — | Minimum width of the content column before both columns stack. Sets `--sys-sidebar-content-min`. |
+| `gap` | CSS length | — | Space between the sidebar and content columns. Sets `--sys-sidebar-gap`. |
+
+## CSS Custom Properties
+
+| Property | Description |
+|----------|-------------|
+| `--sys-sidebar-side-width` | Width of the sidebar. |
+| `--sys-sidebar-content-min` | Minimum width of the content area before stacking. |
+| `--sys-sidebar-gap` | Gap between sidebar and content. |
+
+## Notes
+
+- Light DOM element — inherits font, color, and layout from context.
+- Stacking is handled via CSS without JavaScript or media queries; it responds to the container width.
+
+## Accessibility
+
+Presentational layout element. Use appropriate landmarks (`<nav>`, `<main>`, `<aside>`) as direct children so screen reader users can navigate the page structure meaningfully. Visual column order should match the logical reading order in the DOM.

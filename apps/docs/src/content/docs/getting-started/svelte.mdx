@@ -1,0 +1,203 @@
+---
+title: Svelte
+description: Use Systema Web Components in Svelte and SvelteKit applications.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components'
+
+Svelte has first-class support for Web Components. `sys-*` elements work as standard HTML elements in Svelte templates with no extra configuration needed.
+
+## Install
+
+<Tabs>
+  <TabItem label="npm">
+    ```sh
+    npm install @systema/components
+    ```
+  </TabItem>
+  <TabItem label="pnpm">
+    ```sh
+    pnpm add @systema/components
+    ```
+  </TabItem>
+  <TabItem label="yarn">
+    ```sh
+    yarn add @systema/components
+    ```
+  </TabItem>
+</Tabs>
+
+## Register components
+
+Import once in your app entry point. In SvelteKit, add this to `+layout.svelte`:
+
+```svelte
+<script>
+  import '@systema/components'
+  import '@systema/css'
+</script>
+
+<slot />
+```
+
+Or import directly inside each `.svelte` file that uses components:
+
+```svelte
+<script>
+  import '@systema/components'
+</script>
+```
+
+## Using in templates
+
+Use `sys-*` elements like any HTML element. Bind properties with `bind:property` or pass them as attributes. Listen to custom events with `on:sys-eventname`:
+
+```svelte
+<script>
+  import '@systema/components'
+
+  let email = ''
+  let role = 'user'
+
+  function handleSubmit() {
+    console.log({ email, role })
+  }
+</script>
+
+<form on:submit|preventDefault={handleSubmit}>
+  <sys-field label="Email">
+    <sys-input
+      type="email"
+      value={email}
+      placeholder="you@example.com"
+      on:sys-input={(e) => (email = e.detail.value)}
+    />
+  </sys-field>
+
+  <sys-field label="Role">
+    <sys-select
+      value={role}
+      on:sys-change={(e) => (role = e.detail.value)}
+    >
+      <sys-option value="user">User</sys-option>
+      <sys-option value="editor">Editor</sys-option>
+      <sys-option value="admin">Admin</sys-option>
+    </sys-select>
+  </sys-field>
+
+  <sys-button type="submit" variant="primary">Submit</sys-button>
+</form>
+```
+
+## Complete example component
+
+A settings form with reactive state:
+
+```svelte
+<script lang="ts">
+  import '@systema/components'
+
+  let displayName = $state('')
+  let bio = $state('')
+  let emailNotifications = $state(true)
+  let saving = $state(false)
+
+  async function save() {
+    saving = true
+    await new Promise((r) => setTimeout(r, 1000)) // replace with API call
+    saving = false
+  }
+</script>
+
+<sys-card>
+  <h2>Profile Settings</h2>
+
+  <sys-field label="Display name">
+    <sys-input
+      value={displayName}
+      placeholder="Your name"
+      on:sys-input={(e) => (displayName = e.detail.value)}
+    />
+  </sys-field>
+
+  <sys-field label="Bio">
+    <sys-textarea
+      value={bio}
+      rows={4}
+      placeholder="Tell us about yourself"
+      on:sys-input={(e) => (bio = e.detail.value)}
+    />
+  </sys-field>
+
+  <sys-field label="Email notifications">
+    <sys-switch
+      checked={emailNotifications}
+      on:sys-change={(e) => (emailNotifications = e.detail.checked)}
+    />
+  </sys-field>
+
+  <sys-button
+    variant="primary"
+    loading={saving}
+    onclick={save}
+  >
+    Save changes
+  </sys-button>
+</sys-card>
+```
+
+## Svelte 5 runes
+
+With Svelte 5 runes, use `$state` for reactive values and `onclick` (not `on:click`) for events:
+
+```svelte
+<script lang="ts">
+  import '@systema/components'
+
+  let count = $state(0)
+</script>
+
+<sys-button
+  variant="primary"
+  onclick={() => count++}
+>
+  Clicked {count} times
+</sys-button>
+```
+
+For custom `sys-*` events in Svelte 5, use `on:sys-change` (the Svelte event directive still works for custom events):
+
+```svelte
+<sys-input
+  value={query}
+  on:sys-input={(e) => (query = e.detail.value)}
+/>
+```
+
+## TypeScript
+
+Svelte infers types from the DOM. For full autocompletion on custom elements, extend `svelte/elements`:
+
+```ts
+// app.d.ts
+declare namespace svelteHTML {
+  interface IntrinsicElements {
+    'sys-button': {
+      variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
+      disabled?: boolean
+      loading?: boolean
+      type?: 'button' | 'submit' | 'reset'
+      'on:click'?: (event: MouseEvent) => void
+    }
+    'sys-input': {
+      value?: string
+      type?: string
+      placeholder?: string
+      disabled?: boolean
+      required?: boolean
+      'on:sys-input'?: (event: CustomEvent<{ value: string }>) => void
+      'on:sys-change'?: (event: CustomEvent<{ value: string }>) => void
+    }
+  }
+}
+```

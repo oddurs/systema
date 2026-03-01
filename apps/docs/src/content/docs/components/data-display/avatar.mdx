@@ -1,0 +1,82 @@
+---
+title: sys-avatar
+description: Displays a user avatar with image, initials fallback, status indicator, and configurable size and shape.
+---
+
+`sys-avatar` renders a user representation using an image, derived initials, or a generic person icon as a fallback. It supports status badges, multiple sizes, and two shape variants.
+
+## Usage
+
+```html
+<sys-avatar src="/photo.jpg" name="Jane Doe"></sys-avatar>
+<sys-avatar name="Jane Doe"></sys-avatar>
+<sys-avatar></sys-avatar>
+```
+
+## Sizes
+
+```html
+<sys-avatar size="xs" name="AB"></sys-avatar>
+<sys-avatar size="sm" name="AB"></sys-avatar>
+<sys-avatar size="md" name="AB"></sys-avatar>
+<sys-avatar size="lg" name="AB"></sys-avatar>
+<sys-avatar size="xl" name="AB"></sys-avatar>
+```
+
+## Shapes
+
+```html
+<sys-avatar shape="circle" name="Jane Doe"></sys-avatar>
+<sys-avatar shape="square" name="Jane Doe"></sys-avatar>
+```
+
+## Status indicators
+
+```html
+<sys-avatar name="Jane Doe" status="online"></sys-avatar>
+<sys-avatar name="Jane Doe" status="offline"></sys-avatar>
+<sys-avatar name="Jane Doe" status="busy"></sys-avatar>
+<sys-avatar name="Jane Doe" status="away"></sys-avatar>
+```
+
+## Fallback chain
+
+When `src` is provided but fails to load, the component falls back to initials derived from `name`. If `name` is also absent, a generic person icon is shown.
+
+```html
+<!-- Image with name fallback -->
+<sys-avatar src="/missing.jpg" name="Jane Doe"></sys-avatar>
+
+<!-- Initials only -->
+<sys-avatar name="Jane Doe"></sys-avatar>
+
+<!-- Generic icon -->
+<sys-avatar></sys-avatar>
+```
+
+## Properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `size` | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Size of the avatar |
+| `shape` | `shape` | `'circle' \| 'square'` | `'circle'` | Shape of the avatar |
+| `src` | `src` | `string \| undefined` | — | URL of the avatar image |
+| `name` | `name` | `string \| undefined` | — | Full name used to derive initials and background color |
+| `status` | `status` | `'online' \| 'offline' \| 'busy' \| 'away' \| undefined` | — | Presence status indicator |
+
+## Events
+
+| Event | Detail | Description |
+|-------|--------|-------------|
+| `sys-avatar-error` | `{ src: string }` | Fired when the image fails to load |
+
+## Slots
+
+This component has no slots. Content is fully controlled via properties.
+
+## Accessibility
+
+- The inner `<span>` has `role="img"` and `aria-label` set to the `name` value, or `'Avatar'` if no name is provided.
+- The image element uses an empty `alt=""` since the wrapping `role="img"` carries the accessible name.
+- When `name` is set, a deterministic background color is generated from the name string to help visually distinguish avatars.
+- Status indicators are purely visual; convey status in surrounding text when it is meaningful to screen reader users.

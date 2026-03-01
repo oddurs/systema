@@ -1,0 +1,118 @@
+---
+title: sys-button
+description: A versatile button component that supports multiple variants, sizes, link mode, toggle behavior, and native form participation.
+---
+
+`sys-button` renders either a `<button>` or an `<a>` element depending on whether `href` is set. It participates in forms natively, supports toggle state, and includes built-in loading and disabled states.
+
+## Usage
+
+```html
+<sys-button>Click me</sys-button>
+<sys-button variant="secondary">Secondary</sys-button>
+<sys-button href="/dashboard">Go to dashboard</sys-button>
+```
+
+## Variants
+
+```html
+<sys-button variant="primary">Primary</sys-button>
+<sys-button variant="secondary">Secondary</sys-button>
+<sys-button variant="ghost">Ghost</sys-button>
+<sys-button variant="danger">Danger</sys-button>
+```
+
+## Sizes
+
+```html
+<sys-button size="sm">Small</sys-button>
+<sys-button size="md">Medium</sys-button>
+<sys-button size="lg">Large</sys-button>
+```
+
+## States
+
+```html
+<!-- Disabled -->
+<sys-button disabled>Disabled</sys-button>
+
+<!-- Loading -->
+<sys-button loading>Saving…</sys-button>
+
+<!-- Toggle button -->
+<sys-button pressed="false">Mute</sys-button>
+```
+
+## With icons
+
+```html
+<sys-button>
+  <svg slot="icon-start" aria-hidden="true"><!-- icon --></svg>
+  Save
+</sys-button>
+
+<sys-button>
+  Next
+  <svg slot="icon-end" aria-hidden="true"><!-- icon --></svg>
+</sys-button>
+```
+
+## Link mode
+
+When `href` is set, the button renders as an `<a>` element with `role="button"`.
+
+```html
+<sys-button href="/signup" target="_blank" rel="noopener">Sign up</sys-button>
+```
+
+## Form participation
+
+```html
+<form>
+  <sys-button type="submit">Submit</sys-button>
+  <sys-button type="reset">Reset</sys-button>
+  <sys-button type="button" name="action" value="draft">Save Draft</sys-button>
+</form>
+```
+
+## Properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `variant` | `variant` | `'primary' \| 'secondary' \| 'ghost' \| 'danger'` | `'primary'` | Visual style variant |
+| `type` | `type` | `'button' \| 'submit' \| 'reset'` | `'submit'` | Native button type |
+| `href` | `href` | `string \| undefined` | — | When set, renders as a link |
+| `target` | `target` | `string \| undefined` | — | Link target (e.g. `_blank`) |
+| `rel` | `rel` | `string \| undefined` | — | Link relationship |
+| `pressed` | `pressed` | `boolean \| undefined` | — | Toggle state; `undefined` means not a toggle button |
+| `expanded` | `expanded` | `boolean \| undefined` | — | Sets `aria-expanded` for disclosure buttons |
+| `controls` | `controls` | `string \| undefined` | — | ID of controlled element for `aria-controls` |
+| `name` | `name` | `string \| undefined` | — | Form field name |
+| `value` | `value` | `string` | `''` | Form field value |
+| `disabled` | `disabled` | `boolean` | `false` | Disables the button |
+| `loading` | `loading` | `boolean` | `false` | Shows loading spinner and suppresses clicks |
+| `size` | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
+
+## Events
+
+| Event | Detail | Description |
+|-------|--------|-------------|
+| `sys-press` | `{ value: string }` | Fired on every click (when not disabled or loading) |
+| `sys-toggle` | `{ pressed: boolean }` | Fired when toggle state changes (only when `pressed` is set) |
+
+## Slots
+
+| Slot | Description |
+|------|-------------|
+| (default) | Button label |
+| `icon-start` | Icon before the label |
+| `icon-end` | Icon after the label |
+
+## Accessibility
+
+- Renders a native `<button>` (or `<a role="button">` in link mode), so it is keyboard focusable by default.
+- When `pressed` is set, `aria-pressed` is toggled automatically.
+- When `expanded` is set, `aria-expanded` reflects the value.
+- In `loading` state, the label gets `aria-hidden="true"` and `aria-busy` is set on the button.
+- Disabled buttons in link mode use `aria-disabled` and `tabindex="-1"` instead of the native `disabled` attribute (which does not exist on `<a>`).
+- Keyboard: `Enter` and `Space` activate the button per ARIA authoring practices.

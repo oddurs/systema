@@ -1,0 +1,57 @@
+---
+title: sys-skeleton
+description: Animated placeholder shapes that indicate loading state before content is available.
+---
+
+`sys-skeleton` renders placeholder shapes to communicate that content is loading. It supports text lines, circular avatars, and rectangular blocks with pulse or wave animation.
+
+## Usage
+
+```html
+<sys-skeleton></sys-skeleton>
+```
+
+## Examples
+
+```html
+<!-- Single text line (default) -->
+<sys-skeleton shape="text"></sys-skeleton>
+
+<!-- Multiple text lines -->
+<sys-skeleton shape="text" lines="3"></sys-skeleton>
+
+<!-- Circular avatar placeholder -->
+<sys-skeleton shape="circular" width="48px" height="48px"></sys-skeleton>
+
+<!-- Image or card placeholder -->
+<sys-skeleton shape="rectangular" width="300px" height="180px"></sys-skeleton>
+
+<!-- Wave animation instead of pulse -->
+<sys-skeleton animation="wave" lines="2"></sys-skeleton>
+
+<!-- Static placeholder, no animation -->
+<sys-skeleton animation="none"></sys-skeleton>
+```
+
+## Properties
+
+| Property    | Type                                      | Default     | Description                                                                   |
+|-------------|-------------------------------------------|-------------|-------------------------------------------------------------------------------|
+| `shape`     | `'text' \| 'circular' \| 'rectangular'`   | `'text'`    | Shape of the skeleton placeholder.                                            |
+| `animation` | `'pulse' \| 'wave' \| 'none'`             | `'pulse'`   | Loading animation style.                                                      |
+| `width`     | `string`                                  | —           | CSS width value applied via the `--sys-skeleton-width` custom property.       |
+| `height`    | `string`                                  | —           | CSS height value applied via the `--sys-skeleton-height` custom property.     |
+| `lines`     | `number`                                  | `1`         | Number of text lines to render when `shape="text"`.                           |
+| `label`     | `string`                                  | `'Loading'` | Text announced to screen readers as the `aria-label` of the element.          |
+
+## CSS Parts
+
+| Part       | Description                       |
+|------------|-----------------------------------|
+| `skeleton` | The placeholder shape container.  |
+
+## Accessibility
+
+- Automatically sets `role="status"` and `aria-busy="true"` on the host element when connected.
+- The `label` property controls `aria-label` so screen readers can announce what is loading.
+- Remove the skeleton from the DOM (or set `aria-busy="false"`) when actual content is ready.

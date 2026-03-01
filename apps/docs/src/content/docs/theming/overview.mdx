@@ -1,0 +1,186 @@
+---
+title: Theming Overview
+description: How Systema's theming system works — CSS custom properties, cascade layers, and three levels of customization.
+---
+
+import { Aside } from '@astrojs/starlight/components'
+
+Systema's theming system is built entirely on CSS custom properties (variables). There is no JavaScript theme engine at runtime — colors, spacing, and radii are CSS properties that cascade through the document and into components.
+
+## How it works
+
+Every visual property in Systema flows through a three-tier token pipeline:
+
+```
+DTCG JSON tokens → Style Dictionary → CSS custom properties → Components
+```
+
+Design tokens are defined in W3C DTCG format as `.tokens.json` files. Style Dictionary compiles them into CSS custom properties at build time. Components consume those properties at runtime — including through Shadow DOM boundaries.
+
+The token pipeline has three tiers:
+
+| Tier | Prefix | Example | Purpose |
+|---|---|---|---|
+| Primitive | `--prim-` | `--prim-color-blue-500` | Raw palette values — not public API |
+| Semantic | `--sys-` | `--sys-color-primary-default` | Purposeful tokens — the public API |
+| Component | `--sys-{component}-` | `--sys-button-bg` | Per-component slot tokens |
+
+You override **semantic tokens** to retheme Systema. Primitive tokens are internal — you can change them for brand-level palette swaps, but most customizations only need the semantic layer.
+
+## Three levels of customization
+
+### 1. Token overrides (recommended)
+
+Override CSS custom properties on `:root` or a scoped container:
+
+```css
+:root {
+  --sys-color-primary-default: oklch(0.55 0.25 145); /* green primary */
+  --sys-radius-default: var(--prim-radius-full);      /* pill-shaped */
+}
+```
+
+This affects all components that reference these tokens. No specificity battles required.
+
+### 2. Component tokens
+
+Each component exposes its own CSS custom properties for fine-grained control:
+
+```css
+sys-button {
+  --sys-button-bg: oklch(0.55 0.25 145);
+  --sys-button-radius: 9999px;
+}
+```
+
+Component tokens fall back to their semantic token equivalents, so you only need to set the ones you want to override.
+
+### 3. CSS parts
+
+Components expose internal elements via `::part()` for structural overrides that go beyond what tokens allow:
+
+```css
+sys-button::part(button) {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+sys-button::part(button):hover {
+  box-shadow: 0 4px 12px oklch(0 0 0 / 0.15);
+}
+```
+
+Use `::part()` when you need to change hover effects, shadows, or anything that isn't a token slot.
+
+| Need | Use |
+|---|---|
+| Adjust colors, spacing, radii | Token overrides |
+| Change hover effects, add shadows | `::part()` |
+| Completely different visual design | Custom theme CSS file |
+
+## Cascade layers
+
+Systema uses `@layer` for clean specificity management:
+
+```css
+@layer reset, tokens, base, components, utilities, overrides;
+```
+
+Layer order (lowest to highest priority):
+
+- `reset` — browser default normalization
+- `tokens` — CSS custom property definitions
+- `base` — element-level defaults
+- `components` — component styles
+- `utilities` — utility classes
+- `overrides` — your customizations
+
+**Your CSS without `@layer`** automatically beats all layered styles. **Your CSS in `@layer overrides`** beats all Systema layers specifically. No `!important` needed.
+
+```css
+/* Both of these override Systema styles cleanly */
+
+/* Option 1: unlayered (highest specificity) */
+sys-button {
+  --sys-color-primary-default: oklch(0.55 0.25 145);
+}
+
+/* Option 2: explicit overrides layer */
+@layer overrides {
+  sys-button::part(button) {
+    border-radius: 9999px;
+  }
+}
+```
+
+## Usage modes
+
+### Headless — behavior only
+
+Import components without any theme CSS. You style everything from scratch:
+
+```html
+<script type="module">
+  import '@systema/components'
+</script>
+
+<sys-button>Click me</sys-button>
+```
+
+### Default theme
+
+Import the stylesheet to get Systema's default visual design:
+
+```html
+<link rel="stylesheet" href="node_modules/@systema/css/src/index.css" />
+<script type="module">
+  import '@systema/components'
+</script>
+```
+
+### Custom theme
+
+Load the default theme, then layer your overrides on top:
+
+```html
+<link rel="stylesheet" href="node_modules/@systema/css/src/index.css" />
+<link rel="stylesheet" href="./my-theme.css" />
+```
+
+```css
+/* my-theme.css */
+@layer overrides {
+  :root {
+    --sys-color-primary-default: oklch(0.55 0.25 145);
+    --sys-color-secondary-default: oklch(0.52 0.20 175);
+  }
+
+  sys-button::part(button) {
+    font-family: 'My Brand Font', sans-serif;
+  }
+}
+```
+
+## Quick example: changing the primary color
+
+Here is the minimum CSS to switch the brand color from blue to green:
+
+```css
+:root {
+  /* Change the primary color to green */
+  --sys-color-primary-default: var(--prim-color-green-500);
+  --sys-color-primary-hover:   var(--prim-color-green-600);
+  --sys-color-primary-active:  var(--prim-color-green-700);
+  --sys-color-primary-subtle:  var(--prim-color-green-100);
+
+  /* Focus ring matches the new primary */
+  --sys-color-outline-default: var(--prim-color-green-500);
+  --sys-color-focus-default:   var(--prim-color-green-500);
+}
+```
+
+All components that use `--sys-color-primary-*` update automatically. No component-level changes needed.
+
+<Aside type="tip">
+Dark mode adjustments are handled automatically when you use the primitive token references (`var(--prim-color-green-500)`), because the theme files already define light and dark mappings for these primitives. See [Dark Mode](/theming/dark-mode/) for details.
+</Aside>

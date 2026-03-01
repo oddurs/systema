@@ -1,0 +1,261 @@
+---
+title: Color
+description: Systema's OKLCH-based color system — perceptually uniform palettes with automatic dark mode and WCAG AA contrast guarantees.
+---
+
+import { Aside, Code, Tabs, TabItem } from '@astrojs/starlight/components';
+import ColorPalette from '../../../components/foundations/ColorPalette.astro';
+import SemanticColorTokens from '../../../components/foundations/SemanticColorTokens.astro';
+
+Systema uses **OKLCH** as its color space. Every color token — from the primitive palette to semantic roles — is defined in OKLCH and shipped as a CSS custom property.
+
+## Why OKLCH
+
+Traditional color spaces like HSL have a perceptual uniformity problem: `50%` lightness yellow appears nearly white, while `50%` lightness blue appears nearly black. OKLCH solves this. Two colors at `L=0.7` have the same perceived brightness regardless of hue, making it possible to generate palettes algorithmically with guaranteed visual consistency.
+
+| Channel | Range | Description |
+|---------|-------|-------------|
+| **L** (Lightness) | 0–1 | Perceptually uniform. `0` = black, `1` = white |
+| **C** (Chroma) | 0–~0.37 | Saturation intensity. sRGB maxes ~0.32; P3 reaches ~0.37 |
+| **H** (Hue) | 0–360 | Color wheel angle |
+
+**Browser support**: 93%+ global (Chrome 111+, Firefox 113+, Safari 15.4+). Baseline Widely Available.
+
+<Aside type="tip">
+OKLCH also improves on CIE LCH by fixing the blue-purple hue shift problem that makes blue hues appear to shift toward purple at high chroma.
+</Aside>
+
+## Primitive Palette
+
+The primitive palette defines raw color values. Each hue gets 11 stops from `50` (near-white) to `950` (near-black). Chroma follows the natural sRGB gamut boundary — high at mid-lightness, tapering at extremes.
+
+| Step | Lightness | Use |
+|------|-----------|-----|
+| 50 | 0.97 | Subtle tinted backgrounds |
+| 100 | 0.93 | Backgrounds |
+| 200 | 0.87 | Hover backgrounds |
+| 300 | 0.78 | Active backgrounds |
+| 400 | 0.68 | Strong borders |
+| 500 | 0.58 | Brand color, solid fills |
+| 600 | 0.48 | Hover on solid fills |
+| 700 | 0.39 | Active on solid fills |
+| 800 | 0.31 | High-contrast text |
+| 900 | 0.24 | Heading text |
+| 950 | 0.17 | Maximum contrast text |
+
+<ColorPalette />
+
+### Blue
+
+| Token | CSS Property | Value |
+|-------|-------------|-------|
+| `primitive.color.blue.50` | `--prim-color-blue-50` | `oklch(0.97 0.024 250)` |
+| `primitive.color.blue.100` | `--prim-color-blue-100` | `oklch(0.93 0.048 250)` |
+| `primitive.color.blue.200` | `--prim-color-blue-200` | `oklch(0.87 0.096 250)` |
+| `primitive.color.blue.300` | `--prim-color-blue-300` | `oklch(0.78 0.128 250)` |
+| `primitive.color.blue.400` | `--prim-color-blue-400` | `oklch(0.68 0.144 250)` |
+| `primitive.color.blue.500` | `--prim-color-blue-500` | `oklch(0.58 0.16 250)` |
+| `primitive.color.blue.600` | `--prim-color-blue-600` | `oklch(0.48 0.152 250)` |
+| `primitive.color.blue.700` | `--prim-color-blue-700` | `oklch(0.39 0.136 250)` |
+| `primitive.color.blue.800` | `--prim-color-blue-800` | `oklch(0.31 0.112 250)` |
+| `primitive.color.blue.900` | `--prim-color-blue-900` | `oklch(0.24 0.088 250)` |
+| `primitive.color.blue.950` | `--prim-color-blue-950` | `oklch(0.17 0.056 250)` |
+
+### Gray
+
+| Token | CSS Property | Value |
+|-------|-------------|-------|
+| `primitive.color.gray.50` | `--prim-color-gray-50` | `oklch(0.97 0.003 260)` |
+| `primitive.color.gray.100` | `--prim-color-gray-100` | `oklch(0.93 0.006 260)` |
+| `primitive.color.gray.200` | `--prim-color-gray-200` | `oklch(0.87 0.012 260)` |
+| `primitive.color.gray.300` | `--prim-color-gray-300` | `oklch(0.78 0.016 260)` |
+| `primitive.color.gray.400` | `--prim-color-gray-400` | `oklch(0.68 0.018 260)` |
+| `primitive.color.gray.500` | `--prim-color-gray-500` | `oklch(0.58 0.02 260)` |
+| `primitive.color.gray.600` | `--prim-color-gray-600` | `oklch(0.48 0.019 260)` |
+| `primitive.color.gray.700` | `--prim-color-gray-700` | `oklch(0.39 0.017 260)` |
+| `primitive.color.gray.800` | `--prim-color-gray-800` | `oklch(0.31 0.014 260)` |
+| `primitive.color.gray.900` | `--prim-color-gray-900` | `oklch(0.24 0.011 260)` |
+| `primitive.color.gray.950` | `--prim-color-gray-950` | `oklch(0.17 0.007 260)` |
+
+Additional hues — **red**, **green**, **yellow**, and **purple** — follow the same 11-stop structure at hues 25°, 145°, 85°, and 280° respectively.
+
+## Semantic Tokens
+
+Semantic tokens map primitives to **roles**. These are the public API — always prefer semantic tokens over primitive tokens in your code.
+
+<SemanticColorTokens />
+
+### Brand Colors
+
+| Token | CSS Property | Maps To |
+|-------|-------------|---------|
+| `semantic.color.primary.default` | `--sys-color-primary-default` | `blue.500` |
+| `semantic.color.primary.hover` | `--sys-color-primary-hover` | `blue.600` |
+| `semantic.color.primary.active` | `--sys-color-primary-active` | `blue.700` |
+| `semantic.color.primary.subtle` | `--sys-color-primary-subtle` | `blue.100` |
+| `semantic.color.on-primary.default` | `--sys-color-on-primary-default` | `white` |
+| `semantic.color.secondary.default` | `--sys-color-secondary-default` | `purple.500` |
+| `semantic.color.secondary.hover` | `--sys-color-secondary-hover` | `purple.600` |
+| `semantic.color.secondary.active` | `--sys-color-secondary-active` | `purple.700` |
+| `semantic.color.secondary.subtle` | `--sys-color-secondary-subtle` | `purple.100` |
+
+### Status Colors
+
+| Token | CSS Property | Maps To |
+|-------|-------------|---------|
+| `semantic.color.danger.default` | `--sys-color-danger-default` | `red.500` |
+| `semantic.color.danger.subtle` | `--sys-color-danger-subtle` | `red.100` |
+| `semantic.color.success.default` | `--sys-color-success-default` | `green.500` |
+| `semantic.color.success.subtle` | `--sys-color-success-subtle` | `green.100` |
+| `semantic.color.warning.default` | `--sys-color-warning-default` | `yellow.500` |
+| `semantic.color.warning.subtle` | `--sys-color-warning-subtle` | `yellow.100` |
+
+### Surface and Text
+
+| Token | CSS Property | Maps To |
+|-------|-------------|---------|
+| `semantic.color.surface.default` | `--sys-color-surface-default` | `gray.50` |
+| `semantic.color.surface.raised` | `--sys-color-surface-raised` | `white` |
+| `semantic.color.surface.overlay` | `--sys-color-surface-overlay` | `gray.100` |
+| `semantic.color.on-surface.default` | `--sys-color-on-surface-default` | `gray.900` |
+| `semantic.color.on-surface.muted` | `--sys-color-on-surface-muted` | `gray.500` |
+| `semantic.color.on-surface.subtle` | `--sys-color-on-surface-subtle` | `gray.400` |
+| `semantic.color.border.default` | `--sys-color-border-default` | `gray.200` |
+| `semantic.color.border.strong` | `--sys-color-border-strong` | `gray.300` |
+| `semantic.color.focus.default` | `--sys-color-focus-default` | `blue.500` |
+
+## Dark Mode with `light-dark()`
+
+Semantic color tokens use CSS `light-dark()` for automatic theming. A single declaration handles both modes — no JavaScript, no class toggling required.
+
+```css
+:root {
+  color-scheme: light dark;
+
+  --sys-color-surface-default:    light-dark(oklch(0.97 0.003 260), oklch(0.17 0.007 260));
+  --sys-color-on-surface-default: light-dark(oklch(0.24 0.011 260), oklch(0.97 0.003 260));
+  --sys-color-primary-default:    light-dark(oklch(0.58 0.16 250),  oklch(0.68 0.144 250));
+}
+```
+
+To force a specific mode on a section:
+
+```css
+.dark-section  { color-scheme: dark; }
+.light-card    { color-scheme: light; }
+```
+
+## Using Colors in Custom CSS
+
+Always reference semantic tokens. Primitive tokens (`--prim-*`) are internal and may change.
+
+```css
+.my-button {
+  background-color: var(--sys-color-primary-default);
+  color: var(--sys-color-on-primary-default);
+  border: 1px solid var(--sys-color-border-default);
+}
+
+.my-button:hover {
+  background-color: var(--sys-color-primary-hover);
+}
+
+.my-button:active {
+  background-color: var(--sys-color-primary-active);
+}
+
+.error-message {
+  color: var(--sys-color-danger-default);
+  background-color: var(--sys-color-danger-subtle);
+}
+```
+
+### Runtime Color Manipulation
+
+Use `color-mix()` for tints and shades without extra tokens:
+
+```css
+.button:hover {
+  /* Darken by 15% */
+  background: color-mix(in oklch, var(--sys-color-primary-default) 85%, black);
+}
+
+.overlay {
+  /* Semi-transparent primary */
+  background: color-mix(in oklch, var(--sys-color-primary-default) 15%, transparent);
+}
+```
+
+Use relative color syntax for precise channel adjustments:
+
+```css
+:root {
+  --base: var(--sys-color-primary-default);
+
+  /* Adjust individual OKLCH channels */
+  --lighter:     oklch(from var(--base) calc(l + 0.15) c h);
+  --darker:      oklch(from var(--base) calc(l - 0.15) c h);
+  --desaturated: oklch(from var(--base) l calc(c * 0.5) h);
+  --transparent: oklch(from var(--base) l c h / 0.5);
+}
+```
+
+## Contrast Guarantees
+
+The color engine verifies every semantic token pairing at build time against WCAG 2.2 AA requirements:
+
+| Criterion | Level | Normal Text | Large Text |
+|-----------|-------|-------------|------------|
+| 1.4.3 Minimum | AA | 4.5:1 | 3:1 |
+| 1.4.11 Non-text | AA | 3:1 | — |
+
+OKLCH lightness gives a useful contrast approximation:
+
+| L delta | Approximate ratio | Use case |
+|---------|------------------|----------|
+| ~0.40 | ~3:1 | Large text AA |
+| ~0.50 | ~4.5:1 | Normal text AA |
+| ~0.58 | ~7:1 | Normal text AAA |
+
+## Customizing Colors
+
+Override semantic tokens in your own CSS to change the color scheme:
+
+```css
+:root {
+  /* Change the primary color to teal */
+  --sys-color-primary-default: oklch(0.58 0.18 195);
+  --sys-color-primary-hover:   oklch(0.48 0.17 195);
+  --sys-color-primary-active:  oklch(0.39 0.15 195);
+  --sys-color-primary-subtle:  oklch(0.93 0.04 195);
+}
+```
+
+For dark mode overrides:
+
+```css
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sys-color-primary-default: oklch(0.70 0.15 195);
+  }
+}
+```
+
+## Wide Gamut (Display P3)
+
+OKLCH supports chroma values beyond sRGB. Browsers automatically gamut-map for the device — vivid on P3 displays, gracefully reduced on sRGB. No feature detection needed.
+
+```css
+/* Safe on all displays. Vivid on P3, gracefully reduced on sRGB */
+--brand: oklch(0.58 0.30 250);
+```
+
+For intentional P3 enhancement:
+
+```css
+@media (color-gamut: p3) {
+  :root {
+    --sys-color-primary-default: oklch(0.58 0.30 250);
+  }
+}
+```

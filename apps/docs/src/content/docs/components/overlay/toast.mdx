@@ -1,0 +1,75 @@
+---
+title: sys-toast
+description: A transient notification message that appears briefly and auto-dismisses, with optional action button and pause-on-hover.
+---
+
+`sys-toast` displays a short-lived notification with a message, variant icon, optional action button, and an auto-dismiss timer. The timer pauses while the user hovers over the toast, then resumes on mouse leave.
+
+## Usage
+
+```html
+<sys-toast variant="success" message="File saved."></sys-toast>
+```
+
+## Examples
+
+```html
+<!-- Info toast (default) -->
+<sys-toast message="Update available."></sys-toast>
+
+<!-- Success with shorter duration -->
+<sys-toast variant="success" message="Profile updated." duration="3000"></sys-toast>
+
+<!-- Warning -->
+<sys-toast variant="warning" message="Low storage space."></sys-toast>
+
+<!-- Error with action button -->
+<sys-toast variant="error" message="Upload failed." action-text="Retry"></sys-toast>
+
+<!-- Persistent toast (duration 0 = never auto-dismiss) -->
+<sys-toast variant="info" message="You have new messages." duration="0"></sys-toast>
+
+<!-- Non-dismissible -->
+<sys-toast variant="info" message="Processing…" dismissible="false" duration="0"></sys-toast>
+```
+
+## Properties
+
+| Property         | Type                                            | Default  | Description                                                             |
+|------------------|-------------------------------------------------|----------|-------------------------------------------------------------------------|
+| `variant`        | `'info' \| 'success' \| 'warning' \| 'error'`   | `'info'` | Severity level; controls color and icon.                                |
+| `message`        | `string`                                        | `''`     | Notification message text.                                              |
+| `duration`       | `number`                                        | `5000`   | Milliseconds before auto-dismiss. Set to `0` to disable auto-dismiss.   |
+| `dismissible`    | `boolean`                                       | `true`   | Shows a manual close (×) button.                                        |
+| `actionText`     | `string`                                        | —        | Label for an optional action button.                                    |
+| `actionCallback` | `() => void`                                    | —        | JavaScript callback invoked when the action button is clicked.          |
+
+## Events
+
+| Event               | Detail   | Description                                         |
+|---------------------|----------|-----------------------------------------------------|
+| `sys-toast-dismiss` | `{ id }` | Fired when the toast is dismissed (auto or manual). |
+| `sys-toast-action`  | `{ id }` | Fired when the action button is clicked.            |
+
+## Methods
+
+| Method      | Description                                                  |
+|-------------|--------------------------------------------------------------|
+| `dismiss()` | Programmatically dismiss the toast and trigger its removal.  |
+
+## CSS Parts
+
+| Part           | Description                             |
+|----------------|-----------------------------------------|
+| `toast`        | The outer toast container.              |
+| `icon`         | The variant icon span.                  |
+| `message`      | The message text span.                  |
+| `action`       | The action button.                      |
+| `close-button` | The dismiss button.                     |
+
+## Accessibility
+
+- `warning` and `error` variants render `role="alert"` with `aria-live="assertive"` for immediate announcement.
+- `info` and `success` variants use `role="status"` with `aria-live="polite"`.
+- The dismiss button has a built-in `aria-label="Dismiss"`.
+- The auto-dismiss timer pauses when the user hovers over the toast.

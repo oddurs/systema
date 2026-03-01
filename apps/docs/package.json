@@ -5,12 +5,15 @@
   "type": "module",
   "description": "Systema documentation site (Astro Starlight)",
   "scripts": {
-    "dev": "echo 'docs dev not yet configured'",
-    "build": "echo 'docs build not yet configured'",
-    "test": "echo 'no tests yet'"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
   "dependencies": {
     "astro": "^5.1.0",
-    "@astrojs/starlight": "^0.32.0"
+    "@astrojs/starlight": "^0.32.0",
+    "@systema/css": "workspace:*",
+    "@systema/tokens": "workspace:*",
+    "@systema/components": "workspace:*"
   }
 }

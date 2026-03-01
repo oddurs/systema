@@ -1,0 +1,87 @@
+---
+title: sys-card
+description: A flexible surface for grouping related content with optional media, header, body, footer slots, and a full-card link.
+---
+
+`sys-card` is a versatile content container. It supports three visual variants and an optional `href` that makes the entire card a link without wrapping every element in an anchor tag.
+
+## Usage
+
+```html
+<sys-card>
+  <span slot="header">Card title</span>
+  <p>Card body content.</p>
+  <span slot="footer">Footer</span>
+</sys-card>
+```
+
+## Variants
+
+```html
+<sys-card variant="elevated">Elevated (default)</sys-card>
+<sys-card variant="outlined">Outlined</sys-card>
+<sys-card variant="filled">Filled</sys-card>
+```
+
+## With media
+
+```html
+<sys-card>
+  <img slot="media" src="/photo.jpg" alt="Photo description" />
+  <span slot="header">Photo card</span>
+  <p>Supporting text below the image.</p>
+</sys-card>
+```
+
+## Linked card
+
+When `href` is set, an overlay anchor covers the card. The accessible name is derived from the `[slot="header"]` text.
+
+```html
+<sys-card href="/articles/intro" variant="outlined">
+  <span slot="header">Read the introduction</span>
+  <p>A brief summary of the article.</p>
+</sys-card>
+```
+
+Add `target` and `rel` for external links:
+
+```html
+<sys-card href="https://example.com" target="_blank" rel="noopener noreferrer">
+  <span slot="header">External resource</span>
+</sys-card>
+```
+
+## Properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `variant` | `variant` | `'elevated' \| 'outlined' \| 'filled'` | `'elevated'` | Visual style |
+| `href` | `href` | `string \| undefined` | — | Makes the card a link |
+| `target` | `target` | `string \| undefined` | — | Link target (e.g. `_blank`) |
+| `rel` | `rel` | `string \| undefined` | — | Link relationship |
+
+## Slots
+
+| Slot | Description |
+|------|-------------|
+| `media` | Image or media above the header |
+| `header` | Card title area |
+| (default) | Card body content |
+| `footer` | Card footer area |
+
+## CSS Parts
+
+| Part | Description |
+|------|-------------|
+| `card` | The outer card container |
+| `media` | The media slot wrapper |
+| `header` | The header slot wrapper |
+| `body` | The default slot wrapper |
+| `footer` | The footer slot wrapper |
+
+## Accessibility
+
+- Linked cards use an overlay `<a>` element whose `aria-label` is set to the header text, making the entire card surface clickable while providing a meaningful accessible name.
+- All interactive elements inside the card (buttons, links) remain independently focusable and operable.
+- Use a descriptive `[slot="header"]` value when using `href` to ensure the link has a meaningful label.

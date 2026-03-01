@@ -1,0 +1,56 @@
+---
+title: sys-container
+description: A max-width container that constrains content width and centers it horizontally on the page.
+---
+
+`sys-container` wraps content with a maximum width constraint and centers it horizontally using auto margins. It provides preset size tokens (`sm`, `md`, `lg`, `xl`, `full`) as well as arbitrary CSS length values for custom widths.
+
+## Usage
+
+```html
+<sys-container max-width="lg">
+  <h1>Page heading</h1>
+  <p>Content constrained to a readable width.</p>
+</sys-container>
+```
+
+## Preset sizes
+
+```html
+<sys-container max-width="sm">Narrow content</sys-container>
+<sys-container max-width="md">Medium content</sys-container>
+<sys-container max-width="lg">Wide content</sys-container>
+<sys-container max-width="xl">Extra wide content</sys-container>
+<sys-container max-width="full">Full-width content</sys-container>
+```
+
+## Custom max-width with padding
+
+```html
+<sys-container max-width="72rem" padding="2rem">
+  <p>Content with a custom max-width and explicit padding.</p>
+</sys-container>
+```
+
+## Attributes
+
+| Attribute | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `max-width` | `sm` \| `md` \| `lg` \| `xl` \| `full` \| CSS length | — | Maximum width of the container. Preset tokens map to design system values; custom values set `--sys-container-max-width`. |
+| `padding` | CSS length | — | Inline (horizontal) padding inside the container. Sets `--sys-container-padding`. |
+
+## CSS Custom Properties
+
+| Property | Description |
+|----------|-------------|
+| `--sys-container-max-width` | Applied only when `max-width` is a non-preset CSS length value. |
+| `--sys-container-padding` | Controls horizontal padding inside the container. |
+
+## Notes
+
+- Light DOM element — inherits font, color, and layout from context.
+- Preset values (`sm`, `md`, `lg`, `xl`, `full`) are resolved by the stylesheet; custom values override via inline custom property.
+
+## Accessibility
+
+Presentational wrapper with no semantic role. Wrap it with appropriate landmark elements (`<main>`, `<section>`, `<article>`) as needed to define page structure.

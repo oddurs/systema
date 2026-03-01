@@ -1,0 +1,85 @@
+---
+title: sys-slider
+description: A range slider with configurable min, max, and step values, optional value display, and native form participation.
+---
+
+`sys-slider` renders a custom range slider using `role="slider"`. It supports pointer drag, keyboard navigation, step snapping, and optional value display with native form participation.
+
+## Usage
+
+```html
+<sys-slider name="volume" value="50"></sys-slider>
+```
+
+## Custom range and step
+
+```html
+<sys-slider name="price" min="0" max="1000" step="50" value="200"></sys-slider>
+```
+
+## Show current value
+
+```html
+<sys-slider name="opacity" min="0" max="100" value="75" show-value></sys-slider>
+```
+
+## Custom value formatting
+
+```js
+const slider = document.querySelector('sys-slider')
+slider.formatValue = (v) => `${v}%`
+```
+
+## Disabled
+
+```html
+<sys-slider disabled value="40"></sys-slider>
+```
+
+## Sizes
+
+```html
+<sys-slider size="sm" value="30"></sys-slider>
+<sys-slider size="md" value="50"></sys-slider>
+<sys-slider size="lg" value="70"></sys-slider>
+```
+
+## In a form
+
+```html
+<form>
+  <sys-field>
+    <span slot="label">Brightness</span>
+    <sys-slider name="brightness" min="0" max="100" value="80" show-value></sys-slider>
+  </sys-field>
+  <sys-button type="submit">Save</sys-button>
+</form>
+```
+
+## Properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `value` | `value` | `number` | `50` | Current numeric value |
+| `min` | `min` | `number` | `0` | Minimum allowed value |
+| `max` | `max` | `number` | `100` | Maximum allowed value |
+| `step` | `step` | `number` | `1` | Increment between values |
+| `name` | `name` | `string \| undefined` | — | Form field name |
+| `showValue` | `show-value` | `boolean` | `false` | Renders the current value next to the slider |
+| `formatValue` | — | `((value: number) => string) \| undefined` | — | Property-only function for custom value display |
+| `disabled` | `disabled` | `boolean` | `false` | Disables the slider |
+| `size` | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
+
+## Events
+
+| Event | Detail | Description |
+|-------|--------|-------------|
+| `sys-input` | `{ value: number }` | Fired continuously while dragging or on arrow key press |
+| `sys-change` | `{ value: number }` | Fired when dragging ends or after arrow key navigation |
+
+## Accessibility
+
+- The slider element has `role="slider"` with `aria-valuemin`, `aria-valuemax`, `aria-valuenow`, and `aria-valuetext` (using `formatValue` output if provided).
+- `aria-disabled` reflects the disabled state.
+- Keyboard: `ArrowRight`/`ArrowUp` increase by one step; `ArrowLeft`/`ArrowDown` decrease; `PageUp`/`PageDown` move by 10 steps; `Home` jumps to `min`; `End` jumps to `max`.
+- Pointer capture ensures smooth dragging even when the cursor moves outside the slider track.

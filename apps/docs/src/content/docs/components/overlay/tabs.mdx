@@ -1,0 +1,92 @@
+---
+title: sys-tabs
+description: A tabbed interface that manages tab selection, keyboard navigation, panel visibility, and ARIA linkage.
+---
+
+`sys-tabs` manages a set of `sys-tab` and `sys-tab-panel` elements, handling selection state, keyboard navigation, and ARIA linkage automatically. Tabs can be closable and can use automatic or manual activation.
+
+## Usage
+
+```html
+<sys-tabs>
+  <sys-tab slot="tab">Overview</sys-tab>
+  <sys-tab slot="tab">Details</sys-tab>
+
+  <sys-tab-panel>Overview content.</sys-tab-panel>
+  <sys-tab-panel>Details content.</sys-tab-panel>
+</sys-tabs>
+```
+
+## Examples
+
+```html
+<!-- Pre-select the second tab -->
+<sys-tabs selected-index="1">
+  <sys-tab slot="tab">First</sys-tab>
+  <sys-tab slot="tab">Second</sys-tab>
+  <sys-tab-panel>First panel.</sys-tab-panel>
+  <sys-tab-panel>Second panel.</sys-tab-panel>
+</sys-tabs>
+
+<!-- Vertical orientation -->
+<sys-tabs orientation="vertical">
+  <sys-tab slot="tab">Profile</sys-tab>
+  <sys-tab slot="tab">Settings</sys-tab>
+  <sys-tab-panel>Profile panel.</sys-tab-panel>
+  <sys-tab-panel>Settings panel.</sys-tab-panel>
+</sys-tabs>
+
+<!-- Manual activation (focus does not auto-select) -->
+<sys-tabs activation="manual">
+  <sys-tab slot="tab">Tab A</sys-tab>
+  <sys-tab slot="tab">Tab B</sys-tab>
+  <sys-tab-panel>Panel A.</sys-tab-panel>
+  <sys-tab-panel>Panel B.</sys-tab-panel>
+</sys-tabs>
+
+<!-- Closable tabs -->
+<sys-tabs>
+  <sys-tab slot="tab" closable>Dashboard</sys-tab>
+  <sys-tab slot="tab" closable disabled>Reports</sys-tab>
+  <sys-tab-panel>Dashboard panel.</sys-tab-panel>
+  <sys-tab-panel>Reports panel.</sys-tab-panel>
+</sys-tabs>
+```
+
+## sys-tabs Properties
+
+| Property         | Type                          | Default        | Description                                                         |
+|------------------|-------------------------------|----------------|---------------------------------------------------------------------|
+| `activation`     | `'auto' \| 'manual'`          | `'auto'`       | `auto` selects on focus; `manual` requires `Enter` or `Space`.      |
+| `orientation`    | `'horizontal' \| 'vertical'`  | `'horizontal'` | Layout direction of the tab list.                                   |
+| `selected-index` | `number`                      | `0`            | Zero-based index of the initially selected tab.                     |
+
+## sys-tabs Events
+
+| Event        | Detail                   | Description                                      |
+|--------------|--------------------------|--------------------------------------------------|
+| `sys-change` | `{ tab, panel, index }`  | Fired when the selected tab changes.             |
+| `sys-close`  | `{ tab }`                | Fired when a closable tab's close button is used.|
+
+## sys-tab Properties
+
+| Property      | Type                          | Default        | Description                                                      |
+|---------------|-------------------------------|----------------|------------------------------------------------------------------|
+| `selected`    | `boolean`                     | `false`        | Whether this tab is currently selected (managed by `sys-tabs`).  |
+| `disabled`    | `boolean`                     | `false`        | Prevents the tab from being selected or focused.                 |
+| `closable`    | `boolean`                     | `false`        | Shows a close (×) button on the tab.                             |
+| `orientation` | `'horizontal' \| 'vertical'`  | `'horizontal'` | Propagated by the parent `sys-tabs`; do not set manually.        |
+
+## Slots
+
+| Slot (sys-tabs) | Description                                          |
+|-----------------|------------------------------------------------------|
+| `tab`           | `sys-tab` elements placed into the tab list.         |
+| (default)       | `sys-tab-panel` elements for panel content.          |
+
+## Accessibility
+
+- The tab list renders `role="tablist"` with `aria-orientation`.
+- Each `sys-tab` renders `role="tab"` with `aria-selected`, and is automatically linked to its panel via `aria-controls` / `aria-labelledby`.
+- Keyboard navigation: arrow keys move between tabs, `Home`/`End` jump to first/last, `Enter`/`Space` activate in manual mode.
+- Disabled tabs have `aria-disabled="true"` and are skipped by arrow key navigation.

@@ -1,0 +1,117 @@
+---
+title: sys-tooltip
+description: A small floating label that appears on hover, focus, and long-press to describe its trigger element.
+---
+
+`sys-tooltip` wraps a trigger element and displays a brief text label above, below, to the left, or to the right of it. It uses the native Popover API (with a JS positioning fallback), responds to mouse hover, keyboard focus, and touch long-press, and wires up `aria-describedby` on the trigger automatically.
+
+## Usage
+
+```html
+<sys-tooltip content="Copy to clipboard">
+  <sys-button>Copy</sys-button>
+</sys-tooltip>
+```
+
+The first child element of `sys-tooltip` becomes the trigger.
+
+## Placement
+
+```html
+<sys-tooltip content="Appears above" placement="top">
+  <sys-button>Top</sys-button>
+</sys-tooltip>
+
+<sys-tooltip content="Appears below" placement="bottom">
+  <sys-button>Bottom</sys-button>
+</sys-tooltip>
+
+<sys-tooltip content="Appears to the left" placement="left">
+  <sys-button>Left</sys-button>
+</sys-tooltip>
+
+<sys-tooltip content="Appears to the right" placement="right">
+  <sys-button>Right</sys-button>
+</sys-tooltip>
+```
+
+## Rich content via slot
+
+Omit `content` and use the `content` slot for HTML.
+
+```html
+<sys-tooltip>
+  <sys-button>Info</sys-button>
+  <span slot="content">
+    Shortcut: <kbd>⌘K</kbd>
+  </span>
+</sys-tooltip>
+```
+
+Note: tooltips with interactive content (links, buttons) should use `sys-popover` instead — tooltips are not independently focusable.
+
+## Custom delays
+
+```html
+<sys-tooltip content="Delayed show" show-delay="500" hide-delay="200">
+  <sys-button>Hover me</sys-button>
+</sys-tooltip>
+```
+
+## External trigger via `for`
+
+Point the `for` attribute at the ID of an element outside the tooltip to use it as the trigger without wrapping it.
+
+```html
+<input id="email-input" type="email" />
+
+<sys-tooltip for="email-input" content="Enter your work email"></sys-tooltip>
+```
+
+## Controlled open state
+
+```html
+<sys-tooltip open content="Always visible" placement="bottom">
+  <sys-button>Anchor</sys-button>
+</sys-tooltip>
+```
+
+## Properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `placement` | `placement` | `'top' \| 'bottom' \| 'left' \| 'right'` | `'top'` | Preferred side relative to the trigger |
+| `content` | `content` | `string \| undefined` | — | Tooltip text; use the `content` slot for HTML |
+| `open` | `open` | `boolean` | `false` | Current visibility state |
+| `showDelay` | `show-delay` | `number` | `200` | Milliseconds before showing on hover/focus |
+| `hideDelay` | `hide-delay` | `number` | `0` | Milliseconds before hiding after pointer/focus leaves |
+| `htmlFor` | `for` | `string \| undefined` | — | ID of an external trigger element |
+
+## Methods
+
+| Method | Signature | Description |
+|--------|-----------|-------------|
+| `show()` | `() => void` | Show the tooltip immediately |
+| `hide()` | `() => void` | Hide the tooltip immediately |
+
+## Events
+
+| Event | Detail | Description |
+|-------|--------|-------------|
+| `sys-open` | `{ placement: string }` | Fired after the tooltip becomes visible |
+| `sys-close` | `{ placement: string }` | Fired after the tooltip becomes hidden |
+
+## Slots
+
+| Slot | Description |
+|------|-------------|
+| (default) | The trigger element (or elements when `for` is not used) |
+| `content` | Rich HTML tooltip content (used when `content` attribute is not set) |
+
+## Accessibility
+
+- The tooltip element has `role="tooltip"` and a generated `id`.
+- When visible, `aria-describedby` is set on the trigger referencing the tooltip `id`; it is removed on hide.
+- Shown on `mouseenter`, `focusin`, and touch long-press (500 ms hold); hidden on `mouseleave`, `focusout`, scroll, and a second tap.
+- `Escape` dismisses the tooltip when it is open.
+- Tooltips should only contain non-interactive supplemental text. For focusable floating content (links, menus, forms) use `sys-popover`.

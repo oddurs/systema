@@ -1,0 +1,128 @@
+---
+const tokens = [
+  {
+    level: '0',
+    prim: '--prim-shadow-0',
+    sys: '--sys-shadow-none',
+    desc: 'No elevation — flat elements',
+  },
+  {
+    level: '1',
+    prim: '--prim-shadow-1',
+    sys: '--sys-shadow-sm',
+    desc: 'Low — interactive cards, sticky headers',
+  },
+  {
+    level: '2',
+    prim: '--prim-shadow-2',
+    sys: '--sys-shadow-md',
+    desc: 'Medium — raised cards on hover',
+  },
+  {
+    level: '3',
+    prim: '--prim-shadow-3',
+    sys: '--sys-shadow-lg',
+    desc: 'High — dropdowns, popovers, toasts',
+  },
+  {
+    level: '4',
+    prim: '--prim-shadow-4',
+    sys: '--sys-shadow-xl',
+    desc: 'Very high — dialogs, modals',
+  },
+  {
+    level: '5',
+    prim: '--prim-shadow-5',
+    sys: '--sys-shadow-2xl',
+    desc: 'Maximum — command palettes',
+  },
+];
+---
+
+<div class="shad-root">
+  {tokens.map(({ level, prim, sys, desc }) => (
+    <div class="shad-row">
+      <div
+        class="shad-card"
+        style={`box-shadow: var(${prim});`}
+        title={prim}
+      >
+        <span class="shad-level">{sys.replace('--sys-shadow-', '')}</span>
+      </div>
+      <div class="shad-info">
+        <div class="shad-tokens">
+          <code class="shad-prim">{prim}</code>
+          <code class="shad-sys">{sys}</code>
+        </div>
+        <span class="shad-desc">{desc}</span>
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .shad-root {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1rem 0;
+    font-family: var(--prim-font-family-sans, system-ui, sans-serif);
+  }
+
+  .shad-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .shad-card {
+    width: 5rem;
+    height: 3.5rem;
+    background: var(--sl-color-bg, white);
+    border-radius: 0.5rem;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .shad-level {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--sl-color-gray-2, #888);
+  }
+
+  .shad-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .shad-tokens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .shad-prim {
+    font-size: 0.75rem;
+    font-family: var(--prim-font-family-mono, monospace);
+    color: var(--sl-color-gray-2, #ccc);
+    background: none;
+    padding: 0;
+  }
+
+  .shad-sys {
+    font-size: 0.75rem;
+    font-family: var(--prim-font-family-mono, monospace);
+    color: var(--prim-color-blue-400, oklch(0.68 0.144 250));
+    background: none;
+    padding: 0;
+  }
+
+  .shad-desc {
+    font-size: 0.7rem;
+    color: var(--sl-color-gray-3, #aaa);
+  }
+</style>

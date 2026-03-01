@@ -1,0 +1,61 @@
+---
+title: sys-cluster
+description: A horizontal clustering layout primitive that groups inline items with wrapping and configurable alignment.
+---
+
+`sys-cluster` arranges its children in a horizontal flex row that wraps when space is constrained. It is well-suited for groups of tags, buttons, or other inline elements that should flow naturally and wrap at the container edge. Inspired by the Every Layout Cluster primitive.
+
+## Usage
+
+```html
+<sys-cluster gap="0.5rem">
+  <sys-badge>HTML</sys-badge>
+  <sys-badge>CSS</sys-badge>
+  <sys-badge>JavaScript</sys-badge>
+</sys-cluster>
+```
+
+## Justify and align
+
+Controls `justify-content` and `align-items` on the flex container.
+
+```html
+<sys-cluster gap="1rem" justify="space-between" align="center">
+  <span>Left label</span>
+  <sys-button>Action</sys-button>
+</sys-cluster>
+```
+
+## Controlling wrap
+
+```html
+<sys-cluster gap="0.5rem" wrap="nowrap">
+  <sys-button>Save</sys-button>
+  <sys-button>Cancel</sys-button>
+</sys-cluster>
+```
+
+## Attributes
+
+| Attribute | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `gap` | CSS length | — | Space between children. Sets `--sys-cluster-gap`. |
+| `justify` | `start` \| `center` \| `end` \| `space-between` | — | Main-axis justification of children. |
+| `align` | `start` \| `center` \| `end` \| `stretch` | — | Cross-axis alignment of children. |
+| `wrap` | string | — | CSS `flex-wrap` value (e.g. `wrap`, `nowrap`). Defaults to `wrap`. |
+
+## CSS Custom Properties
+
+| Property | Description |
+|----------|-------------|
+| `--sys-cluster-gap` | Controls the gap between children. Set automatically from the `gap` attribute. |
+
+## Notes
+
+- Light DOM element — inherits font, color, and layout from context.
+- Uses `display: flex; flex-wrap: wrap` under the hood.
+- For toolbar-like clusters of interactive controls, consider adding `role="toolbar"` to the element.
+
+## Accessibility
+
+Presentational layout element with no semantic role. Ensure children carry appropriate semantic meaning. For groups of action buttons, consider adding `role="group"` with an `aria-label`.

@@ -1,0 +1,132 @@
+---
+title: sys-select
+description: A custom dropdown select with keyboard navigation, optional search filtering, type-ahead, multi-select, and native form participation.
+---
+
+`sys-select` is a custom combobox-style select built on `role="combobox"` and `role="listbox"`. It supports single or multi-select, optional search filtering, and type-ahead keyboard navigation.
+
+## Usage
+
+```html
+<sys-select name="country" placeholder="Choose a country">
+  <sys-option value="us">United States</sys-option>
+  <sys-option value="ca">Canada</sys-option>
+  <sys-option value="gb">United Kingdom</sys-option>
+</sys-select>
+```
+
+## Pre-selected value
+
+```html
+<sys-select name="role" value="admin">
+  <sys-option value="viewer">Viewer</sys-option>
+  <sys-option value="editor">Editor</sys-option>
+  <sys-option value="admin">Admin</sys-option>
+</sys-select>
+```
+
+## Multi-select
+
+```html
+<sys-select name="permissions" multiple placeholder="Select permissions">
+  <sys-option value="read">Read</sys-option>
+  <sys-option value="write">Write</sys-option>
+  <sys-option value="delete">Delete</sys-option>
+</sys-select>
+```
+
+## Searchable
+
+```html
+<sys-select name="timezone" searchable placeholder="Search timezones…">
+  <sys-option value="utc">UTC</sys-option>
+  <sys-option value="est">Eastern Time</sys-option>
+  <sys-option value="pst">Pacific Time</sys-option>
+  <sys-option value="cet">Central European Time</sys-option>
+</sys-select>
+```
+
+## Disabled option
+
+```html
+<sys-select name="plan" placeholder="Select a plan">
+  <sys-option value="free">Free</sys-option>
+  <sys-option value="pro">Pro</sys-option>
+  <sys-option value="enterprise" disabled>Enterprise (contact sales)</sys-option>
+</sys-select>
+```
+
+## States
+
+```html
+<!-- Disabled -->
+<sys-select disabled placeholder="Disabled"></sys-select>
+
+<!-- Required -->
+<sys-select name="category" required placeholder="Required"></sys-select>
+```
+
+## Sizes
+
+```html
+<sys-select size="sm" placeholder="Small"></sys-select>
+<sys-select size="md" placeholder="Medium"></sys-select>
+<sys-select size="lg" placeholder="Large"></sys-select>
+```
+
+## Form participation
+
+```html
+<form>
+  <sys-select name="fruit" required placeholder="Select a fruit">
+    <sys-option value="apple">Apple</sys-option>
+    <sys-option value="banana">Banana</sys-option>
+  </sys-select>
+  <sys-button type="submit">Submit</sys-button>
+</form>
+```
+
+## Properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `name` | `name` | `string \| undefined` | — | Form field name |
+| `value` | `value` | `string \| string[]` | `''` | Current selected value(s) |
+| `multiple` | `multiple` | `boolean` | `false` | Enables multi-select mode |
+| `searchable` | `searchable` | `boolean` | `false` | Adds a search input inside the dropdown |
+| `required` | `required` | `boolean` | `false` | Marks the field as required |
+| `placeholder` | `placeholder` | `string` | `''` | Placeholder shown when no value is selected |
+| `open` | `open` | `boolean` | `false` | Controls the dropdown open state |
+| `disabled` | `disabled` | `boolean` | `false` | Disables the select |
+| `size` | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
+
+## sys-option Properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `value` | `value` | `string` | `''` | Option value |
+| `label` | `label` | `string` | `''` | Display label (falls back to text content) |
+| `disabled` | `disabled` | `boolean` | `false` | Disables this option |
+| `selected` | `selected` | `boolean` | `false` | Whether the option is selected (managed by parent) |
+
+## Events
+
+| Event | Detail | Description |
+|-------|--------|-------------|
+| `sys-change` | `{ value: string \| string[] }` | Fired when the selected value changes |
+| `sys-open` | — | Fired when the dropdown opens |
+| `sys-close` | — | Fired when the dropdown closes |
+
+## Slots
+
+| Slot | Description |
+|------|-------------|
+| (default) | `sys-option` elements |
+
+## Accessibility
+
+- The trigger has `role="combobox"`, `aria-expanded`, `aria-haspopup="listbox"`, and `aria-activedescendant` tracking keyboard focus.
+- The dropdown has `role="listbox"` with `aria-multiselectable` in multi-select mode.
+- Each option gets `role="option"` with `aria-selected` and `aria-disabled`.
+- Keyboard: `ArrowDown`/`ArrowUp` open and navigate; `Enter`/`Space` select the active option; `Escape` closes and returns focus to the trigger; `Home`/`End` jump to first/last; `Tab` closes without selecting; printable characters trigger type-ahead matching.
+- Clicking outside the component closes the dropdown.

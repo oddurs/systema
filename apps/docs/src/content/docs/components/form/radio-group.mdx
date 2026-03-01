@@ -1,0 +1,117 @@
+---
+title: sys-radio-group
+description: A radio group that manages selection, keyboard navigation, and form participation across a set of sys-radio children.
+---
+
+`sys-radio-group` wraps `sys-radio` items into a single form field. It handles roving tabindex, arrow-key navigation, and submits a single value to the form.
+
+## Usage
+
+```html
+<sys-radio-group name="plan" value="pro">
+  <sys-radio value="free">Free</sys-radio>
+  <sys-radio value="pro">Pro</sys-radio>
+  <sys-radio value="enterprise">Enterprise</sys-radio>
+</sys-radio-group>
+```
+
+## Orientation
+
+```html
+<!-- Horizontal (default) -->
+<sys-radio-group name="size" orientation="horizontal">
+  <sys-radio value="sm">Small</sys-radio>
+  <sys-radio value="md">Medium</sys-radio>
+  <sys-radio value="lg">Large</sys-radio>
+</sys-radio-group>
+
+<!-- Vertical -->
+<sys-radio-group name="tier" orientation="vertical">
+  <sys-radio value="basic">Basic</sys-radio>
+  <sys-radio value="plus">Plus</sys-radio>
+  <sys-radio value="max">Max</sys-radio>
+</sys-radio-group>
+```
+
+## Disabled
+
+```html
+<!-- Disable the whole group -->
+<sys-radio-group disabled>
+  <sys-radio value="a">Option A</sys-radio>
+  <sys-radio value="b">Option B</sys-radio>
+</sys-radio-group>
+
+<!-- Disable individual options -->
+<sys-radio-group name="os" value="mac">
+  <sys-radio value="mac">macOS</sys-radio>
+  <sys-radio value="win">Windows</sys-radio>
+  <sys-radio value="linux" disabled>Linux</sys-radio>
+</sys-radio-group>
+```
+
+## Required
+
+```html
+<sys-radio-group name="agree" required>
+  <sys-radio value="yes">Yes</sys-radio>
+  <sys-radio value="no">No</sys-radio>
+</sys-radio-group>
+```
+
+## In a form
+
+```html
+<form>
+  <sys-radio-group name="shipping" value="standard" required>
+    <sys-radio value="standard">Standard (3–5 days)</sys-radio>
+    <sys-radio value="express">Express (1–2 days)</sys-radio>
+    <sys-radio value="overnight">Overnight</sys-radio>
+  </sys-radio-group>
+  <sys-button type="submit">Continue</sys-button>
+</form>
+```
+
+## sys-radio-group Properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `value` | `value` | `string` | `''` | Currently selected radio value |
+| `name` | `name` | `string \| undefined` | — | Form field name |
+| `required` | `required` | `boolean` | `false` | Marks the group as required |
+| `orientation` | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout direction; also informs keyboard navigation |
+| `disabled` | `disabled` | `boolean` | `false` | Disables all radio items in the group |
+
+## sys-radio Properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `value` | `value` | `string` | `''` | Value submitted when this radio is selected |
+| `disabled` | `disabled` | `boolean` | `false` | Disables this individual radio |
+| `checked` | `checked` | `boolean` | `false` | Managed by the parent group; do not set directly |
+
+## Events
+
+| Event | Detail | Description |
+|-------|--------|-------------|
+| `sys-change` | `{ value: string }` | Fired on `sys-radio-group` when the selection changes |
+
+## Slots (sys-radio-group)
+
+| Slot | Description |
+|------|-------------|
+| (default) | `sys-radio` elements |
+
+## Slots (sys-radio)
+
+| Slot | Description |
+|------|-------------|
+| (default) | Radio button label |
+
+## Accessibility
+
+- `sys-radio-group` renders `role="radiogroup"` with `aria-orientation`.
+- Each `sys-radio` renders `role="radio"` with `aria-checked`.
+- Roving tabindex: only one radio is in the tab sequence at a time — the checked one, or the first enabled radio if none is checked.
+- Keyboard: `ArrowRight`/`ArrowDown` move to the next radio and select it; `ArrowLeft`/`ArrowUp` move to the previous. Direction adapts to `orientation`.
+- Disabled radios are excluded from keyboard navigation and receive `tabindex="-1"`.

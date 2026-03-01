@@ -1,0 +1,111 @@
+---
+const tokens = [
+  { name: 'none', prop: '--prim-radius-none', sys: '--sys-radius-none',    value: '0px',      desc: 'Sharp, no rounding' },
+  { name: 'sm',   prop: '--prim-radius-sm',   sys: '--sys-radius-sm',      value: '0.25rem',  desc: 'Subtle rounding — tooltips, tags' },
+  { name: 'md',   prop: '--prim-radius-md',   sys: '--sys-radius-default', value: '0.5rem',   desc: 'Default — buttons, inputs, menus' },
+  { name: 'lg',   prop: '--prim-radius-lg',   sys: '--sys-radius-lg',      value: '0.75rem',  desc: 'Soft — cards, panels' },
+  { name: 'xl',   prop: '--prim-radius-xl',   sys: '--sys-radius-xl',      value: '1rem',     desc: 'Very soft — dialogs' },
+  { name: '2xl',  prop: '--prim-radius-2xl',  sys: null,                   value: '1.5rem',   desc: 'Rounded card style' },
+  { name: 'full', prop: '--prim-radius-full', sys: '--sys-radius-full',    value: '9999px',   desc: 'Pills, badges, avatars' },
+];
+---
+
+<div class="rs-root">
+  {tokens.map(({ name, prop, sys, value, desc }) => (
+    <div class="rs-row">
+      <div class="rs-swatch-wrap">
+        <div
+          class="rs-swatch"
+          style={`border-radius: var(${prop});`}
+          title={`${prop} = ${value}`}
+        />
+      </div>
+      <div class="rs-info">
+        <div class="rs-tokens">
+          <code class="rs-prim">{prop}</code>
+          {sys && <code class="rs-sys">{sys}</code>}
+        </div>
+        <div class="rs-meta">
+          <span class="rs-value">{value}</span>
+          <span class="rs-desc">{desc}</span>
+        </div>
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .rs-root {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    font-family: var(--prim-font-family-sans, system-ui, sans-serif);
+  }
+
+  .rs-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .rs-swatch-wrap {
+    width: 4rem;
+    height: 4rem;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .rs-swatch {
+    width: 3.5rem;
+    height: 3.5rem;
+    background: var(--prim-color-blue-500, oklch(0.58 0.16 250));
+    border: 2px solid var(--prim-color-blue-400, oklch(0.68 0.144 250));
+  }
+
+  .rs-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .rs-tokens {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .rs-prim {
+    font-size: 0.75rem;
+    font-family: var(--prim-font-family-mono, monospace);
+    color: var(--sl-color-gray-2, #ccc);
+    background: none;
+    padding: 0;
+  }
+
+  .rs-sys {
+    font-size: 0.7rem;
+    font-family: var(--prim-font-family-mono, monospace);
+    color: var(--prim-color-blue-400, oklch(0.68 0.144 250));
+    background: none;
+    padding: 0;
+  }
+
+  .rs-meta {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+
+  .rs-value {
+    font-size: 0.75rem;
+    color: var(--sl-color-gray-2, #888);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rs-desc {
+    font-size: 0.7rem;
+    color: var(--sl-color-gray-3, #aaa);
+  }
+</style>

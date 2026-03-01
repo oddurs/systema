@@ -1,0 +1,243 @@
+---
+title: Customizing Tokens
+description: Override CSS custom properties to create a custom theme — token naming, scoped themes, and a full list of overridable semantic tokens.
+---
+
+import { Aside } from '@astrojs/starlight/components'
+
+Systema's visual design is driven by CSS custom properties. Override them on `:root` to retheme every component at once, or scope overrides to a container element for section-specific themes.
+
+## Token naming convention
+
+All public tokens follow this pattern:
+
+```
+--sys-{category}-{name}
+```
+
+- `--sys-color-primary-default` — primary brand color
+- `--sys-color-surface-default` — page background
+- `--sys-radius-default` — default corner radius
+- `--sys-spacing-inset-md` — medium internal padding
+
+Primitive tokens (internal palette) use the `--prim-` prefix and are not part of the public API, but you can reference them in your overrides to stay in sync with the palette.
+
+## Overriding tokens
+
+Add a CSS file with your overrides and load it after the Systema stylesheet:
+
+```html
+<link rel="stylesheet" href="node_modules/@systema/css/src/index.css" />
+<link rel="stylesheet" href="./my-theme.css" />
+```
+
+```css
+/* my-theme.css */
+:root {
+  --sys-color-primary-default: oklch(0.55 0.25 145);
+  --sys-color-primary-hover:   oklch(0.45 0.24 145);
+  --sys-color-primary-active:  oklch(0.36 0.22 145);
+  --sys-color-primary-subtle:  oklch(0.93 0.06 145);
+
+  --sys-radius-default: var(--prim-radius-lg);
+}
+```
+
+Since your CSS is unlayered, it automatically takes precedence over Systema's `@layer tokens`. No `!important` needed.
+
+If you prefer to be explicit:
+
+```css
+@layer overrides {
+  :root {
+    --sys-color-primary-default: oklch(0.55 0.25 145);
+  }
+}
+```
+
+## Scoped theming
+
+Apply tokens to a container element instead of `:root` to theme a section independently of the rest of the page:
+
+```css
+.promo-section {
+  --sys-color-primary-default: oklch(0.60 0.20 30);  /* warm orange */
+  --sys-color-primary-hover:   oklch(0.50 0.19 30);
+  --sys-color-primary-active:  oklch(0.40 0.18 30);
+  --sys-color-surface-default: oklch(0.15 0.02 30);
+  --sys-color-on-surface-default: oklch(0.97 0.01 30);
+}
+```
+
+```html
+<section class="promo-section">
+  <sys-button>Buy now</sys-button>
+</section>
+```
+
+Components inside the scoped container use the local token values. Components outside are unaffected.
+
+## Brand theming with data attributes
+
+For multi-brand applications, use a data attribute to switch themes:
+
+```css
+[data-brand="acme"] {
+  --prim-color-blue-500: oklch(0.58 0.22 260);
+  --prim-color-blue-600: oklch(0.48 0.21 260);
+  --prim-color-blue-700: oklch(0.39 0.19 260);
+  --prim-color-blue-100: oklch(0.93 0.05 260);
+}
+
+[data-brand="globex"] {
+  --prim-color-blue-500: oklch(0.55 0.25 145);
+  --prim-color-blue-600: oklch(0.45 0.24 145);
+  --prim-color-blue-700: oklch(0.36 0.22 145);
+  --prim-color-blue-100: oklch(0.93 0.06 145);
+}
+```
+
+```html
+<body data-brand="acme">
+  <!-- Uses Acme's blue palette -->
+</body>
+```
+
+Brand and theme compose cleanly:
+
+```html
+<body data-brand="acme" data-theme="dark">
+```
+
+## Example: creating a brand theme
+
+Here is a complete custom theme file using a teal/emerald primary:
+
+```css
+/* brand-theme.css */
+:root {
+  /* Primary — teal */
+  --sys-color-primary-default: oklch(0.57 0.18 180);
+  --sys-color-primary-hover:   oklch(0.47 0.17 180);
+  --sys-color-primary-active:  oklch(0.38 0.16 180);
+  --sys-color-primary-subtle:  oklch(0.93 0.05 180);
+  --sys-color-on-primary-default: var(--prim-color-white);
+
+  /* Secondary — slate blue */
+  --sys-color-secondary-default: oklch(0.55 0.14 230);
+  --sys-color-secondary-hover:   oklch(0.45 0.13 230);
+  --sys-color-secondary-active:  oklch(0.36 0.12 230);
+  --sys-color-secondary-subtle:  oklch(0.93 0.04 230);
+  --sys-color-on-secondary-default: var(--prim-color-white);
+
+  /* Focus ring matches primary */
+  --sys-color-outline-default: oklch(0.57 0.18 180);
+  --sys-color-focus-default:   oklch(0.57 0.18 180);
+
+  /* Rounder corners */
+  --sys-radius-default: var(--prim-radius-lg);
+  --sys-radius-sm:      var(--prim-radius-md);
+
+  /* Brand font */
+  --prim-font-family-sans: 'DM Sans', system-ui, sans-serif;
+}
+```
+
+<Aside type="tip">
+When building dark-mode-compatible themes, use `light-dark()` in your token overrides so a single declaration covers both schemes. See [Dark Mode](/theming/dark-mode/) for the full pattern.
+</Aside>
+
+## Overridable semantic tokens
+
+### Color — Primary
+
+| Token | Default (light) | Description |
+|---|---|---|
+| `--sys-color-primary-default` | `--prim-color-blue-500` | Main brand color, solid fills |
+| `--sys-color-primary-hover` | `--prim-color-blue-600` | Hover state on primary fills |
+| `--sys-color-primary-active` | `--prim-color-blue-700` | Active/pressed state |
+| `--sys-color-primary-subtle` | `--prim-color-blue-100` | Tinted backgrounds |
+| `--sys-color-on-primary-default` | `--prim-color-white` | Text/icons on primary fills |
+
+### Color — Secondary
+
+| Token | Default (light) | Description |
+|---|---|---|
+| `--sys-color-secondary-default` | `--prim-color-purple-500` | Secondary actions |
+| `--sys-color-secondary-hover` | `--prim-color-purple-600` | Hover on secondary fills |
+| `--sys-color-secondary-active` | `--prim-color-purple-700` | Active state |
+| `--sys-color-secondary-subtle` | `--prim-color-purple-100` | Tinted backgrounds |
+| `--sys-color-on-secondary-default` | `--prim-color-white` | Text/icons on secondary fills |
+
+### Color — Semantic states
+
+| Token | Default (light) | Description |
+|---|---|---|
+| `--sys-color-danger-default` | `--prim-color-red-500` | Errors, destructive actions |
+| `--sys-color-danger-hover` | `--prim-color-red-600` | Hover on danger fills |
+| `--sys-color-danger-active` | `--prim-color-red-700` | Active state |
+| `--sys-color-danger-subtle` | `--prim-color-red-100` | Error backgrounds |
+| `--sys-color-on-danger-default` | `--prim-color-white` | Text on danger fills |
+| `--sys-color-success-default` | `--prim-color-green-500` | Confirmations, valid states |
+| `--sys-color-success-hover` | `--prim-color-green-600` | Hover on success fills |
+| `--sys-color-success-active` | `--prim-color-green-700` | Active state |
+| `--sys-color-success-subtle` | `--prim-color-green-100` | Success backgrounds |
+| `--sys-color-on-success-default` | `--prim-color-white` | Text on success fills |
+| `--sys-color-warning-default` | `--prim-color-yellow-500` | Warnings |
+| `--sys-color-warning-hover` | `--prim-color-yellow-600` | Hover on warning fills |
+| `--sys-color-warning-active` | `--prim-color-yellow-700` | Active state |
+| `--sys-color-warning-subtle` | `--prim-color-yellow-100` | Warning backgrounds |
+| `--sys-color-on-warning-default` | `--prim-color-gray-900` | Text on warning fills |
+
+### Color — Surface
+
+| Token | Default (light) | Description |
+|---|---|---|
+| `--sys-color-surface-default` | `--prim-color-gray-50` | Page/app background |
+| `--sys-color-surface-raised` | `--prim-color-white` | Cards, raised panels |
+| `--sys-color-surface-overlay` | `--prim-color-gray-100` | Dropdowns, overlays |
+| `--sys-color-on-surface-default` | `--prim-color-gray-900` | Primary text |
+| `--sys-color-on-surface-muted` | `--prim-color-gray-500` | Secondary/supportive text |
+| `--sys-color-on-surface-subtle` | `--prim-color-gray-400` | Disabled text, placeholders |
+
+### Color — Border and focus
+
+| Token | Default (light) | Description |
+|---|---|---|
+| `--sys-color-border-default` | `--prim-color-gray-200` | Subtle borders, dividers |
+| `--sys-color-border-strong` | `--prim-color-gray-300` | Emphasized borders |
+| `--sys-color-outline-default` | `--prim-color-blue-500` | Focus ring color |
+| `--sys-color-focus-default` | `--prim-color-blue-500` | Focus indicator |
+
+### Radius
+
+| Token | Default | Description |
+|---|---|---|
+| `--sys-radius-none` | `0px` | No rounding |
+| `--sys-radius-sm` | `0.25rem` | Subtle rounding (tags, badges) |
+| `--sys-radius-default` | `0.5rem` | Standard components |
+| `--sys-radius-lg` | `0.75rem` | Cards, panels |
+| `--sys-radius-xl` | `1rem` | Modal dialogs |
+| `--sys-radius-full` | `9999px` | Pills, avatars |
+
+### Spacing — Inset (padding)
+
+| Token | Default | Description |
+|---|---|---|
+| `--sys-spacing-inset-xs` | `0.25rem` | Compact padding |
+| `--sys-spacing-inset-sm` | `0.5rem` | Small padding |
+| `--sys-spacing-inset-md` | `1rem` | Standard padding |
+| `--sys-spacing-inset-lg` | `1.5rem` | Relaxed padding |
+| `--sys-spacing-inset-xl` | `2rem` | Spacious padding |
+
+### Motion
+
+| Token | Default | Description |
+|---|---|---|
+| `--sys-duration-fast` | `100ms` | Micro-interactions |
+| `--sys-duration-normal` | `200ms` | Standard transitions |
+| `--sys-duration-slow` | `300ms` | Deliberate animations |
+| `--sys-ease-default` | `cubic-bezier(0.2, 0, 0, 1)` | Standard easing |
+| `--sys-ease-spring` | `cubic-bezier(0.175, 0.885, 0.32, 1.275)` | Springy feel |
+
+Motion tokens automatically become `0ms` when `prefers-reduced-motion: reduce` is active — no per-component handling needed.

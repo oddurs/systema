@@ -1,0 +1,182 @@
+---
+title: Typography
+description: Systema's type scale, font families, weights, and line heights — with CSS custom property names and usage examples.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import TypeScale from '../../../components/foundations/TypeScale.astro';
+
+Systema's typography system is built on a modular scale using a 1.25 ratio (major third). Every value is a CSS custom property you can use directly.
+
+## Font Families
+
+Three font stacks cover the full range of use cases. Each cascades through system fallbacks so the UI renders even if the preferred font hasn't loaded.
+
+| Token | CSS Property | Stack |
+|-------|-------------|-------|
+| `primitive.font.family.sans` | `--prim-font-family-sans` | Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif |
+| `primitive.font.family.serif` | `--prim-font-family-serif` | Lora, Georgia, Cambria, Times New Roman, Times, serif |
+| `primitive.font.family.mono` | `--prim-font-family-mono` | JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace |
+
+The `sans` stack defaults to **Inter** — a variable font designed for screen readability at small sizes. The `mono` stack defaults to **JetBrains Mono**, which includes ligatures for code.
+
+```css
+body {
+  font-family: var(--prim-font-family-sans);
+}
+
+code, pre {
+  font-family: var(--prim-font-family-mono);
+}
+```
+
+<Aside type="tip">
+Inter and JetBrains Mono are not bundled by Systema. Load them from Google Fonts, Bunny Fonts, or self-host them. The system-font fallbacks ensure a usable UI before fonts load.
+</Aside>
+
+## Type Scale
+
+The scale uses a **1.25 ratio** (major third) starting from `1rem` at `md`. Each step up multiplies by 1.25; each step down divides.
+
+<TypeScale />
+
+| Token | CSS Property | Value | px (at 16px base) |
+|-------|-------------|-------|-------------------|
+| `primitive.font.size.xs` | `--prim-font-size-xs` | `0.64rem` | ~10px |
+| `primitive.font.size.sm` | `--prim-font-size-sm` | `0.8rem` | ~13px |
+| `primitive.font.size.md` | `--prim-font-size-md` | `1rem` | 16px |
+| `primitive.font.size.lg` | `--prim-font-size-lg` | `1.25rem` | 20px |
+| `primitive.font.size.xl` | `--prim-font-size-xl` | `1.563rem` | ~25px |
+| `primitive.font.size.2xl` | `--prim-font-size-2xl` | `1.953rem` | ~31px |
+| `primitive.font.size.3xl` | `--prim-font-size-3xl` | `2.441rem` | ~39px |
+| `primitive.font.size.4xl` | `--prim-font-size-4xl` | `3.052rem` | ~49px |
+
+Using `rem` means all sizes scale with the user's browser font size preference. Never override `font-size` on `:root` or `html` in a way that breaks this.
+
+## Font Weights
+
+| Token | CSS Property | Value |
+|-------|-------------|-------|
+| `primitive.font.weight.light` | `--prim-font-weight-light` | `300` |
+| `primitive.font.weight.regular` | `--prim-font-weight-regular` | `400` |
+| `primitive.font.weight.medium` | `--prim-font-weight-medium` | `500` |
+| `primitive.font.weight.semibold` | `--prim-font-weight-semibold` | `600` |
+| `primitive.font.weight.bold` | `--prim-font-weight-bold` | `700` |
+
+## Line Heights
+
+| Token | CSS Property | Value | Best For |
+|-------|-------------|-------|----------|
+| `primitive.font.lineHeight.tight` | `--prim-font-line-height-tight` | `1.2` | Display headings |
+| `primitive.font.lineHeight.snug` | `--prim-font-line-height-snug` | `1.35` | Subheadings, UI labels |
+| `primitive.font.lineHeight.normal` | `--prim-font-line-height-normal` | `1.5` | Body text |
+| `primitive.font.lineHeight.relaxed` | `--prim-font-line-height-relaxed` | `1.625` | Long-form prose |
+| `primitive.font.lineHeight.loose` | `--prim-font-line-height-loose` | `2` | Spaced-out UI, data tables |
+
+## Letter Spacing
+
+| Token | CSS Property | Value | Best For |
+|-------|-------------|-------|----------|
+| `primitive.font.letterSpacing.tighter` | `--prim-font-letter-spacing-tighter` | `-0.05em` | Large display headings |
+| `primitive.font.letterSpacing.tight` | `--prim-font-letter-spacing-tight` | `-0.025em` | Headings |
+| `primitive.font.letterSpacing.normal` | `--prim-font-letter-spacing-normal` | `0em` | Body text |
+| `primitive.font.letterSpacing.wide` | `--prim-font-letter-spacing-wide` | `0.025em` | Subheadings, UI labels |
+| `primitive.font.letterSpacing.wider` | `--prim-font-letter-spacing-wider` | `0.05em` | Uppercase labels |
+| `primitive.font.letterSpacing.widest` | `--prim-font-letter-spacing-widest` | `0.1em` | Spaced-out uppercase |
+
+## Usage Examples
+
+### Heading hierarchy
+
+```css
+.heading-display {
+  font-family: var(--prim-font-family-sans);
+  font-size: var(--prim-font-size-4xl);
+  font-weight: var(--prim-font-weight-bold);
+  line-height: var(--prim-font-line-height-tight);
+  letter-spacing: var(--prim-font-letter-spacing-tighter);
+}
+
+.heading-1 {
+  font-size: var(--prim-font-size-3xl);
+  font-weight: var(--prim-font-weight-bold);
+  line-height: var(--prim-font-line-height-tight);
+  letter-spacing: var(--prim-font-letter-spacing-tight);
+}
+
+.heading-2 {
+  font-size: var(--prim-font-size-2xl);
+  font-weight: var(--prim-font-weight-semibold);
+  line-height: var(--prim-font-line-height-snug);
+}
+
+.heading-3 {
+  font-size: var(--prim-font-size-xl);
+  font-weight: var(--prim-font-weight-semibold);
+  line-height: var(--prim-font-line-height-snug);
+}
+```
+
+### Body text
+
+```css
+.body {
+  font-family: var(--prim-font-family-sans);
+  font-size: var(--prim-font-size-md);
+  font-weight: var(--prim-font-weight-regular);
+  line-height: var(--prim-font-line-height-normal);
+}
+
+.body-sm {
+  font-size: var(--prim-font-size-sm);
+  line-height: var(--prim-font-line-height-normal);
+}
+
+.caption {
+  font-size: var(--prim-font-size-xs);
+  line-height: var(--prim-font-line-height-snug);
+  color: var(--sys-color-on-surface-muted);
+}
+```
+
+### UI labels
+
+```css
+.label {
+  font-size: var(--prim-font-size-sm);
+  font-weight: var(--prim-font-weight-medium);
+  line-height: var(--prim-font-line-height-snug);
+  letter-spacing: var(--prim-font-letter-spacing-wide);
+}
+
+.badge {
+  font-size: var(--prim-font-size-xs);
+  font-weight: var(--prim-font-weight-semibold);
+  letter-spacing: var(--prim-font-letter-spacing-wider);
+  text-transform: uppercase;
+}
+```
+
+### Code blocks
+
+```css
+.code {
+  font-family: var(--prim-font-family-mono);
+  font-size: var(--prim-font-size-sm);
+  line-height: var(--prim-font-line-height-relaxed);
+}
+```
+
+## Fluid Typography
+
+For responsive headings that scale with viewport width, use CSS `clamp()` with the token values as min/max bounds:
+
+```css
+.heading-fluid {
+  font-size: clamp(
+    var(--prim-font-size-xl),     /* minimum */
+    5vw,                           /* preferred */
+    var(--prim-font-size-4xl)     /* maximum */
+  );
+}
+```

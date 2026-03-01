@@ -1,0 +1,64 @@
+---
+title: sys-grid
+description: A responsive auto-fill CSS Grid layout primitive that wraps columns based on a minimum column width.
+---
+
+`sys-grid` creates a responsive CSS Grid where columns automatically fill the available space. Set the minimum column width with the `min` attribute — the browser then determines how many columns fit without requiring explicit breakpoints. Inspired by the Every Layout Grid primitive.
+
+## Usage
+
+```html
+<sys-grid min="250px" gap="1.5rem">
+  <article>Card 1</article>
+  <article>Card 2</article>
+  <article>Card 3</article>
+  <article>Card 4</article>
+</sys-grid>
+```
+
+## Smaller minimum for denser grids
+
+```html
+<sys-grid min="160px" gap="0.5rem">
+  <div>Item 1</div>
+  <div>Item 2</div>
+  <div>Item 3</div>
+  <div>Item 4</div>
+  <div>Item 5</div>
+  <div>Item 6</div>
+</sys-grid>
+```
+
+## Using design tokens
+
+```html
+<sys-grid min="var(--sys-size-64)" gap="var(--sys-space-4)">
+  <sys-card>Feature one</sys-card>
+  <sys-card>Feature two</sys-card>
+  <sys-card>Feature three</sys-card>
+</sys-grid>
+```
+
+## Attributes
+
+| Attribute | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `min` | CSS length | — | Minimum width of each column. Used in `repeat(auto-fill, minmax(min, 1fr))`. Sets `--sys-grid-min`. |
+| `gap` | CSS length | — | Space between grid cells. Sets `--sys-grid-gap`. |
+
+## CSS Custom Properties
+
+| Property | Description |
+|----------|-------------|
+| `--sys-grid-min` | Minimum column width used in the auto-fill grid template. |
+| `--sys-grid-gap` | Gap between grid cells. |
+
+## Notes
+
+- Light DOM element — inherits font, color, and layout from context.
+- Uses `display: grid; grid-template-columns: repeat(auto-fill, minmax(..., 1fr))` under the hood.
+- Column count adjusts automatically — no media queries needed.
+
+## Accessibility
+
+Presentational layout element with no semantic role. Grid position does not convey meaning; content should be understandable regardless of visual layout. Avoid using visual grid position as the sole indicator of order or relationship.

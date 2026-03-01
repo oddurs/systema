@@ -1,0 +1,122 @@
+---
+title: sys-combobox
+description: A filterable combobox with optional multi-select, free-text creation, async loading, and native form participation.
+---
+
+`sys-combobox` combines a text input with a dropdown listbox. Users can type to filter options, and optionally create new values. Supports both single and multi-select modes with native form participation.
+
+## Usage
+
+```html
+<sys-combobox name="country" placeholder="Select a country">
+  <sys-option value="us">United States</sys-option>
+  <sys-option value="ca">Canada</sys-option>
+  <sys-option value="gb">United Kingdom</sys-option>
+</sys-combobox>
+```
+
+## With property-based options
+
+```html
+<sys-combobox id="lang" name="language" placeholder="Choose language"></sys-combobox>
+<script>
+  document.getElementById('lang').options = [
+    { label: 'JavaScript', value: 'js' },
+    { label: 'TypeScript', value: 'ts' },
+    { label: 'Python', value: 'py', disabled: true },
+  ]
+</script>
+```
+
+## Multi-select
+
+```html
+<sys-combobox name="tags" multiple placeholder="Select tags">
+  <sys-option value="design">Design</sys-option>
+  <sys-option value="dev">Development</sys-option>
+  <sys-option value="qa">QA</sys-option>
+</sys-combobox>
+```
+
+## Allow creating new values
+
+```html
+<sys-combobox name="label" allow-create placeholder="Search or create…">
+  <sys-option value="bug">Bug</sys-option>
+  <sys-option value="feature">Feature</sys-option>
+</sys-combobox>
+```
+
+## Async search with debounce
+
+```html
+<sys-combobox id="search" name="user" placeholder="Search users…" debounce="300"></sys-combobox>
+<script>
+  document.getElementById('search').addEventListener('sys-search', async (e) => {
+    const res = await fetch(`/api/users?q=${e.detail.value}`)
+    e.target.options = await res.json()
+  })
+</script>
+```
+
+## States
+
+```html
+<!-- Disabled -->
+<sys-combobox disabled placeholder="Disabled"></sys-combobox>
+
+<!-- Loading (async fetch in progress) -->
+<sys-combobox loading placeholder="Loading…"></sys-combobox>
+
+<!-- Required -->
+<sys-combobox required name="choice" placeholder="Required"></sys-combobox>
+```
+
+## Sizes
+
+```html
+<sys-combobox size="sm" placeholder="Small"></sys-combobox>
+<sys-combobox size="md" placeholder="Medium"></sys-combobox>
+<sys-combobox size="lg" placeholder="Large"></sys-combobox>
+```
+
+## Properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `name` | `name` | `string \| undefined` | — | Form field name |
+| `value` | `value` | `string \| string[]` | `''` | Current selected value(s) |
+| `multiple` | `multiple` | `boolean` | `false` | Enables multi-select mode |
+| `allowCreate` | `allow-create` | `boolean` | `false` | Allows creating options not in the list |
+| `loading` | `loading` | `boolean` | `false` | Shows a loading indicator in the dropdown |
+| `debounce` | `debounce` | `number` | `0` | Milliseconds to debounce `sys-search` |
+| `open` | `open` | `boolean` | `false` | Controls dropdown open state |
+| `placeholder` | `placeholder` | `string` | `''` | Input placeholder text |
+| `required` | `required` | `boolean` | `false` | Marks the field as required |
+| `options` | — | `ComboboxOption[]` | `[]` | Options provided as a property array |
+| `disabled` | `disabled` | `boolean` | `false` | Disables the combobox |
+| `size` | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
+
+## Events
+
+| Event | Detail | Description |
+|-------|--------|-------------|
+| `sys-change` | `{ value: string \| string[] }` | Fired when the selected value changes |
+| `sys-input` | `{ value: string }` | Fired on every keystroke in the text input |
+| `sys-search` | `{ value: string }` | Fired after the debounce delay; use for async fetching |
+| `sys-open` | — | Fired when the dropdown opens |
+| `sys-close` | — | Fired when the dropdown closes |
+
+## Slots
+
+| Slot | Description |
+|------|-------------|
+| (default) | `sys-option` elements for the option list |
+
+## Accessibility
+
+- The text input has `role="combobox"`, `aria-expanded`, `aria-autocomplete="list"`, and `aria-controls` pointing to the listbox.
+- The listbox has `role="listbox"` with `aria-multiselectable` set in multi-select mode.
+- `aria-activedescendant` tracks keyboard focus within the listbox without moving DOM focus.
+- Multi-select tags include a remove button with a descriptive `aria-label`.
+- Keyboard: `ArrowDown`/`ArrowUp` open and navigate options; `Enter` selects; `Escape` closes; `Home`/`End` jump to first/last; `Backspace` removes the last tag in multi-select mode; `Tab` closes the dropdown.

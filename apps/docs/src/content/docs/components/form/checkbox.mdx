@@ -1,0 +1,81 @@
+---
+title: sys-checkbox
+description: A checkbox form control that supports checked, unchecked, and indeterminate states with native form participation.
+---
+
+`sys-checkbox` renders a custom checkbox that participates in forms natively, supports an indeterminate state, and manages its own validation.
+
+## Usage
+
+```html
+<sys-checkbox name="agree" value="yes">I agree to the terms</sys-checkbox>
+```
+
+## States
+
+```html
+<!-- Checked -->
+<sys-checkbox checked>Checked by default</sys-checkbox>
+
+<!-- Indeterminate -->
+<sys-checkbox indeterminate>Partially selected</sys-checkbox>
+
+<!-- Disabled -->
+<sys-checkbox disabled>Disabled</sys-checkbox>
+
+<!-- Disabled and checked -->
+<sys-checkbox disabled checked>Disabled checked</sys-checkbox>
+
+<!-- Required -->
+<sys-checkbox required name="terms">Accept terms</sys-checkbox>
+```
+
+## Sizes
+
+```html
+<sys-checkbox size="sm">Small</sys-checkbox>
+<sys-checkbox size="md">Medium</sys-checkbox>
+<sys-checkbox size="lg">Large</sys-checkbox>
+```
+
+## In a form
+
+```html
+<form>
+  <sys-checkbox name="newsletter" value="yes">Subscribe to newsletter</sys-checkbox>
+  <sys-checkbox name="terms" required>I agree to the terms</sys-checkbox>
+  <sys-button type="submit">Submit</sys-button>
+</form>
+```
+
+## Properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `checked` | `checked` | `boolean` | `false` | Whether the checkbox is checked |
+| `indeterminate` | `indeterminate` | `boolean` | `false` | Shows the mixed/indeterminate state |
+| `value` | `value` | `string` | `'on'` | Form value submitted when checked |
+| `name` | `name` | `string \| undefined` | — | Form field name |
+| `required` | `required` | `boolean` | `false` | Marks the field as required |
+| `disabled` | `disabled` | `boolean` | `false` | Disables the checkbox |
+| `size` | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
+
+## Events
+
+| Event | Detail | Description |
+|-------|--------|-------------|
+| `sys-change` | `{ checked: boolean, indeterminate: boolean }` | Fired when the checked state changes |
+
+## Slots
+
+| Slot | Description |
+|------|-------------|
+| (default) | Checkbox label |
+
+## Accessibility
+
+- Uses `role="checkbox"` with `aria-checked` reflecting `"true"`, `"false"`, or `"mixed"` for indeterminate.
+- `aria-required` and `aria-disabled` are set from the corresponding properties.
+- Keyboard: `Space` toggles the checkbox. The element is removed from the tab order when `disabled`.
+- Form reset restores the initial `checked` value set at connection time.
+- Use `sys-field` to associate additional description or error text via `aria-describedby`.

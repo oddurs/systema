@@ -1,0 +1,136 @@
+---
+title: sys-popover
+description: A floating content panel anchored to a trigger element with configurable placement, offset, and open/close triggers.
+---
+
+`sys-popover` uses the native Popover API (with a JavaScript positioning fallback) to display rich floating content relative to a trigger element. It supports click, hover, and manual triggers, sets `aria-expanded` on the trigger, and emits open/close events.
+
+## Usage
+
+```html
+<sys-popover>
+  <sys-button slot="trigger">Open popover</sys-button>
+  <div>
+    <strong>Popover content</strong>
+    <p>Any HTML can go here, including interactive elements.</p>
+  </div>
+</sys-popover>
+```
+
+## Placement
+
+Twelve placement values are available. The popover auto-flips to stay within the viewport when necessary.
+
+```html
+<sys-popover placement="top">
+  <sys-button slot="trigger">Top</sys-button>
+  Appears above the trigger.
+</sys-popover>
+
+<sys-popover placement="bottom-start">
+  <sys-button slot="trigger">Bottom start</sys-button>
+  Aligned to the start edge of the trigger.
+</sys-popover>
+
+<sys-popover placement="right">
+  <sys-button slot="trigger">Right</sys-button>
+  Appears to the right.
+</sys-popover>
+```
+
+Available placements: `top`, `top-start`, `top-end`, `bottom`, `bottom-start`, `bottom-end`, `left`, `left-start`, `left-end`, `right`, `right-start`, `right-end`.
+
+## Triggers
+
+### Click (default)
+
+```html
+<sys-popover trigger="click">
+  <sys-button slot="trigger">Click me</sys-button>
+  Click-triggered popover.
+</sys-popover>
+```
+
+### Hover
+
+```html
+<sys-popover trigger="hover" placement="bottom">
+  <sys-button slot="trigger">Hover me</sys-button>
+  Hover-triggered popover.
+</sys-popover>
+```
+
+### Manual
+
+With `trigger="manual"`, the popover only opens or closes when you call `show()`, `hide()`, or `toggle()` programmatically.
+
+```html
+<sys-popover trigger="manual" id="my-popover">
+  <div>Controlled externally.</div>
+</sys-popover>
+
+<sys-button onclick="document.querySelector('#my-popover').toggle()">
+  Toggle
+</sys-button>
+```
+
+## External anchor
+
+Use `anchor-id` to anchor the popover to an element outside the component instead of the `trigger` slot.
+
+```html
+<sys-button id="external-anchor">Anchor</sys-button>
+
+<sys-popover anchor-id="external-anchor" trigger="manual" id="anchored">
+  Anchored to an external element.
+</sys-popover>
+```
+
+## Custom offset
+
+```html
+<sys-popover offset="16" placement="bottom">
+  <sys-button slot="trigger">More space</sys-button>
+  16 px gap between trigger and popover.
+</sys-popover>
+```
+
+## Properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `placement` | `placement` | `'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' \| 'left' \| 'left-start' \| 'left-end' \| 'right' \| 'right-start' \| 'right-end'` | `'top'` | Preferred position relative to the anchor |
+| `trigger` | `trigger` | `'click' \| 'hover' \| 'manual'` | `'click'` | How the popover is shown and hidden |
+| `offset` | `offset` | `number` | `8` | Gap in pixels between the anchor and the popover |
+| `open` | `open` | `boolean` | `false` | Current visibility state |
+| `anchorId` | `anchor-id` | `string \| undefined` | — | ID of an external element to use as the positioning anchor |
+
+## Methods
+
+| Method | Signature | Description |
+|--------|-----------|-------------|
+| `show()` | `() => void` | Open the popover |
+| `hide()` | `() => void` | Close the popover |
+| `toggle()` | `() => void` | Toggle between open and closed |
+
+## Events
+
+| Event | Detail | Description |
+|-------|--------|-------------|
+| `sys-open` | `{ placement: string }` | Fired after the popover opens |
+| `sys-close` | `{ placement: string }` | Fired after the popover closes |
+
+## Slots
+
+| Slot | Description |
+|------|-------------|
+| `trigger` | The element that anchors and activates the popover |
+| (default) | Content displayed inside the floating panel |
+
+## Accessibility
+
+- The trigger element receives `aria-expanded` reflecting the current open state.
+- `trigger="click"` sets `popover="auto"` which provides native light-dismiss behavior.
+- `trigger="hover"` and `trigger="manual"` use `popover="manual"`.
+- When `trigger="manual"` and the popover is open, pressing `Escape` closes it.
+- Use `trigger="click"` or `trigger="manual"` for interactive popover content (menus, forms, links). Use `trigger="hover"` only for non-interactive supplemental information — for simple text labels prefer `sys-tooltip`.

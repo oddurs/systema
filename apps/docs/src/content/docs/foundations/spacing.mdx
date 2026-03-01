@@ -1,0 +1,179 @@
+---
+title: Spacing
+description: Systema's spacing scale — primitive tokens, semantic spacing roles, and usage patterns for layout, padding, and gaps.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import SpacingScale from '../../../components/foundations/SpacingScale.astro';
+
+Systema's spacing scale is based on a **4px (0.25rem) base unit**. All values are multiples of this unit, creating a consistent visual rhythm across the UI.
+
+## Primitive Scale
+
+The primitive scale provides raw spacing values from `0` to `24` (96px). Use these directly when no semantic token maps to your use case.
+
+<SpacingScale />
+
+| Token | CSS Property | Value | px (at 16px) |
+|-------|-------------|-------|--------------|
+| `primitive.spacing.0` | `--prim-spacing-0` | `0rem` | 0px |
+| `primitive.spacing.0-5` | `--prim-spacing-0-5` | `0.125rem` | 2px |
+| `primitive.spacing.1` | `--prim-spacing-1` | `0.25rem` | 4px |
+| `primitive.spacing.1-5` | `--prim-spacing-1-5` | `0.375rem` | 6px |
+| `primitive.spacing.2` | `--prim-spacing-2` | `0.5rem` | 8px |
+| `primitive.spacing.3` | `--prim-spacing-3` | `0.75rem` | 12px |
+| `primitive.spacing.4` | `--prim-spacing-4` | `1rem` | 16px |
+| `primitive.spacing.5` | `--prim-spacing-5` | `1.25rem` | 20px |
+| `primitive.spacing.6` | `--prim-spacing-6` | `1.5rem` | 24px |
+| `primitive.spacing.8` | `--prim-spacing-8` | `2rem` | 32px |
+| `primitive.spacing.10` | `--prim-spacing-10` | `2.5rem` | 40px |
+| `primitive.spacing.12` | `--prim-spacing-12` | `3rem` | 48px |
+| `primitive.spacing.16` | `--prim-spacing-16` | `4rem` | 64px |
+| `primitive.spacing.20` | `--prim-spacing-20` | `5rem` | 80px |
+| `primitive.spacing.24` | `--prim-spacing-24` | `6rem` | 96px |
+
+## Semantic Spacing
+
+Semantic tokens give spacing a purpose. They map primitive values to specific layout roles — inset (padding), stack (vertical gap), inline (horizontal gap), and gutter (layout gaps).
+
+### Inset — Padding Inside Components
+
+Use inset tokens for `padding` inside UI components like buttons, cards, and inputs.
+
+| Token | CSS Property | Value |
+|-------|-------------|-------|
+| `sys.spacing.inset.xs` | `--sys-spacing-inset-xs` | `0.25rem` (4px) |
+| `sys.spacing.inset.sm` | `--sys-spacing-inset-sm` | `0.5rem` (8px) |
+| `sys.spacing.inset.md` | `--sys-spacing-inset-md` | `1rem` (16px) |
+| `sys.spacing.inset.lg` | `--sys-spacing-inset-lg` | `1.5rem` (24px) |
+| `sys.spacing.inset.xl` | `--sys-spacing-inset-xl` | `2rem` (32px) |
+
+### Stack — Vertical Space Between Elements
+
+Use stack tokens for `margin-bottom`, `gap` in column flex/grid layouts, and vertical rhythm.
+
+| Token | CSS Property | Value |
+|-------|-------------|-------|
+| `sys.spacing.stack.xs` | `--sys-spacing-stack-xs` | `0.25rem` (4px) |
+| `sys.spacing.stack.sm` | `--sys-spacing-stack-sm` | `0.5rem` (8px) |
+| `sys.spacing.stack.md` | `--sys-spacing-stack-md` | `1rem` (16px) |
+| `sys.spacing.stack.lg` | `--sys-spacing-stack-lg` | `2rem` (32px) |
+| `sys.spacing.stack.xl` | `--sys-spacing-stack-xl` | `3rem` (48px) |
+
+### Inline — Horizontal Space Between Elements
+
+Use inline tokens for `gap` in row flex layouts and spacing between inline elements.
+
+| Token | CSS Property | Value |
+|-------|-------------|-------|
+| `sys.spacing.inline.xs` | `--sys-spacing-inline-xs` | `0.125rem` (2px) |
+| `sys.spacing.inline.sm` | `--sys-spacing-inline-sm` | `0.25rem` (4px) |
+| `sys.spacing.inline.md` | `--sys-spacing-inline-md` | `0.5rem` (8px) |
+| `sys.spacing.inline.lg` | `--sys-spacing-inline-lg` | `1rem` (16px) |
+| `sys.spacing.inline.xl` | `--sys-spacing-inline-xl` | `1.5rem` (24px) |
+
+### Gutter — Layout Spacing
+
+Use gutter tokens for spacing between major layout regions, columns, and section separators.
+
+| Token | CSS Property | Value |
+|-------|-------------|-------|
+| `sys.spacing.gutter.sm` | `--sys-spacing-gutter-sm` | `0.75rem` (12px) |
+| `sys.spacing.gutter.md` | `--sys-spacing-gutter-md` | `1rem` (16px) |
+| `sys.spacing.gutter.lg` | `--sys-spacing-gutter-lg` | `1.5rem` (24px) |
+| `sys.spacing.gutter.xl` | `--sys-spacing-gutter-xl` | `2rem` (32px) |
+
+## Which Token to Use
+
+| Situation | Use |
+|-----------|-----|
+| Padding inside a button or input | `--sys-spacing-inset-*` |
+| Gap between items in a list | `--sys-spacing-stack-*` |
+| Gap between icon and label text | `--sys-spacing-inline-*` |
+| Margin between content sections | `--sys-spacing-stack-*` |
+| Column gap in a grid layout | `--sys-spacing-gutter-*` |
+| Arbitrary spacing (fine-tuning) | `--prim-spacing-*` |
+
+<Aside type="tip">
+When in doubt, start with the semantic tokens. Use primitive tokens only when a semantic token doesn't map cleanly to your use case — for example, a very specific inset on a custom component.
+</Aside>
+
+## Usage Examples
+
+### Component padding
+
+```css
+.button {
+  padding: var(--sys-spacing-inset-sm) var(--sys-spacing-inset-md);
+}
+
+.button-lg {
+  padding: var(--sys-spacing-inset-md) var(--sys-spacing-inset-lg);
+}
+
+.card {
+  padding: var(--sys-spacing-inset-lg);
+}
+```
+
+### Flex layout gaps
+
+```css
+/* Horizontal row — icon + label */
+.button-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--sys-spacing-inline-sm);
+}
+
+/* Vertical stack — form fields */
+.form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sys-spacing-stack-md);
+}
+```
+
+### Grid layout
+
+```css
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--sys-spacing-gutter-lg);
+}
+```
+
+### Section spacing
+
+```css
+.section {
+  padding-block: var(--sys-spacing-stack-xl);
+}
+
+.section + .section {
+  border-top: 1px solid var(--sys-color-border-default);
+  margin-top: var(--sys-spacing-stack-xl);
+}
+```
+
+### Fine-grained control
+
+When semantic tokens aren't granular enough:
+
+```css
+.tag {
+  /* 2px top/bottom, 6px left/right */
+  padding: var(--prim-spacing-0-5) var(--prim-spacing-1-5);
+}
+
+.icon-sm {
+  width: var(--prim-spacing-4);  /* 16px */
+  height: var(--prim-spacing-4);
+}
+
+.icon-md {
+  width: var(--prim-spacing-6);  /* 24px */
+  height: var(--prim-spacing-6);
+}
+```

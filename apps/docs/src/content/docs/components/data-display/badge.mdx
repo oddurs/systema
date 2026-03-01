@@ -1,0 +1,107 @@
+---
+title: sys-badge
+description: A small label for counts, statuses, and categorical metadata, with dot, pill, and removable modes.
+---
+
+`sys-badge` renders inline labels with color variants. It supports a compact dot mode, a counter mode with an optional max cap, and a removable mode with a dismiss button.
+
+## Usage
+
+```html
+<sys-badge>New</sys-badge>
+<sys-badge variant="success">Active</sys-badge>
+<sys-badge variant="error">3</sys-badge>
+```
+
+## Variants
+
+```html
+<sys-badge variant="primary">Primary</sys-badge>
+<sys-badge variant="secondary">Secondary</sys-badge>
+<sys-badge variant="success">Success</sys-badge>
+<sys-badge variant="warning">Warning</sys-badge>
+<sys-badge variant="error">Error</sys-badge>
+<sys-badge variant="outline">Outline</sys-badge>
+```
+
+## Sizes
+
+```html
+<sys-badge size="sm">Small</sys-badge>
+<sys-badge size="md">Medium</sys-badge>
+<sys-badge size="lg">Large</sys-badge>
+```
+
+## Pill shape
+
+```html
+<sys-badge pill>Tag</sys-badge>
+<sys-badge pill variant="success">Active</sys-badge>
+```
+
+## Dot mode
+
+A notification dot with no text. Always provide `aria-label` when using `dot`.
+
+```html
+<sys-badge dot aria-label="3 new notifications"></sys-badge>
+<sys-badge dot variant="error" aria-label="Errors present"></sys-badge>
+```
+
+## Counter with max
+
+When the text content is a number and `max` is set, values exceeding `max` display as `{max}+`.
+
+```html
+<sys-badge max="99">42</sys-badge>
+<sys-badge max="99">150</sys-badge>
+```
+
+## Removable
+
+```html
+<sys-badge removable>Label</sys-badge>
+```
+
+```js
+document.querySelector('sys-badge').addEventListener('sys-dismiss', (e) => {
+  e.target.remove()
+})
+```
+
+## Properties
+
+| Property | Attribute | Type | Default | Description |
+|----------|-----------|------|---------|-------------|
+| `variant` | `variant` | `'primary' \| 'secondary' \| 'success' \| 'warning' \| 'error' \| 'outline'` | `'primary'` | Color variant |
+| `size` | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
+| `pill` | `pill` | `boolean` | `false` | Fully rounded corners |
+| `dot` | `dot` | `boolean` | `false` | Renders as a small dot with no text |
+| `max` | `max` | `number \| undefined` | — | Cap for numeric content; shows `{max}+` when exceeded |
+| `removable` | `removable` | `boolean` | `false` | Shows a remove button |
+
+## Events
+
+| Event | Detail | Description |
+|-------|--------|-------------|
+| `sys-dismiss` | — | Fired when the remove button is clicked |
+
+## Slots
+
+| Slot | Description |
+|------|-------------|
+| (default) | Badge text content |
+
+## CSS Parts
+
+| Part | Description |
+|------|-------------|
+| `badge` | The inner container span |
+| `content` | The text content span |
+| `remove-button` | The dismiss button (when `removable`) |
+
+## Accessibility
+
+- Numeric content and dot badges get `role="status"` on the inner container.
+- Always provide `aria-label` on dot badges and numeric counters to convey meaning to screen readers.
+- The remove button has `aria-label="Remove"` by default.

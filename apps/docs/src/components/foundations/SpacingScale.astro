@@ -1,0 +1,94 @@
+---
+const tokens = [
+  { name: '0',    prop: '--prim-spacing-0',    value: '0rem',    px: '0px' },
+  { name: '0-5',  prop: '--prim-spacing-0-5',  value: '0.125rem', px: '2px' },
+  { name: '1',    prop: '--prim-spacing-1',    value: '0.25rem', px: '4px' },
+  { name: '1-5',  prop: '--prim-spacing-1-5',  value: '0.375rem', px: '6px' },
+  { name: '2',    prop: '--prim-spacing-2',    value: '0.5rem',  px: '8px' },
+  { name: '3',    prop: '--prim-spacing-3',    value: '0.75rem', px: '12px' },
+  { name: '4',    prop: '--prim-spacing-4',    value: '1rem',    px: '16px' },
+  { name: '5',    prop: '--prim-spacing-5',    value: '1.25rem', px: '20px' },
+  { name: '6',    prop: '--prim-spacing-6',    value: '1.5rem',  px: '24px' },
+  { name: '8',    prop: '--prim-spacing-8',    value: '2rem',    px: '32px' },
+  { name: '10',   prop: '--prim-spacing-10',   value: '2.5rem',  px: '40px' },
+  { name: '12',   prop: '--prim-spacing-12',   value: '3rem',    px: '48px' },
+  { name: '16',   prop: '--prim-spacing-16',   value: '4rem',    px: '64px' },
+  { name: '20',   prop: '--prim-spacing-20',   value: '5rem',    px: '80px' },
+  { name: '24',   prop: '--prim-spacing-24',   value: '6rem',    px: '96px' },
+];
+---
+
+<div class="ss-root">
+  {tokens.map(({ name, prop, value, px }) => (
+    <div class="ss-row">
+      <code class="ss-name">{prop}</code>
+      <span class="ss-value">{value}</span>
+      <span class="ss-px">{px}</span>
+      <div class="ss-bar-wrap">
+        <div class="ss-bar" style={`width: var(${prop}); max-width: 100%;`} />
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .ss-root {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    font-family: var(--prim-font-family-sans, system-ui, sans-serif);
+    border: 1px solid var(--sl-color-gray-5, oklch(0.87 0 0));
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  .ss-row {
+    display: grid;
+    grid-template-columns: 14rem 4rem 3.5rem 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.375rem 1rem;
+    border-bottom: 1px solid var(--sl-color-gray-6, oklch(0.93 0 0));
+  }
+
+  .ss-row:last-child {
+    border-bottom: none;
+  }
+
+  .ss-name {
+    font-size: 0.7rem;
+    font-family: var(--prim-font-family-mono, monospace);
+    color: var(--sl-color-gray-2, #888);
+    background: none;
+    padding: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ss-value {
+    font-size: 0.75rem;
+    color: var(--sl-color-gray-2, #888);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .ss-px {
+    font-size: 0.7rem;
+    color: var(--sl-color-gray-3, #aaa);
+    text-align: right;
+  }
+
+  .ss-bar-wrap {
+    height: 1.25rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .ss-bar {
+    height: 0.625rem;
+    background: var(--prim-color-blue-500, oklch(0.58 0.16 250));
+    border-radius: 2px;
+    min-width: 2px;
+  }
+</style>

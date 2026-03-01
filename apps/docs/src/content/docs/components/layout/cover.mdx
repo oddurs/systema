@@ -1,0 +1,65 @@
+---
+title: sys-cover
+description: A full-height layout primitive that vertically centers a principal child element within a defined minimum height.
+---
+
+`sys-cover` stretches to fill a minimum height and vertically distributes its children so the principal (middle) content is centered. Children before and after the center element are pushed to the top and bottom. Inspired by the Every Layout Cover primitive.
+
+## Usage
+
+```html
+<sys-cover min-height="100vh">
+  <div>
+    <h1>Hero heading</h1>
+    <p>This content is vertically centered within the cover area.</p>
+  </div>
+</sys-cover>
+```
+
+## Hero section with header and footer
+
+Place three children: the first goes to the top, the middle is centered, the last goes to the bottom.
+
+```html
+<sys-cover min-height="100svh" padding="2rem">
+  <header>Site header</header>
+  <div>
+    <h1>Centered hero content</h1>
+    <p>A compelling call to action.</p>
+    <sys-button>Get started</sys-button>
+  </div>
+  <footer>Scroll to explore</footer>
+</sys-cover>
+```
+
+## Without full-viewport height
+
+```html
+<sys-cover min-height="400px" padding="var(--sys-space-8)">
+  <p>This content is vertically centered in a 400px-tall area.</p>
+</sys-cover>
+```
+
+## Attributes
+
+| Attribute | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `min-height` | CSS length | — | Minimum height of the cover. Accepts any CSS length (e.g. `100vh`, `50rem`, `400px`). Sets `--sys-cover-min-height`. |
+| `padding` | CSS length | — | Padding applied inside the cover, preventing content from reaching the edges. Sets `--sys-cover-padding`. |
+
+## CSS Custom Properties
+
+| Property | Description |
+|----------|-------------|
+| `--sys-cover-min-height` | Minimum height of the cover container. |
+| `--sys-cover-padding` | Internal padding of the cover. |
+
+## Notes
+
+- Light DOM element — inherits font, color, and layout from context.
+- Uses `display: flex; flex-direction: column` with `justify-content: space-between` and `min-block-size`.
+- Prefer `100svh` over `100vh` on mobile to account for dynamic browser chrome.
+
+## Accessibility
+
+Presentational layout element. When used for hero sections, use appropriate heading hierarchy and landmark elements (`<header>`, `<main>`, `<footer>`). Avoid relying solely on viewport-height positioning to convey content importance.

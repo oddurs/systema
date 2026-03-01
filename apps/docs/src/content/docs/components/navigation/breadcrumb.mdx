@@ -1,0 +1,32 @@
+---
+title: sys-breadcrumb
+description: Navigation trail showing current page location in site hierarchy.
+---
+
+Displays breadcrumb navigation with automatic hierarchy marking. Supports collapsing long trails with an ellipsis button and custom separators.
+
+## Usage
+
+```html
+<sys-breadcrumb>
+  <sys-breadcrumb-item href="/">Home</sys-breadcrumb-item>
+  <sys-breadcrumb-item href="/docs">Docs</sys-breadcrumb-item>
+  <sys-breadcrumb-item>Current Page</sys-breadcrumb-item>
+</sys-breadcrumb>
+```
+
+## Properties
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `separator` | `string` | `'/'` | Separator between items |
+| `maxItems` | `number` | - | Collapse after this many items |
+
+## Accessibility
+
+- Wrapped in `<nav aria-label="Breadcrumb">`
+- Uses `<ol>` for semantic ordering
+- Last item has `aria-current="page"`
+- Separators are hidden from screen readers
+- Expand button properly labeled
+

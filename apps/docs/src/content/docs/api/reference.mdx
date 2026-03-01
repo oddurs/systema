@@ -1,0 +1,1725 @@
+---
+title: API Reference
+description: Complete API reference for all Systema components — properties, events, slots, CSS parts, and CSS custom properties.
+---
+
+This page documents every component in `@systema/components`. Each entry lists the tag name, import path, properties, events, slots, CSS parts, and CSS custom properties.
+
+---
+
+## Form Components
+
+### sys-button
+
+```js
+import { SysButton } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `variant` | `variant` | `'primary' \| 'secondary' \| 'ghost' \| 'danger'` | `'primary'` | Visual style variant |
+| `type` | `type` | `'button' \| 'submit' \| 'reset'` | `'submit'` | Button type for form submission |
+| `href` | `href` | `string \| undefined` | — | Renders as `<a>` when set |
+| `target` | `target` | `string \| undefined` | — | Link target (requires `href`) |
+| `rel` | `rel` | `string \| undefined` | — | Link rel attribute (requires `href`) |
+| `pressed` | `pressed` | `boolean \| undefined` | — | Toggle button pressed state |
+| `expanded` | `expanded` | `boolean \| undefined` | — | `aria-expanded` for disclosure buttons |
+| `controls` | `controls` | `string \| undefined` | — | `aria-controls` ID |
+| `name` | `name` | `string \| undefined` | — | Form field name |
+| `value` | `value` | `string` | `''` | Value submitted with form |
+| `disabled` | `disabled` | `boolean` | `false` | Disables the button |
+| `loading` | `loading` | `boolean` | `false` | Shows a loading spinner |
+| `size` | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size variant |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-press` | `{ value: string }` | Emitted on every click |
+| `sys-toggle` | `{ pressed: boolean }` | Emitted when toggle state changes (requires `pressed`) |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | Button label |
+| `icon-start` | Icon before the label |
+| `icon-end` | Icon after the label |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `button` | The inner `<button>` or `<a>` element |
+| `label` | Label wrapper span |
+| `icon-start` | Icon-start wrapper span |
+| `icon-end` | Icon-end wrapper span |
+| `spinner` | Loading spinner element |
+
+---
+
+### sys-input
+
+```js
+import { SysInput } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `value` | `value` | `string` | `''` | Current value |
+| `type` | `type` | `'text' \| 'email' \| 'password' \| 'number' \| 'search' \| 'tel' \| 'url'` | `'text'` | Input type |
+| `placeholder` | `placeholder` | `string \| undefined` | — | Placeholder text |
+| `required` | `required` | `boolean` | `false` | Marks the field as required |
+| `readonly` | `readonly` | `boolean` | `false` | Makes the field read-only |
+| `minlength` | `minlength` | `number \| undefined` | — | Minimum character length |
+| `maxlength` | `maxlength` | `number \| undefined` | — | Maximum character length |
+| `pattern` | `pattern` | `string \| undefined` | — | Regex validation pattern |
+| `name` | `name` | `string \| undefined` | — | Form field name |
+| `autocomplete` | `autocomplete` | `string \| undefined` | — | Autocomplete hint |
+| `error` | `error` | `boolean` | `false` | Shows error state styling |
+| `disabled` | `disabled` | `boolean` | `false` | Disables the input |
+| `size` | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size variant |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-input` | `{ value: string }` | Fires on every keystroke |
+| `sys-change` | `{ value: string }` | Fires on blur / commit |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| `prefix` | Content placed before the input (e.g., an icon) |
+| `suffix` | Content placed after the input (e.g., an icon) |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `wrapper` | Outer wrapper div |
+| `input` | The native `<input>` element |
+| `prefix` | Prefix slot container |
+| `suffix` | Suffix slot container |
+| `clear-button` | Clear button (visible when `type="search"` or has value) |
+| `password-toggle` | Toggle visibility button (type="password" only) |
+
+---
+
+### sys-textarea
+
+```js
+import { SysTextarea } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `value` | `value` | `string` | `''` | Current value |
+| `placeholder` | `placeholder` | `string \| undefined` | — | Placeholder text |
+| `rows` | `rows` | `number` | `3` | Visible row count |
+| `minlength` | `minlength` | `number \| undefined` | — | Minimum character length |
+| `maxlength` | `maxlength` | `number \| undefined` | — | Maximum character length |
+| `required` | `required` | `boolean` | `false` | Marks the field as required |
+| `readonly` | `readonly` | `boolean` | `false` | Makes the field read-only |
+| `name` | `name` | `string \| undefined` | — | Form field name |
+| `resize` | `resize` | `'none' \| 'vertical' \| 'both' \| 'auto'` | `'vertical'` | Resize behaviour (`auto` grows with content) |
+| `showCount` | `show-count` | `boolean` | `false` | Shows character count |
+| `disabled` | `disabled` | `boolean` | `false` | Disables the textarea |
+| `size` | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size variant |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-input` | `{ value: string }` | Fires on every keystroke |
+| `sys-change` | `{ value: string }` | Fires on blur / commit |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `wrapper` | Outer wrapper div |
+| `textarea` | The native `<textarea>` element |
+| `counter` | Character counter (visible when `show-count` is set) |
+
+---
+
+### sys-select
+
+```js
+import { SysSelect } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `value` | `value` | `string \| string[]` | `''` | Selected value(s) |
+| `name` | `name` | `string \| undefined` | — | Form field name |
+| `multiple` | `multiple` | `boolean` | `false` | Allow multiple selection |
+| `searchable` | `searchable` | `boolean` | `false` | Adds a search filter input |
+| `required` | `required` | `boolean` | `false` | Marks the field as required |
+| `placeholder` | `placeholder` | `string` | `''` | Placeholder when no value selected |
+| `open` | `open` | `boolean` | `false` | Controls dropdown open state |
+| `disabled` | `disabled` | `boolean` | `false` | Disables the select |
+| `size` | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size variant |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-change` | `{ value: string \| string[] }` | Fires when selection changes |
+| `sys-open` | — | Fires when dropdown opens |
+| `sys-close` | — | Fires when dropdown closes |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | `sys-option` elements |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `trigger` | The visible trigger button |
+| `display-value` | Selected value label inside the trigger |
+| `listbox` | The dropdown list container |
+| `search-input` | Search input (when `searchable` is set) |
+
+---
+
+### sys-option
+
+```js
+import { SysOption } from '@systema/components'
+```
+
+Used as a child of `sys-select` or `sys-combobox`.
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `value` | `value` | `string` | `''` | Option value |
+| `label` | `label` | `string` | `''` | Display label (falls back to text content) |
+| `disabled` | `disabled` | `boolean` | `false` | Disables the option |
+| `selected` | `selected` | `boolean` | `false` | Whether the option is selected (managed by parent) |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | Option display text |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `option` | The inner option container |
+| `label` | Label text span |
+
+---
+
+### sys-checkbox
+
+```js
+import { SysCheckbox } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `checked` | `checked` | `boolean` | `false` | Checked state |
+| `indeterminate` | `indeterminate` | `boolean` | `false` | Indeterminate (mixed) state |
+| `value` | `value` | `string` | `'on'` | Value submitted with form when checked |
+| `required` | `required` | `boolean` | `false` | Marks the field as required |
+| `name` | `name` | `string \| undefined` | — | Form field name |
+| `disabled` | `disabled` | `boolean` | `false` | Disables the checkbox |
+| `size` | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size variant |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-change` | `{ checked: boolean, indeterminate: boolean }` | Fires on toggle |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | Label text |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `label` | Outer `<label>` element |
+| `checkbox` | The interactive checkbox span |
+| `indicator` | SVG checkmark / dash indicator |
+
+---
+
+### sys-radio-group
+
+```js
+import { SysRadioGroup } from '@systema/components'
+```
+
+Container that manages a group of `sys-radio` elements.
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `value` | `value` | `string` | `''` | Selected radio value |
+| `name` | `name` | `string \| undefined` | — | Form field name |
+| `required` | `required` | `boolean` | `false` | Marks the group as required |
+| `orientation` | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout orientation |
+| `disabled` | `disabled` | `boolean` | `false` | Disables all radios in the group |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-change` | `{ value: string }` | Fires when selected radio changes |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | `sys-radio` elements |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `group` | The `role="radiogroup"` container |
+
+---
+
+### sys-radio
+
+```js
+import { SysRadio } from '@systema/components'
+```
+
+Individual radio button. Must be used inside `sys-radio-group`.
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `value` | `value` | `string` | `''` | Radio value |
+| `checked` | `checked` | `boolean` | `false` | Whether this radio is selected (managed by group) |
+| `disabled` | `disabled` | `boolean` | `false` | Disables this radio |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | Label text |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `label` | Outer `<label>` element |
+| `radio` | The interactive radio span |
+| `indicator` | Visual dot indicator |
+
+---
+
+### sys-switch
+
+```js
+import { SysSwitch } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `checked` | `checked` | `boolean` | `false` | On/off state |
+| `value` | `value` | `string` | `'on'` | Value submitted with form when checked |
+| `name` | `name` | `string \| undefined` | — | Form field name |
+| `required` | `required` | `boolean` | `false` | Marks the field as required |
+| `disabled` | `disabled` | `boolean` | `false` | Disables the switch |
+| `size` | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size variant |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-change` | `{ checked: boolean }` | Fires on toggle |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | Label text |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `label` | Outer `<label>` element |
+| `switch` | The interactive switch span (`role="switch"`) |
+| `track` | The track background |
+| `thumb` | The sliding thumb |
+
+---
+
+### sys-slider
+
+```js
+import { SysSlider } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `value` | `value` | `number` | `50` | Current value |
+| `min` | `min` | `number` | `0` | Minimum value |
+| `max` | `max` | `number` | `100` | Maximum value |
+| `step` | `step` | `number` | `1` | Step increment |
+| `name` | `name` | `string \| undefined` | — | Form field name |
+| `showValue` | `show-value` | `boolean` | `false` | Shows the current value |
+| `formatValue` | — | `((value: number) => string) \| undefined` | — | Custom value formatter (property only) |
+| `disabled` | `disabled` | `boolean` | `false` | Disables the slider |
+| `size` | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size variant |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-input` | `{ value: number }` | Fires continuously during drag |
+| `sys-change` | `{ value: number }` | Fires on release / keyboard |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `slider` | The outer slider container (`role="slider"`) |
+| `track` | The track bar |
+| `fill` | The filled portion of the track |
+| `thumb` | The draggable thumb |
+| `value-display` | Value display (when `show-value` is set) |
+
+---
+
+### sys-field
+
+```js
+import { SysField } from '@systema/components'
+```
+
+A label wrapper that connects a label, description, and error message to a form control via ARIA.
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `labelPosition` | `label-position` | `'top' \| 'start'` | `'top'` | Label placement relative to control |
+| `required` | `required` | `boolean` | `false` | Adds a required indicator to the label |
+| `error` | `error` | `string \| undefined` | — | Error message text (also sets `aria-describedby`) |
+| `description` | `description` | `string \| undefined` | — | Helper description text |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | The form control |
+| `label` | Label text |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `field` | Outer wrapper div |
+| `label` | The `<label>` element |
+| `required-indicator` | The `*` required indicator span |
+| `content` | Wrapper around the control, description, and error |
+| `description` | Description text div |
+| `error` | Error message div (`role="alert"`) |
+
+---
+
+### sys-combobox
+
+```js
+import { SysCombobox } from '@systema/components'
+```
+
+An autocomplete combobox that supports both slotted `sys-option` elements and a data-driven `options` array.
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `value` | `value` | `string \| string[]` | `''` | Selected value(s) |
+| `name` | `name` | `string \| undefined` | — | Form field name |
+| `multiple` | `multiple` | `boolean` | `false` | Allow multiple selections (tag mode) |
+| `allowCreate` | `allow-create` | `boolean` | `false` | Allow creating new options |
+| `loading` | `loading` | `boolean` | `false` | Shows a loading indicator in the dropdown |
+| `debounce` | `debounce` | `number` | `0` | Debounce delay (ms) for the `sys-search` event |
+| `open` | `open` | `boolean` | `false` | Dropdown open state |
+| `placeholder` | `placeholder` | `string` | `''` | Input placeholder |
+| `required` | `required` | `boolean` | `false` | Marks the field as required |
+| `options` | — | `ComboboxOption[]` | `[]` | Options array (property only) |
+| `disabled` | `disabled` | `boolean` | `false` | Disables the combobox |
+| `size` | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size variant |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-input` | `{ value: string }` | Fires on every keystroke in the input |
+| `sys-search` | `{ value: string }` | Fires (debounced) for async search |
+| `sys-change` | `{ value: string \| string[] }` | Fires when selection changes |
+| `sys-open` | — | Fires when dropdown opens |
+| `sys-close` | — | Fires when dropdown closes |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | `sys-option` elements for static options |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `input` | The input wrapper area |
+| `tag` | Selected value tag (multiple mode) |
+| `listbox` | The dropdown container |
+| `option` | Individual option item (data-driven options) |
+| `create-option` | The "Create …" option |
+| `loading-indicator` | Loading spinner container |
+
+---
+
+## Overlay & Navigation Components
+
+### sys-dialog
+
+```js
+import { SysDialog } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `open` | `open` | `boolean` | `false` | Whether the dialog is open |
+| `modal` | `modal` | `boolean` | `true` | Uses `showModal()` (traps focus, adds backdrop) |
+| `closeOnEscape` | `close-on-escape` | `boolean` | `true` | Closes on Escape key |
+| `closeOnBackdrop` | `close-on-backdrop` | `boolean` | `true` | Closes when clicking the backdrop |
+| `label` | `label` | `string \| undefined` | — | `aria-label` for the dialog |
+| `returnValue` | `return-value` | `string` | `''` | Return value passed to `close()` |
+
+**Methods**
+
+| Method | Description |
+|---|---|
+| `show()` | Opens as a non-modal dialog |
+| `showModal()` | Opens as a modal dialog |
+| `close(returnValue?)` | Closes the dialog |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-open` | `{ modal: boolean }` | Fires when the dialog opens |
+| `sys-close` | `{ returnValue: string }` | Fires when the dialog closes |
+| `sys-cancel` | — | Fires when dismissed via Escape or backdrop |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | Dialog body content |
+| `header` | Header content |
+| `footer` | Footer content (hidden when empty) |
+| `close-button` | Custom close button (replaces the default) |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `dialog` | The native `<dialog>` element |
+| `header` | Header section |
+| `body` | Body section |
+| `footer` | Footer section |
+| `close-button` | Default close button |
+
+---
+
+### sys-popover
+
+```js
+import { SysPopover } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `placement` | `placement` | `'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' \| 'left' \| 'left-start' \| 'left-end' \| 'right' \| 'right-start' \| 'right-end'` | `'top'` | Preferred placement |
+| `trigger` | `trigger` | `'click' \| 'hover' \| 'manual'` | `'click'` | What triggers open/close |
+| `offset` | `offset` | `number` | `8` | Distance from anchor in pixels |
+| `open` | `open` | `boolean` | `false` | Open state |
+| `anchorId` | `anchor-id` | `string \| undefined` | — | ID of external anchor element |
+
+**Methods**
+
+| Method | Description |
+|---|---|
+| `show()` | Opens the popover |
+| `hide()` | Closes the popover |
+| `toggle()` | Toggles the popover |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-open` | `{ placement: string }` | Fires when popover opens |
+| `sys-close` | `{ placement: string }` | Fires when popover closes |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | Popover content |
+| `trigger` | The trigger element (omit to use `anchor-id`) |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `popover` | The popover content container |
+| `arrow` | The directional arrow (visible when open) |
+
+---
+
+### sys-tooltip
+
+```js
+import { SysTooltip } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `placement` | `placement` | `'top' \| 'bottom' \| 'left' \| 'right'` | `'top'` | Tooltip placement |
+| `showDelay` | `show-delay` | `number` | `200` | Delay before showing (ms) |
+| `hideDelay` | `hide-delay` | `number` | `0` | Delay before hiding (ms) |
+| `open` | `open` | `boolean` | `false` | Open state |
+| `content` | `content` | `string \| undefined` | — | Tooltip text (alternative to slot) |
+| `htmlFor` | `for` | `string \| undefined` | — | ID of an external trigger element |
+
+**Methods**
+
+| Method | Description |
+|---|---|
+| `show()` | Opens the tooltip |
+| `hide()` | Closes the tooltip |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-open` | `{ placement: string }` | Fires when tooltip shows |
+| `sys-close` | `{ placement: string }` | Fires when tooltip hides |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | The trigger element |
+| `content` | Tooltip content (used when `content` attribute is not set) |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `tooltip` | The tooltip content container |
+| `arrow` | The directional arrow |
+
+---
+
+### sys-menu
+
+```js
+import { SysMenu } from '@systema/components'
+```
+
+**Methods**
+
+| Method | Description |
+|---|---|
+| `getItems()` | Returns all `sys-menu-item` elements |
+| `getEnabledItems()` | Returns non-disabled items |
+| `focusFirst()` | Focuses the first enabled item |
+| `focusLast()` | Focuses the last enabled item |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-close` | — | Fires when Escape is pressed |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | `sys-menu-item`, `sys-menu-group`, `sys-menu-separator` |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `menu` | The `role="menu"` container |
+
+---
+
+### sys-menu-item
+
+```js
+import { SysMenuItem } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `type` | `type` | `'default' \| 'checkbox' \| 'radio'` | `'default'` | Item type (affects ARIA role and check indicator) |
+| `value` | `value` | `string` | `''` | Value included in `sys-select` event |
+| `checked` | `checked` | `boolean` | `false` | Checked state (checkbox/radio types) |
+| `disabled` | `disabled` | `boolean` | `false` | Disables the item |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-select` | `{ item, value, checked? }` | Fires when item is activated |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | Item label |
+| `icon` | Icon before the label |
+| `shortcut` | Keyboard shortcut hint |
+| `submenu` | Nested `sys-menu` for submenus |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `item` | The inner item div |
+| `check-indicator` | Checkmark icon for checkbox/radio types |
+| `submenu-arrow` | Arrow indicator for items with submenus |
+
+---
+
+### sys-menu-group
+
+```js
+import { SysMenuGroup } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `label` | `label` | `string` | `''` | Group label text |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | `sys-menu-item` elements |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `group` | The `role="group"` container |
+| `group-label` | The label span |
+
+---
+
+### sys-menu-separator
+
+```js
+import { SysMenuSeparator } from '@systema/components'
+```
+
+A visual separator for use inside `sys-menu`. No properties.
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `separator` | The `<hr role="separator">` element |
+
+---
+
+### sys-tabs
+
+```js
+import { SysTabs } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `activation` | `activation` | `'auto' \| 'manual'` | `'auto'` | `auto` selects on focus; `manual` requires Enter/Space |
+| `orientation` | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Tab list orientation |
+| `selectedIndex` | `selected-index` | `number` | `0` | Index of the selected tab |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-change` | `{ tab, panel, index }` | Fires when selected tab changes |
+| `sys-close` | `{ tab }` | Fires when a closable tab is removed |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | `sys-tab-panel` elements |
+| `tab` | `sys-tab` elements |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `tablist` | The `role="tablist"` container |
+
+---
+
+### sys-tab
+
+```js
+import { SysTab } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `selected` | `selected` | `boolean` | `false` | Whether this tab is selected (managed by `sys-tabs`) |
+| `disabled` | `disabled` | `boolean` | `false` | Disables this tab |
+| `closable` | `closable` | `boolean` | `false` | Adds a close button |
+| `panel` | `panel` | `string` | `''` | ID of associated panel (optional; `sys-tabs` links by index) |
+| `orientation` | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Inherited from `sys-tabs` |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-close` | `{ tab }` | Fires when the close button is clicked |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | Tab label |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `tab` | The inner `role="tab"` div |
+| `close-button` | The close button (when `closable` is set) |
+
+---
+
+### sys-tab-panel
+
+```js
+import { SysTabPanel } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `tab` | `tab` | `string` | `''` | ID of the associated `sys-tab` (optional; `sys-tabs` links by index) |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | Panel content |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `panel` | The `role="tabpanel"` container |
+
+---
+
+### sys-accordion
+
+```js
+import { SysAccordion } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `multiple` | `multiple` | `boolean` | `false` | Allow multiple items open simultaneously |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | `sys-accordion-item` elements |
+
+---
+
+### sys-accordion-item
+
+```js
+import { SysAccordionItem } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `open` | `open` | `boolean` | `false` | Whether the panel is expanded |
+| `disabled` | `disabled` | `boolean` | `false` | Disables this item |
+| `headingLevel` | `heading-level` | `number` | `3` | Heading level (1–6) for the button wrapper |
+
+**Methods**
+
+| Method | Description |
+|---|---|
+| `toggle()` | Toggles the open state |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-open` | — | Fires when item opens |
+| `sys-close` | — | Fires when item closes |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | Panel body content |
+| `header` | Header button label |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `header` | The `<button>` trigger inside the heading |
+| `header-content` | Span wrapping the header slot |
+| `indicator` | Chevron icon span |
+| `body` | The collapsible body panel |
+
+---
+
+### sys-toast
+
+```js
+import { SysToast } from '@systema/components'
+```
+
+Usually created programmatically via `SysToastProvider.show()`. Can also be placed in HTML directly.
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `variant` | `variant` | `'info' \| 'success' \| 'warning' \| 'error'` | `'info'` | Toast style |
+| `message` | `message` | `string` | `''` | Toast message text |
+| `duration` | `duration` | `number` | `5000` | Auto-dismiss duration (ms). `0` = persist |
+| `dismissible` | `dismissible` | `boolean` | `true` | Shows a dismiss button |
+| `actionText` | `action-text` | `string \| undefined` | — | Action button label |
+| `actionCallback` | — | `(() => void) \| undefined` | — | Callback for action button (property only) |
+
+**Methods**
+
+| Method | Description |
+|---|---|
+| `dismiss()` | Animates out and removes the toast |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-toast-dismiss` | `{ id: string }` | Fires when dismissed |
+| `sys-toast-action` | `{ id: string }` | Fires when action button is clicked |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `toast` | Outer toast container |
+| `icon` | Variant icon span |
+| `message` | Message text span |
+| `action` | Action button |
+| `close-button` | Dismiss button |
+
+---
+
+### sys-toast-provider
+
+```js
+import { SysToastProvider } from '@systema/components'
+```
+
+Place once in the document. Use the static `SysToastProvider.show()` method to dispatch toasts.
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `position` | `position` | `'top-right' \| 'top-left' \| 'top-center' \| 'bottom-right' \| 'bottom-left' \| 'bottom-center'` | `'top-right'` | Toast stack position |
+| `maxToasts` | `max-toasts` | `number` | `5` | Maximum simultaneous toasts |
+
+**Static Methods**
+
+| Method | Description |
+|---|---|
+| `SysToastProvider.show(options)` | Creates and shows a toast. Returns the toast ID |
+
+**`ToastOptions` interface**
+
+| Field | Type | Description |
+|---|---|---|
+| `message` | `string` | Toast message text |
+| `variant` | `ToastVariant` | Optional variant (`'info'`, `'success'`, `'warning'`, `'error'`) |
+| `duration` | `number` | Auto-dismiss duration in ms (default `5000`) |
+| `dismissible` | `boolean` | Show dismiss button (default `true`) |
+| `action` | `{ text: string; callback: () => void }` | Optional action button |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-toast-show` | `{ id: string }` | Fires when a new toast is added |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `container` | The toast stack container |
+
+---
+
+## Data Display Components
+
+### sys-avatar
+
+```js
+import { SysAvatar } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `size` | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Avatar size |
+| `shape` | `shape` | `'circle' \| 'square'` | `'circle'` | Avatar shape |
+| `src` | `src` | `string \| undefined` | — | Image URL |
+| `name` | `name` | `string \| undefined` | — | Full name (used for initials and accessible label) |
+| `status` | `status` | `'online' \| 'offline' \| 'busy' \| 'away' \| undefined` | — | Presence indicator |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-avatar-error` | `{ src: string }` | Fires when image fails to load |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `avatar` | The outer span container |
+| `image` | The `<img>` element |
+| `initials` | Initials text span |
+| `icon` | Generic person icon span (fallback) |
+| `status` | The status indicator dot |
+
+---
+
+### sys-avatar-group
+
+```js
+import { SysAvatarGroup } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `max` | `max` | `number` | `Infinity` | Maximum avatars to show before overflow |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | `sys-avatar` elements |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `group` | The group container |
+| `overflow-indicator` | The `+N` overflow count indicator |
+
+---
+
+### sys-badge
+
+```js
+import { SysBadge } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `variant` | `variant` | `'primary' \| 'secondary' \| 'success' \| 'warning' \| 'error' \| 'outline'` | `'primary'` | Badge colour |
+| `pill` | `pill` | `boolean` | `false` | Fully-rounded pill shape |
+| `dot` | `dot` | `boolean` | `false` | Renders as a small dot with no text |
+| `max` | `max` | `number \| undefined` | — | Caps numeric content (e.g. `99+`) |
+| `removable` | `removable` | `boolean` | `false` | Shows a remove button |
+| `size` | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size variant |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-dismiss` | — | Fires when remove button is clicked |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | Badge text / number |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `badge` | Outer span container |
+| `content` | Text content span |
+| `remove-button` | Remove button |
+
+---
+
+### sys-card
+
+```js
+import { SysCard } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `variant` | `variant` | `'elevated' \| 'outlined' \| 'filled'` | `'elevated'` | Card visual style |
+| `href` | `href` | `string \| undefined` | — | Makes the entire card a link |
+| `target` | `target` | `string \| undefined` | — | Link target |
+| `rel` | `rel` | `string \| undefined` | — | Link rel attribute |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | Card body content |
+| `media` | Media area (above header) |
+| `header` | Card header |
+| `footer` | Card footer |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `card` | Outer card container |
+| `media` | Media section |
+| `header` | Header section |
+| `body` | Body section |
+| `footer` | Footer section |
+
+---
+
+### sys-progress
+
+```js
+import { SysProgress } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `value` | `value` | `number \| undefined` | — | Current progress. Omit for indeterminate |
+| `min` | `min` | `number` | `0` | Minimum value |
+| `max` | `max` | `number` | `100` | Maximum value |
+| `variant` | `variant` | `'linear' \| 'circular'` | `'linear'` | Shape variant |
+| `label` | `label` | `string \| undefined` | — | Custom label text |
+| `showLabel` | `show-label` | `boolean` | `false` | Displays the label inside the progress |
+| `size` | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size variant |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `progress` | The `role="progressbar"` container |
+| `track` | The track background |
+| `fill` | The filled progress area |
+| `label` | Label text span |
+
+---
+
+### sys-skeleton
+
+```js
+import { SysSkeleton } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `shape` | `shape` | `'text' \| 'circular' \| 'rectangular'` | `'text'` | Skeleton shape |
+| `animation` | `animation` | `'pulse' \| 'wave' \| 'none'` | `'pulse'` | Loading animation style |
+| `width` | `width` | `string \| undefined` | — | CSS width value |
+| `height` | `height` | `string \| undefined` | — | CSS height value |
+| `lines` | `lines` | `number` | `1` | Number of text lines (text shape only) |
+| `label` | `label` | `string` | `'Loading'` | `aria-label` for screen readers |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `skeleton` | The skeleton element |
+
+---
+
+### sys-separator
+
+```js
+import { SysSeparator } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `orientation` | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Line orientation |
+| `decorative` | `decorative` | `boolean` | `false` | Hides from accessibility tree |
+| `label` | `label` | `string \| undefined` | — | Optional label displayed on the separator |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `separator` | The separator div |
+| `label` | Label text span |
+
+---
+
+### sys-tag
+
+```js
+import { SysTag } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `variant` | `variant` | `'primary' \| 'secondary' \| 'success' \| 'warning' \| 'error' \| 'outline'` | `'primary'` | Tag colour |
+| `removable` | `removable` | `boolean` | `false` | Shows a remove button |
+| `selectable` | `selectable` | `boolean` | `false` | Makes the tag toggleable |
+| `selected` | `selected` | `boolean` | `false` | Selected state (when `selectable`) |
+| `size` | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size variant |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-dismiss` | — | Fires when remove button is clicked |
+| `sys-change` | `{ selected: boolean }` | Fires when selectable tag is toggled |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | Tag label |
+| `icon` | Icon before the label |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `tag` | Outer span container |
+| `icon` | Icon slot container |
+| `content` | Label content span |
+| `remove-button` | Remove button |
+
+---
+
+### sys-tag-group
+
+```js
+import { SysTagGroup } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `label` | `label` | `string` | `''` | Accessible `aria-label` for the group |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | `sys-tag` elements |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `tag-group` | The `role="group"` container |
+
+---
+
+## Layout Components
+
+Layout components are **Light DOM** elements — they do not use a shadow root. Their attributes map directly to CSS custom properties.
+
+### sys-stack
+
+```js
+import { SysStack } from '@systema/components'
+```
+
+Stacks children vertically with a uniform gap.
+
+**Attributes**
+
+| Attribute | Type | Description |
+|---|---|---|
+| `gap` | `string` | Gap between children (any CSS length or token, e.g. `1rem`, `var(--sys-spacing-md)`) |
+| `align` | `'start' \| 'center' \| 'end' \| 'stretch'` | Cross-axis alignment |
+| `separator` | `boolean` | Adds a visual separator between items |
+
+---
+
+### sys-cluster
+
+```js
+import { SysCluster } from '@systema/components'
+```
+
+Lays out children horizontally, wrapping as needed.
+
+**Attributes**
+
+| Attribute | Type | Description |
+|---|---|---|
+| `gap` | `string` | Gap between children |
+| `justify` | `'start' \| 'center' \| 'end' \| 'space-between'` | Main-axis justification |
+| `align` | `'start' \| 'center' \| 'end' \| 'stretch'` | Cross-axis alignment |
+| `wrap` | `string` | CSS `flex-wrap` value |
+
+---
+
+### sys-grid
+
+```js
+import { SysGrid } from '@systema/components'
+```
+
+Responsive auto-fill grid using CSS `repeat(auto-fill, minmax(...))`.
+
+**Attributes**
+
+| Attribute | Type | Description |
+|---|---|---|
+| `min` | `string` | Minimum column width (e.g. `200px`) |
+| `gap` | `string` | Grid gap |
+
+---
+
+### sys-container
+
+```js
+import { SysContainer } from '@systema/components'
+```
+
+Centers content with a max-width constraint.
+
+**Attributes**
+
+| Attribute | Type | Description |
+|---|---|---|
+| `max-width` | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'full' \| string` | Max-width preset or custom CSS value |
+| `padding` | `string` | Horizontal padding override |
+
+---
+
+### sys-center
+
+```js
+import { SysCenter } from '@systema/components'
+```
+
+Centers a single element horizontally using `margin: auto`.
+
+**Attributes**
+
+| Attribute | Type | Description |
+|---|---|---|
+| `max-width` | `string` | Max-width of the centered element |
+| `gutters` | `string` | Minimum inline padding |
+
+---
+
+### sys-sidebar
+
+```js
+import { SysSidebar } from '@systema/components'
+```
+
+Two-column layout with a fixed sidebar and a flexible main content area.
+
+**Attributes**
+
+| Attribute | Type | Description |
+|---|---|---|
+| `side` | `'start' \| 'end'` | Which side the sidebar occupies (default `'start'`) |
+| `side-width` | `string` | Width of the sidebar (e.g. `20rem`) |
+| `content-min` | `string` | Minimum width of the main content before wrapping |
+| `gap` | `string` | Gap between sidebar and content |
+
+---
+
+### sys-switcher
+
+```js
+import { SysSwitcher } from '@systema/components'
+```
+
+Switches between horizontal and vertical layout at a breakpoint threshold.
+
+**Attributes**
+
+| Attribute | Type | Description |
+|---|---|---|
+| `threshold` | `string` | Container width at which layout switches (e.g. `40rem`) |
+| `gap` | `string` | Gap between children |
+
+---
+
+### sys-cover
+
+```js
+import { SysCover } from '@systema/components'
+```
+
+Vertically centers a primary element within a min-height container.
+
+**Attributes**
+
+| Attribute | Type | Description |
+|---|---|---|
+| `min-height` | `string` | Minimum block height (e.g. `100vh`) |
+| `padding` | `string` | Block padding above and below content |
+
+---
+
+### sys-frame
+
+```js
+import { SysFrame } from '@systema/components'
+```
+
+Maintains an aspect ratio for its child (images, videos, embeds).
+
+**Attributes**
+
+| Attribute | Type | Description |
+|---|---|---|
+| `ratio` | `string` | Aspect ratio — supports `16:9`, `4:3`, or CSS `16 / 9` notation |
+
+---
+
+## Feedback & Navigation
+
+### sys-alert
+
+```js
+import { SysAlert } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `variant` | `variant` | `'info' \| 'success' \| 'warning' \| 'error'` | `'info'` | Alert severity |
+| `dismissible` | `dismissible` | `boolean` | `false` | Shows a dismiss button |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-dismiss` | — | Fires when dismiss button is clicked |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | Alert description text |
+| `title` | Alert title (bold, above description) |
+| `icon` | Custom icon (replaces default variant icon) |
+| `action` | Action area (e.g. a button) |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `alert` | Outer alert container |
+| `icon` | Icon span |
+| `title` | Title span |
+| `description` | Description span |
+| `action` | Action slot container |
+| `close-button` | Dismiss button |
+
+---
+
+### sys-breadcrumb
+
+```js
+import { SysBreadcrumb } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `separator` | `separator` | `string` | `'/'` | Separator character between items |
+| `maxItems` | `max-items` | `number \| undefined` | — | Collapses to show only the first and last items when exceeded |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | `sys-breadcrumb-item` elements |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `nav` | The `<nav>` element |
+| `list` | The `<ol>` list |
+| `collapse-menu` | The ellipsis expand button |
+| `separator` | Separator span inside the collapse button |
+
+---
+
+### sys-breadcrumb-item
+
+```js
+import { SysBreadcrumbItem } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `href` | `href` | `string \| undefined` | — | Link URL. Omit for the current (last) page |
+| `current` | `current` | `boolean` | `false` | Marks this as the current page (`aria-current="page"`) — set automatically by `sys-breadcrumb` |
+| `separator` | `separator` | `string` | `'/'` | Separator character — set automatically by `sys-breadcrumb` |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | Item label |
+| `separator` | Custom separator content |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `item` | The item span |
+| `separator` | The separator span |
+
+---
+
+### sys-pagination
+
+```js
+import { SysPagination } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `totalPages` | `total-pages` | `number` | `1` | Total number of pages |
+| `currentPage` | `current-page` | `number` | `1` | Active page (1-based) |
+| `siblings` | `siblings` | `number` | `1` | Pages shown on each side of the current page |
+| `showFirstLast` | `show-first-last` | `boolean` | `false` | Shows first/last page buttons |
+| `compact` | `compact` | `boolean` | `false` | Hides page number buttons (prev/next only) |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-change` | `{ page: number }` | Fires when user navigates to a page |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `nav` | The `<nav>` element |
+| `prev-button` | Previous page button |
+| `next-button` | Next page button |
+| `first-button` | First page button |
+| `last-button` | Last page button |
+| `page-button` | Individual page number buttons |
+| `ellipsis` | Ellipsis span between page groups |
+
+---
+
+### sys-toggle-group
+
+```js
+import { SysToggleGroup } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `value` | `value` | `string` | `''` | Selected value(s). In multiple mode, a comma-separated string |
+| `multiple` | `multiple` | `boolean` | `false` | Allow multiple items to be selected |
+| `orientation` | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout orientation |
+| `disabled` | `disabled` | `boolean` | `false` | Disables all items |
+
+**Events**
+
+| Event | Detail | Description |
+|---|---|---|
+| `sys-change` | `{ value }` or `{ values }` | Fires when selection changes |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | `sys-toggle-item` elements |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `group` | The group container |
+
+---
+
+### sys-toggle-item
+
+```js
+import { SysToggleItem } from '@systema/components'
+```
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `value` | `value` | `string` | `''` | Item value |
+| `selected` | `selected` | `boolean` | `false` | Selected state (managed by `sys-toggle-group`) |
+| `disabled` | `disabled` | `boolean` | `false` | Disables this item |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | Item label |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `item` | The inner `<button>` element |
+
+---
+
+### sys-visually-hidden
+
+```js
+import { SysVisuallyHidden } from '@systema/components'
+```
+
+Hides content visually while keeping it accessible to screen readers.
+
+**Properties**
+
+| Property | Attribute | Type | Default | Description |
+|---|---|---|---|---|
+| `focusable` | `focusable` | `boolean` | `false` | When true, content becomes visible on `:focus-within` (useful for skip links) |
+
+**Slots**
+
+| Slot | Description |
+|---|---|
+| (default) | Content to visually hide |
+
+**CSS Parts**
+
+| Part | Description |
+|---|---|
+| `container` | The span wrapping the slotted content |
+
+**CSS Custom Properties**
+
+| Property | Description |
+|---|---|
+| `--sys-visually-hidden-focus-padding` | Padding when focused |
+| `--sys-visually-hidden-focus-bg` | Background colour when focused |
+| `--sys-visually-hidden-focus-text` | Text colour when focused |
+| `--sys-visually-hidden-focus-radius` | Border radius when focused |
+| `--sys-visually-hidden-focus-z-index` | Z-index when focused |
+
+---
+
+## Common Mixin Properties
+
+Many components inherit properties from shared mixins.
+
+**DisabledMixin** — adds `disabled: boolean`
+
+**SizeMixin** — adds `size: 'sm' | 'md' | 'lg'` (default `'md'`)
+
+**LoadingMixin** — adds `loading: boolean` (suppresses interaction while true)
+
+**FormMixin** — makes the component a form-associated custom element with `form`, `validity`, `setFormValue()`, and `setValidity()`.

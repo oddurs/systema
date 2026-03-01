@@ -1,0 +1,184 @@
+---
+title: Astro
+description: Use Systema Web Components in Astro projects.
+---
+
+import { Tabs, TabItem, Aside } from '@astrojs/starlight/components'
+
+Systema Web Components work well with Astro. Since they are standard custom elements, they run in the browser — use a `<script>` tag to register them client-side.
+
+## Install
+
+<Tabs>
+  <TabItem label="npm">
+    ```sh
+    npm install @systema/components
+    ```
+  </TabItem>
+  <TabItem label="pnpm">
+    ```sh
+    pnpm add @systema/components
+    ```
+  </TabItem>
+  <TabItem label="yarn">
+    ```sh
+    yarn add @systema/components
+    ```
+  </TabItem>
+</Tabs>
+
+## Register globally
+
+The easiest way is to import the components in your base layout so they are available on every page.
+
+In `src/layouts/BaseLayout.astro`:
+
+```astro
+---
+// BaseLayout.astro
+---
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My App</title>
+  </head>
+  <body>
+    <slot />
+
+    <!-- Register all Systema components -->
+    <script>
+      import '@systema/components'
+    </script>
+  </body>
+</html>
+```
+
+<Aside type="note">
+  Astro's `<script>` tags are bundled and deduplicated automatically — the import runs once even if multiple components use it.
+</Aside>
+
+## Using components in .astro files
+
+After registration, use `sys-*` elements in your `.astro` template like any HTML element:
+
+```astro
+---
+// src/pages/contact.astro
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout>
+  <main>
+    <h1>Contact us</h1>
+
+    <form id="contact-form">
+      <sys-field label="Name">
+        <sys-input id="name" name="name" placeholder="Your name" required />
+      </sys-field>
+
+      <sys-field label="Subject">
+        <sys-select id="subject" name="subject">
+          <sys-option value="support">Support</sys-option>
+          <sys-option value="sales">Sales</sys-option>
+          <sys-option value="other">Other</sys-option>
+        </sys-select>
+      </sys-field>
+
+      <sys-field label="Message">
+        <sys-textarea name="message" rows="5" required />
+      </sys-field>
+
+      <sys-button type="submit" variant="primary">Send message</sys-button>
+    </form>
+  </main>
+
+  <script>
+    import '@systema/components'
+
+    const form = document.getElementById('contact-form')!
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault()
+      const data = new FormData(form as HTMLFormElement)
+      console.log(Object.fromEntries(data))
+    })
+  </script>
+</BaseLayout>
+```
+
+## Using with UI framework components
+
+If you are using React, Vue, or Svelte components inside Astro with `client:` directives, import `@systema/components` inside those framework components rather than in a `<script>` tag:
+
+```tsx
+// src/components/MyForm.tsx (React island)
+import '@systema/components'
+import { useState } from 'react'
+
+export function MyForm() {
+  const [value, setValue] = useState('')
+
+  return (
+    <sys-input
+      value={value}
+      onInput={(e: any) => setValue(e.detail.value)}
+      placeholder="Type something"
+    />
+  )
+}
+```
+
+```astro
+---
+import { MyForm } from '../components/MyForm'
+---
+
+<MyForm client:load />
+```
+
+## Content collections and MDX
+
+To use Systema components in `.mdx` content files, import them at the top of the file:
+
+```mdx
+---
+title: My Article
+---
+
+import '@systema/components'
+
+<sys-button variant="primary">Download PDF</sys-button>
+```
+
+Or register globally in your Astro config so components are always available in MDX without importing each time. Add a rehype plugin or configure `components` in `astro.config.mjs`.
+
+## Global stylesheet
+
+Import `@systema/css` in your layout's `<head>` for the reset, tokens, and utilities:
+
+```astro
+---
+// BaseLayout.astro
+import '@systema/css'
+---
+```
+
+Astro processes CSS imports in the frontmatter and injects them as `<link>` tags automatically.
+
+## TypeScript
+
+Astro uses Vite under the hood. Add a type declaration file to get autocompletion on `sys-*` elements in `.astro` templates:
+
+```ts
+// src/env.d.ts
+/// <reference types="astro/client" />
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'sys-button': HTMLElement
+    'sys-input': HTMLInputElement
+    'sys-select': HTMLSelectElement
+  }
+}
+```

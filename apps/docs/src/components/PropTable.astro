@@ -1,0 +1,70 @@
+---
+interface Prop {
+  name: string;
+  type: string;
+  default?: string;
+  description: string;
+}
+
+interface Props {
+  props: Prop[];
+}
+
+const { props } = Astro.props;
+---
+
+<div class="prop-table-wrapper">
+  <table class="prop-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      {props.map((prop) => (
+        <tr>
+          <td><code>{prop.name}</code></td>
+          <td><code>{prop.type}</code></td>
+          <td>{prop.default ? <code>{prop.default}</code> : '—'}</td>
+          <td>{prop.description}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .prop-table-wrapper {
+    overflow-x: auto;
+    margin: 1rem 0;
+  }
+
+  .prop-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .prop-table th,
+  .prop-table td {
+    padding: 0.625rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+  }
+
+  .prop-table th {
+    font-weight: 600;
+    color: var(--sl-color-white);
+    background: var(--sl-color-gray-6);
+  }
+
+  .prop-table td code {
+    font-size: 0.8125rem;
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.25rem;
+    background: var(--sl-color-gray-6);
+  }
+</style>

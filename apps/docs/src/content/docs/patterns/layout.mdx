@@ -1,0 +1,358 @@
+---
+title: Layout Patterns
+description: Common page layouts built with Systema layout primitives — sidebar, grid, responsive switcher, cover, and holy grail.
+---
+
+Systema's layout components are composable primitives inspired by Every Layout. They use intrinsic sizing and container queries so layouts respond to their context without media queries.
+
+## Page layout with sidebar
+
+`sys-sidebar` creates a two-column layout where the sidebar keeps a fixed basis width. When the container gets too narrow, both columns stack vertically.
+
+```html
+<sys-container max-width="xl">
+  <sys-sidebar side-width="220px" content-min="60%" gap="1.5rem">
+
+    <!-- Sidebar -->
+    <nav style="padding: 1rem; background: var(--sys-color-surface-subtle); border-radius: var(--sys-radius-md);">
+      <sys-stack gap="0.25rem">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/projects">Projects</a>
+        <a href="/team">Team</a>
+        <sys-separator></sys-separator>
+        <a href="/settings">Settings</a>
+      </sys-stack>
+    </nav>
+
+    <!-- Main -->
+    <main>
+      <sys-stack gap="1.5rem">
+        <h1>Dashboard</h1>
+        <p>Main content area.</p>
+      </sys-stack>
+    </main>
+
+  </sys-sidebar>
+</sys-container>
+```
+
+### Sidebar on the end (right)
+
+Set `side="end"` to put the sidebar on the right in LTR layouts.
+
+```html
+<sys-sidebar side="end" side-width="280px" content-min="60%" gap="1.5rem">
+  <main>
+    <p>Article content</p>
+  </main>
+  <aside>
+    <p>Table of contents</p>
+  </aside>
+</sys-sidebar>
+```
+
+## Card grid
+
+`sys-grid` creates an auto-fit grid. Set `min` to the smallest column width; columns are added automatically as space allows.
+
+```html
+<sys-container max-width="xl">
+  <sys-grid min="280px" gap="1.5rem">
+
+    <sys-card>
+      <span slot="header">Project Alpha</span>
+      <p>A brief description of the project.</p>
+      <sys-cluster slot="footer" gap="0.5rem">
+        <sys-badge variant="success">Active</sys-badge>
+        <sys-button variant="ghost" size="sm">View</sys-button>
+      </sys-cluster>
+    </sys-card>
+
+    <sys-card>
+      <span slot="header">Project Beta</span>
+      <p>Another project's description here.</p>
+      <sys-cluster slot="footer" gap="0.5rem">
+        <sys-badge variant="warning">Review</sys-badge>
+        <sys-button variant="ghost" size="sm">View</sys-button>
+      </sys-cluster>
+    </sys-card>
+
+    <sys-card>
+      <span slot="header">Project Gamma</span>
+      <p>Third project description.</p>
+      <sys-cluster slot="footer" gap="0.5rem">
+        <sys-badge>Draft</sys-badge>
+        <sys-button variant="ghost" size="sm">View</sys-button>
+      </sys-cluster>
+    </sys-card>
+
+  </sys-grid>
+</sys-container>
+```
+
+### Media card grid
+
+Use `sys-frame` inside cards to enforce consistent image aspect ratios.
+
+```html
+<sys-grid min="240px" gap="1.5rem">
+  <sys-card>
+    <sys-frame slot="media" ratio="16:9">
+      <img src="/photo1.jpg" alt="Photo description" />
+    </sys-frame>
+    <span slot="header">Card title</span>
+    <p>Card description with some detail text.</p>
+  </sys-card>
+
+  <sys-card>
+    <sys-frame slot="media" ratio="16:9">
+      <img src="/photo2.jpg" alt="Photo description" />
+    </sys-frame>
+    <span slot="header">Another card</span>
+    <p>More description text here.</p>
+  </sys-card>
+</sys-grid>
+```
+
+## Responsive layout with sys-switcher
+
+`sys-switcher` places children side-by-side until the container drops below `threshold`, then stacks them vertically — no media queries needed.
+
+```html
+<!-- Two panels side-by-side above 32rem -->
+<sys-switcher threshold="32rem" gap="1.5rem">
+  <div style="padding: 1.5rem; background: var(--sys-color-surface-subtle); border-radius: var(--sys-radius-md);">
+    <h3>Feature A</h3>
+    <p>Responsive without media queries. Stacks below 32rem container width.</p>
+  </div>
+  <div style="padding: 1.5rem; background: var(--sys-color-surface-subtle); border-radius: var(--sys-radius-md);">
+    <h3>Feature B</h3>
+    <p>Both panels get equal width when side by side.</p>
+  </div>
+</sys-switcher>
+```
+
+### Split content and image
+
+A common marketing pattern: text on the left, illustration on the right, stacking on mobile.
+
+```html
+<sys-container max-width="lg">
+  <sys-switcher threshold="40rem" gap="3rem" style="align-items: center;">
+    <sys-stack gap="1rem">
+      <h2>Build faster with components</h2>
+      <p>Systema gives you accessible, well-tested UI components so you can focus on your product.</p>
+      <sys-button variant="primary" href="/getting-started/installation">Get started</sys-button>
+    </sys-stack>
+    <sys-frame ratio="4:3">
+      <img src="/illustration.svg" alt="Components illustration" />
+    </sys-frame>
+  </sys-switcher>
+</sys-container>
+```
+
+## Centered content
+
+`sys-center` centers a block with a max-width using intrinsic centering. Use it for article text, auth forms, and any narrow focused content.
+
+```html
+<!-- Centered article body -->
+<sys-center max-width="65ch" gutters="1.5rem">
+  <sys-stack gap="1rem">
+    <h1>Article Title</h1>
+    <p>Article introduction paragraph with comfortable reading width.</p>
+    <p>Body text continues here at a max of 65 characters wide, which is ideal for reading comfort.</p>
+  </sys-stack>
+</sys-center>
+```
+
+### Centered auth page
+
+```html
+<sys-cover min-height="100dvh" padding="2rem">
+  <sys-center max-width="28rem" gutters="1.5rem">
+    <sys-stack gap="1.5rem">
+      <sys-stack gap="0.5rem" align="center">
+        <strong style="font-size: 1.5rem;">Acme</strong>
+        <h1 style="font-size: 1.25rem;">Sign in to your account</h1>
+      </sys-stack>
+
+      <form>
+        <sys-stack gap="1rem">
+          <sys-field required>
+            <span slot="label">Email</span>
+            <sys-input type="email" name="email" required autocomplete="email"></sys-input>
+          </sys-field>
+          <sys-field required>
+            <span slot="label">Password</span>
+            <sys-input type="password" name="password" required autocomplete="current-password"></sys-input>
+          </sys-field>
+          <sys-button type="submit" variant="primary">Sign in</sys-button>
+        </sys-stack>
+      </form>
+
+      <p style="text-align: center;">
+        Don't have an account? <a href="/register">Sign up</a>
+      </p>
+    </sys-stack>
+  </sys-center>
+</sys-cover>
+```
+
+## Holy grail layout
+
+The classic three-column layout with sticky header and footer. Compose `sys-stack`, `sys-sidebar`, `sys-container`, and `sys-cover`.
+
+```html
+<sys-stack gap="0" style="min-block-size: 100dvh;">
+
+  <!-- Header -->
+  <header style="
+    padding: 0.75rem 1.5rem;
+    background: var(--sys-color-surface);
+    border-block-end: 1px solid var(--sys-color-border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  ">
+    <sys-cluster justify="space-between" align="center" gap="1rem">
+      <a href="/" aria-label="Home"><strong>Acme</strong></a>
+      <sys-cluster gap="0.5rem">
+        <sys-button variant="ghost" href="/docs">Docs</sys-button>
+        <sys-button variant="primary" href="/login">Sign in</sys-button>
+      </sys-cluster>
+    </sys-cluster>
+  </header>
+
+  <!-- Body: sidebar + main + aside -->
+  <sys-container max-width="xl" style="flex: 1;">
+    <sys-sidebar side-width="220px" content-min="60%" gap="2rem" style="padding-block: 2rem;">
+
+      <!-- Left nav -->
+      <nav aria-label="Section navigation">
+        <sys-stack gap="0.25rem">
+          <strong style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;">Getting started</strong>
+          <a href="/installation">Installation</a>
+          <a href="/quick-start">Quick start</a>
+          <sys-separator></sys-separator>
+          <strong style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;">Components</strong>
+          <a href="/components/button">Button</a>
+          <a href="/components/input">Input</a>
+        </sys-stack>
+      </nav>
+
+      <!-- Main + right aside -->
+      <sys-sidebar side="end" side-width="200px" content-min="60%" gap="2rem">
+
+        <main>
+          <sys-stack gap="1rem">
+            <sys-breadcrumb>
+              <sys-breadcrumb-item href="/">Home</sys-breadcrumb-item>
+              <sys-breadcrumb-item href="/docs">Docs</sys-breadcrumb-item>
+              <sys-breadcrumb-item>Quick start</sys-breadcrumb-item>
+            </sys-breadcrumb>
+            <h1>Quick start</h1>
+            <p>Page content goes here.</p>
+          </sys-stack>
+        </main>
+
+        <!-- Table of contents -->
+        <aside aria-label="On this page">
+          <sys-stack gap="0.5rem">
+            <strong style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;">On this page</strong>
+            <a href="#installation">Installation</a>
+            <a href="#usage">Usage</a>
+            <a href="#next-steps">Next steps</a>
+          </sys-stack>
+        </aside>
+
+      </sys-sidebar>
+    </sys-sidebar>
+  </sys-container>
+
+  <!-- Footer -->
+  <footer style="padding: 1.5rem; border-block-start: 1px solid var(--sys-color-border);">
+    <sys-container max-width="xl">
+      <sys-cluster justify="space-between" gap="1rem">
+        <small>© 2026 Acme, Inc.</small>
+        <sys-cluster gap="1rem">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+        </sys-cluster>
+      </sys-cluster>
+    </sys-container>
+  </footer>
+
+</sys-stack>
+```
+
+## Header with logo and nav
+
+Use `sys-cluster` with `justify="space-between"` for a header that pushes logo to the left and nav to the right.
+
+```html
+<header style="padding: 0.75rem 1.5rem; border-block-end: 1px solid var(--sys-color-border);">
+  <sys-container max-width="xl">
+    <sys-cluster justify="space-between" align="center" gap="1rem">
+
+      <!-- Logo -->
+      <a href="/" style="font-weight: 700; font-size: 1.125rem;">Acme</a>
+
+      <!-- Primary nav (hidden on mobile, use a menu button instead) -->
+      <nav aria-label="Primary navigation">
+        <sys-cluster gap="0.25rem">
+          <sys-button variant="ghost" href="/features">Features</sys-button>
+          <sys-button variant="ghost" href="/pricing">Pricing</sys-button>
+          <sys-button variant="ghost" href="/docs">Docs</sys-button>
+        </sys-cluster>
+      </nav>
+
+      <!-- Actions -->
+      <sys-cluster gap="0.5rem">
+        <sys-button variant="ghost" href="/login">Log in</sys-button>
+        <sys-button variant="primary" href="/signup">Get started</sys-button>
+      </sys-cluster>
+
+    </sys-cluster>
+  </sys-container>
+</header>
+```
+
+## Cover — hero section
+
+`sys-cover` vertically centers a designated element within a minimum-height area. Tag the hero content with `data-cover-center`.
+
+```html
+<sys-cover min-height="80dvh" padding="2rem" style="background: var(--sys-color-surface-subtle);">
+
+  <!-- Top: breadcrumb or eyebrow -->
+  <sys-breadcrumb>
+    <sys-breadcrumb-item href="/">Home</sys-breadcrumb-item>
+    <sys-breadcrumb-item>Features</sys-breadcrumb-item>
+  </sys-breadcrumb>
+
+  <!-- Center: hero content -->
+  <div data-cover-center>
+    <sys-center max-width="52ch" gutters="1.5rem">
+      <sys-stack gap="1.5rem" align="center" style="text-align: center;">
+        <h1 style="font-size: clamp(1.75rem, 5vw, 3rem); font-weight: 700;">
+          Design systems made simple
+        </h1>
+        <p style="font-size: 1.125rem; color: var(--sys-color-text-subtle);">
+          Accessible, composable Web Components that work in any framework.
+        </p>
+        <sys-cluster gap="0.75rem">
+          <sys-button variant="primary" href="/getting-started/installation">Get started</sys-button>
+          <sys-button variant="outline" href="/components">Browse components</sys-button>
+        </sys-cluster>
+      </sys-stack>
+    </sys-center>
+  </div>
+
+  <!-- Bottom: social proof or scroll hint -->
+  <p style="text-align: center; color: var(--sys-color-text-subtle);">
+    Trusted by teams at 50+ companies
+  </p>
+
+</sys-cover>
+```
