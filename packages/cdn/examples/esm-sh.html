@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Systema — esm.sh CDN Example</title>
+
+  <!-- Systema CSS: tokens, reset, utilities, and light theme -->
+  <link rel="stylesheet" href="https://esm.sh/@systema/css@latest/src/index.css" />
+
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 2rem; max-width: 640px; }
+    h1 { margin-bottom: 1.5rem; }
+    .row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  </style>
+
+  <!--
+    Import map: pins shared dependencies so lit is only loaded once,
+    even if you add other Lit-based libraries alongside Systema.
+  -->
+  <script type="importmap">
+    {
+      "imports": {
+        "lit": "https://esm.sh/lit@3",
+        "lit/": "https://esm.sh/lit@3/",
+        "@lit/reactive-element": "https://esm.sh/@lit/reactive-element@2",
+        "@systema/core": "https://esm.sh/@systema/core@latest",
+        "@systema/tokens": "https://esm.sh/@systema/tokens@latest",
+        "@systema/components": "https://esm.sh/@systema/components@latest",
+        "@systema/icons": "https://esm.sh/@systema/icons@latest",
+        "@systema/cdn": "https://esm.sh/@systema/cdn@latest"
+      }
+    }
+  </script>
+
+  <!-- Registers all sys-* custom elements -->
+  <script type="module">import '@systema/cdn'</script>
+</head>
+<body>
+  <h1>Systema via esm.sh</h1>
+
+  <div class="row">
+    <sys-button variant="primary">Primary</sys-button>
+    <sys-button variant="secondary">Secondary</sys-button>
+    <sys-button variant="ghost">Ghost</sys-button>
+    <sys-button variant="danger">Danger</sys-button>
+  </div>
+
+  <div class="row">
+    <sys-badge>Default</sys-badge>
+    <sys-badge variant="success">Success</sys-badge>
+    <sys-badge variant="warning">Warning</sys-badge>
+    <sys-badge variant="danger">Danger</sys-badge>
+  </div>
+
+  <div class="row">
+    <sys-input placeholder="Enter text..." label="Email" type="email"></sys-input>
+  </div>
+
+  <div class="row">
+    <sys-checkbox>Accept terms</sys-checkbox>
+    <sys-switch>Dark mode</sys-switch>
+  </div>
+</body>
+</html>

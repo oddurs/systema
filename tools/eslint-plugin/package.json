@@ -1,0 +1,16 @@
+{
+  "name": "eslint-plugin-systema",
+  "version": "0.0.1",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": { ".": "./src/index.js" },
+  "scripts": {
+    "test": "node --experimental-vm-modules tests/require-button-type.test.js && node --experimental-vm-modules tests/no-deprecated.test.js && node --experimental-vm-modules tests/require-input-label.test.js && node --experimental-vm-modules tests/no-invalid-attributes.test.js"
+  },
+  "peerDependencies": {
+    "eslint": ">=8.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0"
+  }
+}

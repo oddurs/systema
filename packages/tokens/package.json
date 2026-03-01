@@ -4,6 +4,11 @@
   "type": "module",
   "description": "Design tokens for Systema (DTCG source + CSS/JS output)",
   "license": "MIT",
+  "publishConfig": { "access": "public", "provenance": true },
+  "repository": { "type": "git", "url": "https://github.com/user/systema.git", "directory": "packages/tokens" },
+  "homepage": "https://systema.dev",
+  "bugs": "https://github.com/user/systema/issues",
+  "engines": { "node": ">=20.0.0" },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

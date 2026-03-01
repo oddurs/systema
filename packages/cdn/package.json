@@ -1,0 +1,28 @@
+{
+  "name": "@systema/cdn",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Pre-built CDN bundle for Systema — registers all components as custom elements",
+  "license": "MIT",
+  "publishConfig": { "access": "public", "provenance": true },
+  "repository": { "type": "git", "url": "https://github.com/user/systema.git", "directory": "packages/cdn" },
+  "homepage": "https://systema.dev",
+  "bugs": "https://github.com/user/systema/issues",
+  "engines": { "node": ">=20.0.0" },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "files": ["src", "examples"],
+  "scripts": {
+    "build": "echo 'CDN source is pure ESM re-exports — no build step needed. Run pnpm bundle:cdn from repo root to generate minified bundles.'",
+    "test": "echo 'no tests'",
+    "lint": "echo 'no lint'"
+  },
+  "dependencies": {
+    "@systema/components": "workspace:*",
+    "@systema/icons": "workspace:*"
+  }
+}

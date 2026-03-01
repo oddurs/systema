@@ -1,0 +1,169 @@
+{
+  "sys-button": {
+    "prefix": "sys-button",
+    "body": ["<sys-button type=\"${1|button,submit,reset|}\" variant=\"${2|primary,default,danger,ghost,link|}\">${3:Label}</sys-button>"],
+    "description": "Systema button component"
+  },
+  "sys-input": {
+    "prefix": "sys-input",
+    "body": ["<sys-input type=\"${1|text,email,password,number,search,tel,url|}\" name=\"${2:fieldName}\" placeholder=\"${3:Enter value}\"></sys-input>"],
+    "description": "Systema input component"
+  },
+  "sys-field-input": {
+    "prefix": "sys-field-input",
+    "body": [
+      "<sys-field>",
+      "  <span slot=\"label\">${1:Label}</span>",
+      "  <sys-input type=\"${2|text,email,password,number|}\" name=\"${3:fieldName}\" placeholder=\"${4:Enter value}\"></sys-input>",
+      "</sys-field>"
+    ],
+    "description": "Systema field wrapping an input"
+  },
+  "sys-dialog": {
+    "prefix": "sys-dialog",
+    "body": [
+      "<sys-dialog id=\"${1:myDialog}\" label=\"${2:Dialog Title}\">",
+      "  <span slot=\"header\">${2:Dialog Title}</span>",
+      "  <p>${3:Dialog content goes here.}</p>",
+      "  <div slot=\"footer\">",
+      "    <sys-button type=\"button\" variant=\"default\" @click=\"document.getElementById('${1:myDialog}').close()\">Cancel</sys-button>",
+      "    <sys-button type=\"button\" variant=\"primary\">Confirm</sys-button>",
+      "  </div>",
+      "</sys-dialog>"
+    ],
+    "description": "Systema dialog component"
+  },
+  "sys-tabs": {
+    "prefix": "sys-tabs",
+    "body": [
+      "<sys-tabs>",
+      "  <sys-tab slot=\"tab\">${1:Tab 1}</sys-tab>",
+      "  <sys-tab slot=\"tab\">${2:Tab 2}</sys-tab>",
+      "  <sys-tab slot=\"tab\">${3:Tab 3}</sys-tab>",
+      "  <sys-tab-panel>${4:Panel 1 content}</sys-tab-panel>",
+      "  <sys-tab-panel>${5:Panel 2 content}</sys-tab-panel>",
+      "  <sys-tab-panel>${6:Panel 3 content}</sys-tab-panel>",
+      "</sys-tabs>"
+    ],
+    "description": "Systema tabs component"
+  },
+  "sys-select": {
+    "prefix": "sys-select",
+    "body": [
+      "<sys-select name=\"${1:fieldName}\" placeholder=\"${2:Select an option}\">",
+      "  <sys-option value=\"${3:value1}\">${4:Option 1}</sys-option>",
+      "  <sys-option value=\"${5:value2}\">${6:Option 2}</sys-option>",
+      "  <sys-option value=\"${7:value3}\">${8:Option 3}</sys-option>",
+      "</sys-select>"
+    ],
+    "description": "Systema select component"
+  },
+  "sys-form": {
+    "prefix": "sys-form",
+    "body": [
+      "<form>",
+      "  <sys-stack gap=\"var(--sys-spacing-stack-md)\">",
+      "    <sys-field>",
+      "      <span slot=\"label\">${1:Name}</span>",
+      "      <sys-input type=\"text\" name=\"${2:name}\" placeholder=\"${3:Enter name}\" required></sys-input>",
+      "    </sys-field>",
+      "    <sys-field>",
+      "      <span slot=\"label\">${4:Email}</span>",
+      "      <sys-input type=\"email\" name=\"${5:email}\" placeholder=\"${6:Enter email}\" required></sys-input>",
+      "    </sys-field>",
+      "    <sys-button type=\"submit\" variant=\"primary\">${7:Submit}</sys-button>",
+      "  </sys-stack>",
+      "</form>"
+    ],
+    "description": "Complete form with Systema components"
+  },
+  "sys-card": {
+    "prefix": "sys-card",
+    "body": [
+      "<sys-card variant=\"${1|elevated,outlined,filled|}\">",
+      "  <span slot=\"header\">${2:Card Title}</span>",
+      "  <p>${3:Card content goes here.}</p>",
+      "  <div slot=\"footer\">",
+      "    <sys-button type=\"button\" variant=\"primary\">${4:Action}</sys-button>",
+      "  </div>",
+      "</sys-card>"
+    ],
+    "description": "Systema card component"
+  },
+  "sys-stack": {
+    "prefix": "sys-stack",
+    "body": [
+      "<sys-stack gap=\"${1|var(--sys-spacing-stack-sm),var(--sys-spacing-stack-md),var(--sys-spacing-stack-lg)|}\">",
+      "  ${2:<!-- children -->}",
+      "</sys-stack>"
+    ],
+    "description": "Systema stack layout component"
+  },
+  "sys-grid": {
+    "prefix": "sys-grid",
+    "body": [
+      "<sys-grid columns=\"${1:3}\" gap=\"${2:var(--sys-spacing-stack-md)}\">",
+      "  ${3:<!-- grid items -->}",
+      "</sys-grid>"
+    ],
+    "description": "Systema grid layout component"
+  },
+  "sys-toast-setup": {
+    "prefix": "sys-toast-setup",
+    "body": [
+      "<sys-toast-provider position=\"${1|bottom-end,bottom-center,bottom-start,top-end,top-center,top-start|}\" max=\"${2:5}\"></sys-toast-provider>"
+    ],
+    "description": "Systema toast provider setup"
+  },
+  "sys-popover": {
+    "prefix": "sys-popover",
+    "body": [
+      "<sys-popover placement=\"${1|bottom,bottom-start,bottom-end,top,top-start,top-end|}\" trigger=\"${2|click,hover,manual|}\">",
+      "  <sys-button slot=\"trigger\" type=\"button\">${3:Open Popover}</sys-button>",
+      "  <div>",
+      "    <p>${4:Popover content}</p>",
+      "  </div>",
+      "</sys-popover>"
+    ],
+    "description": "Systema popover component"
+  },
+  "sys-breadcrumb": {
+    "prefix": "sys-breadcrumb",
+    "body": [
+      "<sys-breadcrumb>",
+      "  <sys-breadcrumb-item href=\"${1:/}\">${2:Home}</sys-breadcrumb-item>",
+      "  <sys-breadcrumb-item href=\"${3:/section}\">${4:Section}</sys-breadcrumb-item>",
+      "  <sys-breadcrumb-item>${5:Current Page}</sys-breadcrumb-item>",
+      "</sys-breadcrumb>"
+    ],
+    "description": "Systema breadcrumb navigation"
+  },
+  "sys-accordion": {
+    "prefix": "sys-accordion",
+    "body": [
+      "<sys-accordion>",
+      "  <sys-accordion-item summary=\"${1:Item 1}\">",
+      "    <p>${2:Content for item 1}</p>",
+      "  </sys-accordion-item>",
+      "  <sys-accordion-item summary=\"${3:Item 2}\">",
+      "    <p>${4:Content for item 2}</p>",
+      "  </sys-accordion-item>",
+      "  <sys-accordion-item summary=\"${5:Item 3}\">",
+      "    <p>${6:Content for item 3}</p>",
+      "  </sys-accordion-item>",
+      "</sys-accordion>"
+    ],
+    "description": "Systema accordion component"
+  },
+  "sys-toggle-group": {
+    "prefix": "sys-toggle-group",
+    "body": [
+      "<sys-toggle-group type=\"${1|single,multiple|}\" value=\"${2:}\">",
+      "  <sys-toggle-item value=\"${3:a}\">${4:Option A}</sys-toggle-item>",
+      "  <sys-toggle-item value=\"${5:b}\">${6:Option B}</sys-toggle-item>",
+      "  <sys-toggle-item value=\"${7:c}\">${8:Option C}</sys-toggle-item>",
+      "</sys-toggle-group>"
+    ],
+    "description": "Systema toggle group component"
+  }
+}

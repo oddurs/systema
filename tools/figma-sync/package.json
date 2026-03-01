@@ -1,0 +1,23 @@
+{
+  "name": "@systema/figma-sync",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Sync Systema DTCG design tokens to Figma Variables API format",
+  "license": "MIT",
+  "bin": {
+    "figma-sync": "./src/index.ts"
+  },
+  "scripts": {
+    "sync": "tsx src/index.ts",
+    "sync:dry": "tsx src/index.ts --dry-run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "glob": "^11.0.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0"
+  }
+}

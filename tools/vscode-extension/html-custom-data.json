@@ -1,0 +1,692 @@
+{
+  "version": 1.1,
+  "tags": [
+    {
+      "name": "sys-button",
+      "description": "An accessible button component. Supports link mode via href, toggle/press states, loading state, and form participation.",
+      "attributes": [
+        {
+          "name": "variant",
+          "description": "Visual style variant.",
+          "values": [
+            { "name": "primary" },
+            { "name": "default" },
+            { "name": "danger" },
+            { "name": "ghost" },
+            { "name": "link" }
+          ]
+        },
+        {
+          "name": "size",
+          "description": "Size of the button.",
+          "values": [{ "name": "sm" }, { "name": "md" }, { "name": "lg" }]
+        },
+        {
+          "name": "type",
+          "description": "Button type attribute for form participation.",
+          "values": [{ "name": "button" }, { "name": "submit" }, { "name": "reset" }]
+        },
+        { "name": "href", "description": "URL for link mode. Renders the button as an anchor element." },
+        { "name": "target", "description": "Target for link mode (e.g., _blank)." },
+        { "name": "rel", "description": "Rel attribute for link mode." },
+        { "name": "disabled", "description": "Disables the button.", "valueSet": "v" },
+        { "name": "loading", "description": "Shows a loading spinner and suppresses interaction.", "valueSet": "v" },
+        { "name": "pressed", "description": "Toggle state — true/false for toggle buttons.", "valueSet": "v" },
+        { "name": "expanded", "description": "Expanded state for buttons that control disclosures.", "valueSet": "v" },
+        { "name": "controls", "description": "ID of the element this button controls (aria-controls)." },
+        { "name": "name", "description": "Form field name for form participation." },
+        { "name": "value", "description": "Value submitted with the form." }
+      ]
+    },
+    {
+      "name": "sys-input",
+      "description": "An accessible text input component with support for password toggle, clear button, and form validation.",
+      "attributes": [
+        {
+          "name": "type",
+          "description": "Input type.",
+          "values": [
+            { "name": "text" },
+            { "name": "email" },
+            { "name": "password" },
+            { "name": "number" },
+            { "name": "search" },
+            { "name": "tel" },
+            { "name": "url" }
+          ]
+        },
+        { "name": "value", "description": "Current value of the input." },
+        { "name": "placeholder", "description": "Placeholder text." },
+        { "name": "name", "description": "Form field name." },
+        { "name": "autocomplete", "description": "Autocomplete attribute." },
+        { "name": "required", "description": "Marks the field as required.", "valueSet": "v" },
+        { "name": "disabled", "description": "Disables the input.", "valueSet": "v" },
+        { "name": "readonly", "description": "Makes the input read-only.", "valueSet": "v" },
+        { "name": "error", "description": "Shows the input in an error state.", "valueSet": "v" },
+        { "name": "minlength", "description": "Minimum number of characters." },
+        { "name": "maxlength", "description": "Maximum number of characters." },
+        { "name": "pattern", "description": "Validation regex pattern." },
+        {
+          "name": "size",
+          "description": "Size variant.",
+          "values": [{ "name": "sm" }, { "name": "md" }, { "name": "lg" }]
+        }
+      ]
+    },
+    {
+      "name": "sys-textarea",
+      "description": "An accessible multi-line text input component.",
+      "attributes": [
+        { "name": "value", "description": "Current value." },
+        { "name": "placeholder", "description": "Placeholder text." },
+        { "name": "name", "description": "Form field name." },
+        { "name": "rows", "description": "Number of visible rows." },
+        { "name": "minlength", "description": "Minimum number of characters." },
+        { "name": "maxlength", "description": "Maximum number of characters." },
+        { "name": "required", "description": "Marks the field as required.", "valueSet": "v" },
+        { "name": "disabled", "description": "Disables the textarea.", "valueSet": "v" },
+        { "name": "readonly", "description": "Makes the textarea read-only.", "valueSet": "v" },
+        { "name": "error", "description": "Shows the textarea in an error state.", "valueSet": "v" },
+        { "name": "resize", "description": "Controls resize behavior.", "values": [{ "name": "none" }, { "name": "vertical" }, { "name": "horizontal" }, { "name": "both" }] },
+        {
+          "name": "size",
+          "description": "Size variant.",
+          "values": [{ "name": "sm" }, { "name": "md" }, { "name": "lg" }]
+        }
+      ]
+    },
+    {
+      "name": "sys-select",
+      "description": "An accessible select dropdown component with optional multiple selection and search.",
+      "attributes": [
+        { "name": "name", "description": "Form field name." },
+        { "name": "value", "description": "Selected value." },
+        { "name": "placeholder", "description": "Placeholder text when no value is selected." },
+        { "name": "multiple", "description": "Allows multiple selections.", "valueSet": "v" },
+        { "name": "searchable", "description": "Adds a search input to filter options.", "valueSet": "v" },
+        { "name": "required", "description": "Marks the field as required.", "valueSet": "v" },
+        { "name": "disabled", "description": "Disables the select.", "valueSet": "v" },
+        { "name": "open", "description": "Controls the open state.", "valueSet": "v" },
+        {
+          "name": "size",
+          "description": "Size variant.",
+          "values": [{ "name": "sm" }, { "name": "md" }, { "name": "lg" }]
+        }
+      ]
+    },
+    {
+      "name": "sys-option",
+      "description": "An option item for use inside sys-select, sys-combobox.",
+      "attributes": [
+        { "name": "value", "description": "The option value." },
+        { "name": "disabled", "description": "Disables this option.", "valueSet": "v" },
+        { "name": "selected", "description": "Marks the option as selected.", "valueSet": "v" }
+      ]
+    },
+    {
+      "name": "sys-checkbox",
+      "description": "An accessible checkbox component with support for indeterminate state and form participation.",
+      "attributes": [
+        { "name": "checked", "description": "Whether the checkbox is checked.", "valueSet": "v" },
+        { "name": "indeterminate", "description": "Whether the checkbox is in the indeterminate state.", "valueSet": "v" },
+        { "name": "value", "description": "Value submitted with the form." },
+        { "name": "name", "description": "Form field name." },
+        { "name": "required", "description": "Marks the field as required.", "valueSet": "v" },
+        { "name": "disabled", "description": "Disables the checkbox.", "valueSet": "v" },
+        {
+          "name": "size",
+          "description": "Size variant.",
+          "values": [{ "name": "sm" }, { "name": "md" }, { "name": "lg" }]
+        }
+      ]
+    },
+    {
+      "name": "sys-radio-group",
+      "description": "A group of radio buttons with keyboard navigation and form participation.",
+      "attributes": [
+        { "name": "value", "description": "Currently selected value." },
+        { "name": "name", "description": "Form field name." },
+        { "name": "required", "description": "Marks the field as required.", "valueSet": "v" },
+        { "name": "disabled", "description": "Disables all radios in the group.", "valueSet": "v" },
+        {
+          "name": "orientation",
+          "description": "Layout orientation.",
+          "values": [{ "name": "horizontal" }, { "name": "vertical" }]
+        }
+      ]
+    },
+    {
+      "name": "sys-radio",
+      "description": "An individual radio button for use inside sys-radio-group.",
+      "attributes": [
+        { "name": "value", "description": "The radio button value." },
+        { "name": "checked", "description": "Whether this radio is selected.", "valueSet": "v" },
+        { "name": "disabled", "description": "Disables this radio.", "valueSet": "v" },
+        {
+          "name": "size",
+          "description": "Size variant.",
+          "values": [{ "name": "sm" }, { "name": "md" }, { "name": "lg" }]
+        }
+      ]
+    },
+    {
+      "name": "sys-switch",
+      "description": "An accessible toggle switch component with form participation.",
+      "attributes": [
+        { "name": "checked", "description": "Whether the switch is on.", "valueSet": "v" },
+        { "name": "name", "description": "Form field name." },
+        { "name": "value", "description": "Value submitted when checked." },
+        { "name": "required", "description": "Marks the field as required.", "valueSet": "v" },
+        { "name": "disabled", "description": "Disables the switch.", "valueSet": "v" },
+        {
+          "name": "size",
+          "description": "Size variant.",
+          "values": [{ "name": "sm" }, { "name": "md" }, { "name": "lg" }]
+        }
+      ]
+    },
+    {
+      "name": "sys-slider",
+      "description": "An accessible range slider with keyboard support and form participation.",
+      "attributes": [
+        { "name": "value", "description": "Current value." },
+        { "name": "min", "description": "Minimum value." },
+        { "name": "max", "description": "Maximum value." },
+        { "name": "step", "description": "Step increment." },
+        { "name": "name", "description": "Form field name." },
+        { "name": "show-value", "description": "Displays the current value.", "valueSet": "v" },
+        { "name": "disabled", "description": "Disables the slider.", "valueSet": "v" },
+        {
+          "name": "size",
+          "description": "Size variant.",
+          "values": [{ "name": "sm" }, { "name": "md" }, { "name": "lg" }]
+        }
+      ]
+    },
+    {
+      "name": "sys-field",
+      "description": "A field wrapper that links a label, description, and error message to its input.",
+      "attributes": [
+        {
+          "name": "label-position",
+          "description": "Position of the label.",
+          "values": [{ "name": "top" }, { "name": "start" }]
+        },
+        { "name": "required", "description": "Shows a required indicator.", "valueSet": "v" },
+        { "name": "error", "description": "Error message to display." },
+        { "name": "description", "description": "Helper text below the input." }
+      ]
+    },
+    {
+      "name": "sys-dialog",
+      "description": "An accessible dialog/modal component built on the native dialog element.",
+      "attributes": [
+        { "name": "open", "description": "Whether the dialog is open.", "valueSet": "v" },
+        { "name": "modal", "description": "Whether the dialog is a modal (blocks background).", "valueSet": "v" },
+        { "name": "label", "description": "Accessible label for the dialog." },
+        { "name": "close-on-escape", "description": "Closes the dialog when Escape is pressed.", "valueSet": "v" },
+        { "name": "close-on-backdrop", "description": "Closes the dialog when clicking the backdrop.", "valueSet": "v" },
+        { "name": "return-value", "description": "Value returned when the dialog closes." }
+      ]
+    },
+    {
+      "name": "sys-popover",
+      "description": "A floating popover anchored to a trigger element, using the Popover API.",
+      "attributes": [
+        {
+          "name": "placement",
+          "description": "Preferred placement of the popover.",
+          "values": [
+            { "name": "top" }, { "name": "top-start" }, { "name": "top-end" },
+            { "name": "bottom" }, { "name": "bottom-start" }, { "name": "bottom-end" },
+            { "name": "left" }, { "name": "left-start" }, { "name": "left-end" },
+            { "name": "right" }, { "name": "right-start" }, { "name": "right-end" }
+          ]
+        },
+        {
+          "name": "trigger",
+          "description": "How the popover is triggered.",
+          "values": [{ "name": "click" }, { "name": "hover" }, { "name": "manual" }]
+        },
+        { "name": "open", "description": "Whether the popover is visible.", "valueSet": "v" },
+        { "name": "offset", "description": "Distance in pixels between the trigger and popover." },
+        { "name": "anchor-id", "description": "ID of an external anchor element." }
+      ]
+    },
+    {
+      "name": "sys-tooltip",
+      "description": "A tooltip that appears on hover or focus, using the Popover API.",
+      "attributes": [
+        {
+          "name": "placement",
+          "description": "Preferred placement.",
+          "values": [{ "name": "top" }, { "name": "bottom" }, { "name": "left" }, { "name": "right" }]
+        },
+        { "name": "content", "description": "Tooltip text content." },
+        { "name": "open", "description": "Whether the tooltip is visible.", "valueSet": "v" },
+        { "name": "show-delay", "description": "Delay in ms before showing." },
+        { "name": "hide-delay", "description": "Delay in ms before hiding." },
+        { "name": "for", "description": "ID of an external trigger element." }
+      ]
+    },
+    {
+      "name": "sys-menu",
+      "description": "A keyboard-navigable menu component.",
+      "attributes": []
+    },
+    {
+      "name": "sys-menu-item",
+      "description": "An individual menu item.",
+      "attributes": [
+        { "name": "value", "description": "Value emitted when this item is selected." },
+        { "name": "disabled", "description": "Disables this item.", "valueSet": "v" },
+        { "name": "checked", "description": "Checked state for checkbox/radio items.", "valueSet": "v" },
+        {
+          "name": "type",
+          "description": "Item type.",
+          "values": [{ "name": "normal" }, { "name": "checkbox" }, { "name": "radio" }]
+        }
+      ]
+    },
+    {
+      "name": "sys-tabs",
+      "description": "A tabs container providing keyboard navigation and ARIA roles.",
+      "attributes": [
+        {
+          "name": "activation",
+          "description": "Whether tabs activate automatically on focus or manually on Enter/Space.",
+          "values": [{ "name": "auto" }, { "name": "manual" }]
+        },
+        {
+          "name": "orientation",
+          "description": "Layout orientation of the tab list.",
+          "values": [{ "name": "horizontal" }, { "name": "vertical" }]
+        },
+        { "name": "selected-index", "description": "Index of the initially selected tab." }
+      ]
+    },
+    {
+      "name": "sys-tab",
+      "description": "A tab button for use inside sys-tabs.",
+      "attributes": [
+        { "name": "disabled", "description": "Disables this tab.", "valueSet": "v" },
+        { "name": "closable", "description": "Shows a close button on this tab.", "valueSet": "v" },
+        { "name": "selected", "description": "Whether this tab is selected.", "valueSet": "v" }
+      ]
+    },
+    {
+      "name": "sys-tab-panel",
+      "description": "A tab panel for use inside sys-tabs.",
+      "attributes": []
+    },
+    {
+      "name": "sys-accordion",
+      "description": "An accordion container managing a list of accordion items.",
+      "attributes": [
+        { "name": "multiple", "description": "Allows multiple items to be open simultaneously.", "valueSet": "v" }
+      ]
+    },
+    {
+      "name": "sys-accordion-item",
+      "description": "An individual accordion item with a header and collapsible body.",
+      "attributes": [
+        { "name": "open", "description": "Whether this item is expanded.", "valueSet": "v" },
+        { "name": "disabled", "description": "Disables this item.", "valueSet": "v" },
+        { "name": "summary", "description": "Header text for the item." }
+      ]
+    },
+    {
+      "name": "sys-toast",
+      "description": "A toast notification component with auto-dismiss and pause-on-hover.",
+      "attributes": [
+        {
+          "name": "variant",
+          "description": "Visual variant.",
+          "values": [{ "name": "info" }, { "name": "success" }, { "name": "warning" }, { "name": "error" }]
+        },
+        { "name": "message", "description": "The notification message text." },
+        { "name": "duration", "description": "Auto-dismiss duration in milliseconds. Set to 0 to disable." },
+        { "name": "dismissible", "description": "Shows a close button.", "valueSet": "v" },
+        { "name": "action-text", "description": "Text for an optional action button." }
+      ]
+    },
+    {
+      "name": "sys-toast-provider",
+      "description": "A container that manages toast notifications. Place once in your app.",
+      "attributes": [
+        {
+          "name": "position",
+          "description": "Screen position for toasts.",
+          "values": [
+            { "name": "top-start" }, { "name": "top-center" }, { "name": "top-end" },
+            { "name": "bottom-start" }, { "name": "bottom-center" }, { "name": "bottom-end" }
+          ]
+        },
+        { "name": "max", "description": "Maximum number of toasts displayed at once." }
+      ]
+    },
+    {
+      "name": "sys-avatar",
+      "description": "An avatar component displaying an image, initials, or a fallback icon.",
+      "attributes": [
+        { "name": "src", "description": "Image URL." },
+        { "name": "name", "description": "Person's name — used for initials and accessible label." },
+        {
+          "name": "size",
+          "description": "Size variant.",
+          "values": [{ "name": "xs" }, { "name": "sm" }, { "name": "md" }, { "name": "lg" }, { "name": "xl" }]
+        },
+        {
+          "name": "shape",
+          "description": "Avatar shape.",
+          "values": [{ "name": "circle" }, { "name": "square" }]
+        },
+        {
+          "name": "status",
+          "description": "Presence status indicator.",
+          "values": [{ "name": "online" }, { "name": "offline" }, { "name": "busy" }, { "name": "away" }]
+        }
+      ]
+    },
+    {
+      "name": "sys-avatar-group",
+      "description": "A group of overlapping avatars with overflow count.",
+      "attributes": [
+        { "name": "max", "description": "Maximum avatars to show before showing an overflow count." },
+        {
+          "name": "size",
+          "description": "Size applied to all avatars.",
+          "values": [{ "name": "xs" }, { "name": "sm" }, { "name": "md" }, { "name": "lg" }, { "name": "xl" }]
+        }
+      ]
+    },
+    {
+      "name": "sys-badge",
+      "description": "A badge for labels, counts, and status indicators.",
+      "attributes": [
+        {
+          "name": "variant",
+          "description": "Color variant.",
+          "values": [
+            { "name": "primary" }, { "name": "secondary" }, { "name": "success" },
+            { "name": "warning" }, { "name": "danger" }, { "name": "outline" }
+          ]
+        },
+        {
+          "name": "size",
+          "description": "Size variant.",
+          "values": [{ "name": "sm" }, { "name": "md" }, { "name": "lg" }]
+        },
+        { "name": "pill", "description": "Renders with fully rounded corners.", "valueSet": "v" },
+        { "name": "dot", "description": "Renders as a small dot indicator.", "valueSet": "v" },
+        { "name": "max", "description": "Maximum number to display before showing N+." },
+        { "name": "removable", "description": "Shows a remove button.", "valueSet": "v" }
+      ]
+    },
+    {
+      "name": "sys-card",
+      "description": "A card container with optional header, body, footer, and media slots.",
+      "attributes": [
+        {
+          "name": "variant",
+          "description": "Visual style.",
+          "values": [{ "name": "elevated" }, { "name": "outlined" }, { "name": "filled" }]
+        },
+        { "name": "href", "description": "Makes the entire card a link." },
+        { "name": "target", "description": "Target for the card link." },
+        { "name": "rel", "description": "Rel for the card link." }
+      ]
+    },
+    {
+      "name": "sys-progress",
+      "description": "A progress indicator, either linear or circular.",
+      "attributes": [
+        { "name": "value", "description": "Current value. Omit for indeterminate state." },
+        { "name": "min", "description": "Minimum value." },
+        { "name": "max", "description": "Maximum value." },
+        { "name": "label", "description": "Accessible label text." },
+        { "name": "show-label", "description": "Displays the label text visually.", "valueSet": "v" },
+        {
+          "name": "variant",
+          "description": "Display variant.",
+          "values": [{ "name": "linear" }, { "name": "circular" }]
+        },
+        {
+          "name": "size",
+          "description": "Size variant.",
+          "values": [{ "name": "sm" }, { "name": "md" }, { "name": "lg" }]
+        }
+      ]
+    },
+    {
+      "name": "sys-separator",
+      "description": "A horizontal or vertical separator line.",
+      "attributes": [
+        {
+          "name": "orientation",
+          "description": "Orientation of the separator.",
+          "values": [{ "name": "horizontal" }, { "name": "vertical" }]
+        }
+      ]
+    },
+    {
+      "name": "sys-skeleton",
+      "description": "A loading skeleton placeholder.",
+      "attributes": [
+        {
+          "name": "variant",
+          "description": "Shape variant.",
+          "values": [{ "name": "text" }, { "name": "circle" }, { "name": "rect" }]
+        },
+        { "name": "width", "description": "Width of the skeleton." },
+        { "name": "height", "description": "Height of the skeleton." }
+      ]
+    },
+    {
+      "name": "sys-alert",
+      "description": "An alert banner for informational, success, warning, or error messages.",
+      "attributes": [
+        {
+          "name": "variant",
+          "description": "Alert variant.",
+          "values": [{ "name": "info" }, { "name": "success" }, { "name": "warning" }, { "name": "danger" }]
+        },
+        { "name": "dismissible", "description": "Shows a dismiss button.", "valueSet": "v" },
+        { "name": "open", "description": "Whether the alert is visible.", "valueSet": "v" }
+      ]
+    },
+    {
+      "name": "sys-breadcrumb",
+      "description": "A breadcrumb navigation component.",
+      "attributes": [
+        { "name": "separator", "description": "Custom separator character or string." }
+      ]
+    },
+    {
+      "name": "sys-breadcrumb-item",
+      "description": "An individual breadcrumb item.",
+      "attributes": [
+        { "name": "href", "description": "URL for this breadcrumb link." },
+        { "name": "target", "description": "Link target." },
+        { "name": "rel", "description": "Link rel." }
+      ]
+    },
+    {
+      "name": "sys-combobox",
+      "description": "A searchable combobox with optional multi-select and create-new support.",
+      "attributes": [
+        { "name": "name", "description": "Form field name." },
+        { "name": "value", "description": "Selected value." },
+        { "name": "placeholder", "description": "Placeholder text." },
+        { "name": "multiple", "description": "Allows multiple selections.", "valueSet": "v" },
+        { "name": "allow-create", "description": "Allows creating new options.", "valueSet": "v" },
+        { "name": "loading", "description": "Shows a loading indicator in the listbox.", "valueSet": "v" },
+        { "name": "debounce", "description": "Debounce delay in ms for the sys-search event." },
+        { "name": "open", "description": "Whether the dropdown is open.", "valueSet": "v" },
+        { "name": "required", "description": "Marks the field as required.", "valueSet": "v" },
+        { "name": "disabled", "description": "Disables the combobox.", "valueSet": "v" },
+        {
+          "name": "size",
+          "description": "Size variant.",
+          "values": [{ "name": "sm" }, { "name": "md" }, { "name": "lg" }]
+        }
+      ]
+    },
+    {
+      "name": "sys-pagination",
+      "description": "A pagination component for navigating paged data.",
+      "attributes": [
+        { "name": "page", "description": "Current page number (1-based)." },
+        { "name": "total", "description": "Total number of pages." },
+        { "name": "sibling-count", "description": "Number of sibling pages shown around the current page." },
+        { "name": "show-edges", "description": "Always shows the first and last pages.", "valueSet": "v" },
+        { "name": "disabled", "description": "Disables all pagination controls.", "valueSet": "v" }
+      ]
+    },
+    {
+      "name": "sys-tag",
+      "description": "A tag/chip component for categorization or filtering.",
+      "attributes": [
+        {
+          "name": "variant",
+          "description": "Color variant.",
+          "values": [
+            { "name": "primary" }, { "name": "secondary" }, { "name": "success" },
+            { "name": "warning" }, { "name": "danger" }, { "name": "outline" }
+          ]
+        },
+        {
+          "name": "size",
+          "description": "Size variant.",
+          "values": [{ "name": "sm" }, { "name": "md" }, { "name": "lg" }]
+        },
+        { "name": "removable", "description": "Shows a remove button.", "valueSet": "v" },
+        { "name": "selected", "description": "Marks the tag as selected.", "valueSet": "v" },
+        { "name": "disabled", "description": "Disables the tag.", "valueSet": "v" }
+      ]
+    },
+    {
+      "name": "sys-tag-group",
+      "description": "A container for a group of tags.",
+      "attributes": []
+    },
+    {
+      "name": "sys-toggle-group",
+      "description": "A group of toggle buttons providing single or multiple selection.",
+      "attributes": [
+        {
+          "name": "type",
+          "description": "Selection mode.",
+          "values": [{ "name": "single" }, { "name": "multiple" }]
+        },
+        { "name": "value", "description": "Selected value(s)." },
+        { "name": "disabled", "description": "Disables all toggle items.", "valueSet": "v" },
+        {
+          "name": "size",
+          "description": "Size variant.",
+          "values": [{ "name": "sm" }, { "name": "md" }, { "name": "lg" }]
+        }
+      ]
+    },
+    {
+      "name": "sys-toggle-item",
+      "description": "An individual toggle item for use inside sys-toggle-group.",
+      "attributes": [
+        { "name": "value", "description": "The value this item represents." },
+        { "name": "disabled", "description": "Disables this item.", "valueSet": "v" },
+        { "name": "pressed", "description": "Whether this item is pressed/selected.", "valueSet": "v" }
+      ]
+    },
+    {
+      "name": "sys-visually-hidden",
+      "description": "Visually hides content while keeping it accessible to screen readers.",
+      "attributes": []
+    },
+    {
+      "name": "sys-stack",
+      "description": "A layout component that stacks children vertically with consistent spacing.",
+      "attributes": [
+        { "name": "gap", "description": "Gap between children (CSS value or design token)." },
+        {
+          "name": "align",
+          "description": "Cross-axis alignment.",
+          "values": [{ "name": "start" }, { "name": "center" }, { "name": "end" }, { "name": "stretch" }]
+        },
+        { "name": "separator", "description": "Adds separators between children.", "valueSet": "v" }
+      ]
+    },
+    {
+      "name": "sys-cluster",
+      "description": "A layout component that wraps children horizontally with consistent spacing.",
+      "attributes": [
+        { "name": "gap", "description": "Gap between children." },
+        { "name": "align", "description": "Cross-axis alignment.", "values": [{ "name": "start" }, { "name": "center" }, { "name": "end" }, { "name": "stretch" }] },
+        { "name": "justify", "description": "Main-axis justification.", "values": [{ "name": "start" }, { "name": "center" }, { "name": "end" }, { "name": "between" }, { "name": "around" }] }
+      ]
+    },
+    {
+      "name": "sys-grid",
+      "description": "A CSS grid layout component.",
+      "attributes": [
+        { "name": "columns", "description": "Number of columns or auto-fit/auto-fill." },
+        { "name": "gap", "description": "Gap between grid items." },
+        { "name": "min-item-size", "description": "Minimum size of each item for auto-fill." }
+      ]
+    },
+    {
+      "name": "sys-container",
+      "description": "A layout container with a max-width and centered content.",
+      "attributes": [
+        { "name": "size", "description": "Max-width size.", "values": [{ "name": "sm" }, { "name": "md" }, { "name": "lg" }, { "name": "xl" }, { "name": "2xl" }, { "name": "full" }] },
+        { "name": "padding", "description": "Inline padding." }
+      ]
+    },
+    {
+      "name": "sys-center",
+      "description": "Centers its child both horizontally and vertically.",
+      "attributes": [
+        { "name": "max-inline-size", "description": "Maximum inline size of the centered content." },
+        { "name": "gutters", "description": "Minimum padding on the sides." },
+        { "name": "intrinsic", "description": "Use intrinsic centering.", "valueSet": "v" }
+      ]
+    },
+    {
+      "name": "sys-sidebar",
+      "description": "A two-column layout with a fixed sidebar and fluid main area.",
+      "attributes": [
+        { "name": "side", "description": "Which side the sidebar is on.", "values": [{ "name": "left" }, { "name": "right" }] },
+        { "name": "side-width", "description": "Width of the sidebar." },
+        { "name": "content-min", "description": "Minimum width of the main content before wrapping." },
+        { "name": "gap", "description": "Gap between sidebar and content." },
+        { "name": "no-stretch", "description": "Prevents children from stretching to fill.", "valueSet": "v" }
+      ]
+    },
+    {
+      "name": "sys-switcher",
+      "description": "Switches between horizontal and vertical layout at a breakpoint.",
+      "attributes": [
+        { "name": "threshold", "description": "Width at which the layout switches." },
+        { "name": "gap", "description": "Gap between items." },
+        { "name": "limit", "description": "Maximum number of items in horizontal layout." }
+      ]
+    },
+    {
+      "name": "sys-cover",
+      "description": "A layout component that fills a space and centers its content vertically.",
+      "attributes": [
+        { "name": "centered", "description": "Selector or element to center." },
+        { "name": "min-block-size", "description": "Minimum height of the cover." },
+        { "name": "padding", "description": "Padding inside the cover." },
+        { "name": "no-pad", "description": "Removes padding from the centered element.", "valueSet": "v" }
+      ]
+    },
+    {
+      "name": "sys-frame",
+      "description": "Maintains a fixed aspect ratio for media content.",
+      "attributes": [
+        { "name": "ratio", "description": "Aspect ratio (e.g., 16/9, 4/3, 1/1)." },
+        { "name": "fit", "description": "Object-fit value for the content.", "values": [{ "name": "cover" }, { "name": "contain" }, { "name": "fill" }, { "name": "none" }] }
+      ]
+    }
+  ]
+}

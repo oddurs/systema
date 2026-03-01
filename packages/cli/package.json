@@ -4,6 +4,11 @@
   "type": "module",
   "description": "CLI tool for Systema (init, add, theme, tokens build)",
   "license": "MIT",
+  "publishConfig": { "access": "public", "provenance": true },
+  "repository": { "type": "git", "url": "https://github.com/user/systema.git", "directory": "packages/cli" },
+  "homepage": "https://systema.dev",
+  "bugs": "https://github.com/user/systema/issues",
+  "engines": { "node": ">=20.0.0" },
   "bin": {
     "systema": "./dist/index.js"
   },
@@ -21,6 +26,11 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "commander": "^12.1.0"
+    "commander": "^12.1.0",
+    "picocolors": "^1.1.1",
+    "prompts": "^2.4.2"
+  },
+  "devDependencies": {
+    "@types/prompts": "^2.4.9"
   }
 }

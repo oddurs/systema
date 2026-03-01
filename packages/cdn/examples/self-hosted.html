@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Systema — Self-Hosted Bundle Example</title>
+
+  <!--
+    Self-hosted example: load the pre-built systema.min.js bundle you
+    generated with `pnpm build && pnpm bundle:cdn`.
+
+    Copy these files to your server:
+      dist/cdn/systema.bundle.js   (or .min.js if you renamed it)
+      dist/cdn/systema.bundle.js.map
+      node_modules/@systema/css/src/index.css  (copy as systema.css)
+  -->
+  <link rel="stylesheet" href="/assets/systema.css" />
+
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 2rem; max-width: 640px; }
+    h1 { margin-bottom: 1.5rem; }
+    .row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  </style>
+
+  <!--
+    Load the pre-built bundle. No import map needed — all deps are inlined.
+    Replace the path with wherever you host the file.
+  -->
+  <script type="module" src="/assets/systema.bundle.js"></script>
+</head>
+<body>
+  <h1>Systema — Self-Hosted Bundle</h1>
+
+  <div class="row">
+    <sys-button variant="primary">Primary</sys-button>
+    <sys-button variant="secondary">Secondary</sys-button>
+    <sys-button variant="ghost">Ghost</sys-button>
+    <sys-button variant="danger">Danger</sys-button>
+  </div>
+
+  <div class="row">
+    <sys-badge>Default</sys-badge>
+    <sys-badge variant="success">Success</sys-badge>
+    <sys-badge variant="warning">Warning</sys-badge>
+    <sys-badge variant="danger">Danger</sys-badge>
+  </div>
+
+  <div class="row">
+    <sys-input placeholder="Enter text..." label="Email" type="email"></sys-input>
+  </div>
+
+  <div class="row">
+    <sys-checkbox>Accept terms</sys-checkbox>
+    <sys-switch>Dark mode</sys-switch>
+  </div>
+
+  <!--
+    Generating the bundle:
+
+    1. Install esbuild:
+         pnpm add -D esbuild
+
+    2. Build packages and generate bundle:
+         pnpm build && pnpm bundle:cdn
+
+    3. Copy assets to your server:
+         cp dist/cdn/systema.bundle.js /your-server/assets/
+         cp node_modules/@systema/css/src/index.css /your-server/assets/systema.css
+
+    Bundle options:
+      pnpm bundle:cdn                  — full bundle (lit included, ~150kB gzip)
+      pnpm bundle:cdn:external-lit     — lit excluded, load separately (~60kB gzip)
+      node scripts/bundle-cdn.mjs - -no-minify  — unminified for debugging
+  -->
+</body>
+</html>

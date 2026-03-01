@@ -18,9 +18,12 @@
     "cem": "custom-elements-manifest analyze",
     "cem:vscode": "tsx scripts/generate-vscode-data.ts",
     "cem:web-types": "tsx scripts/generate-web-types.ts",
-    "cem:all": "pnpm cem && pnpm cem:vscode && pnpm cem:web-types"
+    "cem:all": "pnpm cem && pnpm cem:vscode && pnpm cem:web-types",
+    "bundle:cdn": "node scripts/bundle-cdn.mjs",
+    "bundle:cdn:external-lit": "node scripts/bundle-cdn.mjs --external-lit"
   },
   "devDependencies": {
+    "@changesets/cli": "^2.29.8",
     "@custom-elements-manifest/analyzer": "^0.11.0",
     "@typescript-eslint/eslint-plugin": "^8.19.0",
     "@typescript-eslint/parser": "^8.19.0",

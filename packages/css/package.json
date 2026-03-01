@@ -4,6 +4,11 @@
   "type": "module",
   "description": "Standalone CSS for Systema — tokens, reset, utilities, themes (no JavaScript required)",
   "license": "MIT",
+  "publishConfig": { "access": "public", "provenance": true },
+  "repository": { "type": "git", "url": "https://github.com/user/systema.git", "directory": "packages/css" },
+  "homepage": "https://systema.dev",
+  "bugs": "https://github.com/user/systema/issues",
+  "engines": { "node": ">=20.0.0" },
   "style": "./src/index.css",
   "exports": {
     ".": "./src/index.css",

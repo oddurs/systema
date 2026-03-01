@@ -1,15 +1,59 @@
 ---
 title: sys-frame
-description: Aspect ratio container for embedded content.
+description: An aspect-ratio layout primitive that constrains media content to a specific width-to-height ratio.
 ---
 
-Maintains a fixed aspect ratio for embedded media or responsive containers. Light DOM layout primitive.
+`sys-frame` enforces a fixed aspect ratio on its content, cropping or fitting media (images, videos, maps, embeds) within the defined ratio. The `ratio` attribute accepts `width:height` notation (e.g. `16:9`) or CSS ratio values. Colons are automatically converted to ` / ` for CSS compatibility. Inspired by the Every Layout Frame primitive.
 
 ## Usage
 
 ```html
 <sys-frame ratio="16:9">
-  <iframe src="video.html"></iframe>
+  <img src="video-thumbnail.jpg" alt="Video thumbnail" />
+</sys-frame>
+```
+
+## Common ratios
+
+```html
+<!-- 16:9 widescreen -->
+<sys-frame ratio="16:9">
+  <img src="banner.jpg" alt="Banner image" />
+</sys-frame>
+
+<!-- Square -->
+<sys-frame ratio="1:1">
+  <img src="avatar.jpg" alt="User avatar" />
+</sys-frame>
+
+<!-- 4:3 classic -->
+<sys-frame ratio="4:3">
+  <img src="photo.jpg" alt="A landscape photograph" />
+</sys-frame>
+
+<!-- Portrait -->
+<sys-frame ratio="3:4">
+  <img src="portrait.jpg" alt="Portrait photo" />
+</sys-frame>
+```
+
+## Video embed
+
+```html
+<sys-frame ratio="16:9">
+  <iframe
+    src="https://www.youtube.com/embed/example"
+    title="Example video"
+    allowfullscreen
+  ></iframe>
+</sys-frame>
+```
+
+## With video element
+
+```html
+<sys-frame ratio="16:9">
+  <video src="clip.mp4" autoplay muted loop playsinline></video>
 </sys-frame>
 ```
 
@@ -17,8 +61,20 @@ Maintains a fixed aspect ratio for embedded media or responsive containers. Ligh
 
 | Attribute | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `ratio` | `width:height` or number | — | Aspect ratio (e.g., `16:9` or `1.5`) |
+| `ratio` | `string` | `'16:9'` | Aspect ratio in `W:H` notation (e.g. `16:9`, `4:3`, `1:1`) or CSS ratio syntax. Colons are automatically converted to ` / ` for CSS. Sets `--sys-frame-ratio`. |
+
+## CSS Custom Properties
+
+| Property | Description |
+|----------|-------------|
+| `--sys-frame-ratio` | The CSS `aspect-ratio` value applied to the frame. Colon notation (e.g. `4:3`) is converted to slash notation (`4 / 3`). |
+
+## Notes
+
+- Light DOM element — inherits font, color, and layout from context.
+- Children receive `inline-size: 100%; block-size: 100%; object-fit: cover` — suited for `<img>`, `<video>`, and `<iframe>`.
+- Colon notation (e.g. `16:9`) is automatically converted to CSS slash notation (`16 / 9`) when applied as `aspect-ratio`.
 
 ## Accessibility
 
-- Presentational layout component, no ARIA role needed.
+Always provide meaningful `alt` text for images placed inside a frame. For `<iframe>` embeds such as maps or videos, include a descriptive `title` attribute. The frame itself is decorative and carries no ARIA role.

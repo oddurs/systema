@@ -1,0 +1,14 @@
+{
+  "name": "systema-vscode",
+  "displayName": "Systema Design System",
+  "description": "HTML and CSS intellisense for Systema Web Components",
+  "version": "0.0.1",
+  "publisher": "systema",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Other"],
+  "contributes": {
+    "html": { "customData": ["./html-custom-data.json"] },
+    "css": { "customData": ["./css-custom-data.json"] },
+    "snippets": [{ "language": "html", "path": "./snippets/html.json" }]
+  }
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Systema — unpkg CDN Example</title>
+
+  <!-- Systema CSS: tokens, reset, utilities, and light theme -->
+  <link rel="stylesheet" href="https://unpkg.com/@systema/css@latest/src/index.css" />
+
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 2rem; max-width: 640px; }
+    h1 { margin-bottom: 1.5rem; }
+    .row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  </style>
+
+  <!--
+    Import map: pins shared dependencies for unpkg.
+    unpkg serves files as-is from the npm package; add ?module to rewrite
+    imports, or use esm.sh/jsdelivr for better ESM module graph handling.
+  -->
+  <script type="importmap">
+    {
+      "imports": {
+        "lit": "https://unpkg.com/lit@3/index.js?module",
+        "lit/": "https://unpkg.com/lit@3/",
+        "@lit/reactive-element": "https://unpkg.com/@lit/reactive-element@2/reactive-element.js?module",
+        "@systema/core": "https://unpkg.com/@systema/core@latest/dist/index.js",
+        "@systema/tokens": "https://unpkg.com/@systema/tokens@latest/dist/index.js",
+        "@systema/components": "https://unpkg.com/@systema/components@latest/dist/index.js",
+        "@systema/icons": "https://unpkg.com/@systema/icons@latest/dist/index.js",
+        "@systema/cdn": "https://unpkg.com/@systema/cdn@latest/src/index.js"
+      }
+    }
+  </script>
+
+  <!-- Registers all sys-* custom elements -->
+  <script type="module">import '@systema/cdn'</script>
+</head>
+<body>
+  <h1>Systema via unpkg</h1>
+
+  <div class="row">
+    <sys-button variant="primary">Primary</sys-button>
+    <sys-button variant="secondary">Secondary</sys-button>
+    <sys-button variant="ghost">Ghost</sys-button>
+    <sys-button variant="danger">Danger</sys-button>
+  </div>
+
+  <div class="row">
+    <sys-badge>Default</sys-badge>
+    <sys-badge variant="success">Success</sys-badge>
+    <sys-badge variant="warning">Warning</sys-badge>
+    <sys-badge variant="danger">Danger</sys-badge>
+  </div>
+
+  <div class="row">
+    <sys-input placeholder="Enter text..." label="Email" type="email"></sys-input>
+  </div>
+
+  <div class="row">
+    <sys-checkbox>Accept terms</sys-checkbox>
+    <sys-switch>Dark mode</sys-switch>
+  </div>
+</body>
+</html>

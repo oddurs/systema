@@ -4,10 +4,19 @@
   "type": "module",
   "description": "Systema Web Components -- accessible, token-driven, Lit-based custom elements",
   "license": "MIT",
+  "publishConfig": { "access": "public", "provenance": true },
+  "repository": { "type": "git", "url": "https://github.com/user/systema.git", "directory": "packages/components" },
+  "homepage": "https://systema.dev",
+  "bugs": "https://github.com/user/systema/issues",
+  "engines": { "node": ">=20.0.0" },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
     },
     "./src/*": "./src/*"
   },

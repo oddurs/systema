@@ -4,6 +4,11 @@
   "type": "module",
   "description": "React icon components for Systema",
   "license": "MIT",
+  "publishConfig": { "access": "public", "provenance": true },
+  "repository": { "type": "git", "url": "https://github.com/user/systema.git", "directory": "packages/icons-react" },
+  "homepage": "https://systema.dev",
+  "bugs": "https://github.com/user/systema/issues",
+  "engines": { "node": ">=20.0.0" },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
