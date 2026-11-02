@@ -118,10 +118,10 @@ export class SysAvatar extends SysBaseElement {
         style=${bgStyle ?? nothing}
       >
         ${this.#renderContent()}
-        ${this.status
-          ? html`<span part="status" data-status=${this.status}></span>`
-          : nothing}
       </span>
+      ${this.status
+        ? html`<span part="status" data-status=${this.status}></span>`
+        : nothing}
     `
   }
 }

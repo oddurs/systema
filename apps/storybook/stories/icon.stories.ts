@@ -8,11 +8,11 @@ const allIconNames = [
   'arrow-down', 'arrow-up', 'arrow-left', 'arrow-right',
   'external-link', 'menu',
   // Action
-  'check', 'x', 'plus', 'minus', 'search', 'edit', 'trash', 'copy',
-  'download', 'upload', 'filter', 'sort', 'refresh', 'share', 'link',
-  'more-horizontal', 'more-vertical',
+  'check', 'x', 'plus', 'minus', 'search', 'edit', 'trash2', 'copy',
+  'download', 'upload', 'filter', 'sort-asc', 'refresh-cw', 'share2', 'link',
+  'ellipsis', 'ellipsis-vertical',
   // Status
-  'info', 'warning', 'error', 'success', 'eye', 'eye-off',
+  'info', 'triangle-alert', 'circle-x', 'circle-check', 'eye', 'eye-off',
   'lock', 'unlock', 'bell', 'star', 'heart', 'bookmark',
   // Media
   'image', 'code', 'terminal', 'folder', 'file',
@@ -119,7 +119,7 @@ export const Colors: Story = {
 export const AccessibleIcon: Story = {
   render: () => html`
     <div style="display: flex; gap: 1.5rem; align-items: center;">
-      <sys-icon name="warning" size="lg" label="Warning: action required"></sys-icon>
+      <sys-icon name="triangle-alert" size="lg" label="Warning: action required"></sys-icon>
       <span>This icon has <code>role="img"</code> and <code>aria-label="Warning: action required"</code></span>
     </div>
   `,

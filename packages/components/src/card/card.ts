@@ -33,6 +33,14 @@ export class SysCard extends SysBaseElement {
   @property({ type: Boolean, reflect: true })
   accessor selected = false
 
+  #onSlotChange(name: string) {
+    return (e: Event) => {
+      const slot = e.target as HTMLSlotElement
+      const hasContent = slot.assignedNodes({ flatten: true }).length > 0
+      this.toggleAttribute(`has-${name}`, hasContent)
+    }
+  }
+
   override render() {
     const isLinked = !!this.href
     const isInteractive = isLinked || this.selectable
@@ -56,15 +64,17 @@ export class SysCard extends SysBaseElement {
               ${this.selected ? iconCheck() : nothing}
             </div>`
           : nothing}
-        <slot name="media" part="media"></slot>
-        <div part="header">
-          <slot name="header"></slot>
-        </div>
-        <div part="body">
-          <slot></slot>
-        </div>
-        <div part="footer">
-          <slot name="footer"></slot>
+        <slot name="media" part="media" @slotchange=${this.#onSlotChange('media')}></slot>
+        <div class="card-content">
+          <div part="header">
+            <slot name="header" @slotchange=${this.#onSlotChange('header')}></slot>
+          </div>
+          <div part="body">
+            <slot @slotchange=${this.#onSlotChange('body')}></slot>
+          </div>
+          <div part="footer">
+            <slot name="footer" @slotchange=${this.#onSlotChange('footer')}></slot>
+          </div>
         </div>
         ${isLinked
           ? html`<a

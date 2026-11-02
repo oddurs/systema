@@ -1,10 +1,15 @@
 import type { Preview } from '@storybook/web-components'
+import { setCustomElementsManifest } from '@storybook/web-components'
+import customElements from '../../../packages/components/custom-elements.json'
 import '@systema/css'
 import { registerAllIcons } from '@systema/icons'
 
 registerAllIcons()
+setCustomElementsManifest(customElements)
 
 const preview: Preview = {
+  tags: ['autodocs'],
+
   globalTypes: {
     theme: {
       description: 'Color theme',
@@ -31,10 +36,12 @@ const preview: Preview = {
       },
     },
   },
+
   initialGlobals: {
     theme: 'light',
     direction: 'ltr',
   },
+
   decorators: [
     (story, context) => {
       const theme = context.globals.theme || 'light'
@@ -44,7 +51,27 @@ const preview: Preview = {
       return story()
     },
   ],
+
   parameters: {
+    controls: {
+      expanded: true,
+      sort: 'requiredFirst',
+      matchers: {
+        color: /(background|color)$/i,
+        date: /Date$/i,
+      },
+    },
+
+    backgrounds: {
+      options: {
+        light: { name: 'Light', value: '#ffffff' },
+        dark: { name: 'Dark', value: '#1a1a2e' },
+        neutral: { name: 'Neutral', value: '#f5f5f5' },
+      },
+    },
+
+    layout: 'centered',
+
     viewport: {
       viewports: {
         mobile: { name: 'Mobile', styles: { width: '375px', height: '667px' } },

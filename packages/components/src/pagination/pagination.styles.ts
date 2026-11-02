@@ -11,7 +11,7 @@ export const styles = css`
     --sys-pagination-bg: transparent;
     --sys-pagination-hover-bg: var(--sys-color-surface-overlay, oklch(0.5 0 0 / 0.1));
     --sys-pagination-active-bg: var(--sys-color-primary-default, oklch(0.55 0.15 250));
-    --sys-pagination-active-color: var(--sys-color-on-primary-default, #fff);
+    --sys-pagination-active-color: var(--sys-color-on-primary-default, oklch(1 0 0));
     --sys-pagination-disabled-opacity: 0.4;
   }
 

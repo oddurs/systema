@@ -35,8 +35,8 @@ export const styles = css`
     max-inline-size: var(--sys-toast-max-width);
     box-sizing: border-box;
     border: var(--sys-border-width-default, 1px) solid transparent;
-    background-color: var(--sys-toast-bg, var(--sys-color-surface-default, #fff));
-    color: var(--sys-toast-text, var(--sys-color-on-surface-default, #1a1a1a));
+    background-color: var(--sys-toast-bg, var(--sys-color-surface-default, oklch(1 0 0)));
+    color: var(--sys-toast-text, var(--sys-color-on-surface-default, oklch(0.2 0 0)));
     position: relative;
     overflow: hidden;
     flex-wrap: wrap;
@@ -44,30 +44,30 @@ export const styles = css`
 
   /* -- Variant: info -- */
   :host([variant='info']) [part='base'] {
-    background-color: var(--sys-toast-info-bg, var(--sys-color-info-surface, #eff6ff));
-    color: var(--sys-toast-info-text, var(--sys-color-info-on-surface, #1e40af));
-    border-color: var(--sys-toast-info-border, var(--sys-color-info-border, #bfdbfe));
+    background-color: var(--sys-toast-info-bg, var(--sys-color-info-surface, oklch(0.97 0.02 250)));
+    color: var(--sys-toast-info-text, var(--sys-color-info-on-surface, oklch(0.4 0.15 260)));
+    border-color: var(--sys-toast-info-border, var(--sys-color-info-border, oklch(0.88 0.06 250)));
   }
 
   /* -- Variant: success -- */
   :host([variant='success']) [part='base'] {
-    background-color: var(--sys-toast-success-bg, var(--sys-color-success-surface, #f0fdf4));
-    color: var(--sys-toast-success-text, var(--sys-color-success-on-surface, #166534));
-    border-color: var(--sys-toast-success-border, var(--sys-color-success-border, #bbf7d0));
+    background-color: var(--sys-toast-success-bg, var(--sys-color-success-surface, oklch(0.98 0.02 150)));
+    color: var(--sys-toast-success-text, var(--sys-color-success-on-surface, oklch(0.42 0.12 155)));
+    border-color: var(--sys-toast-success-border, var(--sys-color-success-border, oklch(0.92 0.08 155)));
   }
 
   /* -- Variant: warning -- */
   :host([variant='warning']) [part='base'] {
-    background-color: var(--sys-toast-warning-bg, var(--sys-color-warning-surface, #fffbeb));
-    color: var(--sys-toast-warning-text, var(--sys-color-warning-on-surface, #92400e));
-    border-color: var(--sys-toast-warning-border, var(--sys-color-warning-border, #fde68a));
+    background-color: var(--sys-toast-warning-bg, var(--sys-color-warning-surface, oklch(0.99 0.02 90)));
+    color: var(--sys-toast-warning-text, var(--sys-color-warning-on-surface, oklch(0.45 0.12 60)));
+    border-color: var(--sys-toast-warning-border, var(--sys-color-warning-border, oklch(0.92 0.1 90)));
   }
 
   /* -- Variant: error -- */
   :host([variant='error']) [part='base'] {
-    background-color: var(--sys-toast-error-bg, var(--sys-color-danger-surface, #fef2f2));
-    color: var(--sys-toast-error-text, var(--sys-color-danger-on-surface, #991b1b));
-    border-color: var(--sys-toast-error-border, var(--sys-color-danger-border, #fecaca));
+    background-color: var(--sys-toast-error-bg, var(--sys-color-danger-surface, oklch(0.97 0.01 20)));
+    color: var(--sys-toast-error-text, var(--sys-color-danger-on-surface, oklch(0.4 0.15 25)));
+    border-color: var(--sys-toast-error-border, var(--sys-color-danger-border, oklch(0.88 0.06 20)));
   }
 
   /* -- Icon -- */

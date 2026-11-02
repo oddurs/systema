@@ -70,6 +70,10 @@ pnpm lint                       # ESLint + Stylelint
 pnpm typecheck                  # tsc --noEmit
 ```
 
+## Git Rules
+
+- **Never** add `Co-Authored-By` lines to commit messages.
+
 ## Session Workflow
 
 1. Read CLAUDE.md (this file)

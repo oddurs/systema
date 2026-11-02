@@ -8,7 +8,7 @@ export const styles = css`
     --sys-input-radius: var(--sys-radius-default, 0.5rem);
     --sys-input-font-size: var(--prim-font-size-md, 1rem);
     --sys-input-border-color: var(--sys-color-border-default);
-    --sys-input-bg: var(--sys-color-surface-raised, #fff);
+    --sys-input-bg: var(--sys-color-surface-raised, oklch(1 0 0));
     --sys-input-text: var(--sys-color-on-surface-default);
     --sys-input-focus-transition: 150ms;
     --sys-input-error-shake-duration: 300ms;

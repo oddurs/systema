@@ -3,32 +3,29 @@ import { css } from 'lit'
 export const styles = css`
   :host {
     display: block;
-    container-type: inline-size;
-    --sys-card-padding: var(--sys-spacing-inset-md, 1rem);
-    --sys-card-border-radius: var(--sys-radius-default, 0.5rem);
-    --sys-card-gap: var(--sys-spacing-stack-sm, 0.5rem);
-    --sys-card-bg: var(--sys-color-surface-default, #fff);
-    --sys-card-border-color: var(--sys-color-border-default, #e0e0e0);
+    --sys-card-padding: var(--sys-spacing-inset-md, 0.75rem);
+    --sys-card-border-radius: var(--sys-radius-md, 0.75rem);
+    --sys-card-gap: var(--sys-spacing-stack-xs, 0.25rem);
+    --sys-card-bg: var(--sys-color-surface-default, oklch(1 0 0));
+    --sys-card-border-color: var(--sys-color-border-default, oklch(0.9 0 0));
     --sys-card-shadow: var(
-      --sys-shadow-md,
-      0 1px 3px oklch(0 0 0 / 0.12),
-      0 1px 2px oklch(0 0 0 / 0.06)
+      --sys-shadow-sm,
+      0 1px 2px oklch(0 0 0 / 0.06),
+      0 1px 3px oklch(0 0 0 / 0.08)
     );
     --sys-card-hover-shadow: var(
-      --sys-shadow-lg,
-      0 4px 6px oklch(0 0 0 / 0.1),
-      0 2px 4px oklch(0 0 0 / 0.06)
+      --sys-shadow-md,
+      0 2px 8px oklch(0 0 0 / 0.08),
+      0 1px 3px oklch(0 0 0 / 0.06)
     );
-    --sys-card-hover-translate: -2px;
+    --sys-card-hover-translate: -1px;
   }
 
   /* ── Variant: elevated (default) ────────────────── */
-  :host([variant='elevated']),
-  :host(:not([variant])) {
-    [part='base'] {
-      box-shadow: var(--sys-card-shadow);
-      border: var(--sys-border-width-default, 1px) solid transparent;
-    }
+  :host([variant='elevated']) [part='base'],
+  :host(:not([variant])) [part='base'] {
+    box-shadow: var(--sys-card-shadow);
+    border: var(--sys-border-width-default, 1px) solid transparent;
   }
 
   /* ── Variant: outlined ──────────────────────────── */
@@ -39,7 +36,7 @@ export const styles = css`
 
   /* ── Variant: filled ────────────────────────────── */
   :host([variant='filled']) [part='base'] {
-    background-color: var(--sys-color-surface-container, #f5f5f5);
+    background-color: var(--sys-color-surface-container, oklch(0.97 0 0));
     border: var(--sys-border-width-default, 1px) solid transparent;
     box-shadow: none;
   }
@@ -53,8 +50,8 @@ export const styles = css`
 
   /* ── Card container ─────────────────────────────── */
   [part='base'] {
-    display: grid;
-    grid-template-rows: auto auto 1fr auto;
+    display: flex;
+    flex-direction: column;
     background-color: var(--sys-card-bg);
     border-radius: var(--sys-card-border-radius);
     overflow: hidden;
@@ -63,22 +60,6 @@ export const styles = css`
       box-shadow 200ms var(--sys-ease-default, ease),
       transform 200ms var(--sys-ease-default, ease),
       border-color 200ms var(--sys-ease-default, ease);
-  }
-
-  /* ── Subgrid support for card grids ─────────────── */
-  :host {
-    grid-row: span 4;
-  }
-
-  @supports (grid-template-rows: subgrid) {
-    :host {
-      grid-template-rows: subgrid;
-    }
-
-    [part='base'] {
-      grid-row: span 4;
-      grid-template-rows: subgrid;
-    }
   }
 
   /* ── Interactive card (linked or selectable) ────── */
@@ -108,19 +89,19 @@ export const styles = css`
   }
 
   :host([variant='quiet']) .card--interactive:hover {
-    background-color: var(--sys-color-surface-container, #f5f5f5);
+    background-color: var(--sys-color-surface-container, oklch(0.97 0 0));
     box-shadow: none;
   }
 
   :host([variant='quiet']) .card--interactive:active {
-    background-color: var(--sys-color-surface-container, #f5f5f5);
+    background-color: var(--sys-color-surface-container, oklch(0.97 0 0));
     box-shadow: none;
     transform: translateY(0);
   }
 
   /* ── Selection state ────────────────────────────── */
   .card--selected {
-    outline: 2px solid var(--sys-color-primary-default, #0066cc);
+    outline: 2px solid var(--sys-color-primary-default, oklch(0.52 0.15 250));
     outline-offset: -2px;
   }
 
@@ -130,9 +111,9 @@ export const styles = css`
     top: var(--sys-spacing-inset-sm, 0.5rem);
     inset-inline-end: var(--sys-spacing-inset-sm, 0.5rem);
     z-index: 3;
-    width: 1.25rem;
-    height: 1.25rem;
-    color: var(--sys-color-primary-default, #0066cc);
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--sys-color-primary-default, oklch(0.52 0.15 250));
     opacity: 0;
     transition: opacity 150ms var(--sys-ease-default, ease);
     pointer-events: none;
@@ -159,26 +140,18 @@ export const styles = css`
 
   /* ── Horizontal layout ──────────────────────────── */
   .card--horizontal {
-    grid-template-rows: auto 1fr auto;
-    grid-template-columns: auto 1fr;
+    flex-direction: row;
   }
 
-  .card--horizontal [part='media'],
-  .card--horizontal ::slotted([slot='media']) {
-    grid-row: 1 / -1;
-    grid-column: 1;
-  }
-
-  .card--horizontal [part='header'],
-  .card--horizontal [part='body'],
-  .card--horizontal [part='footer'] {
-    grid-column: 2;
+  .card--horizontal .card-content {
+    flex: 1;
+    min-inline-size: 0;
   }
 
   :host([horizontal]) [part='media']::slotted(*) {
     inline-size: auto;
     block-size: 100%;
-    max-inline-size: 12rem;
+    max-inline-size: 10rem;
     object-fit: cover;
   }
 
@@ -204,6 +177,10 @@ export const styles = css`
     overflow: hidden;
   }
 
+  :host(:not([has-media])) [part='media'] {
+    display: none;
+  }
+
   [part='media']::slotted(*) {
     display: block;
     inline-size: 100%;
@@ -211,27 +188,42 @@ export const styles = css`
     object-fit: cover;
   }
 
+  /* ── Content wrapper ─────────────────────────────── */
+  .card-content {
+    display: flex;
+    flex-direction: column;
+    padding: var(--sys-card-padding);
+  }
+
   /* ── Header ─────────────────────────────────────── */
   [part='header'] {
-    padding-inline: var(--sys-card-padding);
-    padding-block-start: var(--sys-card-padding);
-    font-weight: var(--prim-font-weight-semibold, 600);
-    font-size: var(--prim-font-size-lg, 1.125rem);
+    font-weight: var(--prim-font-weight-medium, 500);
+    font-size: var(--prim-font-size-md, 0.9375rem);
+    line-height: var(--prim-font-line-height-tight, 1.3);
+    margin-block-end: var(--sys-card-gap);
+  }
+
+  :host(:not([has-header])) [part='header'] {
+    display: none;
   }
 
   /* ── Body ───────────────────────────────────────── */
   [part='body'] {
-    padding-inline: var(--sys-card-padding);
-    padding-block: var(--sys-card-gap);
+    font-size: var(--prim-font-size-sm, 0.875rem);
+    line-height: var(--prim-font-line-height-normal, 1.5);
+    color: var(--sys-color-on-surface-muted, oklch(0.45 0 0));
   }
 
   /* ── Footer ─────────────────────────────────────── */
   [part='footer'] {
-    padding-inline: var(--sys-card-padding);
-    padding-block-end: var(--sys-card-padding);
     display: flex;
     align-items: center;
     gap: var(--sys-card-gap);
+    margin-block-start: var(--sys-spacing-stack-sm, 0.5rem);
+  }
+
+  :host(:not([has-footer])) [part='footer'] {
+    display: none;
   }
 
   /* Interactive elements inside linked card need z-index above overlay */
@@ -241,34 +233,6 @@ export const styles = css`
   ::slotted(input) {
     position: relative;
     z-index: 2;
-  }
-
-  /* ── Container query: compact at narrow widths ──── */
-  @container (max-width: 200px) {
-    [part='header'] {
-      font-size: var(--prim-font-size-sm, 0.875rem);
-    }
-
-    [part='header'],
-    [part='body'],
-    [part='footer'] {
-      padding-inline: var(--sys-spacing-inset-sm, 0.5rem);
-    }
-
-    [part='header'] {
-      padding-block-start: var(--sys-spacing-inset-sm, 0.5rem);
-    }
-
-    [part='footer'] {
-      padding-block-end: var(--sys-spacing-inset-sm, 0.5rem);
-    }
-  }
-
-  /* ── Container query: wide layout ───────────────── */
-  @container (min-width: 500px) {
-    [part='header'] {
-      font-size: var(--prim-font-size-xl, 1.25rem);
-    }
   }
 
   /* ── Reduced motion ─────────────────────────────── */

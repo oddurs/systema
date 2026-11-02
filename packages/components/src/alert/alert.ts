@@ -118,6 +118,16 @@ export class SysAlert extends SysBaseElement {
     this._countdownActive = false
   }
 
+  #onTitleSlotChange(e: Event): void {
+    const slot = e.target as HTMLSlotElement
+    this.toggleAttribute('has-title', slot.assignedNodes({ flatten: true }).length > 0)
+  }
+
+  #onActionSlotChange(e: Event): void {
+    const slot = e.target as HTMLSlotElement
+    this.toggleAttribute('has-action', slot.assignedNodes({ flatten: true }).length > 0)
+  }
+
   #handleDismiss = (): void => {
     this.#clearAutoDismiss()
 
@@ -156,13 +166,13 @@ export class SysAlert extends SysBaseElement {
         </span>
         <div class="alert-body">
           <span part="title">
-            <slot name="title"></slot>
+            <slot name="title" @slotchange=${this.#onTitleSlotChange}></slot>
           </span>
           <span part="description">
             <slot></slot>
           </span>
           <span part="action">
-            <slot name="action"></slot>
+            <slot name="action" @slotchange=${this.#onActionSlotChange}></slot>
           </span>
         </div>
         ${this.dismissible

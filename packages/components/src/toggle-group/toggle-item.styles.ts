@@ -22,7 +22,7 @@ export const toggleItemStyles = css`
     padding-block: var(--sys-spacing-stack-xs, 0.375rem);
     border: var(--sys-border-width-default, 1px) solid
       var(--sys-color-border-default, var(--prim-color-gray-300));
-    background: var(--sys-color-surface-default, #fff);
+    background: var(--sys-color-surface-default, oklch(1 0 0));
     color: var(--sys-color-on-surface-default);
     font-family: inherit;
     font-size: var(--prim-font-size-md, 0.875rem);
@@ -46,7 +46,7 @@ export const toggleItemStyles = css`
   :host([selected]) [part='base'] {
     background: var(--sys-color-primary-default);
     border-color: var(--sys-color-primary-default);
-    color: var(--sys-color-on-primary-default, #fff);
+    color: var(--sys-color-on-primary-default, oklch(1 0 0));
   }
 
   [part='base']:hover:not(:disabled) {

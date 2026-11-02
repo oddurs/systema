@@ -5,6 +5,7 @@ import { accordionStyles } from './accordion.styles.js'
 import type { SysAccordionItem } from './accordion-item.js'
 
 export type AccordionDensity = 'default' | 'compact' | 'spacious'
+export type AccordionVariant = 'default' | 'bordered' | 'separated' | 'flush'
 
 @customElement('sys-accordion')
 export class SysAccordion extends SysBaseElement {
@@ -16,14 +17,29 @@ export class SysAccordion extends SysBaseElement {
   @property({ reflect: true })
   accessor density: AccordionDensity = 'default'
 
+  @property({ reflect: true })
+  accessor variant: AccordionVariant = 'default'
+
+  @property({ type: Boolean, reflect: true })
+  accessor collapsible = true
+
+  /** The values of currently open items */
+  get value(): string[] {
+    return this.#getItems()
+      .filter((item) => item.open)
+      .map((item) => item.value)
+  }
+
   override connectedCallback(): void {
     super.connectedCallback()
     this.addEventListener('sys-open', this.#onItemOpen as EventListener)
+    this.addEventListener('sys-close', this.#onItemClose as EventListener)
     this.addEventListener('keydown', this.#onKeydown)
   }
 
   override disconnectedCallback(): void {
     this.removeEventListener('sys-open', this.#onItemOpen as EventListener)
+    this.removeEventListener('sys-close', this.#onItemClose as EventListener)
     this.removeEventListener('keydown', this.#onKeydown)
     super.disconnectedCallback()
   }
@@ -39,7 +55,10 @@ export class SysAccordion extends SysBaseElement {
   }
 
   #onItemOpen = (e: CustomEvent): void => {
-    if (this.multiple) return
+    if (this.multiple) {
+      this.#emitChange()
+      return
+    }
 
     const openedItem = e.target as SysAccordionItem
     const items = this.#getItems()
@@ -49,6 +68,28 @@ export class SysAccordion extends SysBaseElement {
         item.open = false
       }
     }
+    this.#emitChange()
+  }
+
+  #onItemClose = (): void => {
+    if (!this.collapsible && !this.multiple) {
+      // In single mode with collapsible=false, ensure at least one stays open
+      const items = this.#getItems()
+      const openCount = items.filter((i) => i.open).length
+      if (openCount === 0) {
+        // Revert: find the item that just closed and reopen it
+        const closedItem = items.find((i) => !i.open && !i.disabled)
+        if (closedItem) {
+          closedItem.open = true
+          return
+        }
+      }
+    }
+    this.#emitChange()
+  }
+
+  #emitChange(): void {
+    this.emit('sys-change', { value: this.value })
   }
 
   #onKeydown = (e: KeyboardEvent): void => {

@@ -61,7 +61,7 @@ export const selectStyles = css`
     line-height: var(--prim-font-line-height-tight, 1.2);
     cursor: pointer;
     border: var(--sys-border-width-default, 1px) solid var(--sys-color-border-default);
-    background: var(--sys-color-surface-raised, white);
+    background: var(--sys-color-surface-raised, oklch(1 0 0));
     color: var(--sys-color-on-surface-default);
     box-sizing: border-box;
     inline-size: 100%;
@@ -114,7 +114,7 @@ export const selectStyles = css`
     padding-inline: 0.375rem;
     padding-block: 0.0625rem;
     border-radius: var(--sys-radius-sm, 0.25rem);
-    background: var(--sys-color-primary-subtle, #e0e7ff);
+    background: var(--sys-color-primary-subtle, oklch(0.92 0.04 270));
     color: var(--sys-color-primary-default);
     font-size: 0.8em;
     line-height: 1.4;
@@ -203,8 +203,8 @@ export const selectStyles = css`
     padding-inline: 0.375rem;
     padding-block: 0.125rem;
     font-size: 0.75em;
-    background: var(--sys-color-surface-overlay, rgba(0, 0, 0, 0.75));
-    color: var(--sys-color-on-surface-inverse, white);
+    background: var(--sys-color-surface-overlay, oklch(0 0 0 / 0.75));
+    color: var(--sys-color-on-surface-inverse, oklch(1 0 0));
     border-radius: var(--sys-radius-sm, 0.25rem);
     pointer-events: none;
     z-index: calc(var(--sys-z-index-dropdown, 100) + 1);
@@ -231,7 +231,7 @@ export const selectStyles = css`
     margin-block-start: var(--sys-spacing-inset-xs, 0.25rem);
     padding-block: var(--sys-spacing-inset-xs, 0.25rem);
     padding-inline: var(--sys-spacing-inset-xs, 0.25rem);
-    background: var(--sys-color-surface-raised, white);
+    background: var(--sys-color-surface-raised, oklch(1 0 0));
     border: var(--sys-border-width-default, 1px) solid var(--sys-color-border-default);
     border-radius: var(--sys-select-radius);
     box-shadow: var(--sys-shadow-lg);
@@ -260,7 +260,7 @@ export const selectStyles = css`
     border-radius: var(--sys-radius-sm, 0.25rem);
     font-family: inherit;
     font-size: inherit;
-    background: var(--sys-color-surface-raised, white);
+    background: var(--sys-color-surface-raised, oklch(1 0 0));
     color: var(--sys-color-on-surface-default);
     box-sizing: border-box;
     outline: none;

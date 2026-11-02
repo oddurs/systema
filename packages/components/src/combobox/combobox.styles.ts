@@ -54,7 +54,7 @@ export const comboboxStyles = css`
     line-height: var(--prim-font-line-height-tight, 1.2);
     cursor: text;
     border: var(--sys-border-width-default, 1px) solid var(--sys-color-border-default);
-    background: var(--sys-color-surface-raised, white);
+    background: var(--sys-color-surface-raised, oklch(1 0 0));
     color: var(--sys-color-on-surface-default);
     box-sizing: border-box;
     inline-size: 100%;
@@ -118,8 +118,8 @@ export const comboboxStyles = css`
     gap: 0.125rem;
     padding-inline: var(--sys-spacing-inline-sm, 0.25rem);
     padding-block: 0.0625rem;
-    background: var(--sys-color-primary-subtle, #e0e7ff);
-    color: var(--sys-color-primary-default, #4f46e5);
+    background: var(--sys-color-primary-subtle, oklch(0.92 0.04 270));
+    color: var(--sys-color-primary-default, oklch(0.5 0.2 270));
     border-radius: var(--sys-radius-sm, 0.25rem);
     font-size: 0.85em;
     line-height: 1.4;
@@ -166,7 +166,7 @@ export const comboboxStyles = css`
     margin-block-start: var(--sys-spacing-inset-xs, 0.25rem);
     padding-block: var(--sys-spacing-inset-xs, 0.25rem);
     padding-inline: var(--sys-spacing-inset-xs, 0.25rem);
-    background: var(--sys-color-surface-raised, white);
+    background: var(--sys-color-surface-raised, oklch(1 0 0));
     border: var(--sys-border-width-default, 1px) solid var(--sys-color-border-default);
     border-radius: var(--sys-combobox-radius);
     box-shadow: var(--sys-shadow-lg);

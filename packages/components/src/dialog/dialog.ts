@@ -10,6 +10,7 @@ import {
 } from '@systema/core'
 import type { CloseSource } from '@systema/core'
 import { styles } from './dialog.styles.js'
+import { iconX } from '../_internal/icons.js'
 
 // ─── Size presets (inline-size) ─────────────────────────
 export type DialogSize = 'sm' | 'md' | 'lg' | 'xl' | 'full'
@@ -346,7 +347,7 @@ export class SysDialog extends SysBaseElement {
                   aria-label="Close"
                   @click=${this.#handleCloseButtonClick}
                 >
-                  &#x2715;
+                  ${iconX()}
                 </button>
               </slot>
             </div>

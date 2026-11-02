@@ -8,7 +8,7 @@ export const styles = css`
     --sys-textarea-radius: var(--sys-radius-default, 0.5rem);
     --sys-textarea-font-size: var(--prim-font-size-md, 1rem);
     --sys-textarea-border-color: var(--sys-color-border-default);
-    --sys-textarea-bg: var(--sys-color-surface-raised, #fff);
+    --sys-textarea-bg: var(--sys-color-surface-raised, oklch(1 0 0));
     --sys-textarea-text: var(--sys-color-on-surface-default);
   }
 

@@ -29,7 +29,7 @@
     },
     "./src/*": "./src/*"
   },
-  "customElements": "custom-elements.json",
+  "customElements": "packages/components/custom-elements.json",
   "files": [
     "dist",
     "src",

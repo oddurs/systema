@@ -162,6 +162,25 @@ export const OverflowGroup: Story = {
   `,
 }
 
+export const WithBadge: Story = {
+  render: () => html`
+    <div style="display: flex; gap: 2rem; align-items: center;">
+      <div style="position: relative; display: inline-flex;">
+        <sys-avatar name="Alice Brown" size="lg"></sys-avatar>
+        <sys-badge position="top-right" variant="error" dot></sys-badge>
+      </div>
+      <div style="position: relative; display: inline-flex;">
+        <sys-avatar name="Bob Clark" size="lg" src="https://i.pravatar.cc/150?u=bob"></sys-avatar>
+        <sys-badge position="top-right" variant="error">3</sys-badge>
+      </div>
+      <div style="position: relative; display: inline-flex;">
+        <sys-avatar name="Carol Davis" size="xl"></sys-avatar>
+        <sys-badge position="bottom-right" variant="success" dot></sys-badge>
+      </div>
+    </div>
+  `,
+}
+
 export const ImageLoading: Story = {
   render: () => html`
     <div style="display: flex; gap: 1rem; align-items: center;">

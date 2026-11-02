@@ -64,7 +64,7 @@ export const breadcrumbStyles = css`
     margin: var(--sys-spacing-block-xs, 0.25rem) 0 0;
     padding: var(--sys-spacing-inset-xs, 0.25rem) 0;
     list-style: none;
-    background: var(--sys-color-surface-default, #fff);
+    background: var(--sys-color-surface-default, oklch(1 0 0));
     border: 1px solid var(--sys-color-border-default, oklch(0.8 0 0));
     border-radius: var(--sys-radius-md, 0.375rem);
     box-shadow: var(--sys-elevation-sm, 0 1px 3px oklch(0 0 0 / 0.12));

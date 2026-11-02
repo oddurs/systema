@@ -47,8 +47,7 @@ export const Default: Story = {
   render: (args) => html`
     <sys-button
       @click=${(e: Event) => {
-        const btn = e.currentTarget as HTMLElement
-        const dialog = btn.nextElementSibling as any
+        const dialog = (e.currentTarget as HTMLElement).nextElementSibling as any
         dialog.showModal()
       }}
     >
@@ -59,79 +58,8 @@ export const Default: Story = {
       ?close-on-backdrop=${args.closeOnBackdrop}
       label="Example dialog"
     >
-      <h3 slot="header">Dialog Title</h3>
-      <p>This is the dialog content. Click the close button or press Escape to dismiss.</p>
-    </sys-dialog>
-  `,
-}
-
-export const Modal: Story = {
-  render: () => html`
-    <sys-button
-      @click=${(e: Event) => {
-        const dialog = (e.currentTarget as HTMLElement).nextElementSibling as any
-        dialog.showModal()
-      }}
-    >
-      Open Modal Dialog
-    </sys-button>
-    <sys-dialog label="Modal dialog">
-      <h3 slot="header">Modal Dialog</h3>
-      <p>This dialog has a backdrop overlay. Clicking the backdrop or pressing Escape will close it.</p>
-    </sys-dialog>
-  `,
-}
-
-export const NonModal: Story = {
-  render: () => html`
-    <sys-button
-      @click=${(e: Event) => {
-        const dialog = (e.currentTarget as HTMLElement).nextElementSibling as any
-        dialog.show()
-      }}
-    >
-      Open Non-Modal Dialog
-    </sys-button>
-    <sys-dialog label="Non-modal dialog">
-      <h3 slot="header">Non-Modal Dialog</h3>
-      <p>This dialog opens without a backdrop. You can still interact with the page behind it.</p>
-    </sys-dialog>
-  `,
-}
-
-export const WithHeader: Story = {
-  render: () => html`
-    <sys-button
-      @click=${(e: Event) => {
-        const dialog = (e.currentTarget as HTMLElement).nextElementSibling as any
-        dialog.showModal()
-      }}
-    >
-      Open Dialog
-    </sys-button>
-    <sys-dialog label="Dialog with header">
-      <h3 slot="header">Custom Header Content</h3>
-      <p>This dialog has a header slot with a title.</p>
-    </sys-dialog>
-  `,
-}
-
-export const WithFooter: Story = {
-  render: () => html`
-    <sys-button
-      @click=${(e: Event) => {
-        const dialog = (e.currentTarget as HTMLElement).nextElementSibling as any
-        dialog.showModal()
-      }}
-    >
-      Open Dialog
-    </sys-button>
-    <sys-dialog label="Dialog with footer">
-      <h3 slot="header">Dialog with Footer</h3>
-      <p>This dialog has a footer section below the body content.</p>
-      <div slot="footer" style="display: flex; justify-content: flex-end; gap: 0.5rem;">
-        <span>Footer content goes here</span>
-      </div>
+      <span slot="header">Getting started</span>
+      <p>Welcome to Systema. This dialog uses balanced spacing with a compact header and refined close button.</p>
     </sys-dialog>
   `,
 }
@@ -147,11 +75,12 @@ export const WithActions: Story = {
       Open Dialog
     </sys-button>
     <sys-dialog label="Confirm action">
-      <h3 slot="header">Confirm Action</h3>
+      <span slot="header">Confirm action</span>
       <p>Are you sure you want to proceed? This action cannot be undone.</p>
-      <div slot="footer" style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+      <div slot="footer">
         <sys-button
-          variant="secondary"
+          variant="ghost"
+          size="sm"
           @click=${(e: Event) => {
             const dialog = (e.currentTarget as HTMLElement).closest('sys-dialog') as any
             dialog.close('cancel')
@@ -161,6 +90,7 @@ export const WithActions: Story = {
         </sys-button>
         <sys-button
           variant="primary"
+          size="sm"
           @click=${(e: Event) => {
             const dialog = (e.currentTarget as HTMLElement).closest('sys-dialog') as any
             dialog.close('confirm')
@@ -173,79 +103,25 @@ export const WithActions: Story = {
   `,
 }
 
-export const CloseOnEscape: Story = {
+export const NonModal: Story = {
   render: () => html`
-    <div style="display: flex; gap: 1rem;">
-      <div>
-        <sys-button
-          @click=${(e: Event) => {
-            const dialog = (e.currentTarget as HTMLElement).nextElementSibling as any
-            dialog.showModal()
-          }}
-        >
-          Escape Enabled
-        </sys-button>
-        <sys-dialog close-on-escape label="Escape enabled">
-          <h3 slot="header">Escape Enabled</h3>
-          <p>Press Escape to close this dialog.</p>
-        </sys-dialog>
-      </div>
-      <div>
-        <sys-button
-          variant="secondary"
-          @click=${(e: Event) => {
-            const dialog = (e.currentTarget as HTMLElement).nextElementSibling as any
-            dialog.showModal()
-          }}
-        >
-          Escape Disabled
-        </sys-button>
-        <sys-dialog .closeOnEscape=${false} label="Escape disabled">
-          <h3 slot="header">Escape Disabled</h3>
-          <p>Pressing Escape will not close this dialog. Use the close button instead.</p>
-        </sys-dialog>
-      </div>
-    </div>
+    <sys-button
+      variant="secondary"
+      @click=${(e: Event) => {
+        const dialog = (e.currentTarget as HTMLElement).nextElementSibling as any
+        dialog.show()
+      }}
+    >
+      Open Non-Modal
+    </sys-button>
+    <sys-dialog label="Non-modal dialog">
+      <span slot="header">Non-modal dialog</span>
+      <p>Opens without a backdrop. You can still interact with the page behind it.</p>
+    </sys-dialog>
   `,
 }
 
-export const CloseOnBackdrop: Story = {
-  render: () => html`
-    <div style="display: flex; gap: 1rem;">
-      <div>
-        <sys-button
-          @click=${(e: Event) => {
-            const dialog = (e.currentTarget as HTMLElement).nextElementSibling as any
-            dialog.showModal()
-          }}
-        >
-          Backdrop Close Enabled
-        </sys-button>
-        <sys-dialog close-on-backdrop label="Backdrop close enabled">
-          <h3 slot="header">Backdrop Close Enabled</h3>
-          <p>Click the backdrop to close this dialog.</p>
-        </sys-dialog>
-      </div>
-      <div>
-        <sys-button
-          variant="secondary"
-          @click=${(e: Event) => {
-            const dialog = (e.currentTarget as HTMLElement).nextElementSibling as any
-            dialog.showModal()
-          }}
-        >
-          Backdrop Close Disabled
-        </sys-button>
-        <sys-dialog .closeOnBackdrop=${false} label="Backdrop close disabled">
-          <h3 slot="header">Backdrop Close Disabled</h3>
-          <p>Clicking the backdrop will not close this dialog. Use the close button instead.</p>
-        </sys-dialog>
-      </div>
-    </div>
-  `,
-}
-
-export const CustomContent: Story = {
+export const DenyClose: Story = {
   render: () => html`
     <sys-button
       @click=${(e: Event) => {
@@ -253,29 +129,31 @@ export const CustomContent: Story = {
         dialog.showModal()
       }}
     >
-      Open Custom Content
+      Open Deny-Close Dialog
     </sys-button>
-    <sys-dialog label="Custom content dialog">
-      <h3 slot="header">User Profile</h3>
-      <div style="display: flex; flex-direction: column; gap: 1rem;">
-        <div style="display: flex; align-items: center; gap: 1rem;">
-          <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--sys-color-primary, #6366f1); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">JD</div>
-          <div>
-            <div style="font-weight: 600;">Jane Doe</div>
-            <div style="font-size: 0.875rem; opacity: 0.7;">jane@example.com</div>
-          </div>
-        </div>
-        <p style="margin: 0;">Member since January 2024. Active contributor with 42 projects.</p>
-      </div>
-      <div slot="footer" style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+    <sys-dialog deny-close label="Unsaved changes">
+      <span slot="header">Unsaved changes</span>
+      <p>You have unsaved changes. Attempting to close will play a deny animation. Use the buttons below to dismiss.</p>
+      <div slot="footer">
         <sys-button
-          variant="secondary"
+          variant="ghost"
+          size="sm"
           @click=${(e: Event) => {
             const dialog = (e.currentTarget as HTMLElement).closest('sys-dialog') as any
-            dialog.close()
+            dialog.close('discard')
           }}
         >
-          Close
+          Discard
+        </sys-button>
+        <sys-button
+          variant="primary"
+          size="sm"
+          @click=${(e: Event) => {
+            const dialog = (e.currentTarget as HTMLElement).closest('sys-dialog') as any
+            dialog.close('save')
+          }}
+        >
+          Save
         </sys-button>
       </div>
     </sys-dialog>
@@ -293,10 +171,11 @@ export const Nested: Story = {
       Open Outer Dialog
     </sys-button>
     <sys-dialog label="Outer dialog">
-      <h3 slot="header">Outer Dialog</h3>
-      <p>This is the outer dialog. Click below to open a nested dialog on top.</p>
+      <span slot="header">Outer dialog</span>
+      <p>Click below to open a nested dialog on top of this one.</p>
       <sys-button
         variant="secondary"
+        size="sm"
         @click=${(e: Event) => {
           const inner = (e.currentTarget as HTMLElement).nextElementSibling as any
           inner.showModal()
@@ -305,17 +184,18 @@ export const Nested: Story = {
         Open Inner Dialog
       </sys-button>
       <sys-dialog label="Inner dialog">
-        <h3 slot="header">Inner Dialog</h3>
-        <p>This is a nested dialog displayed on top of the outer one.</p>
-        <div slot="footer" style="display: flex; justify-content: flex-end;">
+        <span slot="header">Inner dialog</span>
+        <p>A nested dialog displayed on top of the outer one.</p>
+        <div slot="footer">
           <sys-button
             variant="primary"
+            size="sm"
             @click=${(e: Event) => {
               const dialog = (e.currentTarget as HTMLElement).closest('sys-dialog') as any
               dialog.close()
             }}
           >
-            Close Inner
+            Close
           </sys-button>
         </div>
       </sys-dialog>
@@ -323,47 +203,10 @@ export const Nested: Story = {
   `,
 }
 
-export const DenyClose: Story = {
-  render: () => html`
-    <sys-button
-      @click=${(e: Event) => {
-        const dialog = (e.currentTarget as HTMLElement).nextElementSibling as any
-        dialog.showModal()
-      }}
-    >
-      Open Deny-Close Dialog
-    </sys-button>
-    <sys-dialog deny-close label="Deny close dialog">
-      <h3 slot="header">Unsaved Changes</h3>
-      <p>You have unsaved changes. Trying to close will play a deny animation. Use the explicit buttons to dismiss.</p>
-      <div slot="footer" style="display: flex; justify-content: flex-end; gap: 0.5rem;">
-        <sys-button
-          variant="secondary"
-          @click=${(e: Event) => {
-            const dialog = (e.currentTarget as HTMLElement).closest('sys-dialog') as any
-            dialog.close('discard')
-          }}
-        >
-          Discard
-        </sys-button>
-        <sys-button
-          variant="primary"
-          @click=${(e: Event) => {
-            const dialog = (e.currentTarget as HTMLElement).closest('sys-dialog') as any
-            dialog.close('save')
-          }}
-        >
-          Save
-        </sys-button>
-      </div>
-    </sys-dialog>
-  `,
-}
-
 export const SizePresets: Story = {
   render: () => html`
-    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-      ${(['sm', 'md', 'lg', 'xl', 'full'] as const).map(
+    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+      ${(['sm', 'md', 'lg', 'xl'] as const).map(
         (size) => html`
           <sys-button
             variant="secondary"
@@ -376,11 +219,12 @@ export const SizePresets: Story = {
             ${size}
           </sys-button>
           <sys-dialog size=${size} label="${size} dialog">
-            <h3 slot="header">${size.toUpperCase()} Dialog</h3>
+            <span slot="header">${size.charAt(0).toUpperCase() + size.slice(1)} dialog</span>
             <p>This dialog uses the "${size}" size preset.</p>
-            <div slot="footer" style="display: flex; justify-content: flex-end;">
+            <div slot="footer">
               <sys-button
                 variant="primary"
+                size="sm"
                 @click=${(e: Event) => {
                   const dialog = (e.currentTarget as HTMLElement).closest('sys-dialog') as any
                   dialog.close()
@@ -393,5 +237,46 @@ export const SizePresets: Story = {
         `,
       )}
     </div>
+  `,
+}
+
+export const ScrollableContent: Story = {
+  render: () => html`
+    <sys-button
+      @click=${(e: Event) => {
+        const dialog = (e.currentTarget as HTMLElement).nextElementSibling as any
+        dialog.showModal()
+      }}
+    >
+      Open Scrollable Dialog
+    </sys-button>
+    <sys-dialog size="sm" label="Terms of service">
+      <span slot="header">Terms of service</span>
+      ${Array.from({ length: 12 }, (_, i) => html`
+        <p>Section ${i + 1}. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      `)}
+      <div slot="footer">
+        <sys-button
+          variant="ghost"
+          size="sm"
+          @click=${(e: Event) => {
+            const dialog = (e.currentTarget as HTMLElement).closest('sys-dialog') as any
+            dialog.close('decline')
+          }}
+        >
+          Decline
+        </sys-button>
+        <sys-button
+          variant="primary"
+          size="sm"
+          @click=${(e: Event) => {
+            const dialog = (e.currentTarget as HTMLElement).closest('sys-dialog') as any
+            dialog.close('accept')
+          }}
+        >
+          Accept
+        </sys-button>
+      </div>
+    </sys-dialog>
   `,
 }

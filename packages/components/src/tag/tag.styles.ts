@@ -98,25 +98,25 @@ export const styles = css`
   /* ── Variant: success ─────────────────────────────── */
   :host([variant='success']) [part='base'] {
     background-color: var(--sys-tag-success-bg, var(--sys-color-success-default, oklch(0.72 0.19 142)));
-    color: var(--sys-tag-success-text, var(--sys-color-on-success-default, #fff));
+    color: var(--sys-tag-success-text, var(--sys-color-on-success-default, oklch(1 0 0)));
   }
 
   /* ── Variant: warning ─────────────────────────────── */
   :host([variant='warning']) [part='base'] {
     background-color: var(--sys-tag-warning-bg, var(--sys-color-warning-default, oklch(0.8 0.15 85)));
-    color: var(--sys-tag-warning-text, var(--sys-color-on-warning-default, #000));
+    color: var(--sys-tag-warning-text, var(--sys-color-on-warning-default, oklch(0 0 0)));
   }
 
   /* ── Variant: error ───────────────────────────────── */
   :host([variant='error']) [part='base'] {
     background-color: var(--sys-tag-error-bg, var(--sys-color-error-default, oklch(0.63 0.26 29)));
-    color: var(--sys-tag-error-text, var(--sys-color-on-error-default, #fff));
+    color: var(--sys-tag-error-text, var(--sys-color-on-error-default, oklch(1 0 0)));
   }
 
   /* ── Variant: info ────────────────────────────────── */
   :host([variant='info']) [part='base'] {
     background-color: var(--sys-tag-info-bg, var(--sys-color-info-default, oklch(0.62 0.17 255)));
-    color: var(--sys-tag-info-text, var(--sys-color-on-info-default, #fff));
+    color: var(--sys-tag-info-text, var(--sys-color-on-info-default, oklch(1 0 0)));
   }
 
   /* ── Variant: outline ─────────────────────────────── */

@@ -6,10 +6,10 @@ export const styles = css`
     --sys-checkbox-size: 1.125rem;
     --sys-checkbox-font-size: var(--prim-font-size-md, 1rem);
     --sys-checkbox-radius: var(--sys-radius-sm, 0.25rem);
-    --sys-checkbox-gap: var(--sys-spacing-inline-sm, 0.25rem);
+    --sys-checkbox-gap: var(--sys-spacing-inline-sm, 0.5rem);
     --sys-checkbox-border-color: var(--sys-color-border-strong, var(--prim-color-gray-300));
     --sys-checkbox-bg: transparent;
-    --sys-checkbox-indicator-color: var(--sys-color-on-primary-default, white);
+    --sys-checkbox-indicator-color: var(--sys-color-on-primary-default, oklch(1 0 0));
   }
 
   /* ── Size presets ─────────────────────────────────── */
@@ -52,6 +52,7 @@ export const styles = css`
 
   /* ── Checkbox box ────────────────────────────────── */
   [part='control'] {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -63,6 +64,7 @@ export const styles = css`
     background-color: var(--sys-checkbox-bg);
     color: var(--sys-checkbox-indicator-color);
     box-sizing: border-box;
+    overflow: hidden;
     transition:
       background-color var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease),
       border-color var(--sys-duration-fast, 100ms) var(--sys-ease-default, ease);
@@ -75,7 +77,6 @@ export const styles = css`
   [part='control']:focus-visible {
     outline: var(--sys-focus-ring-width, 2px) solid var(--sys-focus-ring-color, var(--sys-color-outline-default));
     outline-offset: var(--sys-focus-ring-offset, 2px);
-    transition: outline-offset 150ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   /* ── Checked state ───────────────────────────────── */
@@ -100,22 +101,33 @@ export const styles = css`
     border-color: color-mix(in oklch, var(--sys-color-primary-default), black 10%);
   }
 
-  /* ── Indicator SVG ───────────────────────────────── */
+  /* ── Indicator icon ───────────────────────────────── */
   [part='indicator'] {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10%;
+  }
+
+  [part='indicator'] svg {
+    display: block;
     inline-size: 100%;
     block-size: 100%;
     fill: none;
     stroke: currentColor;
-    stroke-width: 2;
+    stroke-width: 2.5;
     stroke-linecap: round;
     stroke-linejoin: round;
+    overflow: visible;
   }
 
-  /* ── Check draw-in animation ──────────────────────── */
-  [part='indicator'] polyline {
-    stroke-dasharray: 20;
-    stroke-dashoffset: 20;
-    animation: check-draw-in 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  /* ── Check stroke draw-in animation ──────────────── */
+  :host([checked]) [part='indicator'] svg path {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+    animation: check-draw-in 250ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
   }
 
   @keyframes check-draw-in {
@@ -124,11 +136,11 @@ export const styles = css`
     }
   }
 
-  /* ── Indeterminate dash animation ─────────────────── */
-  [part='indicator'] line {
-    stroke-dasharray: 8;
-    stroke-dashoffset: 8;
-    animation: dash-draw-in 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  /* ── Indeterminate stroke draw-in animation ────────── */
+  :host([indeterminate]) [part='indicator'] svg path {
+    stroke-dasharray: 16;
+    stroke-dashoffset: 16;
+    animation: dash-draw-in 200ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
   }
 
   @keyframes dash-draw-in {
@@ -155,9 +167,10 @@ export const styles = css`
       transition: none;
     }
 
-    [part='indicator'] polyline,
-    [part='indicator'] line {
+    :host([checked]) [part='indicator'] svg path,
+    :host([indeterminate]) [part='indicator'] svg path {
       animation: none;
+      stroke-dasharray: none;
       stroke-dashoffset: 0;
     }
 

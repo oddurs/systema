@@ -4,6 +4,9 @@ import '@systema/components/src/layout/index.js'
 
 const meta: Meta = {
   title: 'Components/Layout',
+  parameters: {
+    layout: 'padded',
+  },
 }
 
 export default meta

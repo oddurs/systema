@@ -67,14 +67,13 @@ export const styles = css`
   [part='icon'] svg {
     inline-size: 100%;
     block-size: 100%;
-    fill: currentColor;
+    stroke: currentColor;
   }
 
   /* ── Body ───────────────────────────────────────── */
   .alert-body {
     display: flex;
     flex-direction: column;
-    gap: var(--sys-spacing-stack-xs, 0.25rem);
     flex: 1;
     min-inline-size: 0;
   }
@@ -85,6 +84,14 @@ export const styles = css`
     line-height: var(--prim-font-line-height-tight, 1.2);
   }
 
+  :host([has-title]) [part='title'] {
+    margin-block-end: var(--sys-spacing-stack-xs, 0.25rem);
+  }
+
+  :host(:not([has-title])) [part='title'] {
+    display: none;
+  }
+
   /* ── Description ────────────────────────────────── */
   [part='description'] {
     line-height: var(--prim-font-line-height-normal, 1.5);
@@ -92,9 +99,13 @@ export const styles = css`
 
   /* ── Action ─────────────────────────────────────── */
   [part='action'] {
-    display: flex;
+    display: none;
     align-items: center;
     margin-block-start: var(--sys-spacing-stack-sm, 0.5rem);
+  }
+
+  :host([has-action]) [part='action'] {
+    display: flex;
   }
 
   /* ── Close button ───────────────────────────────── */
@@ -127,7 +138,7 @@ export const styles = css`
   [part='close-button'] svg {
     inline-size: 1em;
     block-size: 1em;
-    fill: currentColor;
+    stroke: currentColor;
   }
 
   /* ── Reduced motion ─────────────────────────────── */

@@ -14,8 +14,8 @@ export const styles = css`
       var(--sys-tooltip-border-color, var(--sys-color-border-default, oklch(0.8 0 0)));
     border-radius: var(--sys-tooltip-radius, var(--sys-radius-default, 0.375rem));
     padding: var(--sys-tooltip-padding, var(--sys-spacing-xs, 0.375rem) var(--sys-spacing-sm, 0.5rem));
-    background: var(--sys-tooltip-bg, var(--sys-color-surface-inverse, #333));
-    color: var(--sys-tooltip-text, var(--sys-color-on-surface-inverse, #fff));
+    background: var(--sys-tooltip-bg, var(--sys-color-surface-inverse, oklch(0.31 0 0)));
+    color: var(--sys-tooltip-text, var(--sys-color-on-surface-inverse, oklch(1 0 0)));
     font-family: inherit;
     font-size: var(--sys-tooltip-font-size, var(--sys-font-size-sm, 0.875rem));
     max-inline-size: var(--sys-tooltip-max-width, 16rem);
@@ -45,7 +45,7 @@ export const styles = css`
     position: absolute;
     inline-size: var(--sys-tooltip-arrow-size, 6px);
     block-size: var(--sys-tooltip-arrow-size, 6px);
-    background: var(--sys-tooltip-bg, var(--sys-color-surface-inverse, #333));
+    background: var(--sys-tooltip-bg, var(--sys-color-surface-inverse, oklch(0.31 0 0)));
     border: var(--sys-tooltip-border-width, var(--sys-border-width-default, 1px)) solid
       var(--sys-tooltip-border-color, var(--sys-color-border-default, oklch(0.8 0 0)));
     transform: rotate(45deg);

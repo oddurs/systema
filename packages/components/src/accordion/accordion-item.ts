@@ -1,9 +1,27 @@
 import { html, nothing } from 'lit'
-import { customElement, property, query } from 'lit/decorators.js'
-import { SysBaseElement, prefersReducedMotion } from '@systema/core'
+import { html as staticHtml, unsafeStatic } from 'lit/static-html.js'
+import { customElement, property, query, state } from 'lit/decorators.js'
+import { SysBaseElement, prefersReducedMotion, setDefaultAnimation, getAnimation, easings } from '@systema/core'
 import type { PropertyValues } from 'lit'
 import { accordionItemStyles } from './accordion-item.styles.js'
 import { iconChevronDown } from '../_internal/icons.js'
+
+// ── Register default animations ──────────────────────────────
+setDefaultAnimation('sys-accordion-item', 'accordion.expand', {
+  keyframes: [
+    { opacity: 0, overflow: 'clip' },
+    { opacity: 1, overflow: 'clip' },
+  ],
+  options: { duration: 250, easing: easings.entrance, fill: 'both' },
+})
+
+setDefaultAnimation('sys-accordion-item', 'accordion.collapse', {
+  keyframes: [
+    { opacity: 1, overflow: 'clip' },
+    { opacity: 0, overflow: 'clip' },
+  ],
+  options: { duration: 200, easing: easings.exit, fill: 'both' },
+})
 
 let idCounter = 0
 
@@ -20,8 +38,14 @@ export class SysAccordionItem extends SysBaseElement {
   @property({ type: Number, attribute: 'heading-level' })
   accessor headingLevel = 3
 
-  @query('[part="body"]')
-  private accessor _body!: HTMLElement
+  @property({ reflect: true })
+  accessor value: string = ''
+
+  @state()
+  private accessor _hasCustomIndicator = false
+
+  @query('[part="panel"]')
+  private accessor _panel!: HTMLElement
 
   @query('[part="content"]')
   private accessor _content!: HTMLElement
@@ -29,15 +53,35 @@ export class SysAccordionItem extends SysBaseElement {
   #headerId = `sys-accordion-header-${++idCounter}`
   #panelId = `sys-accordion-panel-${idCounter}`
   #currentAnimation: Animation | null = null
+  #reverting = false
 
   override updated(changed: PropertyValues): void {
     super.updated(changed)
 
     if (changed.has('open') && changed.get('open') !== undefined) {
+      // Skip event firing when reverting a cancelled sys-toggle
+      if (this.#reverting) {
+        this.#reverting = false
+        return
+      }
+
       if (this.open) {
+        // Fire cancelable sys-toggle before state change animation
+        const allowed = this.emit('sys-toggle', { open: true, value: this.value }, { cancelable: true })
+        if (!allowed) {
+          this.#reverting = true
+          this.open = false
+          return
+        }
         this.#animateExpand()
         this.emit('sys-open')
       } else {
+        const allowed = this.emit('sys-toggle', { open: false, value: this.value }, { cancelable: true })
+        if (!allowed) {
+          this.#reverting = true
+          this.open = true
+          return
+        }
         this.#animateCollapse()
         this.emit('sys-close')
       }
@@ -66,11 +110,23 @@ export class SysAccordionItem extends SysBaseElement {
     }
   }
 
+  #handleIndicatorSlotChange = (): void => {
+    const hasExpand = this.querySelector('[slot="expand-icon"]') !== null
+    const hasCollapse = this.querySelector('[slot="collapse-icon"]') !== null
+    this._hasCustomIndicator = hasExpand || hasCollapse
+  }
+
   // ── Height Animation ──────────────────────────────
 
   #animateExpand(): void {
-    const body = this._body
-    if (!body || !body.animate || typeof body.animate !== 'function' || prefersReducedMotion()) return
+    const panel = this._panel
+    if (!panel || typeof panel.animate !== 'function' || prefersReducedMotion()) {
+      if (panel) {
+        panel.style.height = 'auto'
+        panel.style.overflow = ''
+      }
+      return
+    }
 
     // Cancel any running animation
     if (this.#currentAnimation) {
@@ -83,29 +139,39 @@ export class SysAccordionItem extends SysBaseElement {
     if (!contentEl) return
     const targetHeight = contentEl.scrollHeight
 
-    this.#currentAnimation = body.animate(
+    // Get animation config from registry
+    const config = getAnimation(this, 'accordion.expand')
+    const duration = config?.options?.duration ?? 250
+    const easing = (config?.options?.easing as string) ?? easings.entrance
+
+    this.#currentAnimation = panel.animate(
       [
-        { height: '0px', opacity: 0, overflow: 'hidden' },
-        { height: `${targetHeight}px`, opacity: 1, overflow: 'hidden' },
+        { height: '0px', opacity: 0, overflow: 'clip' },
+        { height: `${targetHeight}px`, opacity: 1, overflow: 'clip' },
       ],
       {
-        duration: 250,
-        easing: 'ease-out',
+        duration,
+        easing,
         fill: 'forwards',
       },
     )
 
     this.#currentAnimation.onfinish = () => {
-      // Set height to auto so content can grow/shrink naturally
-      body.style.height = 'auto'
-      body.style.overflow = ''
+      panel.style.height = 'auto'
+      panel.style.overflow = ''
       this.#currentAnimation = null
     }
   }
 
   #animateCollapse(): void {
-    const body = this._body
-    if (!body || !body.animate || typeof body.animate !== 'function' || prefersReducedMotion()) return
+    const panel = this._panel
+    if (!panel || typeof panel.animate !== 'function' || prefersReducedMotion()) {
+      if (panel) {
+        panel.style.height = ''
+        panel.style.overflow = ''
+      }
+      return
+    }
 
     // Cancel any running animation
     if (this.#currentAnimation) {
@@ -114,23 +180,28 @@ export class SysAccordionItem extends SysBaseElement {
     }
 
     // Capture current height before collapsing
-    const currentHeight = body.scrollHeight
+    const currentHeight = panel.scrollHeight
 
-    this.#currentAnimation = body.animate(
+    // Get animation config from registry
+    const config = getAnimation(this, 'accordion.collapse')
+    const duration = config?.options?.duration ?? 200
+    const easing = (config?.options?.easing as string) ?? easings.exit
+
+    this.#currentAnimation = panel.animate(
       [
-        { height: `${currentHeight}px`, opacity: 1, overflow: 'hidden' },
-        { height: '0px', opacity: 0, overflow: 'hidden' },
+        { height: `${currentHeight}px`, opacity: 1, overflow: 'clip' },
+        { height: '0px', opacity: 0, overflow: 'clip' },
       ],
       {
-        duration: 250,
-        easing: 'ease-in',
+        duration,
+        easing,
         fill: 'forwards',
       },
     )
 
     this.#currentAnimation.onfinish = () => {
-      body.style.height = ''
-      body.style.overflow = ''
+      panel.style.height = ''
+      panel.style.overflow = ''
       this.#currentAnimation = null
     }
   }
@@ -138,9 +209,8 @@ export class SysAccordionItem extends SysBaseElement {
   // ── Render ────────────────────────────────────────
 
   override render() {
-    const HeadingTag = `h${this.headingLevel}` as 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
-
-    const hasCustomIcon = this.querySelector('[slot="expand-icon"], [slot="collapse-icon"]') !== null
+    const level = Math.min(6, Math.max(1, this.headingLevel))
+    const tag = unsafeStatic(`h${level}`)
 
     const headingContent = html`
       <button
@@ -155,43 +225,35 @@ export class SysAccordionItem extends SysBaseElement {
         <span part="header-content">
           <slot name="header"></slot>
         </span>
-        <span part="icon" aria-hidden="true">
-          ${hasCustomIcon
+        <span part="indicator" aria-hidden="true">
+          ${this._hasCustomIndicator
             ? html`
-                <slot name="expand-icon" ?hidden=${this.open}></slot>
-                <slot name="collapse-icon" ?hidden=${!this.open}></slot>
+                <slot name="expand-icon" ?hidden=${this.open} @slotchange=${this.#handleIndicatorSlotChange}></slot>
+                <slot name="collapse-icon" ?hidden=${!this.open} @slotchange=${this.#handleIndicatorSlotChange}></slot>
               `
-            : iconChevronDown()}
+            : html`
+                <slot name="expand-icon" @slotchange=${this.#handleIndicatorSlotChange} hidden></slot>
+                <slot name="collapse-icon" @slotchange=${this.#handleIndicatorSlotChange} hidden></slot>
+                ${iconChevronDown()}
+              `}
         </span>
       </button>
     `
 
-    // Dynamically render the heading element
-    const heading =
-      HeadingTag === 'h1'
-        ? html`<h1 class="heading">${headingContent}</h1>`
-        : HeadingTag === 'h2'
-          ? html`<h2 class="heading">${headingContent}</h2>`
-          : HeadingTag === 'h3'
-            ? html`<h3 class="heading">${headingContent}</h3>`
-            : HeadingTag === 'h4'
-              ? html`<h4 class="heading">${headingContent}</h4>`
-              : HeadingTag === 'h5'
-                ? html`<h5 class="heading">${headingContent}</h5>`
-                : html`<h6 class="heading">${headingContent}</h6>`
-
-    return html`
-      ${heading}
-      <div
-        part="body"
-        id=${this.#panelId}
-        role="region"
-        aria-labelledby=${this.#headerId}
-      >
-        <div part="content" class="body-inner">
-          <slot></slot>
+    return staticHtml`
+      <${tag} class="heading">${headingContent}</${tag}>
+      ${html`
+        <div
+          part="panel"
+          id=${this.#panelId}
+          role="region"
+          aria-labelledby=${this.#headerId}
+        >
+          <div part="content" class="body-inner">
+            <slot></slot>
+          </div>
         </div>
-      </div>
+      `}
     `
   }
 }

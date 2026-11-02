@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/web-components'
 import { html } from 'lit'
 import '@systema/components'
+import '@systema/icons'
 
 const meta: Meta = {
   title: 'Components/Alert',
@@ -165,9 +166,7 @@ export const DismissAnimation: Story = {
 export const CustomIcon: Story = {
   render: (args) => html`
     <sys-alert variant=${args.variant}>
-      <svg slot="icon" viewBox="0 0 20 20" fill="currentColor" style="width:1.25em;height:1.25em">
-        <path d="M10 2a6 6 0 0 0-6 6c0 1.89.88 3.57 2.25 4.66A2 2 0 0 1 7 14.5V15a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-.5a2 2 0 0 1 .75-1.84A6 6 0 0 0 10 2ZM8 17.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5Z"/>
-      </svg>
+      <sys-icon slot="icon" name="zap" size="sm"></sys-icon>
       <span slot="title">Tip</span>
       You can override the default icon by using the icon slot.
     </sys-alert>

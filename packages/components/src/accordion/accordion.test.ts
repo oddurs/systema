@@ -9,16 +9,23 @@ void SysAccordionItem
 
 function createAccordion(opts: {
   multiple?: boolean
+  variant?: string
+  density?: string
+  collapsible?: boolean
   items?: Array<{
     header: string
     content: string
     open?: boolean
     disabled?: boolean
     headingLevel?: number
+    value?: string
   }>
 } = {}): SysAccordion {
   const accordion = document.createElement('sys-accordion') as SysAccordion
   if (opts.multiple) accordion.setAttribute('multiple', '')
+  if (opts.variant) accordion.setAttribute('variant', opts.variant)
+  if (opts.density) accordion.setAttribute('density', opts.density)
+  if (opts.collapsible === false) accordion.collapsible = false
 
   const items = opts.items ?? [
     { header: 'Section 1', content: 'Content 1' },
@@ -34,6 +41,7 @@ function createAccordion(opts: {
     if (itemOpts.disabled) item.setAttribute('disabled', '')
     if (itemOpts.headingLevel)
       item.setAttribute('heading-level', String(itemOpts.headingLevel))
+    if (itemOpts.value) item.setAttribute('value', itemOpts.value)
 
     const headerSpan = document.createElement('span')
     headerSpan.setAttribute('slot', 'header')
@@ -94,23 +102,23 @@ describe('sys-accordion', () => {
       }
     })
 
-    it('renders body panels in each item', async () => {
+    it('renders panel in each item', async () => {
       el = createAccordion()
       await waitForUpdates(el)
       const items = getItems(el)
       for (const item of items) {
-        const panel = item.shadowRoot!.querySelector('[part="body"]')
+        const panel = item.shadowRoot!.querySelector('[part="panel"]')
         expect(panel).toBeTruthy()
       }
     })
 
-    it('renders icon chevron', async () => {
+    it('renders indicator with chevron', async () => {
       el = createAccordion()
       await waitForUpdates(el)
       const items = getItems(el)
-      const icon = items[0].shadowRoot!.querySelector('[part="icon"]')
-      expect(icon).toBeTruthy()
-      const svg = icon!.querySelector('svg')
+      const indicator = items[0].shadowRoot!.querySelector('[part="indicator"]')
+      expect(indicator).toBeTruthy()
+      const svg = indicator!.querySelector('svg')
       expect(svg).toBeTruthy()
     })
 
@@ -556,6 +564,72 @@ describe('sys-accordion', () => {
       expect(openHandler).not.toHaveBeenCalled()
       document.removeEventListener('sys-open', openHandler)
     })
+
+    it('fires sys-toggle before state change', async () => {
+      el = createAccordion()
+      await waitForUpdates(el)
+      const items = getItems(el)
+      const handler = vi.fn()
+      items[0].addEventListener('sys-toggle', handler)
+
+      getHeaderButton(items[0]).click()
+      await waitForUpdates(el)
+
+      expect(handler).toHaveBeenCalledTimes(1)
+      const event = handler.mock.calls[0][0] as CustomEvent
+      expect(event.detail).toEqual({ open: true, value: '' })
+    })
+
+    it('sys-toggle includes value in detail', async () => {
+      el = createAccordion({
+        items: [{ header: 'A', content: 'a', value: 'item-a' }],
+      })
+      await waitForUpdates(el)
+      const items = getItems(el)
+      const handler = vi.fn()
+      items[0].addEventListener('sys-toggle', handler)
+
+      getHeaderButton(items[0]).click()
+      await waitForUpdates(el)
+
+      const event = handler.mock.calls[0][0] as CustomEvent
+      expect(event.detail).toEqual({ open: true, value: 'item-a' })
+    })
+
+    it('sys-toggle is cancelable', async () => {
+      el = createAccordion()
+      await waitForUpdates(el)
+      const items = getItems(el)
+      items[0].addEventListener('sys-toggle', (e: Event) => {
+        e.preventDefault()
+      })
+
+      getHeaderButton(items[0]).click()
+      await waitForUpdates(el)
+
+      // Should remain closed since toggle was prevented
+      expect(items[0].open).toBe(false)
+    })
+
+    it('fires sys-change on accordion when items change', async () => {
+      el = createAccordion({
+        items: [
+          { header: 'A', content: 'a', value: 'a' },
+          { header: 'B', content: 'b', value: 'b' },
+        ],
+      })
+      await waitForUpdates(el)
+      const handler = vi.fn()
+      el.addEventListener('sys-change', handler)
+
+      const items = getItems(el)
+      getHeaderButton(items[0]).click()
+      await waitForUpdates(el)
+
+      expect(handler).toHaveBeenCalled()
+      const event = handler.mock.calls[0][0] as CustomEvent
+      expect(event.detail.value).toContain('a')
+    })
   })
 
   // ── ARIA ──────────────────────────────────────────
@@ -596,7 +670,7 @@ describe('sys-accordion', () => {
       await waitForUpdates(el)
       const items = getItems(el)
       const btn = getHeaderButton(items[0])
-      const panel = items[0].shadowRoot!.querySelector('[part="body"]')
+      const panel = items[0].shadowRoot!.querySelector('[part="panel"]')
 
       expect(panel!.getAttribute('aria-labelledby')).toBe(btn.id)
     })
@@ -605,7 +679,7 @@ describe('sys-accordion', () => {
       el = createAccordion()
       await waitForUpdates(el)
       const items = getItems(el)
-      const panel = items[0].shadowRoot!.querySelector('[part="body"]')
+      const panel = items[0].shadowRoot!.querySelector('[part="panel"]')
       expect(panel!.getAttribute('role')).toBe('region')
     })
 
@@ -652,6 +726,103 @@ describe('sys-accordion', () => {
       btn.click()
       await waitForUpdates(el)
       expect(btn.getAttribute('aria-expanded')).toBe('false')
+    })
+  })
+
+  // ── Value property ────────────────────────────────
+  describe('value property', () => {
+    it('item value defaults to empty string', async () => {
+      el = createAccordion()
+      await waitForUpdates(el)
+      const items = getItems(el)
+      expect(items[0].value).toBe('')
+    })
+
+    it('item value reflects to attribute', async () => {
+      el = createAccordion({
+        items: [{ header: 'A', content: 'a', value: 'section-a' }],
+      })
+      await waitForUpdates(el)
+      const items = getItems(el)
+      expect(items[0].value).toBe('section-a')
+      expect(items[0].getAttribute('value')).toBe('section-a')
+    })
+
+    it('accordion value getter returns open item values', async () => {
+      el = createAccordion({
+        multiple: true,
+        items: [
+          { header: 'A', content: 'a', value: 'a', open: true },
+          { header: 'B', content: 'b', value: 'b' },
+          { header: 'C', content: 'c', value: 'c', open: true },
+        ],
+      })
+      await waitForUpdates(el)
+      expect(el.value).toEqual(['a', 'c'])
+    })
+
+    it('accordion value getter returns empty array when all closed', async () => {
+      el = createAccordion({
+        items: [
+          { header: 'A', content: 'a', value: 'a' },
+          { header: 'B', content: 'b', value: 'b' },
+        ],
+      })
+      await waitForUpdates(el)
+      expect(el.value).toEqual([])
+    })
+  })
+
+  // ── Collapsible property ─────────────────────────
+  describe('collapsible property', () => {
+    it('defaults to true', async () => {
+      el = createAccordion()
+      await waitForUpdates(el)
+      expect(el.collapsible).toBe(true)
+    })
+
+    it('reflects to attribute', async () => {
+      el = createAccordion()
+      await waitForUpdates(el)
+      expect(el.hasAttribute('collapsible')).toBe(true)
+    })
+  })
+
+  // ── Variant property ──────────────────────────────
+  describe('variants', () => {
+    it('default variant is "default"', async () => {
+      el = createAccordion()
+      await waitForUpdates(el)
+      expect(el.variant).toBe('default')
+    })
+
+    it('variant reflects to attribute', async () => {
+      el = createAccordion({ variant: 'bordered' })
+      await waitForUpdates(el)
+      expect(el.getAttribute('variant')).toBe('bordered')
+    })
+
+    it('separated variant reflects to attribute', async () => {
+      el = createAccordion({ variant: 'separated' })
+      await waitForUpdates(el)
+      expect(el.getAttribute('variant')).toBe('separated')
+    })
+
+    it('flush variant reflects to attribute', async () => {
+      el = createAccordion({ variant: 'flush' })
+      await waitForUpdates(el)
+      expect(el.getAttribute('variant')).toBe('flush')
+    })
+
+    it('styles include variant selectors', () => {
+      const sheet = SysAccordion.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain("variant='default'")
+      expect(cssText).toContain("variant='bordered'")
+      expect(cssText).toContain("variant='separated'")
+      expect(cssText).toContain("variant='flush'")
     })
   })
 
@@ -724,22 +895,22 @@ describe('sys-accordion', () => {
       expect(header).toBeTruthy()
     })
 
-    it('exposes body part', async () => {
+    it('exposes panel part', async () => {
       el = createAccordion()
       await waitForUpdates(el)
       const items = getItems(el)
-      const body = items[0].shadowRoot!.querySelector('[part="body"]')
-      expect(body).toBeTruthy()
+      const panel = items[0].shadowRoot!.querySelector('[part="panel"]')
+      expect(panel).toBeTruthy()
     })
 
-    it('exposes icon part', async () => {
+    it('exposes indicator part', async () => {
       el = createAccordion()
       await waitForUpdates(el)
       const items = getItems(el)
-      const icon = items[0].shadowRoot!.querySelector(
-        '[part="icon"]',
+      const indicator = items[0].shadowRoot!.querySelector(
+        '[part="indicator"]',
       )
-      expect(icon).toBeTruthy()
+      expect(indicator).toBeTruthy()
     })
 
     it('exposes header-content part', async () => {
@@ -753,19 +924,19 @@ describe('sys-accordion', () => {
     })
   })
 
-  // ── Icon / Indicator ─────────────────────────────
-  describe('icon', () => {
-    it('icon has aria-hidden', async () => {
+  // ── Indicator ─────────────────────────────────────
+  describe('indicator', () => {
+    it('indicator has aria-hidden', async () => {
       el = createAccordion()
       await waitForUpdates(el)
       const items = getItems(el)
-      const icon = items[0].shadowRoot!.querySelector(
-        '[part="icon"]',
+      const indicator = items[0].shadowRoot!.querySelector(
+        '[part="indicator"]',
       )
-      expect(icon!.getAttribute('aria-hidden')).toBe('true')
+      expect(indicator!.getAttribute('aria-hidden')).toBe('true')
     })
 
-    it('styles include icon rotation on open', () => {
+    it('styles include indicator rotation on open', () => {
       const sheet = SysAccordionItem.styles
       const cssText = Array.isArray(sheet)
         ? sheet.map((s) => s.cssText).join('')
@@ -773,7 +944,7 @@ describe('sys-accordion', () => {
       expect(cssText).toContain('rotate(180deg)')
     })
 
-    it('icon rotation uses configurable duration', () => {
+    it('indicator rotation uses configurable duration', () => {
       const sheet = SysAccordionItem.styles
       const cssText = Array.isArray(sheet)
         ? sheet.map((s) => s.cssText).join('')
@@ -814,6 +985,22 @@ describe('sys-accordion', () => {
         ? sheet.map((s) => s.cssText).join('')
         : (sheet as { cssText: string }).cssText
       expect(cssText).toContain('forced-colors')
+    })
+
+    it('accordion-item styles include hover state', () => {
+      const sheet = SysAccordionItem.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain(':hover')
+    })
+
+    it('accordion-item styles use overflow: clip', () => {
+      const sheet = SysAccordionItem.styles
+      const cssText = Array.isArray(sheet)
+        ? sheet.map((s) => s.cssText).join('')
+        : (sheet as { cssText: string }).cssText
+      expect(cssText).toContain('overflow: clip')
     })
   })
 
@@ -866,7 +1053,7 @@ describe('sys-accordion', () => {
 
   // ── Height animation ───────────────────────────────
   describe('height animation', () => {
-    it('body has height: 0 when closed (via CSS)', () => {
+    it('panel has height: 0 when closed (via CSS)', () => {
       const sheet = SysAccordionItem.styles
       const cssText = Array.isArray(sheet)
         ? sheet.map((s) => s.cssText).join('')
@@ -874,7 +1061,7 @@ describe('sys-accordion', () => {
       expect(cssText).toContain('height: 0')
     })
 
-    it('body has height: auto when open (via CSS)', () => {
+    it('panel has height: auto when open (via CSS)', () => {
       const sheet = SysAccordionItem.styles
       const cssText = Array.isArray(sheet)
         ? sheet.map((s) => s.cssText).join('')
@@ -894,16 +1081,16 @@ describe('sys-accordion', () => {
       el = createAccordion()
       await waitForUpdates(el)
       const items = getItems(el)
-      const body = items[0].shadowRoot!.querySelector('[part="body"]') as HTMLElement
+      const panel = items[0].shadowRoot!.querySelector('[part="panel"]') as HTMLElement
       // Mock animate since jsdom doesn't support it
       const mockAnimation = { onfinish: null as (() => void) | null, cancel: vi.fn() }
-      body.animate = vi.fn().mockReturnValue(mockAnimation)
+      panel.animate = vi.fn().mockReturnValue(mockAnimation)
 
       getHeaderButton(items[0]).click()
       await waitForUpdates(el)
 
-      expect(body.animate).toHaveBeenCalledTimes(1)
-      const args = (body.animate as ReturnType<typeof vi.fn>).mock.calls[0]
+      expect(panel.animate).toHaveBeenCalledTimes(1)
+      const args = (panel.animate as ReturnType<typeof vi.fn>).mock.calls[0]
       // First keyframe should have height: 0px
       expect(args[0][0]).toEqual(expect.objectContaining({ height: '0px' }))
     })

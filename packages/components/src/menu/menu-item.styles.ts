@@ -14,7 +14,7 @@ export const menuItemStyles = css`
       var(--sys-menu-item-padding-inline, var(--sys-spacing-md, 0.75rem));
     border: none;
     background: transparent;
-    color: var(--sys-menu-item-color, var(--sys-color-on-surface-default, #000));
+    color: var(--sys-menu-item-color, var(--sys-color-on-surface-default, oklch(0 0 0)));
     font-family: inherit;
     font-size: var(--sys-menu-item-font-size, var(--sys-font-size-md, 0.875rem));
     line-height: var(--sys-menu-item-line-height, var(--prim-font-line-height-normal, 1.5));

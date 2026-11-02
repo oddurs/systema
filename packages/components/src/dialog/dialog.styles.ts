@@ -110,22 +110,31 @@ export const styles = css`
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--sys-spacing-md, 0.75rem);
+    gap: var(--sys-spacing-sm, 0.5rem);
     padding-inline: var(
       --sys-dialog-header-padding,
-      var(--sys-dialog-padding-x, var(--sys-spacing-lg, 1.5rem))
+      var(--sys-dialog-padding-x, var(--sys-spacing-lg, 1.25rem))
     );
     padding-block-start: var(
       --sys-dialog-header-padding,
-      var(--sys-dialog-padding-y, var(--sys-spacing-lg, 1.5rem))
+      var(--sys-dialog-padding-y, var(--sys-spacing-lg, 1.25rem))
     );
-    padding-block-end: var(--sys-spacing-sm, 0.5rem);
+    padding-block-end: 0;
     flex-shrink: 0;
   }
 
   [part='title'] {
     flex: 1;
     min-inline-size: 0;
+    font-weight: var(--prim-font-weight-semibold, 600);
+    font-size: var(--prim-font-size-md, 0.9375rem);
+    line-height: var(--prim-font-line-height-tight, 1.3);
+  }
+
+  /* Reset slotted headings so native h2/h3 don't override */
+  [part='title'] ::slotted(*) {
+    font: inherit;
+    margin: 0;
   }
 
   .header-content {
@@ -146,9 +155,12 @@ export const styles = css`
     overflow-y: auto;
     padding-inline: var(
       --sys-dialog-body-padding,
-      var(--sys-dialog-padding-x, var(--sys-spacing-lg, 1.5rem))
+      var(--sys-dialog-padding-x, var(--sys-spacing-lg, 1.25rem))
     );
     padding-block: var(--sys-spacing-sm, 0.5rem);
+    font-size: var(--prim-font-size-sm, 0.875rem);
+    line-height: var(--prim-font-line-height-normal, 1.5);
+    color: var(--sys-color-on-surface-muted, oklch(0.45 0 0));
     position: relative;
   }
 
@@ -175,12 +187,12 @@ export const styles = css`
     gap: var(--sys-spacing-sm, 0.5rem);
     padding-inline: var(
       --sys-dialog-footer-padding,
-      var(--sys-dialog-padding-x, var(--sys-spacing-lg, 1.5rem))
+      var(--sys-dialog-padding-x, var(--sys-spacing-lg, 1.25rem))
     );
     padding-block-start: var(--sys-spacing-sm, 0.5rem);
     padding-block-end: var(
       --sys-dialog-footer-padding,
-      var(--sys-dialog-padding-y, var(--sys-spacing-lg, 1.5rem))
+      var(--sys-dialog-padding-y, var(--sys-spacing-lg, 1.25rem))
     );
     flex-shrink: 0;
   }
@@ -191,21 +203,34 @@ export const styles = css`
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    padding: var(--sys-spacing-xs, 0.25rem);
+    inline-size: 2rem;
+    block-size: 2rem;
+    padding: 0;
     border: none;
-    border-radius: var(--sys-radius-sm, 0.25rem);
-    background: none;
-    color: inherit;
+    border-radius: var(--sys-radius-full, 9999px);
+    background: oklch(0 0 0 / 0.04);
+    color: var(--sys-color-on-surface-muted, oklch(0.4 0 0));
     cursor: pointer;
-    font-size: 1.25rem;
     line-height: 1;
+    transition:
+      color 120ms ease,
+      background-color 120ms ease;
+  }
+
+  [part='close-button'] svg {
+    display: block;
+    inline-size: 1rem;
+    block-size: 1rem;
+    stroke-width: 2.5;
   }
 
   [part='close-button']:hover {
-    background-color: var(
-      --sys-color-surface-overlay,
-      oklch(0 0 0 / 0.05)
-    );
+    color: var(--sys-color-on-surface-default, oklch(0.15 0 0));
+    background-color: oklch(0 0 0 / 0.08);
+  }
+
+  [part='close-button']:active {
+    background-color: oklch(0 0 0 / 0.12);
   }
 
   [part='close-button']:focus-visible {

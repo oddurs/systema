@@ -95,7 +95,7 @@ export const styles = css`
     inline-size: var(--sys-slider-thumb-size);
     block-size: var(--sys-slider-thumb-size);
     border-radius: var(--sys-radius-full, 9999px);
-    background-color: var(--sys-slider-thumb-bg, var(--prim-color-white, #fff));
+    background-color: var(--sys-slider-thumb-bg, var(--prim-color-white, oklch(1 0 0)));
     border: var(--sys-slider-thumb-border) solid var(--sys-slider-thumb-border-color, var(--sys-slider-fill-color));
     box-shadow: var(--sys-shadow-sm, 0px 1px 3px 0px oklch(0 0 0 / 0.05));
     transform: translate(-50%, -50%);
@@ -134,8 +134,8 @@ export const styles = css`
     padding-block: 2px;
     font-size: var(--prim-font-size-xs, 0.64rem);
     line-height: 1.2;
-    color: var(--sys-color-on-primary-default, #fff);
-    background-color: var(--sys-color-surface-inverse, var(--prim-color-gray-800, #333));
+    color: var(--sys-color-on-primary-default, oklch(1 0 0));
+    background-color: var(--sys-color-surface-inverse, var(--prim-color-gray-800, oklch(0.31 0 0)));
     border-radius: var(--sys-radius-sm, 0.25rem);
     white-space: nowrap;
     pointer-events: none;

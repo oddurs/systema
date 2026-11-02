@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/web-components'
 import { html } from 'lit'
 import '@systema/components'
+import '@systema/icons'
 
 const meta: Meta = {
   title: 'Components/ToggleGroup',
@@ -118,26 +119,13 @@ export const WithIcons: Story = {
   render: () => html`
     <sys-toggle-group value="grid">
       <sys-toggle-item value="list">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-          <rect x="1" y="2" width="14" height="2" rx="0.5"/>
-          <rect x="1" y="7" width="14" height="2" rx="0.5"/>
-          <rect x="1" y="12" width="14" height="2" rx="0.5"/>
-        </svg>
+        <sys-icon name="layout-list" size="sm"></sys-icon>
       </sys-toggle-item>
       <sys-toggle-item value="grid">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-          <rect x="1" y="1" width="6" height="6" rx="1"/>
-          <rect x="9" y="1" width="6" height="6" rx="1"/>
-          <rect x="1" y="9" width="6" height="6" rx="1"/>
-          <rect x="9" y="9" width="6" height="6" rx="1"/>
-        </svg>
+        <sys-icon name="layout-grid" size="sm"></sys-icon>
       </sys-toggle-item>
       <sys-toggle-item value="columns">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-          <rect x="1" y="1" width="4" height="14" rx="0.5"/>
-          <rect x="6" y="1" width="4" height="14" rx="0.5"/>
-          <rect x="11" y="1" width="4" height="14" rx="0.5"/>
-        </svg>
+        <sys-icon name="columns3" size="sm"></sys-icon>
       </sys-toggle-item>
     </sys-toggle-group>
   `,

@@ -8,7 +8,7 @@ export const styles = css`
     --sys-avatar-font-size: 1rem;
     --sys-avatar-border-radius: var(--sys-radius-full, 9999px);
     --sys-avatar-bg: var(--sys-color-surface-overlay, oklch(0.7 0.1 0));
-    --sys-avatar-color: var(--sys-color-on-surface-default, #fff);
+    --sys-avatar-color: var(--sys-color-on-surface-default, oklch(1 0 0));
     --sys-avatar-status-size: 0.625rem;
   }
 
@@ -105,7 +105,7 @@ export const styles = css`
   [part='fallback-icon'] svg {
     inline-size: 100%;
     block-size: 100%;
-    fill: currentColor;
+    stroke: currentColor;
   }
 
   /* ── Status indicator ─────────────────────────────── */
@@ -116,7 +116,7 @@ export const styles = css`
     inline-size: var(--sys-avatar-status-size);
     block-size: var(--sys-avatar-status-size);
     border-radius: var(--sys-radius-full, 9999px);
-    border: 2px solid var(--sys-color-surface-default, #fff);
+    border: 2px solid var(--sys-color-surface-default, oklch(1 0 0));
     box-sizing: content-box;
     animation: avatar-status-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }

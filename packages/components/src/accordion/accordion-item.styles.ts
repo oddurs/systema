@@ -30,6 +30,7 @@ export const accordionItemStyles = css`
       var(--sys-spacing-inset-sm, 0.5rem)
     );
     border: none;
+    border-radius: var(--sys-accordion-header-radius, 0);
     background: none;
     color: inherit;
     font-family: inherit;
@@ -39,6 +40,15 @@ export const accordionItemStyles = css`
     cursor: pointer;
     text-align: start;
     gap: var(--sys-spacing-inline-sm, 0.25rem);
+    transition: background 150ms ease;
+  }
+
+  [part='header']:hover:not(:disabled) {
+    background: oklch(0 0 0 / 0.03);
+  }
+
+  [part='header']:active:not(:disabled) {
+    background: oklch(0 0 0 / 0.05);
   }
 
   [part='header']:focus-visible {
@@ -51,8 +61,8 @@ export const accordionItemStyles = css`
     flex: 1;
   }
 
-  /* ── Icon (expand/collapse indicator) ──────────── */
-  [part='icon'] {
+  /* ── Indicator (expand/collapse indicator) ────────── */
+  [part='indicator'] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -60,7 +70,7 @@ export const accordionItemStyles = css`
     transition: transform var(--sys-accordion-transition-duration, 250ms) var(--sys-ease-default, ease);
   }
 
-  :host([open]) [part='icon'] {
+  :host([open]) [part='indicator'] {
     transform: rotate(180deg);
   }
 
@@ -75,19 +85,19 @@ export const accordionItemStyles = css`
     stroke-linejoin: round;
   }
 
-  /* ── Body (collapsible panel) ────────────────────── */
-  [part='body'] {
-    overflow: hidden;
+  /* ── Panel (collapsible panel) ─────────────────────── */
+  [part='panel'] {
+    overflow: clip;
     height: 0;
     transition: height var(--sys-accordion-transition-duration, 250ms) var(--sys-ease-default, ease);
   }
 
-  :host([open]) [part='body'] {
+  :host([open]) [part='panel'] {
     height: auto;
   }
 
   @supports not (interpolate-size: allow-keywords) {
-    [part='body'] {
+    [part='panel'] {
       transition: none;
     }
   }
@@ -102,15 +112,18 @@ export const accordionItemStyles = css`
       --sys-accordion-content-padding-y,
       var(--sys-spacing-inset-sm, 0.5rem)
     );
+    font-size: var(--sys-accordion-content-font-size, var(--prim-font-size-sm, 0.875rem));
+    line-height: var(--prim-font-line-height-relaxed, 1.625);
+    color: var(--sys-accordion-content-color, var(--sys-color-on-surface-muted, oklch(0.45 0 0)));
   }
 
   /* ── Reduced motion ──────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
-    [part='icon'] {
+    [part='indicator'] {
       transition: none;
     }
 
-    [part='body'] {
+    [part='panel'] {
       transition: none;
     }
   }
